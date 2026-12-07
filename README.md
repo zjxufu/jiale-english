@@ -7,6 +7,10 @@
 
 > **环境路径占位**：文中 `GITBIN`＝本机 git 2.x 可执行文件、`GITEXEC`＝其 `GIT_EXEC_PATH`、`JLE_TMP`/`$JLE_TMP`＝本地临时盘（TMPDIR）。系统无自带 git/gh/node，具体路径由值守环境 `export JLE_GIT / JLE_GIT_EXEC / JLE_TMP` 提供，仓库不写死某台机器的绝对路径。
 
+## 版本与改动
+
+各次发布（尤其 `sw.js` `VERSION` 每次严格递增）到底改了什么，见根目录 **`CHANGELOG.md`**；音频主线终裁＝纯预置 mp3。
+
 ## 在线访问
 
 **https://zjxufu.github.io/jiale-english/** （GitHub Pages，main 分支根目录，2026-12-07 已验证可用）
