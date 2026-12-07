@@ -3,6 +3,15 @@
   const { h, clear, toast, debounce, escapeAttr } = UI;
   const $app = document.getElementById('app');
 
+  // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
+  function withTimeout(p, ms) {
+    return Promise.race([
+      Promise.resolve(p).then(function (v) { return { ok: true, val: v }; },
+                              function (e) { return { ok: false, err: String(e && e.message || e) }; }),
+      new Promise(function (r) { setTimeout(function () { r({ ok: false, timeout: true }); }, ms); })
+    ]);
+  }
+
   const TOPIC_META = {
     animals:  { label: '动物',   emoji: '🐶' },
     food:     { label: '食物',   emoji: '🍎' },
@@ -755,20 +764,18 @@
       let settled = false;
       const finish = function (R) {
         if (settled) return; settled = true;
+        R = R || {};
         runBtn.disabled = false;
         KEYS.forEach(function (k) { if (R[k]) paint(k, R[k]); });   // 兜底补画（防漏回调）
+        // 外层硬超时兜底：若某步连 onStep 都没触发，到这里仍缺的项标超时，绝不留白
+        KEYS.forEach(function (k) { if (!R[k]) paint(k, { ok: false, timeout: true, detail: '⏱ 超时（该步未返回，外层兜底跳过）' }); });
         concl.hidden = false; concl.className = 'diag-conclusion ' + (R.conclusion ? R.conclusion.cls : '');
         concl.textContent = R.conclusion ? R.conclusion.text : '诊断完成';
         exportRow(R);
       };
-      // 每项完成即时渲染；即便某项永不返回，diagnose 内部每项都有硬超时，Promise.all 仍会落定
-      const pr = Audio.diagnose({ onStep: function (k, res) { paint(k, res); } });
-      if (pr && pr.then) pr.then(finish, function (e) {
-        runBtn.disabled = false;
-        concl.hidden = false; concl.className = 'diag-conclusion bad';
-        concl.textContent = '诊断链异常（已尽量显示各项）：' + String(e && e.message || e);
-      });
-      setTimeout(function () { const R = Audio.getLastDiag && Audio.getLastDiag(); if (R && R.steps && Object.keys(R.steps).length >= 4) finish(R); }, 8000);
+      // 渐进：onStep 每完成一项即时渲染；整体再包 withTimeout 做最外层保险
+      withTimeout(Audio.diagnose({ onStep: function (k, res) { paint(k, res); } }), 8000)
+        .then(function (r) { finish((r && r.val) || (Audio.getLastDiag && Audio.getLastDiag()) || {}); });
     }
     function renderFromCache(R) {
       const concl = buildSlots();

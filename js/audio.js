@@ -253,22 +253,35 @@
   // 返回 {s1..s5, conclusion, verdictClass}，全部可显示、可截图
   function estr(e) { return String((e && (e.name || e.message)) || e); }
 
-  // 单项硬超时包装：挂起的 promise 到点判超时并继续；抛错也转成可见结果（防护点①）
-  function timed(name, fn, ms) {
-    return new global.Promise(function (resolve) {
-      var settled = false;
-      function done(r) { if (settled) return; settled = true; r = r || {}; r.name = name; resolve(r); }
-      var to = setTimeout(function () { done({ ok: false, timeout: true, detail: '超时(' + ms + 'ms)：该内核不支持或未授权，已跳过' }); }, ms);
-      try {
-        var pr = fn();
-        if (pr && pr.then) pr.then(function (r) { clearTimeout(to); done(r); },
-          function (e) { clearTimeout(to); done({ ok: false, error: true, detail: '抛错：' + estr(e) }); });
-        else { clearTimeout(to); done(pr || { ok: true, detail: '' }); }
-      } catch (e) { clearTimeout(to); done({ ok: false, error: true, detail: '抛错：' + estr(e) }); }
+  // 内核判定横幅（防护点④：先把环境说清楚，再谈结论）
+  // 通用硬超时：Promise.race（防护点②③——任何 API 永不 resolve 也会被超时兜住并继续）
+  function withTimeout(p, ms, label) {
+    return global.Promise.race([
+      global.Promise.resolve(p).then(
+        function (v) { return { ok: true, val: v }; },
+        function (e) { return { ok: false, threw: true, err: estr(e) }; }),
+      new global.Promise(function (r) { setTimeout(function () { r({ ok: false, timeout: true }); }, ms); })
+    ]);
+  }
+  // ?diagtest=hangN 强制让第 N 步永不 resolve，验证超时+渐进确实生效（本机无浏览器，靠用户真机跑此开关自证）
+  function hangTarget() {
+    try {
+      var m = /[?&]diagtest=hang([1-5])\b/.exec(global.location && global.location.search || '');
+      return m ? ('s' + m[1]) : null;
+    } catch (_) { return null; }
+  }
+  // 单步执行：forced-hang 放进被 race 的 promise 内，确保 withTimeout 能兜住它（自证用）
+  function runStep(key, name, fn, ms) {
+    var work = (hangTarget() === key)
+      ? function () { return new global.Promise(function () { /* 永不 resolve，模拟该 API 挂起 */ }); }
+      : fn;
+    return withTimeout(global.Promise.resolve().then(work), ms).then(function (res) {
+      if (res.timeout) return { name: name, ok: false, timeout: true, detail: '⏱ 超时（该内核此 API 未返回，已跳过 ' + ms + 'ms）' };
+      if (res.threw) return { name: name, ok: false, error: true, detail: '抛错：' + res.err };
+      var v = res.val || {}; if (!v.name) v.name = name; return v;
     });
   }
 
-  // 内核判定横幅（防护点④：先把环境说清楚，再谈结论）
   function kernelInfo() {
     var ua = (global.navigator && global.navigator.userAgent) || '';
     var isChrome = /Chrome\/\d/.test(ua) && !/Chromium\/|Edg\/|OPR\//.test(ua);
@@ -315,7 +328,7 @@
     var c = null; try { c = ensureCtx(); } catch (_) { c = null; }
 
     // ① AudioContext（resume 可能不 resolve → 整步超时 3500）
-    var p1 = timed('① 音频引擎 AudioContext', function () {
+    var p1 = runStep('s1', '① 音频引擎 AudioContext', function () {
       if (!c) return { ok: false, state: 'none', detail: '无 AudioContext → 引擎受限，播放只用 HTMLAudio 兼容模式' };
       return global.Promise.resolve(c.resume && c.resume()).then(function () {
         return { ok: c.state === 'running', state: c.state, sampleRate: c.sampleRate,
@@ -324,7 +337,7 @@
     }, 3500);
 
     // ② 测试音 + Analyser 峰值（meterPeak 用 setTimeout 不靠 rAF → 4000）
-    var p2 = timed('② 输出信号峰值', function () {
+    var p2 = runStep('s2', '② 输出信号峰值', function () {
       if (!c) return { ok: false, detail: '无 ctx，跳过峰值' };
       return global.Promise.resolve(c.resume && c.resume()).then(function () {
         var osc = c.createOscillator(), an = c.createAnalyser(); an.fftSize = 2048;
@@ -338,7 +351,7 @@
     }, 4000);
 
     // ③ mp3 fetch + 解码（decodeAudioData 回调式双保险 → 4000）
-    var p3 = timed('③ 预置音频(mp3)', function () {
+    var p3 = runStep('s3', '③ 预置音频(mp3)', function () {
       return fetch(TEST_PATH, { cache: 'no-store' }).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer();
       }).then(function (ab) {
@@ -353,7 +366,7 @@
     }, 4000);
 
     // ④ TTS（voices 有界等待 + 真跑 speak 探针 → 6000）
-    var p4 = timed('④ TTS 语音引擎', function () {
+    var p4 = runStep('s4', '④ TTS 语音引擎', function () {
       if (!('speechSynthesis' in global)) return { ok: false, en: 0, detail: '无 speechSynthesis → TTS 不可用，只用预置音频' };
       return collectVoices(1200).then(function (ti) {
         if (ti.no) return { ok: false, en: 0, detail: 'speechSynthesis 不可用' };
@@ -367,7 +380,7 @@
     }, 6000);
 
     // ⑤ 输出设备（enumerateDevices 可能长时间 pending → 硬超时 3500）
-    var p5 = timed('⑤ 输出设备', function () {
+    var p5 = runStep('s5', '⑤ 输出设备', function () {
       if (!(global.navigator && global.mediaDevices && global.mediaDevices.enumerateDevices)) return { ok: false, detail: '无 enumerateDevices' };
       return global.mediaDevices.enumerateDevices().then(function (ds) {
         var outs = (ds || []).filter(function (d) { return d.kind === 'audiooutput'; });
