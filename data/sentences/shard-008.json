@@ -1,0 +1,1852 @@
+[
+ {
+  "id": "s0701",
+  "en": "Did you sleep well last night?",
+  "zh": "你昨晚睡得好吗？",
+  "scene": "问候",
+  "sceneCode": "greet",
+  "sceneEmoji": "👋",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "sleep",
+    "id": "w0125"
+   },
+   {
+    "word": "well",
+    "id": "w0001"
+   },
+   {
+    "word": "night",
+    "id": "w0067"
+   }
+  ],
+  "audio": "audio/sentence/s0701.mp3"
+ },
+ {
+  "id": "s0702",
+  "en": "After you, please.",
+  "zh": "您先请。",
+  "scene": "礼貌用语",
+  "sceneCode": "polite",
+  "sceneEmoji": "🙏",
+  "grade": 1,
+  "keywords": [],
+  "audio": "audio/sentence/s0702.mp3"
+ },
+ {
+  "id": "s0703",
+  "en": "I make my bed every morning.",
+  "zh": "我每天早上整理床铺。",
+  "scene": "家庭",
+  "sceneCode": "family",
+  "sceneEmoji": "👨‍👩‍👧",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "make",
+    "id": "w0018"
+   },
+   {
+    "word": "bed",
+    "id": "w0806"
+   },
+   {
+    "word": "morning",
+    "id": "w0088"
+   }
+  ],
+  "audio": "audio/sentence/s0703.mp3"
+ },
+ {
+  "id": "s0704",
+  "en": "Can I have some water?",
+  "zh": "能给我点水吗？",
+  "scene": "饮食",
+  "sceneCode": "food",
+  "sceneEmoji": "🍽️",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "water",
+    "id": "w0076"
+   }
+  ],
+  "audio": "audio/sentence/s0704.mp3"
+ },
+ {
+  "id": "s0705",
+  "en": "Where is the toy section?",
+  "zh": "玩具区在哪儿？",
+  "scene": "购物",
+  "sceneCode": "shop",
+  "sceneEmoji": "🛍️",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "where",
+    "id": "w0197"
+   },
+   {
+    "word": "toy",
+    "id": "w0487"
+   }
+  ],
+  "audio": "audio/sentence/s0705.mp3"
+ },
+ {
+  "id": "s0706",
+  "en": "The pond is full of frogs.",
+  "zh": "池塘里满是青蛙。",
+  "scene": "自然",
+  "sceneCode": "nature",
+  "sceneEmoji": "🌳",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "full",
+    "id": "w0655"
+   }
+  ],
+  "audio": "audio/sentence/s0706.mp3"
+ },
+ {
+  "id": "s0707",
+  "en": "It's almost lunchtime.",
+  "zh": "快吃午饭了。",
+  "scene": "时间",
+  "sceneCode": "time",
+  "sceneEmoji": "⏰",
+  "grade": 1,
+  "keywords": [],
+  "audio": "audio/sentence/s0707.mp3"
+ },
+ {
+  "id": "s0708",
+  "en": "How hot it is this summer!",
+  "zh": "今年夏天真热！",
+  "scene": "天气",
+  "sceneCode": "weather",
+  "sceneEmoji": "🌦️",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "how",
+    "id": "w0191"
+   },
+   {
+    "word": "hot",
+    "id": "w0143"
+   },
+   {
+    "word": "summer",
+    "id": "w0829"
+   }
+  ],
+  "audio": "audio/sentence/s0708.mp3"
+ },
+ {
+  "id": "s0709",
+  "en": "The monkey climbed up high.",
+  "zh": "猴子爬得好高。",
+  "scene": "动物",
+  "sceneCode": "animal",
+  "sceneEmoji": "🐶",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "monkey",
+    "id": "w0207"
+   },
+   {
+    "word": "high",
+    "id": "w0552"
+   }
+  ],
+  "audio": "audio/sentence/s0709.mp3"
+ },
+ {
+  "id": "s0710",
+  "en": "Throw the ball to the goal.",
+  "zh": "把球扔向球门。",
+  "scene": "运动",
+  "sceneCode": "sports",
+  "sceneEmoji": "⚽",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "ball",
+    "id": "w0952"
+   }
+  ],
+  "audio": "audio/sentence/s0710.mp3"
+ },
+ {
+  "id": "s0711",
+  "en": "I can count on my fingers.",
+  "zh": "我能用手指数数。",
+  "scene": "身体",
+  "sceneCode": "body",
+  "sceneEmoji": "🖐️",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "count",
+    "id": "w0313"
+   }
+  ],
+  "audio": "audio/sentence/s0711.mp3"
+ },
+ {
+  "id": "s0712",
+  "en": "Colors make pictures fun.",
+  "zh": "颜色让画变得有趣。",
+  "scene": "颜色",
+  "sceneCode": "color",
+  "sceneEmoji": "🎨",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "make",
+    "id": "w0018"
+   }
+  ],
+  "audio": "audio/sentence/s0712.mp3"
+ },
+ {
+  "id": "s0713",
+  "en": "A week has seven days.",
+  "zh": "一周有七天。",
+  "scene": "数字",
+  "sceneCode": "number",
+  "sceneEmoji": "🔢",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "week",
+    "id": "w0063"
+   },
+   {
+    "word": "seven",
+    "id": "w0222"
+   }
+  ],
+  "audio": "audio/sentence/s0713.mp3"
+ },
+ {
+  "id": "s0714",
+  "en": "Boats move slowly on the sea.",
+  "zh": "船在海上慢慢开。",
+  "scene": "交通",
+  "sceneCode": "transport",
+  "sceneEmoji": "🚌",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "move",
+    "id": "w0596"
+   },
+   {
+    "word": "sea",
+    "id": "w0886"
+   }
+  ],
+  "audio": "audio/sentence/s0714.mp3"
+ },
+ {
+  "id": "s0715",
+  "en": "What makes you laugh?",
+  "zh": "什么会让你发笑？",
+  "scene": "情感",
+  "sceneCode": "feel",
+  "sceneEmoji": "😊",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "what",
+    "id": "w0176"
+   },
+   {
+    "word": "laugh",
+    "id": "w0933"
+   }
+  ],
+  "audio": "audio/sentence/s0715.mp3"
+ },
+ {
+  "id": "s0716",
+  "en": "Does it hurt when I press?",
+  "zh": "我按的时候会疼吗？",
+  "scene": "就医",
+  "sceneCode": "hospital",
+  "sceneEmoji": "🏥",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "when",
+    "id": "w0185"
+   }
+  ],
+  "audio": "audio/sentence/s0716.mp3"
+ },
+ {
+  "id": "s0717",
+  "en": "We saw amazing mountains.",
+  "zh": "我们看到了壮观的山。",
+  "scene": "出行",
+  "sceneCode": "travel",
+  "sceneEmoji": "🚗",
+  "grade": 2,
+  "keywords": [],
+  "audio": "audio/sentence/s0717.mp3"
+ },
+ {
+  "id": "s0718",
+  "en": "My favorite holiday is summer break.",
+  "zh": "我最喜欢暑假。",
+  "scene": "节日",
+  "sceneCode": "holiday",
+  "sceneEmoji": "🎊",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "holiday",
+    "id": "w0959"
+   },
+   {
+    "word": "summer",
+    "id": "w0829"
+   },
+   {
+    "word": "break",
+    "id": "w0776"
+   }
+  ],
+  "audio": "audio/sentence/s0718.mp3"
+ },
+ {
+  "id": "s0719",
+  "en": "Share your toys, be kind.",
+  "zh": "分享玩具，做个好人。",
+  "scene": "玩耍",
+  "sceneCode": "play",
+  "sceneEmoji": "🎮",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "share",
+    "id": "w0830"
+   },
+   {
+    "word": "kind",
+    "id": "w0002"
+   }
+  ],
+  "audio": "audio/sentence/s0719.mp3"
+ },
+ {
+  "id": "s0720",
+  "en": "Ask me a hard question.",
+  "zh": "问我一个难的问题。",
+  "scene": "学习",
+  "sceneCode": "study",
+  "sceneEmoji": "📚",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "ask",
+    "id": "w0105"
+   },
+   {
+    "word": "hard",
+    "id": "w0118"
+   },
+   {
+    "word": "question",
+    "id": "w0593"
+   }
+  ],
+  "audio": "audio/sentence/s0720.mp3"
+ },
+ {
+  "id": "s0721",
+  "en": "The map shows the way.",
+  "zh": "地图显示了路。",
+  "scene": "问路",
+  "sceneCode": "direction",
+  "sceneEmoji": "🧭",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "map",
+    "id": "w0397"
+   },
+   {
+    "word": "way",
+    "id": "w0514"
+   }
+  ],
+  "audio": "audio/sentence/s0721.mp3"
+ },
+ {
+  "id": "s0722",
+  "en": "Please hold on a moment.",
+  "zh": "请稍等一下。",
+  "scene": "电话",
+  "sceneCode": "phone",
+  "sceneEmoji": "📞",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "hold",
+    "id": "w0589"
+   },
+   {
+    "word": "moment",
+    "id": "w0695"
+   }
+  ],
+  "audio": "audio/sentence/s0722.mp3"
+ },
+ {
+  "id": "s0723",
+  "en": "She waters the plants.",
+  "zh": "她给植物浇水。",
+  "scene": "日常",
+  "sceneCode": "daily",
+  "sceneEmoji": "🌅",
+  "grade": 2,
+  "keywords": [],
+  "audio": "audio/sentence/s0723.mp3"
+ },
+ {
+  "id": "s0724",
+  "en": "I sit by the window.",
+  "zh": "我坐在窗边。",
+  "scene": "地点",
+  "sceneCode": "place",
+  "sceneEmoji": "🗺️",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "window",
+    "id": "w0787"
+   }
+  ],
+  "audio": "audio/sentence/s0724.mp3"
+ },
+ {
+  "id": "s0725",
+  "en": "This pizza has extra cheese.",
+  "zh": "这个披萨加了更多的芝士。",
+  "scene": "餐馆",
+  "sceneCode": "restaurant",
+  "sceneEmoji": "🍽️",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "cheese",
+    "id": "w0448"
+   }
+  ],
+  "audio": "audio/sentence/s0725.mp3"
+ },
+ {
+  "id": "s0726",
+  "en": "Let's collect pretty stones.",
+  "zh": "我们捡漂亮的石头吧。",
+  "scene": "海滩",
+  "sceneCode": "beach",
+  "sceneEmoji": "🏖️",
+  "grade": 2,
+  "keywords": [],
+  "audio": "audio/sentence/s0726.mp3"
+ },
+ {
+  "id": "s0727",
+  "en": "Please return the book on time.",
+  "zh": "请按时还书。",
+  "scene": "图书馆",
+  "sceneCode": "library",
+  "sceneEmoji": "📚",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "return",
+    "id": "w0731"
+   },
+   {
+    "word": "book",
+    "id": "w0078"
+   },
+   {
+    "word": "time",
+    "id": "w0453"
+   }
+  ],
+  "audio": "audio/sentence/s0727.mp3"
+ },
+ {
+  "id": "s0728",
+  "en": "Clap your hands to the beat.",
+  "zh": "跟着节拍拍手。",
+  "scene": "音乐",
+  "sceneCode": "music",
+  "sceneEmoji": "🎵",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "clap",
+    "id": "w0312"
+   }
+  ],
+  "audio": "audio/sentence/s0728.mp3"
+ },
+ {
+  "id": "s0729",
+  "en": "The birds start singing.",
+  "zh": "鸟儿开始歌唱。",
+  "scene": "早晨",
+  "sceneCode": "morning",
+  "sceneEmoji": "🌅",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "start",
+    "id": "w0587"
+   }
+  ],
+  "audio": "audio/sentence/s0729.mp3"
+ },
+ {
+  "id": "s0730",
+  "en": "Dad reads me a chapter.",
+  "zh": "爸爸给我读一章。",
+  "scene": "晚上",
+  "sceneCode": "evening",
+  "sceneEmoji": "🌙",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "dad",
+    "id": "w0154"
+   }
+  ],
+  "audio": "audio/sentence/s0730.mp3"
+ },
+ {
+  "id": "s0731",
+  "en": "What's your name again?",
+  "zh": "你叫什么名字来着？",
+  "scene": "提问",
+  "sceneCode": "ask",
+  "sceneEmoji": "❓",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "what",
+    "id": "w0176"
+   },
+   {
+    "word": "name",
+    "id": "w0636"
+   }
+  ],
+  "audio": "audio/sentence/s0731.mp3"
+ },
+ {
+  "id": "s0732",
+  "en": "I like to draw animals.",
+  "zh": "我喜欢画动物。",
+  "scene": "兴趣",
+  "sceneCode": "hobby",
+  "sceneEmoji": "🎨",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "like",
+    "id": "w0616"
+   },
+   {
+    "word": "draw",
+    "id": "w0142"
+   }
+  ],
+  "audio": "audio/sentence/s0732.mp3"
+ },
+ {
+  "id": "s0733",
+  "en": "Who wants to answer this one?",
+  "zh": "谁想回答这一题？",
+  "scene": "课堂",
+  "sceneCode": "class",
+  "sceneEmoji": "🏫",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "who",
+    "id": "w0179"
+   },
+   {
+    "word": "answer",
+    "id": "w0109"
+   }
+  ],
+  "audio": "audio/sentence/s0733.mp3"
+ },
+ {
+  "id": "s0734",
+  "en": "Good luck on your test!",
+  "zh": "祝你考试顺利！",
+  "scene": "问候",
+  "sceneCode": "greet",
+  "sceneEmoji": "👋",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "good",
+    "id": "w0050"
+   },
+   {
+    "word": "luck",
+    "id": "w0482"
+   },
+   {
+    "word": "test",
+    "id": "w0812"
+   }
+  ],
+  "audio": "audio/sentence/s0734.mp3"
+ },
+ {
+  "id": "s0735",
+  "en": "Please wait in line.",
+  "zh": "请排队等候。",
+  "scene": "礼貌用语",
+  "sceneCode": "polite",
+  "sceneEmoji": "🙏",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "wait",
+    "id": "w0716"
+   },
+   {
+    "word": "line",
+    "id": "w0640"
+   }
+  ],
+  "audio": "audio/sentence/s0735.mp3"
+ },
+ {
+  "id": "s0736",
+  "en": "We watch a movie on Sunday.",
+  "zh": "我们星期天看电影。",
+  "scene": "家庭",
+  "sceneCode": "family",
+  "sceneEmoji": "👨‍👩‍👧",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "watch",
+    "id": "w0346"
+   },
+   {
+    "word": "movie",
+    "id": "w0813"
+   },
+   {
+    "word": "sunday",
+    "id": "w0977"
+   }
+  ],
+  "audio": "audio/sentence/s0736.mp3"
+ },
+ {
+  "id": "s0737",
+  "en": "These noodles are so yummy!",
+  "zh": "这些面条真好吃！",
+  "scene": "饮食",
+  "sceneCode": "food",
+  "sceneEmoji": "🍽️",
+  "grade": 2,
+  "keywords": [],
+  "audio": "audio/sentence/s0737.mp3"
+ },
+ {
+  "id": "s0738",
+  "en": "This fits me well.",
+  "zh": "这个我穿着正合适。",
+  "scene": "购物",
+  "sceneCode": "shop",
+  "sceneEmoji": "🛍️",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "well",
+    "id": "w0001"
+   }
+  ],
+  "audio": "audio/sentence/s0738.mp3"
+ },
+ {
+  "id": "s0739",
+  "en": "Rocks lie by the old path.",
+  "zh": "石头躺在小路旁。",
+  "scene": "自然",
+  "sceneCode": "nature",
+  "sceneEmoji": "🌳",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "lie",
+    "id": "w0351"
+   },
+   {
+    "word": "old",
+    "id": "w0056"
+   },
+   {
+    "word": "path",
+    "id": "w0374"
+   }
+  ],
+  "audio": "audio/sentence/s0739.mp3"
+ },
+ {
+  "id": "s0740",
+  "en": "I'm early for once.",
+  "zh": "我难得早到一回。",
+  "scene": "时间",
+  "sceneCode": "time",
+  "sceneEmoji": "⏰",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "early",
+    "id": "w0863"
+   }
+  ],
+  "audio": "audio/sentence/s0740.mp3"
+ },
+ {
+  "id": "s0741",
+  "en": "There's fog on the road.",
+  "zh": "路上有雾。",
+  "scene": "天气",
+  "sceneCode": "weather",
+  "sceneEmoji": "🌦️",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "road",
+    "id": "w0084"
+   }
+  ],
+  "audio": "audio/sentence/s0741.mp3"
+ },
+ {
+  "id": "s0742",
+  "en": "Penguins live in very cold places.",
+  "zh": "企鹅住在很冷的地方。",
+  "scene": "动物",
+  "sceneCode": "animal",
+  "sceneEmoji": "🐶",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "live",
+    "id": "w0350"
+   },
+   {
+    "word": "very",
+    "id": "w0618"
+   },
+   {
+    "word": "cold",
+    "id": "w0113"
+   }
+  ],
+  "audio": "audio/sentence/s0742.mp3"
+ },
+ {
+  "id": "s0743",
+  "en": "Sports keep us fit and happy.",
+  "zh": "运动让我们健康又快乐。",
+  "scene": "运动",
+  "sceneCode": "sports",
+  "sceneEmoji": "⚽",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "keep",
+    "id": "w0580"
+   },
+   {
+    "word": "fit",
+    "id": "w0245"
+   },
+   {
+    "word": "happy",
+    "id": "w0144"
+   }
+  ],
+  "audio": "audio/sentence/s0743.mp3"
+ },
+ {
+  "id": "s0744",
+  "en": "Cover your mouth when you cough.",
+  "zh": "咳嗽时捂住嘴。",
+  "scene": "身体",
+  "sceneCode": "body",
+  "sceneEmoji": "🖐️",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "cover",
+    "id": "w0791"
+   },
+   {
+    "word": "mouth",
+    "id": "w0120"
+   },
+   {
+    "word": "when",
+    "id": "w0185"
+   }
+  ],
+  "audio": "audio/sentence/s0744.mp3"
+ },
+ {
+  "id": "s0745",
+  "en": "The gray clouds look soft.",
+  "zh": "灰色的云看着很软。",
+  "scene": "颜色",
+  "sceneCode": "color",
+  "sceneEmoji": "🎨",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "look",
+    "id": "w0511"
+   }
+  ],
+  "audio": "audio/sentence/s0745.mp3"
+ },
+ {
+  "id": "s0746",
+  "en": "Guess how many are left.",
+  "zh": "猜猜还剩多少。",
+  "scene": "数字",
+  "sceneCode": "number",
+  "sceneEmoji": "🔢",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "guess",
+    "id": "w0934"
+   },
+   {
+    "word": "how",
+    "id": "w0191"
+   },
+   {
+    "word": "left",
+    "id": "w0456"
+   }
+  ],
+  "audio": "audio/sentence/s0746.mp3"
+ },
+ {
+  "id": "s0747",
+  "en": "Always wear your seat belt.",
+  "zh": "一定要系好安全带。",
+  "scene": "交通",
+  "sceneCode": "transport",
+  "sceneEmoji": "🚌",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "wear",
+    "id": "w0788"
+   },
+   {
+    "word": "seat",
+    "id": "w0945"
+   }
+  ],
+  "audio": "audio/sentence/s0747.mp3"
+ },
+ {
+  "id": "s0748",
+  "en": "Take a deep breath and calm down.",
+  "zh": "深吸口气，冷静一下。",
+  "scene": "情感",
+  "sceneCode": "feel",
+  "sceneEmoji": "😊",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "take",
+    "id": "w0003"
+   },
+   {
+    "word": "breath",
+    "id": "w0410"
+   }
+  ],
+  "audio": "audio/sentence/s0748.mp3"
+ },
+ {
+  "id": "s0749",
+  "en": "The medicine tastes bitter.",
+  "zh": "这药味道很苦。",
+  "scene": "就医",
+  "sceneCode": "hospital",
+  "sceneEmoji": "🏥",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "medicine",
+    "id": "w0388"
+   },
+   {
+    "word": "bitter",
+    "id": "w0612"
+   }
+  ],
+  "audio": "audio/sentence/s0749.mp3"
+ },
+ {
+  "id": "s0750",
+  "en": "Let's try the local food.",
+  "zh": "我们尝尝当地的菜吧。",
+  "scene": "出行",
+  "sceneCode": "travel",
+  "sceneEmoji": "🚗",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "try",
+    "id": "w0549"
+   },
+   {
+    "word": "food",
+    "id": "w0698"
+   }
+  ],
+  "audio": "audio/sentence/s0750.mp3"
+ },
+ {
+  "id": "s0751",
+  "en": "Let's make a big cake.",
+  "zh": "我们做个大蛋糕吧。",
+  "scene": "节日",
+  "sceneCode": "holiday",
+  "sceneEmoji": "🎊",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "make",
+    "id": "w0018"
+   },
+   {
+    "word": "big",
+    "id": "w0094"
+   },
+   {
+    "word": "cake",
+    "id": "w0040"
+   }
+  ],
+  "audio": "audio/sentence/s0751.mp3"
+ },
+ {
+  "id": "s0752",
+  "en": "Time to go home and play.",
+  "zh": "该回家玩了。",
+  "scene": "玩耍",
+  "sceneCode": "play",
+  "sceneEmoji": "🎮",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "time",
+    "id": "w0453"
+   },
+   {
+    "word": "home",
+    "id": "w0233"
+   },
+   {
+    "word": "play",
+    "id": "w0064"
+   }
+  ],
+  "audio": "audio/sentence/s0752.mp3"
+ },
+ {
+  "id": "s0753",
+  "en": "I love learning new things.",
+  "zh": "我爱学新东西。",
+  "scene": "学习",
+  "sceneCode": "study",
+  "sceneEmoji": "📚",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "love",
+    "id": "w0710"
+   },
+   {
+    "word": "new",
+    "id": "w0074"
+   }
+  ],
+  "audio": "audio/sentence/s0753.mp3"
+ },
+ {
+  "id": "s0754",
+  "en": "The library is upstairs.",
+  "zh": "图书馆在楼上。",
+  "scene": "问路",
+  "sceneCode": "direction",
+  "sceneEmoji": "🧭",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "library",
+    "id": "w0359"
+   },
+   {
+    "word": "upstairs",
+    "id": "w0318"
+   }
+  ],
+  "audio": "audio/sentence/s0754.mp3"
+ },
+ {
+  "id": "s0755",
+  "en": "I'll text you the address.",
+  "zh": "我把地址发短信给你。",
+  "scene": "电话",
+  "sceneCode": "phone",
+  "sceneEmoji": "📞",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "text",
+    "id": "w0363"
+   }
+  ],
+  "audio": "audio/sentence/s0755.mp3"
+ },
+ {
+  "id": "s0756",
+  "en": "Let's take out the trash.",
+  "zh": "我们把垃圾倒了吧。",
+  "scene": "日常",
+  "sceneCode": "daily",
+  "sceneEmoji": "🌅",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "take",
+    "id": "w0003"
+   }
+  ],
+  "audio": "audio/sentence/s0756.mp3"
+ },
+ {
+  "id": "s0757",
+  "en": "The station is very busy.",
+  "zh": "车站很热闹。",
+  "scene": "地点",
+  "sceneCode": "place",
+  "sceneEmoji": "🗺️",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "station",
+    "id": "w0894"
+   },
+   {
+    "word": "very",
+    "id": "w0618"
+   },
+   {
+    "word": "busy",
+    "id": "w0564"
+   }
+  ],
+  "audio": "audio/sentence/s0757.mp3"
+ },
+ {
+  "id": "s0758",
+  "en": "The waiter brought our food.",
+  "zh": "服务员端来了我们的菜。",
+  "scene": "餐馆",
+  "sceneCode": "restaurant",
+  "sceneEmoji": "🍽️",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "food",
+    "id": "w0698"
+   }
+  ],
+  "audio": "audio/sentence/s0758.mp3"
+ },
+ {
+  "id": "s0759",
+  "en": "The sand is hot at noon.",
+  "zh": "正午沙子很烫。",
+  "scene": "海滩",
+  "sceneCode": "beach",
+  "sceneEmoji": "🏖️",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "sand",
+    "id": "w0460"
+   },
+   {
+    "word": "hot",
+    "id": "w0143"
+   }
+  ],
+  "audio": "audio/sentence/s0759.mp3"
+ },
+ {
+  "id": "s0760",
+  "en": "This is my favorite corner.",
+  "zh": "这是我最爱的角落。",
+  "scene": "图书馆",
+  "sceneCode": "library",
+  "sceneEmoji": "📚",
+  "grade": 2,
+  "keywords": [],
+  "audio": "audio/sentence/s0760.mp3"
+ },
+ {
+  "id": "s0761",
+  "en": "The piano has black keys.",
+  "zh": "钢琴有黑键。",
+  "scene": "音乐",
+  "sceneCode": "music",
+  "sceneEmoji": "🎵",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "piano",
+    "id": "w0268"
+   },
+   {
+    "word": "black",
+    "id": "w0081"
+   }
+  ],
+  "audio": "audio/sentence/s0761.mp3"
+ },
+ {
+  "id": "s0762",
+  "en": "Let's have warm porridge.",
+  "zh": "我们吃点热粥吧。",
+  "scene": "早晨",
+  "sceneCode": "morning",
+  "sceneEmoji": "🌅",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "warm",
+    "id": "w0148"
+   }
+  ],
+  "audio": "audio/sentence/s0762.mp3"
+ },
+ {
+  "id": "s0763",
+  "en": "The street lights come on.",
+  "zh": "路灯亮了。",
+  "scene": "晚上",
+  "sceneCode": "evening",
+  "sceneEmoji": "🌙",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "street",
+    "id": "w0092"
+   },
+   {
+    "word": "come",
+    "id": "w0086"
+   }
+  ],
+  "audio": "audio/sentence/s0763.mp3"
+ },
+ {
+  "id": "s0764",
+  "en": "Why are you smiling?",
+  "zh": "你为什么在笑？",
+  "scene": "提问",
+  "sceneCode": "ask",
+  "sceneEmoji": "❓",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "why",
+    "id": "w0200"
+   }
+  ],
+  "audio": "audio/sentence/s0764.mp3"
+ },
+ {
+  "id": "s0765",
+  "en": "She collects shiny stones.",
+  "zh": "她收集发亮的石头。",
+  "scene": "兴趣",
+  "sceneCode": "hobby",
+  "sceneEmoji": "🎨",
+  "grade": 2,
+  "keywords": [],
+  "audio": "audio/sentence/s0765.mp3"
+ },
+ {
+  "id": "s0766",
+  "en": "Turn to your partner and talk.",
+  "zh": "转向同桌说一说。",
+  "scene": "课堂",
+  "sceneCode": "class",
+  "sceneEmoji": "🏫",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "turn",
+    "id": "w0586"
+   },
+   {
+    "word": "talk",
+    "id": "w0585"
+   }
+  ],
+  "audio": "audio/sentence/s0766.mp3"
+ },
+ {
+  "id": "s0767",
+  "en": "Take care on your way home.",
+  "zh": "回家路上小心。",
+  "scene": "问候",
+  "sceneCode": "greet",
+  "sceneEmoji": "👋",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "take",
+    "id": "w0003"
+   },
+   {
+    "word": "care",
+    "id": "w0734"
+   },
+   {
+    "word": "way",
+    "id": "w0514"
+   }
+  ],
+  "audio": "audio/sentence/s0767.mp3"
+ },
+ {
+  "id": "s0768",
+  "en": "I beg your pardon.",
+  "zh": "请再说一遍好吗？",
+  "scene": "礼貌用语",
+  "sceneCode": "polite",
+  "sceneEmoji": "🙏",
+  "grade": 2,
+  "keywords": [],
+  "audio": "audio/sentence/s0768.mp3"
+ },
+ {
+  "id": "s0769",
+  "en": "Uncle Tom is visiting us.",
+  "zh": "汤姆叔叔来看我们。",
+  "scene": "家庭",
+  "sceneCode": "family",
+  "sceneEmoji": "👨‍👩‍👧",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "uncle",
+    "id": "w0473"
+   }
+  ],
+  "audio": "audio/sentence/s0769.mp3"
+ },
+ {
+  "id": "s0770",
+  "en": "I cook eggs in the pan.",
+  "zh": "我用平底锅煎蛋。",
+  "scene": "饮食",
+  "sceneCode": "food",
+  "sceneEmoji": "🍽️",
+  "grade": 3,
+  "keywords": [],
+  "audio": "audio/sentence/s0770.mp3"
+ },
+ {
+  "id": "s0771",
+  "en": "We need new shoes for school.",
+  "zh": "我们需要一双上学的新鞋。",
+  "scene": "购物",
+  "sceneCode": "shop",
+  "sceneEmoji": "🛍️",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "need",
+    "id": "w0550"
+   },
+   {
+    "word": "new",
+    "id": "w0074"
+   },
+   {
+    "word": "school",
+    "id": "w0055"
+   }
+  ],
+  "audio": "audio/sentence/s0771.mp3"
+ },
+ {
+  "id": "s0772",
+  "en": "Plants grow toward the light.",
+  "zh": "植物朝着光生长。",
+  "scene": "自然",
+  "sceneCode": "nature",
+  "sceneEmoji": "🌳",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "light",
+    "id": "w0348"
+   }
+  ],
+  "audio": "audio/sentence/s0772.mp3"
+ },
+ {
+  "id": "s0773",
+  "en": "Wait a second, please.",
+  "zh": "请稍等一下。",
+  "scene": "时间",
+  "sceneCode": "time",
+  "sceneEmoji": "⏰",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "wait",
+    "id": "w0716"
+   },
+   {
+    "word": "second",
+    "id": "w0079"
+   }
+  ],
+  "audio": "audio/sentence/s0773.mp3"
+ },
+ {
+  "id": "s0774",
+  "en": "The sky is cloudy all day.",
+  "zh": "整天都是阴天。",
+  "scene": "天气",
+  "sceneCode": "weather",
+  "sceneEmoji": "🌦️",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "sky",
+    "id": "w0020"
+   },
+   {
+    "word": "day",
+    "id": "w0051"
+   }
+  ],
+  "audio": "audio/sentence/s0774.mp3"
+ },
+ {
+  "id": "s0775",
+  "en": "Never scare the farm animals.",
+  "zh": "别吓农场的动物。",
+  "scene": "动物",
+  "sceneCode": "animal",
+  "sceneEmoji": "🐶",
+  "grade": 2,
+  "keywords": [],
+  "audio": "audio/sentence/s0775.mp3"
+ },
+ {
+  "id": "s0776",
+  "en": "Take a rest and drink some water.",
+  "zh": "休息一下喝点水。",
+  "scene": "运动",
+  "sceneCode": "sports",
+  "sceneEmoji": "⚽",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "take",
+    "id": "w0003"
+   },
+   {
+    "word": "rest",
+    "id": "w0851"
+   },
+   {
+    "word": "drink",
+    "id": "w0129"
+   }
+  ],
+  "audio": "audio/sentence/s0776.mp3"
+ },
+ {
+  "id": "s0777",
+  "en": "Breathe in through your nose.",
+  "zh": "用鼻子吸气。",
+  "scene": "身体",
+  "sceneCode": "body",
+  "sceneEmoji": "🖐️",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "breathe",
+    "id": "w0750"
+   },
+   {
+    "word": "nose",
+    "id": "w0030"
+   }
+  ],
+  "audio": "audio/sentence/s0777.mp3"
+ },
+ {
+  "id": "s0778",
+  "en": "Paint the sun bright yellow.",
+  "zh": "把太阳画成亮黄色。",
+  "scene": "颜色",
+  "sceneCode": "color",
+  "sceneEmoji": "🎨",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "sun",
+    "id": "w0005"
+   },
+   {
+    "word": "yellow",
+    "id": "w0028"
+   }
+  ],
+  "audio": "audio/sentence/s0778.mp3"
+ },
+ {
+  "id": "s0779",
+  "en": "I counted to one hundred.",
+  "zh": "我数到了一百。",
+  "scene": "数字",
+  "sceneCode": "number",
+  "sceneEmoji": "🔢",
+  "grade": 2,
+  "keywords": [],
+  "audio": "audio/sentence/s0779.mp3"
+ },
+ {
+  "id": "s0780",
+  "en": "When does the next train leave?",
+  "zh": "下一班火车什么时候开？",
+  "scene": "交通",
+  "sceneCode": "transport",
+  "sceneEmoji": "🚌",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "when",
+    "id": "w0185"
+   },
+   {
+    "word": "next",
+    "id": "w0594"
+   },
+   {
+    "word": "train",
+    "id": "w0126"
+   }
+  ],
+  "audio": "audio/sentence/s0780.mp3"
+ },
+ {
+  "id": "s0781",
+  "en": "I love spending time with you.",
+  "zh": "我喜欢和你在一起。",
+  "scene": "情感",
+  "sceneCode": "feel",
+  "sceneEmoji": "😊",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "love",
+    "id": "w0710"
+   },
+   {
+    "word": "time",
+    "id": "w0453"
+   }
+  ],
+  "audio": "audio/sentence/s0781.mp3"
+ },
+ {
+  "id": "s0782",
+  "en": "The nurse was very kind.",
+  "zh": "护士很和蔼。",
+  "scene": "就医",
+  "sceneCode": "hospital",
+  "sceneEmoji": "🏥",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "nurse",
+    "id": "w0411"
+   },
+   {
+    "word": "very",
+    "id": "w0618"
+   },
+   {
+    "word": "kind",
+    "id": "w0002"
+   }
+  ],
+  "audio": "audio/sentence/s0782.mp3"
+ },
+ {
+  "id": "s0783",
+  "en": "We booked the tickets online.",
+  "zh": "我们网上订了票。",
+  "scene": "出行",
+  "sceneCode": "travel",
+  "sceneEmoji": "🚗",
+  "grade": 2,
+  "keywords": [],
+  "audio": "audio/sentence/s0783.mp3"
+ },
+ {
+  "id": "s0784",
+  "en": "We sing songs at the party.",
+  "zh": "我们在派对上唱歌。",
+  "scene": "节日",
+  "sceneCode": "holiday",
+  "sceneEmoji": "🎊",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "sing",
+    "id": "w0152"
+   },
+   {
+    "word": "party",
+    "id": "w0583"
+   }
+  ],
+  "audio": "audio/sentence/s0784.mp3"
+ },
+ {
+  "id": "s0785",
+  "en": "Let's fly a kite outside.",
+  "zh": "我们去外面放风筝吧。",
+  "scene": "玩耍",
+  "sceneCode": "play",
+  "sceneEmoji": "🎮",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "fly",
+    "id": "w0956"
+   },
+   {
+    "word": "outside",
+    "id": "w0916"
+   }
+  ],
+  "audio": "audio/sentence/s0785.mp3"
+ },
+ {
+  "id": "s0786",
+  "en": "Let's match the words to pictures.",
+  "zh": "我们把单词和图片配对。",
+  "scene": "学习",
+  "sceneCode": "study",
+  "sceneEmoji": "📚",
+  "grade": 3,
+  "keywords": [],
+  "audio": "audio/sentence/s0786.mp3"
+ },
+ {
+  "id": "s0787",
+  "en": "Go past the big tree.",
+  "zh": "经过那棵大树。",
+  "scene": "问路",
+  "sceneCode": "direction",
+  "sceneEmoji": "🧭",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "past",
+    "id": "w0854"
+   },
+   {
+    "word": "big",
+    "id": "w0094"
+   },
+   {
+    "word": "tree",
+    "id": "w0100"
+   }
+  ],
+  "audio": "audio/sentence/s0787.mp3"
+ },
+ {
+  "id": "s0788",
+  "en": "She called me yesterday.",
+  "zh": "她昨天给我打了电话。",
+  "scene": "电话",
+  "sceneCode": "phone",
+  "sceneEmoji": "📞",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "yesterday",
+    "id": "w0097"
+   }
+  ],
+  "audio": "audio/sentence/s0788.mp3"
+ },
+ {
+  "id": "s0789",
+  "en": "I put away my toys.",
+  "zh": "我把玩具收好。",
+  "scene": "日常",
+  "sceneCode": "daily",
+  "sceneEmoji": "🌅",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "put",
+    "id": "w0104"
+   }
+  ],
+  "audio": "audio/sentence/s0789.mp3"
+ },
+ {
+  "id": "s0790",
+  "en": "The zoo is south of town.",
+  "zh": "动物园在城南。",
+  "scene": "地点",
+  "sceneCode": "place",
+  "sceneEmoji": "🗺️",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "south",
+    "id": "w0823"
+   },
+   {
+    "word": "town",
+    "id": "w0733"
+   }
+  ],
+  "audio": "audio/sentence/s0790.mp3"
+ },
+ {
+  "id": "s0791",
+  "en": "I'll have some soup first.",
+  "zh": "我先来点汤。",
+  "scene": "餐馆",
+  "sceneCode": "restaurant",
+  "sceneEmoji": "🍽️",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "soup",
+    "id": "w0009"
+   },
+   {
+    "word": "first",
+    "id": "w0192"
+   }
+  ],
+  "audio": "audio/sentence/s0791.mp3"
+ },
+ {
+  "id": "s0792",
+  "en": "I buried my feet in sand.",
+  "zh": "我把脚埋进沙里。",
+  "scene": "海滩",
+  "sceneCode": "beach",
+  "sceneEmoji": "🏖️",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "sand",
+    "id": "w0460"
+   }
+  ],
+  "audio": "audio/sentence/s0792.mp3"
+ },
+ {
+  "id": "s0793",
+  "en": "The reading room is bright.",
+  "zh": "阅览室很明亮。",
+  "scene": "图书馆",
+  "sceneCode": "library",
+  "sceneEmoji": "📚",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "room",
+    "id": "w0621"
+   }
+  ],
+  "audio": "audio/sentence/s0793.mp3"
+ },
+ {
+  "id": "s0794",
+  "en": "Sing the chorus with me.",
+  "zh": "和我一起唱副歌。",
+  "scene": "音乐",
+  "sceneCode": "music",
+  "sceneEmoji": "🎵",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "sing",
+    "id": "w0152"
+   }
+  ],
+  "audio": "audio/sentence/s0794.mp3"
+ },
+ {
+  "id": "s0795",
+  "en": "I say good morning to all.",
+  "zh": "我对大家说早上好。",
+  "scene": "早晨",
+  "sceneCode": "morning",
+  "sceneEmoji": "🌅",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "say",
+    "id": "w0054"
+   },
+   {
+    "word": "good",
+    "id": "w0050"
+   },
+   {
+    "word": "morning",
+    "id": "w0088"
+   }
+  ],
+  "audio": "audio/sentence/s0795.mp3"
+ },
+ {
+  "id": "s0796",
+  "en": "I say my prayers and sleep.",
+  "zh": "我祈祷后睡觉。",
+  "scene": "晚上",
+  "sceneCode": "evening",
+  "sceneEmoji": "🌙",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "say",
+    "id": "w0054"
+   },
+   {
+    "word": "sleep",
+    "id": "w0125"
+   }
+  ],
+  "audio": "audio/sentence/s0796.mp3"
+ },
+ {
+  "id": "s0797",
+  "en": "Can you help me find it?",
+  "zh": "你能帮我找到它吗？",
+  "scene": "提问",
+  "sceneCode": "ask",
+  "sceneEmoji": "❓",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "help",
+    "id": "w0584"
+   },
+   {
+    "word": "find",
+    "id": "w0758"
+   }
+  ],
+  "audio": "audio/sentence/s0797.mp3"
+ },
+ {
+  "id": "s0798",
+  "en": "Let's make a scrapbook.",
+  "zh": "我们做本剪贴吧。",
+  "scene": "兴趣",
+  "sceneCode": "hobby",
+  "sceneEmoji": "🎨",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "make",
+    "id": "w0018"
+   }
+  ],
+  "audio": "audio/sentence/s0798.mp3"
+ },
+ {
+  "id": "s0799",
+  "en": "This math problem is tricky.",
+  "zh": "这道数学题有点难。",
+  "scene": "课堂",
+  "sceneCode": "class",
+  "sceneEmoji": "🏫",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "problem",
+    "id": "w0579"
+   }
+  ],
+  "audio": "audio/sentence/s0799.mp3"
+ },
+ {
+  "id": "s0800",
+  "en": "It's great to meet you again.",
+  "zh": "很高兴再见到你。",
+  "scene": "问候",
+  "sceneCode": "greet",
+  "sceneEmoji": "👋",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "great",
+    "id": "w0671"
+   },
+   {
+    "word": "meet",
+    "id": "w0632"
+   }
+  ],
+  "audio": "audio/sentence/s0800.mp3"
+ }
+]

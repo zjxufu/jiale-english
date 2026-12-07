@@ -1,7 +1,7 @@
 {
   "counts": {
     "words": 1000,
-    "sentences": 423,
+    "sentences": 1000,
     "stories": 1000
   },
   "words": {
@@ -25,10 +25,10 @@
     "missing_audio_files": 0
   },
   "sentences": {
-    "total": 423,
-    "with_zh": 423,
-    "with_scene": 423,
-    "with_keywords": 339,
+    "total": 1000,
+    "with_zh": 1000,
+    "with_scene": 1000,
+    "with_keywords": 897,
     "missing_audio_files": 0
   },
   "stories": {
@@ -49,8 +49,8 @@
       "size_mb": 15.24
     },
     "sentence": {
-      "count": 423,
-      "size_mb": 5.41
+      "count": 1000,
+      "size_mb": 13.53
     },
     "story": {
       "count": 6575,
@@ -63,5 +63,6 @@
     "letter_svg_count": 1000,
     "letter_svg_size_mb": 0.29
   },
-  "issues": []
+  "issues": [],
+  "qc_audio_exit": 1
 }

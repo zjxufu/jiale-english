@@ -153,5 +153,23 @@ def main():
     with open(os.path.join(ROOT, "qc-report.json"), 'w', encoding='utf-8') as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
 
+    # ===== 音频↔数据 文本等值固化闸门（qc_audio.py）=====
+    print("\n" + "=" * 60)
+    print("[qc] 运行 audio↔data 文本等值校验 (qc_audio)")
+    try:
+        import qc_audio
+        rc = qc_audio.run(strict=True)
+        report["qc_audio_exit"] = rc
+        with open(os.path.join(ROOT, "qc-report.json"), 'w', encoding='utf-8') as f:
+            json.dump(report, f, ensure_ascii=False, indent=2)
+        if rc != 0:
+            print("[qc] 音频闸门未通过，qc.py 以非零码退出")
+            sys.exit(rc)
+    except SystemExit:
+        raise
+    except Exception as e:
+        print(f"[qc] qc_audio 调用异常: {e}")
+        sys.exit(2)
+
 if __name__ == "__main__":
     main()
