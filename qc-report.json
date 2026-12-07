@@ -106,34 +106,61 @@
   },
   "orphan_audio_count": 0,
   "missing_audio_count": 0,
+  "uncovered_audio": {
+    "word": [],
+    "example": [],
+    "sentence": [],
+    "story": []
+  },
+  "gate_vs_disk_ok": true,
   "qc_audio_gate": {
     "word": {
       "total": 1000,
       "consistent": 1000,
       "mismatch": 0,
       "missing_files": 0,
-      "unreferenced_files": 0
+      "unreferenced_files": 0,
+      "uncovered": {
+        "count": 0,
+        "samples": [],
+        "cause": "门禁集合==磁盘集合，无漏检"
+      }
     },
     "example": {
       "total": 1000,
       "consistent": 1000,
       "mismatch": 0,
       "missing_files": 0,
-      "unreferenced_files": 0
+      "unreferenced_files": 0,
+      "uncovered": {
+        "count": 0,
+        "samples": [],
+        "cause": "门禁集合==磁盘集合，无漏检"
+      }
     },
     "sentence": {
       "total": 1000,
       "consistent": 1000,
       "mismatch": 0,
       "missing_files": 0,
-      "unreferenced_files": 0
+      "unreferenced_files": 0,
+      "uncovered": {
+        "count": 0,
+        "samples": [],
+        "cause": "门禁集合==磁盘集合，无漏检"
+      }
     },
     "story": {
       "total": 6219,
       "consistent": 6219,
       "mismatch": 0,
       "missing_files": 0,
-      "unreferenced_files": 0
+      "unreferenced_files": 0,
+      "uncovered": {
+        "count": 0,
+        "samples": [],
+        "cause": "门禁集合==磁盘集合，无漏检"
+      }
     }
   },
   "qc_audio_exit": 0

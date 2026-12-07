@@ -291,6 +291,7 @@ def main():
                     if ln.get("audio"): ref["story"].add(os.path.basename(ln["audio"]))
                 if st.get("audioIntro"): ref["story"].add(os.path.basename(st["audioIntro"]))
             orphans = {}
+            uncovered_report = {}
             for cat, rel in dirs.items():
                 p = os.path.join(ROOT, rel)
                 if not os.path.isdir(p):
@@ -298,10 +299,21 @@ def main():
                 disk = {f for f in os.listdir(p) if f.lower().endswith(".mp3")}
                 orphans[cat] = sorted(disk - ref[cat])
                 gate[cat]["unreferenced_files"] = len(orphans[cat])
-                if cat == "story" and orphans[cat]:
+                # 强对账：门禁键集合 vs 磁盘键集合，不等则显式落「漏检名单」字段（条数＋样例＋成因），
+                # 不再只给一个 count。cause 依据命名/收录推断。
+                gate[cat]["uncovered"] = {
+                    "count": len(orphans[cat]),
+                    "samples": orphans[cat][:20],
+                    "cause": ("命名规则不匹配 / 索引未收录 / 分批增量后数据未回填引用"
+                              if orphans[cat] else "门禁集合==磁盘集合，无漏检"),
+                }
+                uncovered_report[cat] = orphans[cat]
+                if orphans[cat]:
                     report.setdefault("notes", []).append(
-                        f"story 反向对账：磁盘 {len(disk)} 个 mp3，数据仅引用 {len(ref['story'])} 个，"
-                        f"遗留 {len(orphans[cat])} 个孤儿（故事行数缩减所致，非缺音；清单见 qc-orphan-audio.txt）")
+                        f"{cat} 反向对账：磁盘 {len(disk)} 个 mp3，数据仅引用 {len(ref[cat])} 个，"
+                        f"漏检 {len(orphans[cat])} 个（见 gate.{cat}.uncovered / qc-orphan-audio.txt）")
+            report["uncovered_audio"] = {c: uncovered_report.get(c, []) for c in dirs}
+            report["gate_vs_disk_ok"] = all(len(orphans.get(c, [])) == 0 for c in dirs)
             with open(os.path.join(ROOT, "qc-orphan-audio.txt"), 'w', encoding="utf-8") as fo:
                 for cat, lst in orphans.items():
                     for f in lst:
