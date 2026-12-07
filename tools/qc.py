@@ -10,7 +10,7 @@ qc.py — 数据/资源质检，输出 qc-report.json + 控制台摘要
 5. 图片文件存在性
 6. 断链检查（audioWord/audioExample/audio 路径对应文件是否实际落盘）
 """
-import os, json, sys, subprocess, hashlib
+import os, json, sys, subprocess, hashlib, glob
 from collections import defaultdict, Counter
 
 ROOT = "/home/huarun/jiale-english"
@@ -192,10 +192,11 @@ def main():
             if os.path.isdir(dp):
                 disk_audio += len([f for f in os.listdir(dp) if f.endswith('.mp3')])
         disk_img = 0
-        wp = os.path.join(ROOT, "img", "wikimedia")
-        if os.path.isdir(wp):
-            disk_img = len([f for f in os.listdir(wp) if not f.startswith('.')
-                            and f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))])
+        for wd in ("img/word", "img/sentence"):
+            wp = os.path.join(ROOT, wd)
+            if os.path.isdir(wp):
+                disk_img += len([f for f in os.listdir(wp) if not f.startswith('.')
+                                 and f.lower().endswith(('.png', '.webp', '.jpg', '.jpeg'))])
         ia, im = idx.get("audioCount"), idx.get("imgCount")
         report["index_gate"] = {"index_audioCount": ia, "disk_audio": disk_audio,
                                 "index_imgCount": im, "disk_realimg": disk_img}
@@ -270,6 +271,43 @@ def main():
     except Exception as e:
         print(f"[qc] 对账闸门异常: {e}")
         sys.exit(2)
+
+    # ===== 图片 ↔ 数据 引用 双向对账（真插画 realImageUrl）=====
+    # 不变量：img/word 磁盘图片集合 == 数据 realImageUrl 引用集合。
+    # missing=数据引用了但文件不存在（前端会空白/降级），必须非零；orphan=磁盘有图但没引用（入库浪费），出名单。
+    print("\n" + "=" * 60)
+    print("[qc] 图片↔数据双向对账（img/word ↔ realImageUrl）")
+    try:
+        disk_imgs = set()
+        for wd in ("img/word", "img/sentence"):
+            dp = os.path.join(ROOT, wd)
+            if os.path.isdir(dp):
+                disk_imgs |= set("img/word/%s" % f if wd == "img/word" else "img/sentence/%s" % f
+                                 for f in os.listdir(dp) if f.lower().endswith((".png", ".webp", ".jpg", ".jpeg")))
+        ref_imgs = set()
+        for f in sorted(glob.glob(os.path.join(DATA, "words/shard-*.json"))):
+            for w in json.load(open(f, encoding="utf-8")):
+                if w.get("realImageUrl"): ref_imgs.add(w["realImageUrl"])
+        im_orphan = sorted(disk_imgs - ref_imgs)
+        im_missing = sorted(ref_imgs - disk_imgs)
+        report["image_reconcile"] = {"disk": len(disk_imgs), "refs": len(ref_imgs),
+                                     "orphan": len(im_orphan), "missing": len(im_missing)}
+        with open(os.path.join(ROOT, "tools", "orphan-image.txt"), "w", encoding="utf-8") as f:
+            for x in im_orphan: f.write(x + "\n")
+        with open(os.path.join(ROOT, "qc-report.json"), "w", encoding="utf-8") as f:
+            json.dump(report, f, ensure_ascii=False, indent=2)
+        img_bad = []
+        if im_missing:
+            img_bad.append("缺图 %d（数据引用但文件不存在，前端会空白）" % len(im_missing))
+            for x in im_missing[:20]: print("  IMG-MISSING:", x)
+        if im_orphan:
+            img_bad.append("孤儿图 %d（磁盘有但没引用，见 tools/orphan-image.txt）" % len(im_orphan))
+        if im_missing:  # 缺失必须拦；孤儿仅提示不拦（未铺量时常见）
+            print("[qc] ✗ 图片对账不平：" + "；".join(img_bad)); globals()['_reconcile_bad'] = True
+        else:
+            print("[qc] ✓ 图片对账：disk=%d refs=%d orphan=%d(未引用可后续清理) missing=0" % (len(disk_imgs), len(ref_imgs), len(im_orphan)))
+    except Exception as e:
+        print(f"[qc] 图片对账异常: {e}")
 
     # ===== 音频↔数据 文本等值固化闸门（qc_audio.py）=====
     # 四类（word/example/sentence/story）任一「不一致>0 或 缺文件>0」即硬失败，story 同权。

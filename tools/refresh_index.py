@@ -27,11 +27,13 @@ def count_audio():
 
 
 def count_real_images():
-    p = os.path.join(ROOT, "img", "wikimedia")
-    if not os.path.isdir(p):
-        return 0
-    return len([f for f in os.listdir(p) if not f.startswith('.')
-                and f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))])
+    # 真插画口径 = img/word 与 img/sentence 下的形象插画（png/webp/jpg），不含 img/letter 首字块与 img/topic 图标
+    n = 0
+    for d in ("img/word", "img/sentence"):
+        p = os.path.join(ROOT, d)
+        if os.path.isdir(p):
+            n += len([f for f in os.listdir(p) if f.lower().endswith((".png", ".webp", ".jpg", ".jpeg"))])
+    return n
 
 
 def shard_records(kind):

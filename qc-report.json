@@ -147,6 +147,12 @@
     }
   },
   "gate_vs_disk_ok": true,
+  "image_reconcile": {
+    "disk": 0,
+    "refs": 0,
+    "orphan": 0,
+    "missing": 0
+  },
   "qc_audio_gate": {
     "word": {
       "total": 1000,

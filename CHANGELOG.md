@@ -3,6 +3,14 @@
 > sw.js 的 `VERSION` 每次发布必须取「严格递增且从未用过」的新值，否则平板命中旧缓存看不到改动。
 > 下面记录每个版本号到底改了什么，避免"版本号跳得快却被当成小修"。
 
+## v1.0.7（⑥⑦ 图片/动画：接入管线 + 故事 fx 内容绑定，画风待用户点编号）
+- img/word/、img/sentence/ 目录建（.gitkeep）；tools/backfill_word_images.py：img/word/<id>.png 存在即回填 realImageUrl（现命中0，待用户图）
+- app.js：新增 wordVisual()——真图→兜底SVG→emoji 可见降级链（真图 onerror 换兜底、无真图仍 emoji 为主不回归字母块）；wordCard/详情hero接入
+- 故事动画内容绑定：新增 FX_MOTION/PROP_LEX/EMOTION_LEX + lineContent()；applyStageFx 每句按 fx 施加≥2项角色变化 + 句中名词(dog/apple/school…)生成道具层 emoji + 情绪词切表情；映射表 tools/fx_map.md；.stage-props CSS + jle-prop-in，支持 prefers-reduced-motion
+- index.imgCount 口径改为统计 img/word+img/sentence 真插画(现0)；qc 新增「图片↔数据双向对账」image_reconcile(disk/refs/orphan/missing，缺图非零)；§17 断言
+- 画风：候选 FB-004/FB-003/FD-005/FC-007（用户生成同题样张发用户选），02 记候选+待用户点编号后抄录所选原描述——**未自定画风**
+- sw/APP v1.0.6→v1.0.7
+
 ## v1.0.6（② 定稿落地：phrases/forms 2208 条新音频生成+回填+入库）
 - tools/gen_extra_audio.py --all 生成 **audio/phrase/pNNNN.mp3**（去重字典序编号，2208 条全成功、失败 0）+ tools/extra-audio-map.json（归一文本→文件名，幂等可复现）+ 失败清单
 - --backfill：3,298 处 phrases/forms/compare 补 `audio` 字段（指向 audio/phrase 或复用 audio/word）

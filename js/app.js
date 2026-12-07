@@ -7,7 +7,7 @@
   var Audio = window.AppAudio;
   var NativeAudio = window.Audio;
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v1.0.6';
+  var APP_VERSION = 'jiale-v1.0.7';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
@@ -290,20 +290,27 @@
     words.slice(0, limit).forEach((w) => g.appendChild(wordCard(w)));
     return g;
   }
-  function wordCard(w) {
-    // 主显：emoji（安卓真机 Noto Color Emoji 直出彩色图形）
-    // 兜底：仅当 emoji 缺失或渲染失败时才用 fallbackImageUrl（主题色块首字母 SVG）
-    const em = w.emoji || '';
-    const fallback = w.fallbackImageUrl || '';
-    let visual;
-    if (em) {
-      visual = h('div', { class: 'em', 'data-word': w.word }, em);
-    } else if (fallback) {
-      visual = h('img', { class: 'img', loading: 'lazy', src: fallback, alt: w.word,
-        onerror: (e) => { e.target.outerHTML = '<div class="em">📘</div>'; } });
-    } else {
-      visual = h('div', { class: 'em' }, '📘');
+  // 真图降级链：有 realImageUrl → 真图；真图加载失败→ 兜底SVG；再失败/无兜底→ emoji。
+  // 无 realImageUrl 时仍以 emoji 为主（不退回字母块，避免"全是首字母"的老问题）。
+  function wordVisual(w, cls) {
+    var em = w.emoji || '', fallback = w.fallbackImageUrl || '', real = w.realImageUrl || '';
+    function emojiEl() { return h('div', { class: 'em', 'data-word': w.word }, em || '📘'); }
+    function fallbackEl() {
+      if (!fallback) return emojiEl();
+      var f = h('img', { class: cls || 'img', loading: 'lazy', src: fallback, alt: w.word });
+      f.onerror = function () { f.replaceWith(emojiEl()); };
+      return f;
     }
+    if (real) {
+      var r = h('img', { class: (cls || 'img') + ' real-img', loading: 'lazy', src: real, alt: w.word });
+      r.onerror = function () { r.replaceWith(fallbackEl()); };  // 真图挂了可见降级，不空白
+      return r;
+    }
+    if (em) return emojiEl();
+    return fallbackEl();
+  }
+  function wordCard(w) {
+    const visual = wordVisual(w, 'img');
     const tags = h('div', { class: 'tags' });
     if (w.grade) tags.appendChild(h('span', { class: 'tag' }, w.grade + ' 年级'));
     if (w.topicCode && TOPIC_META[w.topicCode]) tags.appendChild(h('span', { class: 'tag' }, TOPIC_META[w.topicCode].label));
@@ -327,15 +334,8 @@
     const back = h('button', { class: 'btn-back', onclick: () => go('words') }, '← 返回单词');
     $app.appendChild(back);
 
-    // 主显优先 emoji；emoji 空或渲染失败时才落回 fallbackImageUrl 首字色块；再空则 📘
-    const em = w.emoji || '';
-    const fallback = w.fallbackImageUrl || '';
-    let heroVisual;
-    if (em) heroVisual = h('div', { class: 'visual', 'data-word': w.word }, em);
-    else if (fallback) heroVisual = h('div', { class: 'visual' },
-      h('img', { src: fallback, alt: w.word, style: 'width:100%;height:100%;object-fit:cover;',
-        onerror: (e) => { e.target.outerHTML = '📘'; } }));
-    else heroVisual = h('div', { class: 'visual' }, '📘');
+    // 主显：真图→兜底SVG→emoji（无真图时仍 emoji 为主，见 wordVisual）
+    const heroVisual = h('div', { class: 'visual' }, wordVisual(w, 'visual-img'));
 
     const hero = h('div', { class: 'detail-hero' },
       heroVisual,
@@ -638,9 +638,10 @@
     // ===== 动画舞台 =====
     const stage = h('div', { class: 'story-stage ' + sceneOf(s), id: 'story-stage' });
     const sky = h('div', { class: 'stage-bg' });
+    const props = h('div', { class: 'stage-props' });
     const character = h('div', { class: 'stage-char' }, s.emoji || '📖');
     const caption = h('div', { class: 'stage-caption' });
-    stage.appendChild(sky); stage.appendChild(character); stage.appendChild(caption);
+    stage.appendChild(sky); stage.appendChild(props); stage.appendChild(character); stage.appendChild(caption);
     $app.appendChild(stage);
 
     // 逐句列表（可点单句，也是动画同步的行）
@@ -674,6 +675,23 @@
     ));
   }
 
+  // ★ fx→动画 + 句意名词→道具/表情 的映射表（写死规则，非随机播放；详见 tools/fx_map.md）
+  var FX_MOTION = { 'slide-l':'act-slide-l', 'slide-r':'act-slide-r', 'bob':'act-bob', 'pop':'act-pop', 'jump':'act-pop', 'wiggle':'act-wiggle', 'shake':'act-wiggle' };
+  var PROP_LEX = { dog:'🐶',cat:'🐱',bird:'🐦',fish:'🐟',rabbit:'🐰',cow:'🐮',pig:'🐷',horse:'🐴',sheep:'🐑',duck:'🦆',apple:'🍎',banana:'🍌',bread:'🍞',milk:'🥛',egg:'🥚',cake:'🍰',orange:'🍊',grape:'🍇',water:'💧',juice:'🧃',car:'🚗',bus:'🚌',bike:'🚲',train:'🚆',boat:'⛵',ball:'⚽',kite:'🪁',book:'📖',pen:'🖊️',bag:'🎒',hat:'👒',shoe:'👟',sun:'☀️',moon:'🌙',star:'⭐',rain:'🌧️',snow:'❄️',cloud:'☁️',tree:'🌳',flower:'🌸',park:'🏞️',school:'🏫',home:'🏠',house:'🏡',mom:'👩',dad:'👨',boy:'👦',girl:'👧',baby:'👶',friend:'🧑‍🤝‍🧑',teacher:'👩‍🏫',basket:'🧺',picnic:'🧺',river:'🏞️',sea:'🌊',beach:'🏖️' };
+  var EMOTION_LEX = { happy:'😄',glad:'😄',sad:'😢',angry:'😠',mad:'😠',scared:'😨',afraid:'😨',tired:'😴',surprised:'😲',laugh:'😂',laughing:'😂',smile:'🙂',cry:'😢',crying:'😢',hungry:'🤤',thirsty:'🥵',sleepy:'😴' };
+  function lineContent(s, ln) {
+    var words = (ln.en || '').toLowerCase().match(/[a-z']+/g) || [];
+    var props = [], emo = null;
+    words.forEach(function (wd) {
+      if (EMOTION_LEX[wd]) emo = EMOTION_LEX[wd];
+      if (PROP_LEX[wd] && props.indexOf(PROP_LEX[wd]) < 0) props.push(PROP_LEX[wd]);
+    });
+    (s.vocab || []).forEach(function (v) {
+      if (v && v.emoji && v.word && words.indexOf(v.word.toLowerCase()) >= 0 && props.indexOf(v.emoji) < 0 && props.length < 4) props.push(v.emoji);
+    });
+    return { props: props.slice(0, 3), emo: emo };
+  }
+
   // 播放第 i 句的动画（角色位移/表情、场景转场、逐句高亮、关键词脉冲）
   function applyStageFx(i) {
     const stage = document.getElementById('story-stage');
@@ -686,17 +704,27 @@
     // 场景转场：重放 bg 动画
     stage.classList.remove('is-switching'); void stage.offsetWidth; stage.classList.add('is-switching');
     // 角色动作：先清空动画类再挂新类，保证重复播放能重触发
+    const content = lineContent(s, ln);
+    // 道具层：句中出现的名词（dog/apple/school…）→ 生成对应 emoji 道具，逐句重放、可辨识、与句意绑定
+    const propsEl = stage.querySelector('.stage-props');
+    if (propsEl) { propsEl.innerHTML = '';
+      content.props.forEach(function (e, idx) {
+        const sp = h('span', { class: 'stage-prop act-prop-in' }, e);
+        sp.style.left = (14 + idx * 24) + '%'; sp.style.top = (54 + (idx % 2) * 10) + '%';
+        sp.style.animationDelay = (idx * 0.12) + 's';
+        propsEl.appendChild(sp);
+      });
+    }
     if (charEl) {
       charEl.className = 'stage-char';
-      if (/slide-l/.test(fx.join(' '))) charEl.classList.add('act-slide-l');
-      else if (/slide-r/.test(fx.join(' '))) charEl.classList.add('act-slide-r');
-      if (/bob/.test(fx.join(' '))) charEl.classList.add('act-bob');
-      if (/jump|pop/.test(fx.join(' '))) charEl.classList.add('act-pop');
-      if (/shake|wiggle/.test(fx.join(' '))) charEl.classList.add('act-wiggle');
-      // 表情/道具：本行有关键生词时角色「举起」该 emoji
+      // ≥2 项随 fx 的可辨识变化：入场方向 + 姿态动作（来自该句 fx 标记，非随机）
+      let applied = 0;
+      fx.forEach(function (f) { const cls = FX_MOTION[f]; if (cls && !charEl.classList.contains(cls)) { charEl.classList.add(cls); applied++; } });
+      if (applied < 2) charEl.classList.add('act-bob');   // 至少两项
+      // 表情：句中有情绪词→换表情，否则举本句关键生词 emoji，再否则故事主图
       const emph = emphasisOf(ln.en, s.vocab);
       const vk = emph && (s.vocab || []).find((v) => v.word && v.word.toLowerCase() === emph.toLowerCase());
-      charEl.textContent = (vk && vk.emoji) ? vk.emoji : (s.emoji || '📖');
+      charEl.textContent = content.emo || (vk && vk.emoji) || (s.emoji || '📖');
     }
     if (caption) { caption.textContent = ''; caption.classList.remove('act-pop'); void caption.offsetWidth;
       caption.appendChild(document.createTextNode(ln.en || ''));
