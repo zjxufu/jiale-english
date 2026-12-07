@@ -119,22 +119,22 @@ document.getElementById('wipe').onclick = async function () {
   function log(t){ var e=R(); e.textContent=(e.textContent.indexOf('未测')===0?'':e.textContent+'\n')+t; }
   function ts(){ try{return new Date().toISOString();}catch(_){return '';}}
   var ready=false, bound=false;
-  function bindStream(){ if(bound||!window.Audio||!window.Audio.on) return;
-    window.Audio.on(function(ev, info){ var p=info||{}; var d=p.diag;
+  function bindStream(){ if(bound||!window.AppAudio||!window.AppAudio.on) return;
+    window.AppAudio.on(function(ev, info){ var p=info||{}; var d=p.diag;
       log(ev+'  '+ts()+(p.reason?'  reason='+p.reason:'')+(p.msg?'  msg='+p.msg:'')
           +(d?'  [r'+d.readyState+' n'+d.networkState+' t'+d.currentTime+' err'+(d.errcode==null?'-':d.errcode)+' d'+(d.duration==null?'?':d.duration)+']':''));
     }); bound=true; }
   fetch('js/audio.js?cb='+Date.now()).then(function(r){return r.text();}).then(function(x){ log('audio.js 长度='+x.length+'B'); })
     .catch(function(e){ log('fetch audio.js 失败 '+e); });
   var s=document.createElement('script'); s.src='js/audio.js?cb='+Date.now();
-  s.onload=function(){ ready=true; log('注入 onload: typeof window.Audio='+typeof window.Audio+' | typeof Audio.play='+typeof(window.Audio&&window.Audio.play)); bindStream(); };
+  s.onload=function(){ ready=true; log('注入 onload: typeof window.Audio='+typeof window.Audio+'（应为 function，说明未被覆盖） | typeof AppAudio.play='+typeof(window.AppAudio&&window.AppAudio.play)); bindStream(); };
   s.onerror=function(){ log('✗ 注入 script onerror（js/audio.js 没加载成）'); };
   document.head.appendChild(s);
   document.getElementById('btnE').onclick=function(){
     R().textContent=''; if(!ready){ log('audio.js 未就绪，稍等再点'); return; }
-    log('—— 点击 E，同栈调 Audio.play ——');
-    try{ window.Audio.play({kind:'word',id:'w0001',text:'well',path:SRC,label:'well'}); log('Audio.play() 已调用（无异常）'); }
-    catch(e){ log('✗ Audio.play 抛错: '+(e&&(e.name+' '+e.message)||e)); }
+    log('—— 点击 E，同栈调 AppAudio.play ——');
+    try{ window.AppAudio.play({kind:'word',id:'w0001',text:'well',path:SRC,label:'well'}); log('AppAudio.play() 已调用（无异常）'); }
+    catch(e){ log('✗ AppAudio.play 抛错: '+(e&&(e.name+' '+e.message)||e)); }
   };
 })();
 </script>

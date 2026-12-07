@@ -421,11 +421,11 @@
   function off(fn) { var i = listeners.indexOf(fn); if (i >= 0) listeners.splice(i, 1); }
   function notify(ev, data) { for (var i = 0; i < listeners.length; i++) { try { listeners[i](ev, data); } catch (_) {} } }
 
-  // 把原生构造器挂出去：app.js 等后续脚本里若还要 new Audio()，请用 NativeAudio，
-  // 因为下一行的 global.Audio 已被本文件的命名空间对象覆盖。
-  global.NativeAudio = NativeAudio;
+  // ★ 不再覆盖原生 window.Audio（旧版 `global.Audio = {…}` 会把构造器顶掉，导致任何 new Audio() 抛
+  //   TypeError 且无 error 事件 = 「没声＋按钮没反应」的根因）。改为挂到独立名 AppAudio。
+  global.NativeAudio = NativeAudio;   // 供需要的地方显式取原生构造器（现在 window.Audio 本身就是原生，可不用）
 
-  global.Audio = {
+  global.AppAudio = {
     play: play, stop: stop, setRepeat: setRepeat, isRepeat: isRepeat, getCurrent: getCurrent,
     on: on, off: off, speakText: speakText,
     prefetch: prefetch, prefetchMany: prefetchMany,

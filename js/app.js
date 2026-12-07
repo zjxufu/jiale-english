@@ -2,11 +2,12 @@
 (function () {
   const { h, clear, toast, debounce, escapeAttr } = UI;
   const $app = document.getElementById('app');
-  // audio.js 末尾把 window.Audio 换成了播放命名空间对象，原生构造器由它挂在 window.NativeAudio。
-  // 本文件凡是要 new 一个 <audio> 的地方都必须用 NativeAudio，否则抛 TypeError：无声且按钮无反馈。
-  const NativeAudio = window.NativeAudio || window.Audio;
+  // audio.js 不再覆盖 window.Audio（原生构造器保留）；命名空间在 window.AppAudio。
+  // 本文件 29 处 Audio.* 调用通过下面的别名指向 AppAudio，一行不用改；new <audio> 用原生 NativeAudio。
+  var Audio = window.AppAudio;
+  var NativeAudio = window.Audio;
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v1.0.1';
+  var APP_VERSION = 'jiale-v1.0.2';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
