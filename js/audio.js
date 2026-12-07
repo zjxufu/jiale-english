@@ -147,73 +147,42 @@
       .catch(function (e) { return { supported: false, outputs: [], error: String(e && e.name || e) }; });
   }
 
-  /* ================= 播放 ================= */
+  /* ================= 播放：唯一主路径 = HTMLAudio（P0 主线） ================= */
+  // 首次出声路径【无 await、不建 AudioContext、不 decodeAudioData、不查 TTS】。
+  // Web Audio 仅在后台 prefetch 里做可选加速，绝不挡在这条路径上。TTS 是 mp3 失败后的最后兜底。
   function play(item, opts) {
     stop();
     opts = opts || {};
     var info = { kind: item.kind, id: item.id, text: item.text || item.word || '',
       path: item.path || null, label: item.label || '', lang: opts.lang, src: null, _settled: false };
     current = info;
-    resumeCtx();  // 同步在手势里唤醒 AudioContext（次要但无害）
 
-    if (!info.path) { ttsFallback(info, 'no-audio-path'); return; }
+    if (!info.path) { ttsFallback(info, 'no-audio-path'); return; }  // 没有 mp3 才考虑 TTS
 
-    // 首选 DOM <audio> 同步起播（ctx suspended 也能出声，跨设备最稳）
-    var cached = useBlobUrl(info.path);
-    var a = new Audio();
+    var a = new Audio();                 // ← 唯一出声对象：HTMLAudio
     a.preload = 'auto';
-    a.src = cached || info.path;
-    current.el = a; current.src = 'dom';
+    a.src = useBlobUrl(info.path) || info.path;  // blob 命中仅加速；否则直连路径，均同步
+    current.el = a; current.src = 'mp3';
     if (global.__jleSinkId && a.setSinkId) { try { a.setSinkId(global.__jleSinkId); } catch (_) {} }
     notify('start', info);
     a.onended = function () { if (repeat && current === info) play(item, opts); else notify('end', info); };
-    a.onerror = function () { playViaWebAudio(info, opts); };  // DOM 解码/网络失败 → 换 Web Audio 引擎
+    a.onerror = function () { ttsFallback(info, 'audio-error(404/解码失败)'); };  // mp3 请求/解码失败 → 最后才 TTS
     var p;
-    try { p = a.play(); } catch (e) { playViaWebAudio(info, opts); return; }
+    try { p = a.play(); }                // ← 与 click 同一同步栈，保住安卓用户手势
+    catch (e) { ttsFallback(info, 'play-throw:' + String(e && e.name || e)); return; }
     if (p && p.then) {
       p.then(function () {
         if (current !== info) return;
         notify('playing', info);
-        if (!cached) prefetch(info.path);
+        prefetch(info.path);             // 后台预取 blob（可选，不挡出声）
       }).catch(function (err) {
         if (current !== info) return;
         var name = (err && err.name) || String(err);
-        if (name === 'AbortError') return;               // 极快点两次，属正常打断
-        if (name === 'NotAllowedError') notify('error', { info: info, reason: 'autoplay-blocked',
-          msg: '浏览器拒绝自动播放：请先点一下页面任意处再点播放' });
-        else playViaWebAudio(info, opts);                // 其它失败 → 换 Web Audio 引擎
+        if (name === 'AbortError') return;                     // 极快点两次的正常打断
+        if (name === 'NotAllowedError') { notify('error', { info: info, reason: 'autoplay-blocked', msg: '浏览器拒绝自动播放：请先点一下页面任意处，再点播放' }); return; }
+        ttsFallback(info, 'play:' + name);                      // 其它失败 → TTS 兜底，TTS 也无则可见失败
       });
-    } else { notify('playing', info); if (!cached) prefetch(info.path); }
-  }
-
-  // 备用引擎：Web Audio（BufferSource → Analyser → destination），顺带实测有无输出信号
-  function playViaWebAudio(info, opts) {
-    if (current !== info) return;
-    var c = resumeCtx();
-    if (!c) { ttsFallback(info, 'no-webaudio'); return; }
-    var path = info.path;
-    var ready = blobMap.has(path);   // 若有 blob，走它；否则 fetch
-    (ready ? fetch(path).then(function (r) { return r.arrayBuffer(); })
-           : fetch(path, { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer(); }))
-      .then(function (ab) { return c.decodeAudioData(ab); })
-      .then(function (buf) {
-        if (current !== info) return;
-        var src = c.createBufferSource(); src.buffer = buf;
-        var an = c.createAnalyser(); an.fftSize = 2048;
-        src.connect(an); an.connect(c.destination);
-        current.bufferSource = src; current.analyser = an; info.src = 'webaudio';
-        src.onended = function () { if (repeat && current === info) play({ kind: info.kind, id: info.id, text: info.text, path: path, label: info.label }, opts); else notify('end', info); };
-        src.start(0);
-        notify('playing', info);
-        // 播 0.6s 实测输出峰值：0=「播了但没出声」(音量/设备)，非0=引擎正常
-        meterPeak(an, 600).then(function (peak) {
-          if (current !== info) return;
-          info._peak = peak;
-          if (peak <= 2) notify('silent', { info: info, reason: 'zero-output',
-            msg: '已解码并在播，但输出峰值≈0——多半是【媒体音量为 0】或输出设备被静音，请查媒体音量条（不是铃声音量）' });
-        });
-      })
-      .catch(function (e) { ttsFallback(info, 'decode:' + String(e && e.name || e)); });
+    } else { notify('playing', info); prefetch(info.path); }
   }
 
   // 最后兜底：TTS；TTS 也没英文声音 → 明确可见失败

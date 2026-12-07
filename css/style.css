@@ -430,3 +430,13 @@ main {
 .diag-row.run { opacity: .7; }
 .diag-row.warn .diag-badge { background: var(--accent); }
 .probe-compat { margin-top: 8px; font-size: 13px; color: var(--warn); background: rgba(224,91,61,.10); border-radius: 10px; padding: 8px 10px; }
+
+/* ---- 播放按钮四态（缺陷一：状态可见） ---- */
+.play-btn { transition: transform .1s ease, box-shadow .2s ease, background .2s ease; }
+.play-btn.is-press { transform: scale(.94); }
+.play-btn.is-play { box-shadow: 0 0 0 3px var(--brand-2); position: relative; }
+.play-btn.is-play::after { content: ""; position: absolute; right: 6px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--brand-2); animation: jle-blink 1s ease-in-out infinite; }
+.play-btn.is-done { box-shadow: 0 0 0 3px var(--good); }
+.play-btn.is-fail { box-shadow: 0 0 0 3px var(--warn); background: rgba(224,91,61,.14); }
+@keyframes jle-blink { 0%,100%{ opacity:1;} 50%{ opacity:.25;} }
+@media (prefers-reduced-motion: reduce) { .play-btn.is-play::after { animation: none; } }

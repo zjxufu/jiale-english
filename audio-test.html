@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>能不能出声 · 一步判定</title>
+<style>
+ body{font-family:-apple-system,"PingFang SC",sans-serif;margin:0;padding:24px;background:#0f1a1d;color:#ecf6f7;line-height:1.6}
+ h1{font-size:20px}
+ button{font-size:22px;padding:16px 28px;border:0;border-radius:14px;background:#0e7c86;color:#fff;min-height:48px}
+ #log{margin-top:18px;font-size:16px;white-space:pre-wrap;word-break:break-all;background:#16242a;padding:14px;border-radius:12px;min-height:60px}
+ .ok{color:#21b573}.bad{color:#ff8f3c}.muted{color:#a7bec2;font-size:13px}
+</style>
+</head>
+<body>
+<h1>一步判定：这台设备到底能不能出声</h1>
+<p class="muted">本页不加载任何 App 代码，只原生播一个 1 秒 mp3。先确认系统【媒体音量】不是 0。</p>
+<p class="muted" id="ua"></p>
+<button id="go">▶ 播放测试音</button>
+<div id="log">待点。</div>
+<script>
+document.getElementById('ua').textContent = navigator.userAgent;
+var log = document.getElementById('log');
+function say(t, cls){ log.className = cls || ''; log.textContent = t; }
+document.getElementById('go').onclick = function(){
+  say('点了，正在调用 play() …');
+  var a = new Audio('audio/_test.mp3');
+  a.onended  = function(){ say('✓ 有声：play() 成功且播放结束（→ App 里若没声，是引擎链挡了，与该设备无关）', 'ok'); };
+  a.onerror  = function(){ say('✗ 加载/解码失败：' + (a.error && a.error.message || a.error), 'bad'); };
+  var p = a.play();
+  if (p && p.then) {
+    p.then(function(){ say('play() 已 resolve，正在播放…若马上变绿=有声；若一直停这行=无声（媒体音量/路由）', 'muted'); })
+     .catch(function(e){ say('✗ play() 被拒/抛错：' + (e && (e.name + ' ' + e.message) || e) +
+        (e && e.name === 'NotAllowedError' ? '（→ 浏览器自动播放策略，需先有用户手势/换 Chrome）' : ''), 'bad'); });
+  } else { say('play() 无 Promise 返回值（旧内核），等 onended/onerror…', 'muted'); }
+};
+</script>
+</body>
+</html>

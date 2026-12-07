@@ -1,10 +1,9 @@
 /* Jiale English · tablet-first PWA service worker
- * 策略：shell 走 cache-first；JSON 分片走 network-first + 缓存兜底；
- *       音频/图片走「按需缓存 + 正确处理 Range」——绝不整包预缓存 9579 个 mp3。
- * 缺陷一相关：<audio> 用直连 URL 播放会发 Range 请求。老逻辑把 206 直接 cache.put 会存坏，
- *   且对 Range 请求返回整包 200 会打断 seek。这里对 Range 单独切 206，并把整包留在缓存供离线复用。
+ * 策略：shell cache-first；JSON 分片 network-first + 缓存兜底；
+ *       音频/图片按需缓存(StaleWhileRevalidate + 正确处理 Range)——绝不整包预缓存 9,579 个 mp3。
+ *       但额外【预缓存最高频 200 词 mp3】(约 1.8MB)，保证无网时核心词能出声（预制 mp3 主线）。
  */
-const VERSION = 'jiale-v0.5.0';   // ← 升版（withTimeout/Promise.race 硬超时 + ?diagtest 自证开关），老设备才会甩 v0.4.x 旧缓存
+const VERSION = 'jiale-v0.6.0';   // ← 升版（预制 mp3 主线 + audio-test 判定页 + 200 词预缓存），老设备才会甩旧缓存
 const SHELL_CACHE = VERSION + '-shell';
 const DATA_CACHE  = VERSION + '-data';
 const MEDIA_CACHE = VERSION + '-media';
@@ -13,6 +12,7 @@ const MEDIA_MAX   = 800;           // 媒体缓存条目上限（≈12MB 量级�
 const SHELL_ASSETS = [
   './',
   './index.html',
+  './audio-test.html',
   './manifest.webmanifest',
   './css/style.css',
   './js/data.js',
@@ -20,8 +20,225 @@ const SHELL_ASSETS = [
   './js/app.js',
   './img/icon-192.svg',
   './img/icon-512.svg',
-  './data/index.json'
+  './data/index.json',
+  './audio/_test.mp3'
 ];
+
+
+// 高频 200 词 mp3（离线核心可播）；由 tools/gen_precache.py 生成，勿手改
+const AUDIO_PRECACHE = [
+  'audio/word/w0349.mp3',
+  'audio/word/w0158.mp3',
+  'audio/word/w0072.mp3',
+  'audio/word/w0159.mp3',
+  'audio/word/w0452.mp3',
+  'audio/word/w0160.mp3',
+  'audio/word/w0161.mp3',
+  'audio/word/w0024.mp3',
+  'audio/word/w0162.mp3',
+  'audio/word/w0163.mp3',
+  'audio/word/w0164.mp3',
+  'audio/word/w0165.mp3',
+  'audio/word/w0053.mp3',
+  'audio/word/w0166.mp3',
+  'audio/word/w0054.mp3',
+  'audio/word/w0167.mp3',
+  'audio/word/w0168.mp3',
+  'audio/word/w0169.mp3',
+  'audio/word/w0170.mp3',
+  'audio/word/w0171.mp3',
+  'audio/word/w0172.mp3',
+  'audio/word/w0173.mp3',
+  'audio/word/w0174.mp3',
+  'audio/word/w0175.mp3',
+  'audio/word/w0361.mp3',
+  'audio/word/w0176.mp3',
+  'audio/word/w0073.mp3',
+  'audio/word/w0232.mp3',
+  'audio/word/w0177.mp3',
+  'audio/word/w0178.mp3',
+  'audio/word/w0179.mp3',
+  'audio/word/w0538.mp3',
+  'audio/word/w0613.mp3',
+  'audio/word/w0180.mp3',
+  'audio/word/w0181.mp3',
+  'audio/word/w0018.mp3',
+  'audio/word/w0182.mp3',
+  'audio/word/w0025.mp3',
+  'audio/word/w0183.mp3',
+  'audio/word/w0345.mp3',
+  'audio/word/w0667.mp3',
+  'audio/word/w0157.mp3',
+  'audio/word/w0229.mp3',
+  'audio/word/w0453.mp3',
+  'audio/word/w0003.mp3',
+  'audio/word/w0039.mp3',
+  'audio/word/w0185.mp3',
+  'audio/word/w0668.mp3',
+  'audio/word/w0186.mp3',
+  'audio/word/w0187.mp3',
+  'audio/word/w0214.mp3',
+  'audio/word/w0188.mp3',
+  'audio/word/w0454.mp3',
+  'audio/word/w0573.mp3',
+  'audio/word/w0086.mp3',
+  'audio/word/w0189.mp3',
+  'audio/word/w0230.mp3',
+  'audio/word/w0190.mp3',
+  'audio/word/w0455.mp3',
+  'audio/word/w0614.mp3',
+  'audio/word/w0615.mp3',
+  'audio/word/w0049.mp3',
+  'audio/word/w0050.mp3',
+  'audio/word/w0616.mp3',
+  'audio/word/w0191.mp3',
+  'audio/word/w0225.mp3',
+  'audio/word/w0617.mp3',
+  'audio/word/w0192.mp3',
+  'audio/word/w0193.mp3',
+  'audio/word/w0618.mp3',
+  'audio/word/w0074.mp3',
+  'audio/word/w0511.mp3',
+  'audio/word/w0512.mp3',
+  'audio/word/w0513.mp3',
+  'audio/word/w0001.mp3',
+  'audio/word/w0514.mp3',
+  'audio/word/w0515.mp3',
+  'audio/word/w0194.mp3',
+  'audio/word/w0051.mp3',
+  'audio/word/w0516.mp3',
+  'audio/word/w0758.mp3',
+  'audio/word/w0195.mp3',
+  'audio/word/w0196.mp3',
+  'audio/word/w0517.mp3',
+  'audio/word/w0518.mp3',
+  'audio/word/w0226.mp3',
+  'audio/word/w0236.mp3',
+  'audio/word/w0103.mp3',
+  'audio/word/w0216.mp3',
+  'audio/word/w0669.mp3',
+  'audio/word/w0237.mp3',
+  'audio/word/w0670.mp3',
+  'audio/word/w0539.mp3',
+  'audio/word/w0540.mp3',
+  'audio/word/w0212.mp3',
+  'audio/word/w0541.mp3',
+  'audio/word/w0542.mp3',
+  'audio/word/w0104.mp3',
+  'audio/word/w0543.mp3',
+  'audio/word/w0544.mp3',
+  'audio/word/w0238.mp3',
+  'audio/word/w0545.mp3',
+  'audio/word/w0856.mp3',
+  'audio/word/w0546.mp3',
+  'audio/word/w0547.mp3',
+  'audio/word/w0055.mp3',
+  'audio/word/w0056.mp3',
+  'audio/word/w0548.mp3',
+  'audio/word/w0549.mp3',
+  'audio/word/w0671.mp3',
+  'audio/word/w0105.mp3',
+  'audio/word/w0197.mp3',
+  'audio/word/w0550.mp3',
+  'audio/word/w0857.mp3',
+  'audio/word/w0858.mp3',
+  'audio/word/w0551.mp3',
+  'audio/word/w0672.mp3',
+  'audio/word/w0228.mp3',
+  'audio/word/w0859.mp3',
+  'audio/word/w0339.mp3',
+  'audio/word/w0552.mp3',
+  'audio/word/w0553.mp3',
+  'audio/word/w0554.mp3',
+  'audio/word/w0555.mp3',
+  'audio/word/w0673.mp3',
+  'audio/word/w0556.mp3',
+  'audio/word/w0060.mp3',
+  'audio/word/w0574.mp3',
+  'audio/word/w0575.mp3',
+  'audio/word/w0576.mp3',
+  'audio/word/w0577.mp3',
+  'audio/word/w0578.mp3',
+  'audio/word/w0579.mp3',
+  'audio/word/w0580.mp3',
+  'audio/word/w0061.mp3',
+  'audio/word/w0199.mp3',
+  'audio/word/w0200.mp3',
+  'audio/word/w0980.mp3',
+  'audio/word/w0581.mp3',
+  'audio/word/w0094.mp3',
+  'audio/word/w0231.mp3',
+  'audio/word/w0062.mp3',
+  'audio/word/w0981.mp3',
+  'audio/word/w0582.mp3',
+  'audio/word/w0583.mp3',
+  'audio/word/w0584.mp3',
+  'audio/word/w0095.mp3',
+  'audio/word/w0585.mp3',
+  'audio/word/w0586.mp3',
+  'audio/word/w0759.mp3',
+  'audio/word/w0760.mp3',
+  'audio/word/w0982.mp3',
+  'audio/word/w0587.mp3',
+  'audio/word/w0761.mp3',
+  'audio/word/w0588.mp3',
+  'audio/word/w0762.mp3',
+  'audio/word/w0589.mp3',
+  'audio/word/w0063.mp3',
+  'audio/word/w0763.mp3',
+  'audio/word/w0590.mp3',
+  'audio/word/w0217.mp3',
+  'audio/word/w0764.mp3',
+  'audio/word/w0983.mp3',
+  'audio/word/w0591.mp3',
+  'audio/word/w0342.mp3',
+  'audio/word/w0984.mp3',
+  'audio/word/w0985.mp3',
+  'audio/word/w0592.mp3',
+  'audio/word/w0593.mp3',
+  'audio/word/w0594.mp3',
+  'audio/word/w0064.mp3',
+  'audio/word/w0595.mp3',
+  'audio/word/w0065.mp3',
+  'audio/word/w0765.mp3',
+  'audio/word/w0218.mp3',
+  'audio/word/w0596.mp3',
+  'audio/word/w0066.mp3',
+  'audio/word/w0067.mp3',
+  'audio/word/w0350.mp3',
+  'audio/word/w0117.mp3',
+  'audio/word/w0597.mp3',
+  'audio/word/w0986.mp3',
+  'audio/word/w0343.mp3',
+  'audio/word/w0068.mp3',
+  'audio/word/w0069.mp3',
+  'audio/word/w0598.mp3',
+  'audio/word/w0004.mp3',
+  'audio/word/w0860.mp3',
+  'audio/word/w0075.mp3',
+  'audio/word/w0233.mp3',
+  'audio/word/w0076.mp3',
+  'audio/word/w0619.mp3',
+  'audio/word/w0620.mp3',
+  'audio/word/w0621.mp3',
+  'audio/word/w0106.mp3',
+  'audio/word/w0077.mp3',
+  'audio/word/w0861.mp3',
+  'audio/word/w0622.mp3',
+  'audio/word/w0862.mp3',
+  'audio/word/w0623.mp3'
+];
+
+function precacheAudio() {
+  return caches.open(MEDIA_CACHE).then(function (cache) {
+    return Promise.all(AUDIO_PRECACHE.map(function (u) {
+      return cache.match(u).then(function (hit) {
+        if (hit) return hit;
+        return fetch(u).then(function (r) { if (r && r.status === 200) return cache.put(u, r.clone()); }).catch(function(){});
+      });
+    }));
+  }).catch(function(){});
+}
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
@@ -33,7 +250,10 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) => Promise.all(
       keys.filter((k) => !k.startsWith(VERSION)).map((k) => caches.delete(k))
-    )).then(() => self.clients.claim())
+    )).then(() => self.clients.claim()).then(() => {
+      // 后台预缓存高频 200 词（不阻塞 activate 完成；单条失败忽略）
+      precacheAudio();
+    })
   );
 });
 

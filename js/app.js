@@ -32,6 +32,21 @@
 
   let route = { name: 'home' };
 
+  /* 播放按钮四态反馈：按下→播放中→结束/失败（缺陷一 · 播放状态可见） */
+  let _activeBtn = null;
+  function playBtn(btn, item, opts) {
+    _activeBtn = btn || null;
+    if (btn) { btn.classList.remove('is-play', 'is-done', 'is-fail'); btn.classList.add('is-press'); }
+    Audio.play(item, opts);
+  }
+  Audio.on(function (ev, info) {
+    if (!_activeBtn) return;
+    if (ev === 'playing') { _activeBtn.classList.remove('is-press'); _activeBtn.classList.add('is-play'); }
+    else if (ev === 'end') { const b = _activeBtn; b.classList.remove('is-play'); b.classList.add('is-done'); setTimeout(function () { b.classList.remove('is-done'); }, 1200); }
+    else if (ev === 'error' || ev === 'silent') { _activeBtn.classList.remove('is-play', 'is-press'); _activeBtn.classList.add('is-fail'); }
+    else if (ev === 'stop') { _activeBtn.classList.remove('is-play', 'is-press', 'is-done'); }
+  });
+
   function setNavActive(name) {
     document.querySelectorAll('.tabs .tab').forEach((b) => {
       b.classList.toggle('active', b.dataset.nav === name);
@@ -285,8 +300,8 @@
         w.phonetic ? h('div', { class: 'phon' }, w.phonetic) : null,
         h('div', { class: 'zh' }, w.translation || w.zh || ''),
         h('div', { class: 'actions' },
-          h('button', { class: 'btn', onclick: () => Audio.play({ kind: 'word', id, text: w.word, path: w.audioWord, label: w.word }, { lang: 'en-US' }) }, '🔊 读音'),
-          w.exampleSentence && h('button', { class: 'btn secondary', onclick: () => Audio.play({ kind: 'example', id, text: w.exampleSentence.en, path: w.audioExample, label: w.word + ' 例句' }, { lang: 'en-US' }) }, '🗣️ 例句'),
+          h('button', { class: 'btn play-btn', onclick: (e) => playBtn(e.currentTarget, { kind: 'word', id, text: w.word, path: w.audioWord, label: w.word }, { lang: 'en-US' }) }, '🔊 读音'),
+          w.exampleSentence && h('button', { class: 'btn secondary play-btn', onclick: (e) => playBtn(e.currentTarget, { kind: 'example', id, text: w.exampleSentence.en, path: w.audioExample, label: w.word + ' 例句' }, { lang: 'en-US' }) }, '🗣️ 例句'),
           h('button', { class: 'btn accent', onclick: (e) => { const on = Data.toggleFav('words', id); e.currentTarget.setAttribute('aria-pressed', on ? 'true' : 'false'); toast(on ? '已收藏' : '已取消'); } }, Data.isFav('words', id) ? '⭐ 已收藏' : '☆ 收藏'),
           h('button', { class: 'btn secondary', onclick: (e) => { Data.markDone('words', id); toast('已标记学会'); e.currentTarget.textContent = '✓ 已学会'; } }, Data.isDone('words', id) ? '✓ 已学会' : '○ 标记学会'),
         )
@@ -326,7 +341,7 @@
   function readAloudBlock(w) {
     return h('div', null,
       h('div', { class: 'row' },
-        h('button', { class: 'mini-play', onclick: () => Audio.play({ kind: 'word', id: w.id, text: w.word, path: w.audioWord, label: w.word }) }, '▶'),
+        h('button', { class: 'mini-play play-btn', onclick: (e) => playBtn(e.currentTarget, { kind: 'word', id: w.id, text: w.word, path: w.audioWord, label: w.word }) }, '▶'),
         h('span', { class: 'en' }, w.word),
         w.phonetic ? h('span', { class: 'zh' }, w.phonetic) : null,
       ),
@@ -370,7 +385,7 @@
     if (!w.exampleSentence) return empty();
     const ex = w.exampleSentence;
     return h('div', { class: 'row' },
-      h('button', { class: 'mini-play', onclick: () => Audio.play({ kind: 'example', id: w.id, text: ex.en, path: w.audioExample, label: w.word + ' 例句' }) }, '▶'),
+      h('button', { class: 'mini-play play-btn', onclick: (e) => playBtn(e.currentTarget, { kind: 'example', id: w.id, text: ex.en, path: w.audioExample, label: w.word + ' 例句' }) }, '▶'),
       h('div', null,
         h('div', { class: 'en' }, ex.en),
         h('div', { class: 'zh' }, ex.zh || ''),
@@ -468,8 +483,8 @@
         h('div', { class: 'word', style: 'font-size:32px;' }, s.en),
         h('div', { class: 'zh', style: 'margin-top:8px;' }, s.zh),
         h('div', { class: 'actions' },
-          h('button', { class: 'btn', onclick: () => Audio.play({ kind: 'sentence', id, text: s.en, path: s.audio, label: s.en }) }, '🔊 朗读'),
-          h('button', { class: 'btn secondary', onclick: () => { Audio.setRepeat(true); Audio.play({ kind: 'sentence', id, text: s.en, path: s.audio, label: s.en }); toast('已开启重复'); } }, '🔁 跟读'),
+          h('button', { class: 'btn play-btn', onclick: (e) => playBtn(e.currentTarget, { kind: 'sentence', id, text: s.en, path: s.audio, label: s.en }) }, '🔊 朗读'),
+          h('button', { class: 'btn secondary', onclick: (e) => { Audio.setRepeat(true); playBtn(e.currentTarget, { kind: 'sentence', id, text: s.en, path: s.audio, label: s.en }); toast('已开启重复'); } }, '🔁 跟读'),
           h('button', { class: 'btn accent', onclick: (e) => { const on = Data.toggleFav('sentences', id); e.currentTarget.textContent = on ? '⭐ 已收藏' : '☆ 收藏'; } }, Data.isFav('sentences', id) ? '⭐ 已收藏' : '☆ 收藏'),
         )
       )
@@ -590,8 +605,8 @@
         else enEl.appendChild(document.createTextNode(tok));
       });
       body.appendChild(h('div', {
-        class: 'story-line', 'data-idx': i,
-        onclick: () => { stopStoryPlaylist(); Audio.play({ kind: 'story-line', id: s.id + '#' + i, text: ln.en, path: ln.audio, label: s.title + ' #' + (i + 1) }, { lang: 'en-US' }); },
+        class: 'story-line play-btn', 'data-idx': i,
+        onclick: (e) => { stopStoryPlaylist(); playBtn(e.currentTarget, { kind: 'story-line', id: s.id + '#' + i, text: ln.en, path: ln.audio, label: s.title + ' #' + (i + 1) }, { lang: 'en-US' }); },
       }, enEl, h('div', { class: 'zh' }, ln.zh || '')));
     });
     $app.appendChild(body);
