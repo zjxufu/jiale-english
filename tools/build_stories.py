@@ -362,7 +362,7 @@ def fill_template(tpl_lines, slots):
     def rep(s):
         for k, v in slots.items():
             if v is None: continue
-            w = v['word']; zh = v.get('zh') or ZH_LABEL.get(w, w); cap = w[0].upper() + w[1:]
+            w = v['word']; zh = v.get('zh') or zh_label(w); cap = w[0].upper() + w[1:]
             ws = w + 's'  # 复数粗略
             s = s.replace('{'+k+'_cap}', cap).replace('{'+k+'}', w).replace('{'+k+'1}', zh).replace('{'+k+'z}', zh).replace('{'+k+'}', w)
             s = re.sub(r'\{'+k+r'\}', w, s)
@@ -370,6 +370,17 @@ def fill_template(tpl_lines, slots):
             s = re.sub(r'\{'+k+r'z}', zh, s)
         return s
     return [(rep(en), rep(zh)) for en, zh in tpl_lines]
+
+def zh_label(w):
+    """取词的中文短标签：ZH_LABEL 优先，回落到 WORD_INDEX 里的 translation 首段"""
+    if w in ZH_LABEL: return ZH_LABEL[w]
+    wx = WORD_INDEX.get(w)
+    if wx:
+        t = (wx.get('translation','') or '').replace('\\n', '\n').split('\n')[0]
+        t = re.sub(r'^(vt|vi|n|a|adj|adv|prep|conj|pron|num|int)\s*[·\.．]\s*', '', t, flags=re.I)
+        t = re.split(r'[；;，,、]', t)[0].strip()
+        if t: return t[:8]
+    return w
 
 def build_stories(target=200):
     words = load_words()
@@ -405,10 +416,9 @@ def build_stories(target=200):
             title = title_tpl
             zh = title_zh_tpl
             for k, v in s.items():
-                w = v['word']; z = ZH_LABEL.get(w, w); cap = w[0].upper() + w[1:]
-                title = title.replace('{'+k+'}', cap)
-                zh = zh.replace('{'+k+'z}', z)
-                zh = zh.replace('{'+k+'}', z)
+                w = v['word']; z = zh_label(w); cap = w[0].upper() + w[1:]
+                title = title.replace('{'+k+'_cap}', cap).replace('{'+k+'1}', z).replace('{'+k+'z}', z).replace('{'+k+'}', cap)
+                zh = zh.replace('{'+k+'_cap}', cap).replace('{'+k+'1}', z).replace('{'+k+'z}', z).replace('{'+k+'}', z)
             filled = fill_template(lines, s)
         except Exception:
             continue
@@ -420,7 +430,7 @@ def build_stories(target=200):
                 low = wtok.lower()
                 for v in s.values():
                     if v['word'] == low and low not in seen:
-                        vocab.append({"word": low, "id": v['id'], "zh": ZH_LABEL.get(low, v.get('translation','')), "emoji": v.get('emoji','')})
+                        vocab.append({"word": low, "id": v['id'], "zh": zh_label(low), "emoji": v.get('emoji','')})
                         seen.add(low)
         if not vocab:
             # 从 filled 里找任一在词表里出现过的实词
@@ -429,7 +439,7 @@ def build_stories(target=200):
                     low = wtok.lower()
                     if low in WORD_INDEX and low not in seen:
                         w = WORD_INDEX[low]
-                        vocab.append({"word": low, "id": w['id'], "zh": ZH_LABEL.get(low, w.get('translation','')[:8]), "emoji": w.get('emoji','')})
+                        vocab.append({"word": low, "id": w['id'], "zh": zh_label(low)[:8], "emoji": w.get('emoji','')})
                         seen.add(low)
                         if len(vocab) >= 3: break
                 if vocab: break
