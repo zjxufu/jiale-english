@@ -60,8 +60,8 @@
   "note": "week 周，weak 虚弱。"
  },
  "wood": {
-  "target": "would",
-  "note": "wood 木头，would 将会（情态动词）。"
+  "target": "good",
+  "note": "wood 木头，good 好的。形近。"
  },
  "blue": {
   "target": "blew",
@@ -228,8 +228,8 @@
   "note": "child 单，children 复；children 不加 s。"
  },
  "man": {
-  "target": "men",
-  "note": "man→men，a→e 元音变化。"
+  "target": "woman",
+  "note": "man 男人（复数 men），woman 女人（复数 women）。"
  },
  "woman": {
   "target": "women",
@@ -237,15 +237,15 @@
  },
  "foot": {
   "target": "feet",
-  "note": "foot→feet。"
+  "note": "foot 单数，feet 复数（不规则）。"
  },
  "tooth": {
   "target": "teeth",
-  "note": "tooth→teeth。"
+  "note": "tooth/teeth 单复不规则。"
  },
  "mouse": {
   "target": "mice",
-  "note": "mouse→mice，老鼠/鼠标同。"
+  "note": "mouse/mice 单复不规则。"
  },
  "person": {
   "target": "people",
@@ -276,8 +276,8 @@
   "note": "tomato→tomatoes。"
  },
  "hero": {
-  "target": "heroes",
-  "note": "hero→heroes。"
+  "target": "heroine",
+  "note": "hero 英雄（男），heroine 女英雄/女主角。"
  },
  "photo": {
   "target": "picture",
@@ -344,8 +344,8 @@
   "note": "been 已回，gone 未回。"
  },
  "since": {
-  "target": "from",
-  "note": "since + 时间点（已完成），from + 起点（可搭配 to）。"
+  "target": "for",
+  "note": "since + 时间点，for + 时间段。"
  },
  "for": {
   "target": "during",
@@ -368,12 +368,12 @@
   "note": "still 仍然（肯定），yet 还（否定/疑问句尾）。"
  },
  "already": {
-  "target": "still",
-  "note": "already 已经（完成），still 仍然（未变）。"
+  "target": "yet",
+  "note": "already 已经（肯定），yet 还（否定/疑问句尾）。"
  },
  "each": {
-  "target": "every",
-  "note": "each 强调个体（两者及以上），every 强调整体（三者及以上）。"
+  "target": "both",
+  "note": "each 每一个（两者及以上），both 两个都。"
  },
  "my": {
   "target": "mine",
@@ -405,7 +405,7 @@
  },
  "raise": {
   "target": "rise",
-  "note": "raise 及物（举起/养），rise 不及物（升起）。"
+  "note": "raise 及物举起，rise 不及物升起。"
  },
  "lay": {
   "target": "lie",
@@ -492,8 +492,8 @@
   "note": "little 几乎没有（否定），a little 有一点（肯定），修饰不可数。"
  },
  "few": {
-  "target": "a few",
-  "note": "few 几乎没有（否定），a few 有几个（肯定），修饰可数。"
+  "target": "little",
+  "note": "few + 可数，little + 不可数。"
  },
  "other": {
   "target": "others",
@@ -536,8 +536,8 @@
   "note": "英：got/got；美：got/gotten（get 的过去分词）。"
  },
  "come": {
-  "target": "came",
-  "note": "come/came/come，过去式改 a。"
+  "target": "go",
+  "note": "come 来（朝说话者），go 去（离说话者）。"
  },
  "become": {
   "target": "became",
@@ -628,8 +628,8 @@
   "note": "read 三态同形但读音不同：原 /riːd/、过 /rɛd/。"
  },
  "sell": {
-  "target": "sold",
-  "note": "sell/sold/sold。"
+  "target": "buy",
+  "note": "sell 卖，buy 买。方向相反。"
  },
  "send": {
   "target": "sent",
@@ -664,8 +664,8 @@
   "note": "catch/caught/caught。"
  },
  "learn": {
-  "target": "student",
-  "note": "learn 学，learn→learner；student 学生（名词）。"
+  "target": "teach",
+  "note": "learn 学，teach 教。方向相反。"
  },
  "friend": {
   "target": "friendly",
@@ -710,5 +710,437 @@
  "danger": {
   "target": "dangerous",
   "note": "danger 危险（名），dangerous 危险的（形）。"
+ },
+ "any": {
+  "target": "some",
+  "note": "some 用于肯定/请求，any 用于否定/疑问。例：I have some. Do you have any?"
+ },
+ "carry": {
+  "target": "fetch",
+  "note": "carry 搬运（不强调方向），fetch 去取回（去+带回）。"
+ },
+ "place": {
+  "target": "put",
+  "note": "put 常用口语放，place 较正式（放置）。"
+ },
+ "set": {
+  "target": "sit",
+  "note": "set 及物（摆放），sit 不及物（坐）。"
+ },
+ "start": {
+  "target": "begin",
+  "note": "start/begin 常互换；start 还可表「机器发动」，begin 不。"
+ },
+ "finish": {
+  "target": "end",
+  "note": "finish 完成（动作收尾），end 结束（事件终止）。"
+ },
+ "work": {
+  "target": "job",
+  "note": "work 不可数（泛指劳动），job 可数（一份工作）。"
+ },
+ "home": {
+  "target": "house",
+  "note": "home 家（情感+副词，go home），house 房子（建筑，可数）。"
+ },
+ "picture": {
+  "target": "photo",
+  "note": "picture 泛指图画/照片，photo 特指照片（photograph 缩）。"
+ },
+ "race": {
+  "target": "match",
+  "note": "race 竞速（跑步/赛车），match 球赛/对抗赛。"
+ },
+ "voice": {
+  "target": "sound",
+  "note": "voice 人的嗓音，sound 泛声音。"
+ },
+ "date": {
+  "target": "day",
+  "note": "date 日期（几月几号），day 白天/一天。"
+ },
+ "season": {
+  "target": "weather",
+  "note": "season 季节（春/夏），weather 天气（晴/雨）。"
+ },
+ "live": {
+  "target": "alive",
+  "note": "live 居住/生活（动词），alive 活着的（形容词，作表语）。"
+ },
+ "lonely": {
+  "target": "alone",
+  "note": "lonely 孤独（情感），alone 独自（客观状态）。"
+ },
+ "while": {
+  "target": "when",
+  "note": "while + 段（延续动作），when + 点（瞬间）。"
+ },
+ "every": {
+  "target": "each",
+  "note": "every 强调整体（三个及以上），each 强调个体（两者及以上）。"
+ },
+ "both": {
+  "target": "either",
+  "note": "both 两者都，either 两者任一。"
+ },
+ "either": {
+  "target": "neither",
+  "note": "either 任一（肯定），neither 都不（否定）。"
+ },
+ "like": {
+  "target": "as",
+  "note": "like 像（相似），as 作为（身份）。"
+ },
+ "so": {
+  "target": "such",
+  "note": "so + 形容词，such + 名词。例：so beautiful / such a beauty。"
+ },
+ "but": {
+  "target": "however",
+  "note": "but 连词并列句，however 副词另起句（多带逗号）。"
+ },
+ "if": {
+  "target": "whether",
+  "note": "if 是否/如果（口语），whether 是否（正式，可跟 to do）。"
+ },
+ "which": {
+  "target": "that",
+  "note": "which 指物的关系代词（非限制），that 限制性。"
+ },
+ "may": {
+  "target": "can",
+  "note": "may 允许/可能（更礼貌），can 能力/许可。"
+ },
+ "must": {
+  "target": "have to",
+  "note": "must 主观必须，have to 客观不得不。"
+ },
+ "shall": {
+  "target": "will",
+  "note": "shall 第一人称将来（英式），will 通用将来。"
+ },
+ "would": {
+  "target": "could",
+  "note": "would 将会（意愿），could 能够（can 过去）。"
+ },
+ "some": {
+  "target": "any",
+  "note": "some 肯定/请求，any 否定/疑问。"
+ },
+ "many": {
+  "target": "much",
+  "note": "many + 可数，much + 不可数。"
+ },
+ "less": {
+  "target": "fewer",
+  "note": "less + 不可数，fewer + 可数。例：less water / fewer eggs。"
+ },
+ "more": {
+  "target": "most",
+  "note": "more 比较级（更多），most 最高级（最多）。"
+ },
+ "best": {
+  "target": "better",
+  "note": "better 比较好，best 最好（good 的比较/最高）。"
+ },
+ "worse": {
+  "target": "worst",
+  "note": "worse 更差，worst 最差（bad 的比较/最高）。"
+ },
+ "farther": {
+  "target": "further",
+  "note": "farther 距离更远，further 程度上更进一步（可引申）。"
+ },
+ "next": {
+  "target": "last",
+  "note": "next 下一个，last 上一个/最后一个。"
+ },
+ "last": {
+  "target": "latest",
+  "note": "last 最后（时序末位），latest 最新（时间最近）。"
+ },
+ "latter": {
+  "target": "former",
+  "note": "former 前者，latter 后者。"
+ },
+ "before": {
+  "target": "after",
+  "note": "before 在…前，after 在…后。二者反义。"
+ },
+ "above": {
+  "target": "over",
+  "note": "above 上方（不接触），over 正上方（可含覆盖）。"
+ },
+ "below": {
+  "target": "under",
+  "note": "below 低于（数值），under 在…下面（方位）。"
+ },
+ "beside": {
+  "target": "besides",
+  "note": "beside 在旁边（方位介词），besides 除…之外还（副/介）。"
+ },
+ "except": {
+  "target": "besides",
+  "note": "except 除…外（排除），besides 除…外还有（包含）。"
+ },
+ "across": {
+  "target": "through",
+  "note": "across 表面横穿，through 内部穿过。"
+ },
+ "during": {
+  "target": "while",
+  "note": "during + 名词（时间段），while + 从句。"
+ },
+ "until": {
+  "target": "by",
+  "note": "until 直到（动作持续），by 到…前（动作完成）。"
+ },
+ "ago": {
+  "target": "before",
+  "note": "ago 用于过去（two days ago），before 用于完成时或过去之前。"
+ },
+ "hardly": {
+  "target": "almost",
+  "note": "hardly 几乎不（否定），almost 几乎（肯定）。"
+ },
+ "nearly": {
+  "target": "hardly",
+  "note": "nearly 差不多（≈ almost），hardly 几乎不。"
+ },
+ "narrow": {
+  "target": "wide",
+  "note": "narrow 窄，wide 宽。"
+ },
+ "deep": {
+  "target": "shallow",
+  "note": "deep 深，shallow 浅。"
+ },
+ "thick": {
+  "target": "thin",
+  "note": "thick 厚/浓，thin 薄/稀。"
+ },
+ "strong": {
+  "target": "weak",
+  "note": "strong 强壮，weak 虚弱。"
+ },
+ "rich": {
+  "target": "poor",
+  "note": "rich 富有，poor 贫穷。"
+ },
+ "clean": {
+  "target": "dirty",
+  "note": "clean 干净，dirty 脏。"
+ },
+ "smile": {
+  "target": "laugh",
+  "note": "smile 微笑（无声），laugh 大笑（出声）。"
+ },
+ "shout": {
+  "target": "whisper",
+  "note": "shout 大喊，whisper 低语。"
+ },
+ "wave": {
+  "target": "nod",
+  "note": "wave 挥手，nod 点头。"
+ },
+ "sister": {
+  "target": "brother",
+  "note": "sister 姐妹，brother 兄弟。"
+ },
+ "brother": {
+  "target": "sister",
+  "note": "brother 兄弟，sister 姐妹。"
+ },
+ "uncle": {
+  "target": "aunt",
+  "note": "uncle 舅舅/叔叔，aunt 姑姑/姨。"
+ },
+ "aunt": {
+  "target": "uncle",
+  "note": "aunt 姑/姨，uncle 叔/舅。"
+ },
+ "husband": {
+  "target": "wife",
+  "note": "husband 丈夫，wife 妻子。"
+ },
+ "prince": {
+  "target": "princess",
+  "note": "prince 王子，princess 公主。"
+ },
+ "boy": {
+  "target": "girl",
+  "note": "boy 男孩，girl 女孩。"
+ },
+ "mr": {
+  "target": "mrs",
+  "note": "Mr 先生，Mrs 夫人（已婚），Miss 小姐（未婚），Ms 女士（不分婚否）。"
+ },
+ "king": {
+  "target": "queen",
+  "note": "king 国王，queen 王后/女王。"
+ },
+ "actor": {
+  "target": "actress",
+  "note": "actor 男演员/泛指演员，actress 女演员。"
+ },
+ "waiter": {
+  "target": "waitress",
+  "note": "waiter 男服务员，waitress 女服务员。"
+ },
+ "host": {
+  "target": "hostess",
+  "note": "host 主人/男主持，hostess 女主人/女主持。"
+ },
+ "poet": {
+  "target": "poetess",
+  "note": "poet 诗人（可泛指），poetess 女诗人（古旧）。"
+ },
+ "tiger": {
+  "target": "tigress",
+  "note": "tiger 虎（通性），tigress 母虎。"
+ },
+ "lion": {
+  "target": "lioness",
+  "note": "lion 狮，lioness 母狮。"
+ },
+ "duck": {
+  "target": "drake",
+  "note": "duck 母鸭/泛指鸭，drake 公鸭。"
+ },
+ "rooster": {
+  "target": "hen",
+  "note": "rooster 公鸡，hen 母鸡。"
+ },
+ "bull": {
+  "target": "cow",
+  "note": "bull 公牛，cow 母牛。"
+ },
+ "ram": {
+  "target": "ewe",
+  "note": "ram 公羊，ewe 母羊。"
+ },
+ "boar": {
+  "target": "sow",
+  "note": "boar 公猪，sow 母猪。"
+ },
+ "dog": {
+  "target": "bitch",
+  "note": "dog 公狗/泛指，bitch 母狗（兽医/正式语境）。"
+ },
+ "crow": {
+  "target": "crown",
+  "note": "crow 乌鸦/啼叫，crown 王冠。形近。"
+ },
+ "crown": {
+  "target": "crown",
+  "note": "crown 王冠，与常见错拼 crowm/crow 区别。"
+ },
+ "peace": {
+  "target": "piece",
+  "note": "peace 和平，piece 一片。同音 /piːs/。"
+ },
+ "piece": {
+  "target": "peace",
+  "note": "piece 一块，peace 和平。同音。"
+ },
+ "dear": {
+  "target": "deer",
+  "note": "dear 亲爱的，deer 鹿。同音 /dɪə/。"
+ },
+ "deer": {
+  "target": "deers",
+  "note": "deer 单复同形，不写 deers。"
+ },
+ "die": {
+  "target": "dye",
+  "note": "die 死，dye 染色。同音 /daɪ/。"
+ },
+ "wait": {
+  "target": "weight",
+  "note": "wait 等待，weight 重量。"
+ },
+ "won": {
+  "target": "one",
+  "note": "won 赢（win 过去），one 一。"
+ },
+ "goose": {
+  "target": "geese",
+  "note": "goose/geese 单复不规则。"
+ },
+ "sheep": {
+  "target": "sheeps",
+  "note": "sheep 单复同形，不写 sheeps。"
+ },
+ "fish": {
+  "target": "fishes",
+  "note": "fish 单复同形，鱼群也写 fish；fishes 指多种鱼。"
+ },
+ "chinese": {
+  "target": "china",
+  "note": "Chinese 中国人/中文（大写 C），china 瓷器（小写）。"
+ },
+ "japanese": {
+  "target": "japan",
+  "note": "Japanese 日本人/日语，japan 日本国（Japan 大写）。"
+ },
+ "english": {
+  "target": "england",
+  "note": "English 英语/英国的，England 英格兰（地名）。"
+ },
+ "am": {
+  "target": "pm",
+  "note": "a.m. 上午，p.m. 下午（拉丁 ante/post meridiem）。"
+ },
+ "morning": {
+  "target": "noon",
+  "note": "morning 早上，noon 正午，evening 傍晚。"
+ },
+ "breakfast": {
+  "target": "lunch",
+  "note": "breakfast 早饭，lunch 午饭，dinner 晚饭。"
+ },
+ "lunch": {
+  "target": "dinner",
+  "note": "lunch 午餐（白天），dinner 主餐（傍晚）。"
+ },
+ "left": {
+  "target": "right",
+  "note": "left 左，right 右。"
+ },
+ "front": {
+  "target": "back",
+  "note": "front 前面，back 后面。"
+ },
+ "top": {
+  "target": "bottom",
+  "note": "top 顶部，bottom 底部。"
+ },
+ "arrive": {
+  "target": "leave",
+  "note": "arrive 到达，leave 离开。"
+ },
+ "question": {
+  "target": "answer",
+  "note": "question 问题，answer 答案。"
+ },
+ "match": {
+  "target": "race",
+  "note": "match 竞赛（对阵），race 竞速。"
+ },
+ "call": {
+  "target": "phone",
+  "note": "call 打电话（动词），phone 电话（名/动）。"
+ },
+ "listen": {
+  "target": "hear",
+  "note": "listen 有意听，hear 听到（结果）。"
+ },
+ "fine": {
+  "target": "nice",
+  "note": "fine 身体好/天气好/免费，nice 友好/美好。"
+ },
+ "ill": {
+  "target": "sick",
+  "note": "ill 病（多作表语，英式），sick 病（可作定语，美式也可作「恶心」）。"
  }
 }

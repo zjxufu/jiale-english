@@ -1,0 +1,11 @@
+{
+ "total": 1000,
+ "rewritten": 1000,
+ "still_bad": 2,
+ "sample_bad": [
+  "today",
+  "tomorrow"
+ ],
+ "zh_pos_leak": 0,
+ "zh_leak_samples": []
+}

@@ -35,17 +35,34 @@ def norm_word(w):
     return (w or "").strip().lower()
 
 def pick_primary_words(ecdict, want_n=1000):
-    """从 ECDICT 中挑小学候选：优先 oxford=1 (3000核心) + collins<=2 + tag 含 zk/gk + 长度 <=10 + 只有 a-z + 词频靠前"""
-    # 排除纯虚词/停用词（小学场景视觉/动作性弱）
-    STOP = set("""a an the of to in on at for with and or but if so as by from into
-                be am is are was were been being do does did doing have has had having
-                will would shall should can could may might must
-                this that these those it its it's who whom whose which what where when why how
-                not no yes any some every each all both few many much more most other another
-                there here then than too also very just only own same
-                i you he she we they me him her us them my your his their our
-                mine yours hers ours theirs
-                of's""".split())
+    """从 ECDICT 中挑小学候选：优先 oxford=1 (3000核心) + collins<=2 + tag 含 zk/gk + 长度 <=10 + 只有 a-z + 词频靠前
+    并强制把 CORE_FORCE（小学最基础的代词/介词/形容词/数字）纳入。"""
+    # 纯冠词/连词，小学一年级就熟透、不必占卡片位；但 in/on/at/you 等是核心，保留
+    STOP = set("""a an the 's 'll 're 've of's""".split())
+    # 必须入选的小学核心（约 150）
+    CORE_FORCE = set("""
+        i you he she it we they me him her us them my your his her its our their
+        this that these those there here
+        what who where when why how which whose
+        and or but if so because
+        big small tall short long old new young hot cold warm cool
+        happy sad angry afraid tired hungry thirsty sick well
+        good bad nice kind nice easy hard fast slow loud quiet clean dirty
+        one two three four five six seven eight nine ten zero
+        first second third
+        red blue green yellow black white pink purple brown orange
+        cat dog fish bird cow pig horse sheep chicken duck rabbit mouse lion tiger bear monkey elephant
+        apple banana orange pear grape bread rice egg milk water juice cake candy meat soup
+        father mother dad mom brother sister baby grandpa grandma family
+        school teacher student class book pen pencil bag desk chair homework lesson
+        hand head eye ear nose mouth tooth face arm leg foot hair body
+        car bus train bike plane ship boat road street
+        sun moon star sky cloud rain snow wind tree flower grass
+        run walk jump swim play sing dance read write draw eat drink sleep
+        say tell ask answer open close put take give come go make do
+        in on at to from with about for under behind beside between
+        morning night day week month year today tomorrow yesterday
+    """.split())
     cands = []
     seen = set()
     for r in ecdict:
@@ -70,25 +87,27 @@ def pick_primary_words(ecdict, want_n=1000):
             score += 25
         elif collins == '3':
             score += 10
-        if re.search(r'\bzk\b', tag):  # 中考
+        if re.search(r'\bzk\b', tag):
             score += 30
-        if re.search(r'\bgk\b', tag):  # 高考
+        if re.search(r'\bgk\b', tag):
             score += 15
         if re.search(r'\bphr\b', tag):
             score += 5
-        # 名词/动词/形容词 优先（可教可视化）
-        pos_hint = (r.get('pos') or '').lower() + translation[:30].lower()
-        if re.search(r'\bn\.', pos_hint) or re.search(r'^[a-z]+\. n\.', translation):
+        # 词性粗判（含 ECDICT "a." 缩写形容词）
+        pos_hint = (r.get('pos') or '').lower() + translation[:40].lower()
+        if re.search(r'\bn\.', pos_hint):
             score += 15
         elif re.search(r'\bv[ti]?\.', pos_hint):
             score += 10
-        elif re.search(r'\badj\.', pos_hint):
-            score += 8
+        elif re.search(r'\badj?\.', pos_hint) or re.match(r'^a\.\s', translation):
+            score += 12
         elif re.search(r'^(prep|conj|adv|art|int|pron)\.', translation):
-            score -= 20
-        # 常见度（BNC/FRQ 越小越常见，取倒数）
+            score -= 20  # 纯虚词降权，但仍在候选池
         freq = min(bnc or 10**6, frq or 10**6)
         score += max(0, 30 - int(math.log10(max(freq,1)) * 6))
+        # 强制核心词：命中直接顶到最高段
+        if w in CORE_FORCE:
+            score += 300
         cands.append((score, freq, w, r))
     cands.sort(key=lambda x: (-x[0], x[1]))
     return cands[:want_n]
@@ -661,6 +680,9 @@ def build_words(words, ecdict, wordset_syn, want_n=1000):
         # 主题
         topic = TOPIC_INDEX.get(wkey, 'other')
         emoji = EMOJI_MAP.get(wkey, '')
+        # emoji 兜底：命中主题则用主题 emoji（📖/📘 等），保证 1000/1000 全覆盖非空
+        if not emoji:
+            emoji = TOPIC_EMOJI.get(topic, '📘') or '📘'
         # 例句
         ex = parse_example_from_detail(row.get('detail'))
         if ex:
