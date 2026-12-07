@@ -3,6 +3,13 @@
 > sw.js 的 `VERSION` 每次发布必须取「严格递增且从未用过」的新值，否则平板命中旧缓存看不到改动。
 > 下面记录每个版本号到底改了什么，避免"版本号跳得快却被当成小修"。
 
+## v1.0.5（六类发音按定稿口径落数据字段 + 故事区块展开断言）
+- data/words：3,878 条 synonyms/antonyms/similar 补 `audio:'audio/word/<id>.mp3'`（mp3 实测全在，零成本、数据驱动），chip 点击即播
+- app.js playEntry：优先用 `x.audio` 字段→再按 id 推 path→再回落 TTS；仍同步栈起播
+- gen_extra_audio.py 改口径：phrases/forms/compare 去重按字典序 → `audio/phrase/pNNNN.mp3` + `tools/extra-audio-map.json`（归一→文件名，可复现幂等）+ `--backfill` + 失败清单；冒烟通过，全量2208后台生成中
+- build.py 彻底去掉「编辑距离」字样（全库现 0）；数据 2831 条 note 已是「只差N个字母/拼写有些像」
+- 自检 §15 故事页五区块默认展开断言（含多行 accItem，现跑 无✓）
+- audio/phrase 暂 gitignore，待全量批跑完+回填+纳入 index(5目录)/qc(5类)双向对账后一次性入库
 ## v1.0.4（真机音频结案后的体验七条·第二批）
 - 故事页五个 accItem 区块默认展开（关键词/场景/年级/讲解/生词表）——此前漏传 defaultOpen 恒折叠=「生词表默认展开」实锤缺陷
 - 六类+生词表发音入口：带 id 的直接播 audio/word/<id>.mp3（synonyms 991+antonyms 56+similar 2831+vocab 149 全部零成本可听），无 id 回落 TTS
