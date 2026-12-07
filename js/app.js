@@ -2,6 +2,8 @@
 (function () {
   const { h, clear, toast, debounce, escapeAttr } = UI;
   const $app = document.getElementById('app');
+  // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
+  var APP_VERSION = 'jiale-v0.9.0';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
@@ -937,6 +939,7 @@
   /* ---------- 启动 ---------- */
   function boot() {
     bindNav(); bindDock();
+    var v = document.getElementById('appver'); if (v) v.textContent = '构建 ' + APP_VERSION + ' · 预置 mp3 播放';
     // 注册 SW（仅 HTTP 环境）
     if (!Data.State.isFile && 'serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(() => {});

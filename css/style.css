@@ -453,3 +453,6 @@ main {
 .settings-block { margin-top: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
 .set-title { font-weight: 700; margin-bottom: 8px; }
 .settings-block input[type=checkbox] { width: 20px; height: 20px; }
+
+/* ---- 页脚版本水印（确认设备命中的构建） ---- */
+.appver { text-align:center; font-size:11px; color:var(--ink-2); opacity:.7; padding:10px 0 calc(10px + var(--safe-bot)); }
