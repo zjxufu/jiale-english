@@ -89,6 +89,9 @@
       )
     ));
 
+    // 一次性「试音」自检：点一下播最短 mp3，回显 mp3 / TTS / 失败:原因，便于真机判断设备能否出声
+    $app.appendChild(renderAudioProbe());
+
     const modules = [
       { nav: 'words', em: '🔤', title: '单词卡', sub: '看图、听音、跟读、自测', count: counts.words + ' 词' },
       { nav: 'sentences', em: '💬', title: '日常语句', sub: '场景句 + 关键词', count: counts.sentences + ' 句' },
@@ -106,6 +109,26 @@
       m.count ? h('div', { class: 'count' }, m.count) : null,
     )));
     $app.appendChild(grid);
+  }
+
+  /* ---------- 试音自检组件 ---------- */
+  function renderAudioProbe() {
+    const status = h('div', { class: 'probe-status', id: 'probe-status' }, '未测试');
+    const btn = h('button', { class: 'btn secondary', id: 'btn-probe' }, '🔊 试音自检');
+    btn.onclick = () => {
+      status.textContent = '测试中…';
+      status.className = 'probe-status run';
+      // probe 内部同步发起播放（本按钮 click 即用户手势）
+      Promise.resolve(Audio.probe()).then((r) => {
+        if (r.via === 'mp3') { status.textContent = '✓ 可播放（mp3 直出）'; status.className = 'probe-status ok'; }
+        else if (r.via === 'tts') { status.textContent = '△ mp3 未响，已走 TTS' + (r.note ? '（' + r.note + '）' : ''); status.className = 'probe-status warn'; }
+        else { status.textContent = '✗ 失败：' + (r.reason || '未知') ; status.className = 'probe-status bad'; }
+      });
+    };
+    return h('section', { class: 'probe' },
+      h('div', { class: 'probe-title' }, '设备能不能出声？点一下自检（约 1 秒）'),
+      h('div', { class: 'probe-row' }, btn, status),
+    );
   }
 
   /* ---------- 单词列表 ---------- */
@@ -220,6 +243,8 @@
     const w = await Data.getWord(id);
     if (!w) { $app.appendChild(h('div', { class: 'empty-state' }, '未找到该词')); return; }
     Data.markSeen('words', id);
+    // 进入详情即后台预取该词音频（不挡手势链，只为下次点击瞬时+离线可播）
+    if (Audio.prefetchMany) Audio.prefetchMany([w.audioWord, w.audioExample].filter(Boolean));
     const back = h('button', { class: 'btn-back', onclick: () => go('words') }, '← 返回单词');
     $app.appendChild(back);
 
@@ -291,17 +316,20 @@
   function imageBlock(w) {
     const parts = [];
     const em = w.emoji || '';
-    const fallback = w.fallbackImageUrl || '';
-    const real = w.realImageUrl || '';  // 未来接真插画用；本轮全空
+    const fallback = w.fallbackImageUrl || '';       // 首字母色块，仅 emoji 缺失时兜底
+    const topicIll = w.topicIllustration || '';       // 自绘主题插画（能表意的图形）
+    const real = w.realImageUrl || '';                // 未来接真插画用；本轮全空
     if (real) {
       parts.push(h('img', { src: real, style: 'max-width:280px;border-radius:12px;', alt: w.word,
         onerror: (e) => { e.target.outerHTML = '<div style="font-size:96px;">' + (em || '📘') + '</div>'; } }));
-    } else if (em) {
-      parts.push(h('div', { style: 'font-size:96px;line-height:1;', 'data-role': 'primary-visual' }, em));
-    } else if (fallback) {
-      parts.push(h('img', { src: fallback, style: 'width:180px;height:180px;border-radius:12px;', alt: w.word }));
     } else {
-      parts.push(h('div', { style: 'font-size:96px;' }, '📘'));
+      if (em) parts.push(h('div', { style: 'font-size:96px;line-height:1;', 'data-role': 'primary-visual' }, em));
+      else if (fallback) parts.push(h('img', { src: fallback, style: 'width:180px;height:180px;border-radius:12px;', alt: w.word }));
+      else parts.push(h('div', { style: 'font-size:96px;' }, '📘'));
+      // 主题插画层：抽象词也能有一张表意图形，而不是首字母
+      if (topicIll) parts.push(h('div', { class: 'topic-ill' },
+        h('img', { src: topicIll, alt: (w.topicLabel || '') + ' 主题插画', loading: 'lazy',
+          onerror: (e) => { e.target.style.display = 'none'; } })));
     }
     if (w.imgLicense || w.imgSource) {
       parts.push(h('div', { style: 'color:var(--ink-2);font-size:12px;margin-top:8px;' },
@@ -463,38 +491,91 @@
     }
     draw('all');
   }
+  /* ---------- 故事（带动画舞台，缺陷三修复） ---------- */
+  // 场景背景 key（CSS 里有对应渐变/装饰）：优先用数据里的 s.scene（批量脚本写入），回落到 emoji 推导
+  function sceneOf(s) {
+    if (s.scene) return s.scene;
+    const t = s.topicCode || '';
+    const map = {
+      animals: 'bg-forest', nature: 'bg-forest', transport: 'bg-city', school: 'bg-school',
+      home: 'bg-room', family: 'bg-room', clothing: 'bg-room', food: 'bg-room',
+      feeling: 'bg-sky', action: 'bg-sky', time: 'bg-night', numbers: 'bg-default', colors: 'bg-default',
+    };
+    if (map[t]) return map[t];
+    const em = s.emoji || '';
+    if (/[🌙⭐🌌🌛]/.test(em)) return 'bg-night';
+    if (/[🌊🏝⛵🐟🦈]/.test(em)) return 'bg-sea';
+    if (/[🌲🌳🍄🦋🐝]/.test(em)) return 'bg-forest';
+    if (/[🏙🚗🚌🚇🏢🚦]/.test(em)) return 'bg-city';
+    return 'bg-default';
+  }
+  // 取本句要「脉冲强调」的关键词：优先命中的生词表词，回落到最长实词
+  function emphasisOf(lineEn, vocab) {
+    const words = (lineEn || '').match(/[A-Za-z']+/g) || [];
+    if (vocab && vocab.length) {
+      const set = {}; vocab.forEach((v) => { if (v && v.word) set[v.word.toLowerCase()] = 1; });
+      for (const w of words) if (set[w.toLowerCase()]) return w;
+    }
+    let best = ''; for (const w of words) if (w.length > best.length) best = w;
+    return best;
+  }
+  // 逐行动画标记：来自数据的 fx（批量脚本生成），缺失时按行序推导，保证每句都有动效
+  function lineFx(s, i) {
+    const ln = (s.lines && s.lines[i]) || {};
+    if (ln.fx && ln.fx.length) return ln.fx;
+    const base = ['fade-scene', i % 2 ? 'slide-r' : 'slide-l', 'bob', 'pop'];
+    return base;
+  }
+
+  let storyPlaylist = null;   // { sid, lines, i, s }
   async function renderStory(id) {
     let arr = [];
     try { arr = await Data.loadAll('stories'); } catch (_) {}
     const s = arr.find((x) => x.id === id);
     if (!s) { $app.appendChild(h('div', { class: 'empty-state' }, '未找到')); return; }
     Data.markSeen('stories', id);
+    stopStoryPlaylist();                       // 离开/重进时清掉上一串的播放
+    if (Audio.prefetchMany) Audio.prefetchMany((s.lines || []).map((l) => l.audio).filter(Boolean).slice(0, 12));
     $app.appendChild(h('button', { class: 'btn-back', onclick: () => go('stories') }, '← 返回故事'));
+
     $app.appendChild(h('div', { class: 'detail-hero' },
       h('div', { class: 'visual' }, s.emoji || '📖'),
       h('div', { class: 'body' },
         h('div', { class: 'word', style: 'font-size:32px;' }, s.title),
         h('div', { class: 'zh' }, s.titleZh || ''),
         h('div', { class: 'actions' },
-          h('button', { class: 'btn', onclick: () => playStory(s) }, '▶ 通听全文'),
-          h('button', { class: 'btn secondary', onclick: () => { Audio.stop(); toast('已停止'); } }, '⏹ 停止'),
+          h('button', { class: 'btn', onclick: () => playStory(s) }, '▶ 通听全文（动画）'),
+          h('button', { class: 'btn secondary', onclick: () => { stopStoryPlaylist(); Audio.stop(); toast('已停止'); } }, '⏹ 停止'),
           h('button', { class: 'btn accent', onclick: (e) => { const on = Data.toggleFav('stories', id); e.currentTarget.textContent = on ? '⭐ 已收藏' : '☆ 收藏'; } }, Data.isFav('stories', id) ? '⭐ 已收藏' : '☆ 收藏'),
           h('button', { class: 'btn warn', onclick: () => showQuiz(s) }, '✏️ 小测'),
         )
       )
     ));
+
+    // ===== 动画舞台 =====
+    const stage = h('div', { class: 'story-stage ' + sceneOf(s), id: 'story-stage' });
+    const sky = h('div', { class: 'stage-bg' });
+    const character = h('div', { class: 'stage-char' }, s.emoji || '📖');
+    const caption = h('div', { class: 'stage-caption' });
+    stage.appendChild(sky); stage.appendChild(character); stage.appendChild(caption);
+    $app.appendChild(stage);
+
+    // 逐句列表（可点单句，也是动画同步的行）
     const body = h('div', { class: 'story-body' });
     (s.lines || []).forEach((ln, i) => {
+      const emph = emphasisOf(ln.en, s.vocab);
+      const enEl = h('div', { class: 'en' });
+      (ln.en || '').split(/(\s+)/).forEach((tok) => {
+        if (emph && tok.trim().toLowerCase() === emph.toLowerCase()) enEl.appendChild(h('span', { class: 'kw', 'data-kw': tok }, tok));
+        else enEl.appendChild(document.createTextNode(tok));
+      });
       body.appendChild(h('div', {
         class: 'story-line', 'data-idx': i,
-        onclick: () => Audio.play({ kind: 'story-line', id: s.id + '#' + i, text: ln.en, path: ln.audio, label: s.title + ' #' + (i + 1) }),
-      },
-        h('div', { class: 'en' }, ln.en),
-        h('div', { class: 'zh' }, ln.zh || ''),
-      ));
+        onclick: () => { stopStoryPlaylist(); Audio.play({ kind: 'story-line', id: s.id + '#' + i, text: ln.en, path: ln.audio, label: s.title + ' #' + (i + 1) }, { lang: 'en-US' }); },
+      }, enEl, h('div', { class: 'zh' }, ln.zh || '')));
     });
     $app.appendChild(body);
-    // 生词表
+
     if (s.vocab && s.vocab.length) {
       const box = h('div', { class: 'accordion' });
       box.appendChild(accItem('生词表', h('div', { class: 'chip-list' }, s.vocab.map((v) => h('button', {
@@ -503,31 +584,76 @@
       }, (v.emoji || '') + ' ' + v.word + (v.zh ? ' · ' + v.zh : ''))))));
       $app.appendChild(box);
     }
-    // 完成标记
     $app.appendChild(h('div', { style: 'text-align:center;margin-top:16px;' },
       h('button', { class: 'btn secondary', onclick: () => { Data.markDone('stories', id); toast('已标记读完 🎉'); } }, Data.isDone('stories', id) ? '✓ 已读完' : '○ 标记读完')
     ));
   }
-  async function playStory(s) {
-    const lines = s.lines || [];
-    for (let i = 0; i < lines.length; i++) {
-      document.querySelectorAll('.story-line.playing').forEach((el) => el.classList.remove('playing'));
-      const el = document.querySelector('.story-line[data-idx="' + i + '"]');
-      if (el) { el.classList.add('playing'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-      await new Promise((resolve) => {
-        const onNotify = (ev) => {
-          if (ev === 'end' || ev === 'stop') { Audio.on && Data; resolve(); }
-        };
-        // 简化：监听 ended
-        const handler = (ev, info) => {
-          if (ev === 'end') { Audio.off && Audio.off(handler); resolve(); }
-        };
-        Audio.on(handler);
-        Audio.play({ kind: 'story-line', id: s.id + '#' + i, text: lines[i].en, path: lines[i].audio, label: s.title + ' #' + (i + 1) }, { lang: 'en-US' });
-        // fallback：如果没有 mp3 且没有 speechSynthesis，1.5s 跳下一句
-        setTimeout(() => { Audio.off && Audio.off(handler); resolve(); }, Math.max(3000, (lines[i].en.length * 100)));
-      });
+
+  // 播放第 i 句的动画（角色位移/表情、场景转场、逐句高亮、关键词脉冲）
+  function applyStageFx(i) {
+    const stage = document.getElementById('story-stage');
+    if (!stage || !storyPlaylist) return;
+    const s = storyPlaylist.s, lines = s.lines || [];
+    const ln = lines[i] || {};
+    const charEl = stage.querySelector('.stage-char');
+    const caption = stage.querySelector('.stage-caption');
+    const fx = lineFx(s, i);
+    // 场景转场：重放 bg 动画
+    stage.classList.remove('is-switching'); void stage.offsetWidth; stage.classList.add('is-switching');
+    // 角色动作：先清空动画类再挂新类，保证重复播放能重触发
+    if (charEl) {
+      charEl.className = 'stage-char';
+      if (/slide-l/.test(fx.join(' '))) charEl.classList.add('act-slide-l');
+      else if (/slide-r/.test(fx.join(' '))) charEl.classList.add('act-slide-r');
+      if (/bob/.test(fx.join(' '))) charEl.classList.add('act-bob');
+      if (/jump|pop/.test(fx.join(' '))) charEl.classList.add('act-pop');
+      if (/shake|wiggle/.test(fx.join(' '))) charEl.classList.add('act-wiggle');
+      // 表情/道具：本行有关键生词时角色「举起」该 emoji
+      const emph = emphasisOf(ln.en, s.vocab);
+      const vk = emph && (s.vocab || []).find((v) => v.word && v.word.toLowerCase() === emph.toLowerCase());
+      charEl.textContent = (vk && vk.emoji) ? vk.emoji : (s.emoji || '📖');
     }
+    if (caption) { caption.textContent = ''; caption.classList.remove('act-pop'); void caption.offsetWidth;
+      caption.appendChild(document.createTextNode(ln.en || ''));
+      caption.classList.add('act-pop'); }
+    // 高亮当前句 + 滚动
+    document.querySelectorAll('.story-line.playing').forEach((el) => el.classList.remove('playing'));
+    const row = document.querySelector('.story-line[data-idx="' + i + '"]');
+    if (row) { row.classList.add('playing'); row.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    // 关键词脉冲
+    document.querySelectorAll('.story-line .kw.glow').forEach((el) => el.classList.remove('glow'));
+    if (row) { const k = row.querySelector('.kw'); if (k) k.classList.add('glow'); }
+  }
+
+  // ★ 通听全文：首句必须在 click 的同步栈里起播（保住安卓用户手势链），后续靠 Audio 事件推进
+  function playStory(s) {
+    const lines = s.lines || [];
+    if (!lines.length) { toast('这篇故事没有可播放的行'); return; }
+    storyPlaylist = { sid: s.id, s: s, lines: lines, i: 0 };
+    applyStageFx(0);
+    Audio.play({ kind: 'story-line', id: s.id + '#0', text: lines[0].en, path: lines[0].audio, label: s.title + ' #1' }, { lang: 'en-US' });
+  }
+  // 由 Audio 的 end / error 事件驱动的推进器（bindDock 里注册一次）
+  function onAudioEventForStory(ev, info) {
+    if (!storyPlaylist) return;
+    if (ev === 'end') {
+      storyPlaylist.i += 1;
+      if (storyPlaylist.i >= storyPlaylist.lines.length) { stopStoryPlaylist(); return; }
+      applyStageFx(storyPlaylist.i);
+      const ln = storyPlaylist.lines[storyPlaylist.i];
+      // 上一句 end 属于用户已交互过的会话，Chrome 允许继续自动播放
+      Audio.play({ kind: 'story-line', id: storyPlaylist.sid + '#' + storyPlaylist.i, text: ln.en, path: ln.audio, label: storyPlaylist.s.title + ' #' + (storyPlaylist.i + 1) }, { lang: 'en-US' });
+    } else if (ev === 'error') {
+      const payload = info || {};
+      if (payload.reason === 'AbortError') return;
+      stopStoryPlaylist();
+      toast('播放中断：' + (payload.msg || payload.reason || '未知'), 3200);
+    } else if (ev === 'stop') {
+      // 用户手动停止，清高亮即可
+    }
+  }
+  function stopStoryPlaylist() {
+    storyPlaylist = null;
     document.querySelectorAll('.story-line.playing').forEach((el) => el.classList.remove('playing'));
   }
   function showQuiz(s) {
@@ -595,6 +721,7 @@
 
   /* ---------- Dock 绑定 ---------- */
   function bindDock() {
+    Audio.on(onAudioEventForStory);   // 故事播放推进/失败提示（缺陷一+三联动）
     const dock = document.getElementById('dock');
     const title = document.getElementById('dock-title');
     const sub = document.getElementById('dock-sub');
@@ -605,12 +732,19 @@
     Audio.on((ev, info) => {
       if (ev === 'start') {
         dock.hidden = false;
-        title.textContent = info.label || info.text || '';
-        sub.textContent = info.src === 'mp3' ? '使用预生成音频' : '浏览器语音合成（TTS 降级）';
+        title.textContent = (info && (info.label || info.text)) || '';
+        sub.textContent = info && info.src === 'mp3' ? '使用预生成音频' : '准备播放…';
       } else if (ev === 'playing') {
-        sub.textContent = '正在播放';
+        sub.textContent = (info && info.src === 'tts') ? '浏览器语音合成（TTS）' : '正在播放';
       } else if (ev === 'fallback') {
-        sub.textContent = '音频未生成，已切浏览器 TTS';
+        const payload = info || {};
+        sub.textContent = '音频未就绪，已切浏览器 TTS';
+        if (payload.fromReason) toast('音频不可用（' + payload.fromReason + '），已改用语音合成');
+      } else if (ev === 'error') {
+        const payload = info || {};
+        dock.hidden = false;
+        sub.textContent = payload.msg || '播放失败';
+        if (payload.msg) toast(payload.msg, 3200);
       } else if (ev === 'end' || ev === 'stop') {
         if (ev === 'stop') dock.hidden = true;
         else sub.textContent = '播放完毕';
