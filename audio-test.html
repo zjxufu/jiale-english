@@ -82,5 +82,29 @@ document.querySelector('[data-k=D]').onclick=function(){ probe('D',SRC, function
      s.onended=function(){ add('D','onended=Web Audio 播完，确认出声'); }; s.start(0); add('D','start() 已调用'); })
    .catch(function(e){ add('D','✗ 抛错: '+(e&&(e.name+' '+e.message)||e)); }); }); };
 </script>
+<button id="wipe" style="font-size:19px;padding:10px 16px;margin:16px 0 0;background:#e05b3d;color:#fff;border:0;border-radius:10px">🧹 清本机缓存并重载（下面按钮少于 4 个时用）</button>
+<pre id="wipeout" style="white-space:pre-wrap;word-break:break-all;background:#222;color:#9f9;padding:10px;margin-top:6px;display:none"></pre>
+<script>
+/* 平板上若只看到三个按钮 = service worker 仍在供旧 shell 副本。
+   这里注销 SW + 删除本域全部 Cache + 带参重载（绕缓存）。只动缓存，不删进度/收藏。 */
+document.getElementById('wipe').onclick = async function () {
+  var out = document.getElementById('wipeout'); out.style.display = 'block';
+  var say = function (t) { out.textContent += t + "\n"; };
+  say('开始 ' + new Date().toLocaleTimeString());
+  try {
+    var regs = await navigator.serviceWorker.getRegistrations();
+    say('发现 service worker：' + regs.length + ' 个');
+    for (var i = 0; i < regs.length; i++) { await regs[i].unregister(); say('  已注销 #' + (i + 1)); }
+  } catch (e) { say('注销 SW 出错：' + (e && (e.name + ' ' + e.message) || e)); }
+  try {
+    var keys = await caches.keys();
+    say('缓存库 ' + keys.length + ' 个：' + (keys.join(', ') || '无'));
+    for (const k of keys) { await caches.delete(k); say('  已删除 ' + k); }
+  } catch (e) { say('删缓存出错：' + (e && (e.name + ' ' + e.message) || e)); }
+  say('进度/收藏(localStorage)未动');
+  say('3 秒后带参重载…');
+  setTimeout(function () { location.href = location.pathname + '?wipe=' + Date.now(); }, 3000);
+};
+</script>
 </body>
 </html>
