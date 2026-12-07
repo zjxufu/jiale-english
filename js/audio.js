@@ -328,10 +328,11 @@
       return fetch(TEST_PATH, { cache: 'no-store' }).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer();
       }).then(function (ab) {
-        if (!c) return { ok: true, bytes: ab.byteLength, detail: 'fetch ' + ab.byteLength + 'B（无 ctx，未解码）' };
+        var n = ab.byteLength;   // ★ decodeAudioData 会 detach 传入的 ArrayBuffer，必须在调用前取长度
+        if (!c) return { ok: true, bytes: n, detail: 'fetch ' + n + 'B（无 ctx，未解码）' };
         return new global.Promise(function (res) {
           var d = false;
-          function ok(buf) { if (d) return; d = true; res({ ok: true, bytes: ab.byteLength, dur: Math.round(buf.duration * 100) / 100, detail: 'fetch ' + ab.byteLength + 'B、解码 ' + buf.duration.toFixed(2) + 's ✓' }); }
+          function ok(buf) { if (d) return; d = true; res({ ok: true, bytes: n, dur: Math.round(buf.duration * 100) / 100, detail: 'fetch ' + n + 'B、解码 ' + buf.duration.toFixed(2) + 's ✓' }); }
           function err(e) { if (d) return; d = true; res({ ok: false, detail: 'decodeAudioData 失败：' + estr(e) }); }
           try { var ret = c.decodeAudioData(ab, ok, err); if (ret && ret.then) ret.then(ok, err); } catch (e) { err(e); }
         });

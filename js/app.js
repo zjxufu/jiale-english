@@ -3,7 +3,7 @@
   const { h, clear, toast, debounce, escapeAttr } = UI;
   const $app = document.getElementById('app');
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v0.9.1';
+  var APP_VERSION = 'jiale-v0.9.2';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
@@ -159,7 +159,9 @@
     let L = null; try { L = Audio.getLastDiag && Audio.getLastDiag(); } catch (_) {}
     // 只走预置 mp3 后，AudioContext.state 与出声无关——不再据它报"引擎受限"（会误报）。
     // 仅当本机无英文 TTS 时给一条【事实性、非告警】说明：影响的是无 mp3 的词组/同义词点读，单词/例句/故事不受影响。
-    const ttsNone = !!(L && L.s4 && L.s4.en === 0);
+    // 仅当本浏览器【有】 speechSynthesis 但无英文声音时才提示；完全没有 TTS 的设备不提此事（免得用户找不存在的功能）
+    const hasTTS = ('speechSynthesis' in window);
+    const ttsNone = hasTTS && !!(L && L.s4 && L.s4.en === 0);
     const ttsNote = ttsNone ? h('div', { class: 'probe-compat' },
       'ℹ 本机无英文语音引擎：词组、同义词等没有预置音频的条目不能点读；单词/例句/故事都有 mp3，正常有声。') : null;
     return h('section', { class: 'probe' },
@@ -864,14 +866,19 @@
       h('div', { class: 'stat-tile' }, h('div', { class: 'num' }, seenT + '/' + (counts.stories || 0)), h('div', { class: 'lbl' }, '故事浏览')),
       h('div', { class: 'stat-tile' }, h('div', { class: 'num' }, doneT + '/' + (counts.stories || 0)), h('div', { class: 'lbl' }, '故事读完')),
     ));
-    // 实验性 TTS 开关（默认关）：正常播放只走预置 mp3；此开关仅用于无 mp3 的词组/同义词点读、及 mp3 失败兜底
-    const ttsChk = h('input', { type: 'checkbox', onchange: (e) => { Audio.setTtsEnabled(e.target.checked); toast(e.target.checked ? '已开启实验性本机语音' : '已关闭，仅用预置 mp3'); } });
-    ttsChk.checked = !!(Audio.ttsEnabled && Audio.ttsEnabled());
-    $app.appendChild(h('div', { class: 'settings-block' },
-      h('div', { class: 'set-title' }, '音频设置'),
-      h('label', { class: 'chip-label', style: 'display:flex;align-items:center;gap:8px;' }, ttsChk,
-        h('span', null, '实验性：本机语音引擎（TTS）'), h('span', { style: 'color:var(--ink-2);font-size:13px' }, '多数安卓自带浏览器不可用，默认关闭；播放只走预置 mp3')),
-      h('a', { href: 'audio-test.html', class: 'link' }, '打不开声？用「能否出声」判定页 →')));
+    // 音频设置：TTS 开关仅在本浏览器确有 speechSynthesis 时才出现（HeyTap 等自带浏览器没有，别摆个用不了的开关）
+    const hasTTS = ('speechSynthesis' in window);
+    const settingsKids = [h('div', { class: 'set-title' }, '音频设置')];
+    if (hasTTS) {
+      const ttsChk = h('input', { type: 'checkbox', onchange: (e) => { Audio.setTtsEnabled(e.target.checked); toast(e.target.checked ? '已开启实验性本机语音' : '已关闭，仅用预置 mp3'); } });
+      ttsChk.checked = !!(Audio.ttsEnabled && Audio.ttsEnabled());
+      settingsKids.push(h('label', { class: 'chip-label', style: 'display:flex;align-items:center;gap:8px;' }, ttsChk,
+        h('span', null, '实验性：本机语音引擎（TTS）'), h('span', { style: 'color:var(--ink-2);font-size:13px' }, '默认关闭；播放只走预置 mp3')));
+    } else {
+      settingsKids.push(h('div', { class: 'diag-detail' }, '本浏览器无语音引擎（TTS），播放只走预置 mp3。'));
+    }
+    settingsKids.push(h('a', { href: 'audio-test.html', class: 'link' }, '打不开声？用「能否出声」判定页 →'));
+    $app.appendChild(h('div', { class: 'settings-block' }, settingsKids));
     $app.appendChild(h('div', { style: 'margin-top:20px;color:var(--ink-2);font-size:14px;' }, '数据保存在设备本地，卸载浏览器会清空。'));
   }
 
