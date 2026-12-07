@@ -6,12 +6,13 @@
 <title>四路对比 · 先自证再判定</title>
 </head>
 <body style="font-family:sans-serif;padding:16px;line-height:1.6;font-size:16px">
+<script>var NativeAudio = window.Audio;</script>
 <div id="env" style="background:#eee;padding:8px;font-size:13px;word-break:break-all"></div>
 <p>点 <b>A/B/C/D 四个按钮各一次</b>。每个按钮<b>先 HEAD 探一次资源</b>（把 HTTP 状态码显示出来；404 就红字写「资源 404，不是播放问题」），再测播放。把每格结果发我即可定位。</p>
 
 <button data-k="A" style="font-size:19px;padding:10px 16px;margin:5px 0">A 直链 HTMLAudio（基准）</button>
 <pre id="rA" style="background:#f6f6f6;padding:8px;white-space:pre-wrap;word-break:break-all">未测</pre>
-<button data-k="B" style="font-size:19px;padding:10px 16px;margin:5px 0">B new Audio(path)（app 现用路径，不设 blob）</button>
+<button data-k="B" style="font-size:19px;padding:10px 16px;margin:5px 0">B new NativeAudio(path)（app 现用路径，不设 blob）</button>
 <pre id="rB" style="background:#f6f6f6;padding:8px;white-space:pre-wrap;word-break:break-all">未测</pre>
 <button data-k="C" style="font-size:19px;padding:10px 16px;margin:5px 0">C fetch→blob→createObjectURL→Audio（验 blob）</button>
 <pre id="rC" style="background:#f6f6f6;padding:8px;white-space:pre-wrap;word-break:break-all">未测</pre>
@@ -48,7 +49,7 @@ function probe(k, url, then){
     then(url);
   }).catch(function(e){ add(k,'HEAD 失败：'+(e&&e.name||e)+'（仍尝试播放）'); then(url); });
 }
-function playSrc(url){ return function(k){ var a=new Audio(url); wire(k,a); var p=a.play();
+function playSrc(url){ return function(k){ var a=new NativeAudio(url); wire(k,a); var p=a.play();
   if(p&&p.then)p.then(function(){ add(k,'play() resolve paused='+a.paused+' t='+a.currentTime); track(k,a); })
     .catch(function(e){ add(k,'✗ reject: '+(e&&(e.name+' '+e.message)||e)); });
   else add(k,'play() 非 Promise'); }; }
@@ -57,14 +58,14 @@ document.querySelector('[data-k=A]').onclick=function(){ probe('A',SRC, function
   add('A','A 直链 HTMLAudio'); playSrc(u)('A'); }); };
 
 document.querySelector('[data-k=B]').onclick=function(){ probe('B',SRC, function(u){
-  add('B','B new Audio(path) 不设 blob（=app 现用路径）'); var a=new Audio(u); wire('B',a);
+  add('B','B new NativeAudio(path) 不设 blob（=app 现用路径）'); var a=new NativeAudio(u); wire('B',a);
   var p=a.play(); if(p&&p.then)p.then(function(){ add('B','play() resolve t='+a.currentTime); track('B',a); }).catch(function(e){ add('B','✗ reject: '+(e&&(e.name+' '+e.message)||e)); }); }); };
 
 document.querySelector('[data-k=C]').onclick=function(){ probe('C',SRC, function(u){
   add('C','C blob 路径');
   fetch(u).then(function(r){ return r.blob(); }).then(function(b){
     add('C','blob size='+b.size); var bu=URL.createObjectURL(b); add('C','blobURL='+bu.slice(0,34)+'…');
-    var a=new Audio(bu); wire('C',a); a.onended=function(){ add('C','onended=确认有声'); URL.revokeObjectURL(bu); };
+    var a=new NativeAudio(bu); wire('C',a); a.onended=function(){ add('C','onended=确认有声'); URL.revokeObjectURL(bu); };
     var p=a.play(); if(p&&p.then)p.then(function(){ add('C','play() resolve t='+a.currentTime); track('C',a); }).catch(function(e){ add('C','✗ reject: '+(e&&(e.name+' '+e.message)||e)); });
   }).catch(function(e){ add('C','✗ fetch/blob 失败: '+(e&&e.name||e)); }); }); };
 
@@ -82,6 +83,9 @@ document.querySelector('[data-k=D]').onclick=function(){ probe('D',SRC, function
      s.onended=function(){ add('D','onended=Web Audio 播完，确认出声'); }; s.start(0); add('D','start() 已调用'); })
    .catch(function(e){ add('D','✗ 抛错: '+(e&&(e.name+' '+e.message)||e)); }); }); };
 </script>
+
+<button id="btnE" style="font-size:19px;padding:10px 16px;margin:5px 0;background:#0e7c86;color:#fff;border:0;border-radius:10px">E 用 App 的 Audio.play 播同一个 mp3（探针）</button>
+<pre id="rE" style="background:#eef6ff;padding:8px;white-space:pre-wrap;word-break:break-all">未测（注入 js/audio.js 中…）</pre>
 <button id="wipe" style="font-size:19px;padding:10px 16px;margin:16px 0 0;background:#e05b3d;color:#fff;border:0;border-radius:10px">🧹 清本机缓存并重载（下面按钮少于 4 个时用）</button>
 <pre id="wipeout" style="white-space:pre-wrap;word-break:break-all;background:#222;color:#9f9;padding:10px;margin-top:6px;display:none"></pre>
 <script>
@@ -105,6 +109,34 @@ document.getElementById('wipe').onclick = async function () {
   say('3 秒后带参重载…');
   setTimeout(function () { location.href = location.pathname + '?wipe=' + Date.now(); }, 3000);
 };
+</script>
+
+<script>
+// E：注入 app 的 js/audio.js（cache-bust 绕旧缓存），等 window.Audio 就绪后同栈调 Audio.play，逐事件原文打印
+(function(){
+  var SRC='audio/word/w0001.mp3';
+  function R(){ return document.getElementById('rE'); }
+  function log(t){ var e=R(); e.textContent=(e.textContent.indexOf('未测')===0?'':e.textContent+'\n')+t; }
+  function ts(){ try{return new Date().toISOString();}catch(_){return '';}}
+  var ready=false, bound=false;
+  function bindStream(){ if(bound||!window.Audio||!window.Audio.on) return;
+    window.Audio.on(function(ev, info){ var p=info||{}; var d=p.diag;
+      log(ev+'  '+ts()+(p.reason?'  reason='+p.reason:'')+(p.msg?'  msg='+p.msg:'')
+          +(d?'  [r'+d.readyState+' n'+d.networkState+' t'+d.currentTime+' err'+(d.errcode==null?'-':d.errcode)+' d'+(d.duration==null?'?':d.duration)+']':''));
+    }); bound=true; }
+  fetch('js/audio.js?cb='+Date.now()).then(function(r){return r.text();}).then(function(x){ log('audio.js 长度='+x.length+'B'); })
+    .catch(function(e){ log('fetch audio.js 失败 '+e); });
+  var s=document.createElement('script'); s.src='js/audio.js?cb='+Date.now();
+  s.onload=function(){ ready=true; log('注入 onload: typeof window.Audio='+typeof window.Audio+' | typeof Audio.play='+typeof(window.Audio&&window.Audio.play)); bindStream(); };
+  s.onerror=function(){ log('✗ 注入 script onerror（js/audio.js 没加载成）'); };
+  document.head.appendChild(s);
+  document.getElementById('btnE').onclick=function(){
+    R().textContent=''; if(!ready){ log('audio.js 未就绪，稍等再点'); return; }
+    log('—— 点击 E，同栈调 Audio.play ——');
+    try{ window.Audio.play({kind:'word',id:'w0001',text:'well',path:SRC,label:'well'}); log('Audio.play() 已调用（无异常）'); }
+    catch(e){ log('✗ Audio.play 抛错: '+(e&&(e.name+' '+e.message)||e)); }
+  };
+})();
 </script>
 </body>
 </html>

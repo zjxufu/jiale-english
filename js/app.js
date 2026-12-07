@@ -6,7 +6,7 @@
   // 本文件凡是要 new 一个 <audio> 的地方都必须用 NativeAudio，否则抛 TypeError：无声且按钮无反馈。
   const NativeAudio = window.NativeAudio || window.Audio;
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v1.0.0';
+  var APP_VERSION = 'jiale-v1.0.1';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
@@ -52,17 +52,20 @@
     if (btn) { btn.classList.remove('is-play', 'is-done', 'is-fail'); btn.classList.add('is-tap'); }
   }
   Audio.on(function (ev, info) {
+    // 失败/降级必须先无条件给文字（不因没绑按钮而静默）——满足“任一步失败/挂起数秒内可读结论”
+    if (ev === 'error' || ev === 'silent') {
+      const payload = info || {};
+      const msg = (payload.msg || payload.reason || '播放失败：未知原因') + (payload.diag ? diagStr(payload.diag) : '');
+      toast('✗ ' + msg, 4600);
+      if (_activeBtn) { _activeBtn.classList.remove('is-tap', 'is-press', 'is-play'); _activeBtn.classList.add('is-fail'); }
+      return;
+    }
     if (!_activeBtn) return;
     const b = _activeBtn;
     if (ev === 'start') { /* 保持 is-tap；dock 显示“取音频…” */ }
     else if (ev === 'playing') { b.classList.remove('is-tap', 'is-press'); b.classList.add('is-play'); }
     else if (ev === 'end') { b.classList.remove('is-tap', 'is-play'); b.classList.add('is-done'); setTimeout(function () { b.classList.remove('is-done'); }, 1200); }
-    else if (ev === 'error' || ev === 'silent') {
-      b.classList.remove('is-tap', 'is-press', 'is-play'); b.classList.add('is-fail');
-      const payload = info || {};
-      const msg = (payload.msg || payload.reason || '失败') + (payload.diag ? diagStr(payload.diag) : '');
-      toast('✗ ' + msg, 4200);
-    } else if (ev === 'stop') { b.classList.remove('is-play', 'is-press', 'is-done'); }
+    else if (ev === 'stop') { b.classList.remove('is-play', 'is-press', 'is-done'); }
   });
 
   function setNavActive(name) {
