@@ -2,24 +2,24 @@
   "counts": {
     "words": 1000,
     "sentences": 423,
-    "stories": 500
+    "stories": 1000
   },
   "words": {
     "total": 1000,
-    "with_phonetic": 998,
+    "with_phonetic": 999,
     "with_translation": 1000,
     "with_definition": 1000,
     "with_example": 1000,
     "with_example_dict_src": 0,
-    "with_phrases": 97,
-    "with_forms": 941,
-    "with_synonyms": 555,
-    "with_antonyms": 36,
-    "with_similar": 700,
-    "with_compare": 122,
-    "with_emoji": 393,
-    "with_image": 0,
-    "with_topic": 301,
+    "with_phrases": 104,
+    "with_forms": 860,
+    "with_synonyms": 476,
+    "with_antonyms": 54,
+    "with_similar": 737,
+    "with_compare": 253,
+    "with_emoji": 1000,
+    "with_image": 1000,
+    "with_topic": 324,
     "missing_audio_files": 0
   },
   "sentences": {
@@ -30,34 +30,36 @@
     "missing_audio_files": 0
   },
   "stories": {
-    "total": 500,
-    "with_lines": 500,
-    "avg_lines": 6.54,
-    "with_vocab": 500,
-    "with_quiz": 500,
+    "total": 1000,
+    "with_lines": 1000,
+    "avg_lines": 6.22,
+    "with_vocab": 1000,
+    "with_quiz": 1000,
     "missing_audio_files": 0
   },
   "audio": {
     "word": {
       "count": 1000,
-      "size_mb": 9.26
+      "size_mb": 9.2
     },
     "example": {
       "count": 1000,
-      "size_mb": 11.98
+      "size_mb": 15.14
     },
     "sentence": {
       "count": 423,
-      "size_mb": 5.42
+      "size_mb": 5.41
     },
     "story": {
-      "count": 3271,
-      "size_mb": 46.4
+      "count": 6575,
+      "size_mb": 93.39
     }
   },
   "images": {
-    "count": 0,
-    "size_mb": 0.0
+    "real_count": 0,
+    "real_size_mb": 0,
+    "letter_svg_count": 1000,
+    "letter_svg_size_mb": 0.29
   },
   "issues": []
 }
