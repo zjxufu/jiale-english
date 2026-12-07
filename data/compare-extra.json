@@ -1,0 +1,714 @@
+{
+ "see": {
+  "target": "saw",
+  "note": "see/saw/seen。"
+ },
+ "sea": {
+  "target": "see",
+  "note": "sea 大海，see 看见，同音。"
+ },
+ "son": {
+  "target": "sun",
+  "note": "son 儿子，sun 太阳，同音 /sʌn/。"
+ },
+ "sun": {
+  "target": "son",
+  "note": "sun 太阳，son 儿子，同音。"
+ },
+ "flower": {
+  "target": "flour",
+  "note": "flower 花，flour 面粉，同音 /ˈflaʊər/。"
+ },
+ "meat": {
+  "target": "meet",
+  "note": "meat 肉，meet 见面，同音 /miːt/。"
+ },
+ "write": {
+  "target": "wrote",
+  "note": "write/wrote/written。"
+ },
+ "know": {
+  "target": "knew",
+  "note": "know/knew/known。"
+ },
+ "hour": {
+  "target": "our",
+  "note": "hour 小时（h 不发音），our 我们的。"
+ },
+ "pair": {
+  "target": "pear",
+  "note": "pair 一对，pear 梨，同音 /peə/。"
+ },
+ "bear": {
+  "target": "bare",
+  "note": "bear 熊/忍受，bare 光秃秃。"
+ },
+ "tale": {
+  "target": "tail",
+  "note": "tale 故事，tail 尾巴，同音 /teɪl/。"
+ },
+ "night": {
+  "target": "knight",
+  "note": "night 夜晚，knight 骑士（k 不发音）。"
+ },
+ "hair": {
+  "target": "hare",
+  "note": "hair 头发，hare 野兔。"
+ },
+ "week": {
+  "target": "weak",
+  "note": "week 周，weak 虚弱。"
+ },
+ "wood": {
+  "target": "would",
+  "note": "wood 木头，would 将会（情态动词）。"
+ },
+ "blue": {
+  "target": "blew",
+  "note": "blue 蓝色，blew 吹（blow 过去式）。"
+ },
+ "hear": {
+  "target": "here",
+  "note": "hear 听到，here 这里。"
+ },
+ "one": {
+  "target": "won",
+  "note": "one 一，won 赢（win 过去式）。"
+ },
+ "four": {
+  "target": "for",
+  "note": "four 四，for 为了。"
+ },
+ "to": {
+  "target": "two",
+  "note": "to 到/去，two 二。三者都读 /tuː/。"
+ },
+ "too": {
+  "target": "to",
+  "note": "too 也/太，to 到。"
+ },
+ "eye": {
+  "target": "I",
+  "note": "eye 眼睛，I 我，同音 /aɪ/。"
+ },
+ "ate": {
+  "target": "eaten",
+  "note": "ate 过去式，eaten 过去分词。"
+ },
+ "aim": {
+  "target": "em",
+  "note": "aim 目标（字母 A+M 读音），em 字母 M。"
+ },
+ "pea": {
+  "target": "P",
+  "note": "pea 豌豆，P 字母。"
+ },
+ "tea": {
+  "target": "T",
+  "note": "tea 茶，T 字母。"
+ },
+ "jay": {
+  "target": "J",
+  "note": "jay 松鸦（俗名），J 字母。"
+ },
+ "why": {
+  "target": "Y",
+  "note": "why 为什么，Y 字母。"
+ },
+ "bee": {
+  "target": "B",
+  "note": "bee 蜜蜂，B 字母。"
+ },
+ "you": {
+  "target": "U",
+  "note": "you 你，U 字母。"
+ },
+ "oh": {
+  "target": "O",
+  "note": "oh 哦，O 字母。"
+ },
+ "big": {
+  "target": "large",
+  "note": "big/large 都指大，big 更口语，large 常修饰尺寸/数量。"
+ },
+ "small": {
+  "target": "little",
+  "note": "small 侧重尺寸，little 侧重可爱/年幼。"
+ },
+ "say": {
+  "target": "said",
+  "note": "say/said/said（said 读 /sɛd/）。"
+ },
+ "speak": {
+  "target": "spoken",
+  "note": "speak/spoke/spoken。"
+ },
+ "look": {
+  "target": "watch",
+  "note": "look 看动作（look at），watch 注视动态事物。"
+ },
+ "cry": {
+  "target": "weep",
+  "note": "cry 通用「哭」，weep 书面/流泪。"
+ },
+ "happy": {
+  "target": "glad",
+  "note": "happy 长期幸福，glad 短期高兴（be glad to do）。"
+ },
+ "afraid": {
+  "target": "scared",
+  "note": "afraid 常接 of，scared 更口语/一惊一乍。"
+ },
+ "begin": {
+  "target": "began",
+  "note": "begin/began/begun。"
+ },
+ "end": {
+  "target": "finish",
+  "note": "end 结束（事物本身），finish 完成（动作）。"
+ },
+ "think": {
+  "target": "thought",
+  "note": "think/thought/thought。"
+ },
+ "want": {
+  "target": "would like",
+  "note": "want 直白，would like 更礼貌。"
+ },
+ "ask": {
+  "target": "question",
+  "note": "ask 动词问，question 名词问题（也可作动词）。"
+ },
+ "in": {
+  "target": "on",
+  "note": "in 内部/月份/年份，on 表面/具体某天。例：in May / on May 1st。"
+ },
+ "on": {
+  "target": "at",
+  "note": "at 小地点/时刻，on 表面/长形。例：at home / on the wall。"
+ },
+ "at": {
+  "target": "in",
+  "note": "at + 时刻（at 7），in + 时段（in the morning）。例外：at night。"
+ },
+ "water": {
+  "target": "waters",
+  "note": "water 通常不可数，加 s 指水域/多种水。"
+ },
+ "food": {
+  "target": "foods",
+  "note": "food 一般不可数，foods 指多种食品。"
+ },
+ "money": {
+  "target": "moneys",
+  "note": "money 不可数，不说 moneys（金融术语除外）。"
+ },
+ "information": {
+  "target": "informations",
+  "note": "information 永远不可数，用 pieces of information。"
+ },
+ "news": {
+  "target": "newspaper",
+  "note": "news 单数形式却是不可数（The news is…）；newspaper 可数。"
+ },
+ "bread": {
+  "target": "breads",
+  "note": "bread 不可数；一条=a loaf of bread。"
+ },
+ "rice": {
+  "target": "rices",
+  "note": "rice 不可数；一碗=a bowl of rice。"
+ },
+ "furniture": {
+  "target": " furnitures",
+  "note": "furniture 不可数。一件=a piece of furniture。"
+ },
+ "child": {
+  "target": "children",
+  "note": "child 单，children 复；children 不加 s。"
+ },
+ "man": {
+  "target": "men",
+  "note": "man→men，a→e 元音变化。"
+ },
+ "woman": {
+  "target": "women",
+  "note": "woman→women，注意重音不同。"
+ },
+ "foot": {
+  "target": "feet",
+  "note": "foot→feet。"
+ },
+ "tooth": {
+  "target": "teeth",
+  "note": "tooth→teeth。"
+ },
+ "mouse": {
+  "target": "mice",
+  "note": "mouse→mice，老鼠/鼠标同。"
+ },
+ "person": {
+  "target": "people",
+  "note": "person→people（正式 persons）。"
+ },
+ "leaf": {
+  "target": "leaves",
+  "note": "-f/-fe 结尾变 -ves。"
+ },
+ "knife": {
+  "target": "knives",
+  "note": "knife→knives。"
+ },
+ "wife": {
+  "target": "wives",
+  "note": "wife→wives。"
+ },
+ "life": {
+  "target": "lives",
+  "note": "life→lives。"
+ },
+ "potato": {
+  "target": "potatoes",
+  "note": "以 -o 结尾的有生命名词加 -es。"
+ },
+ "tomato": {
+  "target": "tomatoes",
+  "note": "tomato→tomatoes。"
+ },
+ "hero": {
+  "target": "heroes",
+  "note": "hero→heroes。"
+ },
+ "photo": {
+  "target": "picture",
+  "note": "photo 相机拍的，picture 泛指图片/画。"
+ },
+ "zoo": {
+  "target": "zoos",
+  "note": "zoo→zoos。"
+ },
+ "good": {
+  "target": "well",
+  "note": "good 形容词，well 副词/身体好。"
+ },
+ "bad": {
+  "target": "badly",
+  "note": "bad 形容词，badly 副词。"
+ },
+ "fast": {
+  "target": "quickly",
+  "note": "fast 兼形/副；quickly 只作副词，强调过程。"
+ },
+ "hard": {
+  "target": "hardly",
+  "note": "hard 努力地/硬，hardly 几乎不（否定副词）。"
+ },
+ "late": {
+  "target": "lately",
+  "note": "late 晚，lately 最近（=recently）。"
+ },
+ "friendly": {
+  "target": "friend",
+  "note": "friendly 是形容词不是副词；be friendly to sb。"
+ },
+ "daily": {
+  "target": "every day",
+  "note": "daily 形容词/副词，every day 名词短语作状语。"
+ },
+ "stop": {
+  "target": "stop doing",
+  "note": "stop to do 停下来去做（另一件事），stop doing 停止正在做的。"
+ },
+ "remember": {
+  "target": "remember doing",
+  "note": "remember to do 记得去做（未做），remember doing 记得做过（已做）。"
+ },
+ "forget": {
+  "target": "forget doing",
+  "note": "forget to do 忘记要做，forget doing 忘记做过。"
+ },
+ "try": {
+  "target": "try doing",
+  "note": "try to do 尽力做，try doing 试着做看效果。"
+ },
+ "mean": {
+  "target": "mean doing",
+  "note": "mean to do 打算做，mean doing 意味着。"
+ },
+ "gone": {
+  "target": "been",
+  "note": "have gone to 去了（未回），have been to 去过（已回）。"
+ },
+ "been": {
+  "target": "gone",
+  "note": "been 已回，gone 未回。"
+ },
+ "since": {
+  "target": "from",
+  "note": "since + 时间点（已完成），from + 起点（可搭配 to）。"
+ },
+ "for": {
+  "target": "during",
+  "note": "for + 时长（for two years），during + 期间。"
+ },
+ "very": {
+  "target": "so",
+  "note": "very 修饰形容词，so 常与 that 从句连用（so…that…）。"
+ },
+ "much": {
+  "target": "many",
+  "note": "much + 不可数，many + 可数。"
+ },
+ "such": {
+  "target": "so",
+  "note": "such + a/an + adj + n，so + adj + a/an + n。"
+ },
+ "still": {
+  "target": "yet",
+  "note": "still 仍然（肯定），yet 还（否定/疑问句尾）。"
+ },
+ "already": {
+  "target": "still",
+  "note": "already 已经（完成），still 仍然（未变）。"
+ },
+ "each": {
+  "target": "every",
+  "note": "each 强调个体（两者及以上），every 强调整体（三者及以上）。"
+ },
+ "my": {
+  "target": "mine",
+  "note": "my + 名词，mine 单独使用。"
+ },
+ "your": {
+  "target": "yours",
+  "note": "your + 名词，yours 单独使用。"
+ },
+ "her": {
+  "target": "hers",
+  "note": "her + 名词，hers 单独使用。"
+ },
+ "their": {
+  "target": "theirs",
+  "note": "their + 名词，theirs 单独使用。"
+ },
+ "our": {
+  "target": "ours",
+  "note": "our + 名词，ours 单独使用。"
+ },
+ "bring": {
+  "target": "brought",
+  "note": "bring/brought/brought。"
+ },
+ "lend": {
+  "target": "borrow",
+  "note": "lend sth to sb 借出，borrow sth from sb 借入。"
+ },
+ "raise": {
+  "target": "rise",
+  "note": "raise 及物（举起/养），rise 不及物（升起）。"
+ },
+ "lay": {
+  "target": "lie",
+  "note": "lay 放置（及物，lay-laid-laid），lie 躺/位于（不及物，lie-lay-lain）。"
+ },
+ "sit": {
+  "target": "sat",
+  "note": "sit/sat/sat。"
+ },
+ "job": {
+  "target": "work",
+  "note": "job 可数一份工作，work 不可数泛指工作。"
+ },
+ "trip": {
+  "target": "travel",
+  "note": "trip 短途/具体旅行，travel 抽象/较长。"
+ },
+ "game": {
+  "target": "match",
+  "note": "game 泛指游戏/一场，match 正式比赛。"
+ },
+ "practice": {
+  "target": "practise",
+  "note": "美：practice 形/动；英：practice 名，practise 动。"
+ },
+ "advice": {
+  "target": "advise",
+  "note": "advice 不可数名词，advise 动词。"
+ },
+ "use": {
+  "target": "useful",
+  "note": "use 使用，useful 有用的。"
+ },
+ "sound": {
+  "target": "voice",
+  "note": "sound 泛声音，voice 人嗓音。"
+ },
+ "noise": {
+  "target": "sound",
+  "note": "noise 噪声（贬义），sound 中性声音。"
+ },
+ "travel": {
+  "target": "visit",
+  "note": "travel 去远方，visit 拜访/参观（+ 地点/人）。"
+ },
+ "house": {
+  "target": "home",
+  "note": "house 是建筑本身（可数），home 是「家」的抽象概念，也可作副词（go home）。"
+ },
+ "family": {
+  "target": "home",
+  "note": "family 指家人（集合名词），home 指住处/家。"
+ },
+ "study": {
+  "target": "learn",
+  "note": "study 强调过程（研读），learn 强调结果（学会）。"
+ },
+ "wear": {
+  "target": "wore",
+  "note": "wear/wore/worn。"
+ },
+ "dress": {
+  "target": "wear",
+  "note": "dress sb 给某人穿衣；wear 后接衣服，dress 后接人。"
+ },
+ "sleep": {
+  "target": "slept",
+  "note": "sleep/slept/slept。"
+ },
+ "alive": {
+  "target": "living",
+  "note": "alive 常作表语/后置定语；living 常作前置定语。"
+ },
+ "alone": {
+  "target": "lonely",
+  "note": "alone 独自（客观），lonely 孤单（主观感受）。"
+ },
+ "far": {
+  "target": "away",
+  "note": "far 远（疑问/否定/比较），away 表距离（+ 数字 + away）。"
+ },
+ "little": {
+  "target": "a little",
+  "note": "little 几乎没有（否定），a little 有一点（肯定），修饰不可数。"
+ },
+ "few": {
+  "target": "a few",
+  "note": "few 几乎没有（否定），a few 有几个（肯定），修饰可数。"
+ },
+ "other": {
+  "target": "others",
+  "note": "other 作形容词；others 单独时代指其他人/物。"
+ },
+ "another": {
+  "target": "the other",
+  "note": "another 泛指三者以上任一，the other 两者中剩下的另一个。"
+ },
+ "did": {
+  "target": "do",
+  "note": "do 原形/一般现在，did 过去式。"
+ },
+ "does": {
+  "target": "do",
+  "note": "does 是第三人称单数现在式。"
+ },
+ "done": {
+  "target": "did",
+  "note": "did 过去式，done 过去分词（需与 have/has 连用）。"
+ },
+ "went": {
+  "target": "gone",
+  "note": "went 过去式（单独用），gone 过去分词（与 have/has 连用）。"
+ },
+ "saw": {
+  "target": "seen",
+  "note": "saw 过去式，seen 过去分词。"
+ },
+ "took": {
+  "target": "taken",
+  "note": "took 过去式，taken 过去分词。"
+ },
+ "made": {
+  "target": "make",
+  "note": "made 是 make 的过去式/过去分词。"
+ },
+ "got": {
+  "target": "gotten",
+  "note": "英：got/got；美：got/gotten（get 的过去分词）。"
+ },
+ "come": {
+  "target": "came",
+  "note": "come/came/come，过去式改 a。"
+ },
+ "become": {
+  "target": "became",
+  "note": "become/became/become。"
+ },
+ "run": {
+  "target": "ran",
+  "note": "run/ran/run。"
+ },
+ "sing": {
+  "target": "sang",
+  "note": "sing/sang/sung（三段不同）。"
+ },
+ "swim": {
+  "target": "swam",
+  "note": "swim/swam/swum（三段不同）。"
+ },
+ "drink": {
+  "target": "drank",
+  "note": "drink/drank/drunk。"
+ },
+ "give": {
+  "target": "gave",
+  "note": "give/gave/given。"
+ },
+ "take": {
+  "target": "took",
+  "note": "take/took/taken。"
+ },
+ "grow": {
+  "target": "grew",
+  "note": "grow/grew/grown。"
+ },
+ "throw": {
+  "target": "threw",
+  "note": "throw/threw/thrown。"
+ },
+ "draw": {
+  "target": "drew",
+  "note": "draw/drew/drawn。"
+ },
+ "ride": {
+  "target": "rode",
+  "note": "ride/rode/ridden。"
+ },
+ "drive": {
+  "target": "drove",
+  "note": "drive/drove/driven。"
+ },
+ "choose": {
+  "target": "chose",
+  "note": "choose/chose/chosen。"
+ },
+ "fall": {
+  "target": "fell",
+  "note": "fall/fell/fallen。"
+ },
+ "feel": {
+  "target": "felt",
+  "note": "feel/felt/felt（过去=过去分词）。"
+ },
+ "keep": {
+  "target": "kept",
+  "note": "keep/kept/kept。"
+ },
+ "leave": {
+  "target": "left",
+  "note": "leave/left/left。"
+ },
+ "lose": {
+  "target": "lost",
+  "note": "lose/lost/lost。"
+ },
+ "meet": {
+  "target": "met",
+  "note": "meet/met/met。"
+ },
+ "pay": {
+  "target": "paid",
+  "note": "pay/paid/paid。"
+ },
+ "put": {
+  "target": "puts",
+  "note": "put 三态同形：put/put/put。"
+ },
+ "read": {
+  "target": "reads",
+  "note": "read 三态同形但读音不同：原 /riːd/、过 /rɛd/。"
+ },
+ "sell": {
+  "target": "sold",
+  "note": "sell/sold/sold。"
+ },
+ "send": {
+  "target": "sent",
+  "note": "send/sent/sent。"
+ },
+ "teach": {
+  "target": "teacher",
+  "note": "teach 教（动词），teacher 老师（名词）。"
+ },
+ "tell": {
+  "target": "told",
+  "note": "tell/told/told。"
+ },
+ "understand": {
+  "target": "understood",
+  "note": "understand/understood/understood。"
+ },
+ "win": {
+  "target": "won",
+  "note": "win/won/won。"
+ },
+ "buy": {
+  "target": "bought",
+  "note": "buy/bought/bought。"
+ },
+ "build": {
+  "target": "built",
+  "note": "build/built/built。"
+ },
+ "catch": {
+  "target": "caught",
+  "note": "catch/caught/caught。"
+ },
+ "learn": {
+  "target": "student",
+  "note": "learn 学，learn→learner；student 学生（名词）。"
+ },
+ "friend": {
+  "target": "friendly",
+  "note": "friend 朋友（名），friendly 友好的（形）。"
+ },
+ "love": {
+  "target": "lovely",
+  "note": "love 爱（动/名），lovely 可爱的（形）。"
+ },
+ "day": {
+  "target": "daily",
+  "note": "day 天（名），daily 每日（形/副）。"
+ },
+ "year": {
+  "target": "yearly",
+  "note": "year 年，yearly 每年。"
+ },
+ "color": {
+  "target": "colorful",
+  "note": "color 颜色（名），colorful 多彩的（形）。"
+ },
+ "care": {
+  "target": "careful",
+  "note": "care 关心（动/名），careful 仔细的（形）。"
+ },
+ "help": {
+  "target": "helpful",
+  "note": "help 帮助，helpful 有帮助的。"
+ },
+ "beauty": {
+  "target": "beautiful",
+  "note": "beauty 美（名），beautiful 美丽的（形）。"
+ },
+ "health": {
+  "target": "healthy",
+  "note": "health 健康（名），healthy 健康的（形）。"
+ },
+ "wealth": {
+  "target": "wealthy",
+  "note": "wealth 财富（名），wealthy 富有的（形）。"
+ },
+ "danger": {
+  "target": "dangerous",
+  "note": "danger 危险（名），dangerous 危险的（形）。"
+ }
+}

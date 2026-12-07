@@ -1,0 +1,5002 @@
+{
+ "audio/word/w0002.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "place"
+ },
+ "audio/example/w0001.mp3": {
+  "status": "ok",
+  "size": 10800,
+  "text": "I like well."
+ },
+ "audio/example/w0003.mp3": {
+  "status": "ok",
+  "size": 14256,
+  "text": "The home is very nice."
+ },
+ "audio/word/w0001.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "well"
+ },
+ "audio/example/w0002.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "I like place."
+ },
+ "audio/word/w0003.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "home"
+ },
+ "audio/word/w0005.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "lead"
+ },
+ "audio/word/w0004.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "kind"
+ },
+ "audio/example/w0004.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Look at the kind!"
+ },
+ "audio/word/w0006.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "minute"
+ },
+ "audio/example/w0006.mp3": {
+  "status": "ok",
+  "size": 14976,
+  "text": "The minute is very nice."
+ },
+ "audio/example/w0005.mp3": {
+  "status": "ok",
+  "size": 10944,
+  "text": "I like lead."
+ },
+ "audio/example/w0007.mp3": {
+  "status": "ok",
+  "size": 12816,
+  "text": "Let's take together."
+ },
+ "audio/word/w0007.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "take"
+ },
+ "audio/word/w0008.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "bank"
+ },
+ "audio/example/w0008.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "This is a bank."
+ },
+ "audio/word/w0009.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "fire"
+ },
+ "audio/example/w0009.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Do you have a fire?"
+ },
+ "audio/word/w0010.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "present"
+ },
+ "audio/example/w0010.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "I like present."
+ },
+ "audio/example/w0011.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "Do you have a sound?"
+ },
+ "audio/word/w0013.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "sun"
+ },
+ "audio/example/w0013.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "Look at the sun!"
+ },
+ "audio/word/w0011.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "sound"
+ },
+ "audio/example/w0012.mp3": {
+  "status": "ok",
+  "size": 14688,
+  "text": "The round is very nice."
+ },
+ "audio/word/w0012.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "round"
+ },
+ "audio/word/w0014.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "post"
+ },
+ "audio/example/w0014.mp3": {
+  "status": "ok",
+  "size": 12384,
+  "text": "This is a post."
+ },
+ "audio/word/w0015.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "fit"
+ },
+ "audio/example/w0015.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "Look at the fit!"
+ },
+ "audio/word/w0016.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "cross"
+ },
+ "audio/example/w0016.mp3": {
+  "status": "ok",
+  "size": 14688,
+  "text": "The cross is very nice."
+ },
+ "audio/word/w0017.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "row"
+ },
+ "audio/example/w0017.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "Look at the row!"
+ },
+ "audio/example/w0018.mp3": {
+  "status": "ok",
+  "size": 15552,
+  "text": "The classroom is very nice."
+ },
+ "audio/word/w0019.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "tomato"
+ },
+ "audio/word/w0020.mp3": {
+  "status": "ok",
+  "size": 10800,
+  "text": "vacation"
+ },
+ "audio/word/w0018.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "classroom"
+ },
+ "audio/example/w0019.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "Look at the tomato!"
+ },
+ "audio/example/w0020.mp3": {
+  "status": "ok",
+  "size": 12960,
+  "text": "Look at the vacation!"
+ },
+ "audio/example/w0023.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "Do you have a sheep?"
+ },
+ "audio/word/w0021.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "ceiling"
+ },
+ "audio/example/w0022.mp3": {
+  "status": "ok",
+  "size": 12672,
+  "text": "Do you have a stranger?"
+ },
+ "audio/example/w0021.mp3": {
+  "status": "ok",
+  "size": 15264,
+  "text": "The ceiling is very nice."
+ },
+ "audio/word/w0023.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "sheep"
+ },
+ "audio/word/w0022.mp3": {
+  "status": "ok",
+  "size": 10944,
+  "text": "stranger"
+ },
+ "audio/word/w0025.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "tongue"
+ },
+ "audio/word/w0024.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "salad"
+ },
+ "audio/word/w0026.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "mouse"
+ },
+ "audio/example/w0025.mp3": {
+  "status": "ok",
+  "size": 14400,
+  "text": "The tongue is very nice."
+ },
+ "audio/example/w0024.mp3": {
+  "status": "ok",
+  "size": 15264,
+  "text": "The salad is very nice."
+ },
+ "audio/example/w0026.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "This is a mouse."
+ },
+ "audio/word/w0027.mp3": {
+  "status": "ok",
+  "size": 10656,
+  "text": "license"
+ },
+ "audio/example/w0027.mp3": {
+  "status": "ok",
+  "size": 12816,
+  "text": "Look at the license!"
+ },
+ "audio/example/w0028.mp3": {
+  "status": "ok",
+  "size": 14976,
+  "text": "The shelf is very nice."
+ },
+ "audio/example/w0029.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Look at the coin!"
+ },
+ "audio/word/w0028.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "shelf"
+ },
+ "audio/word/w0029.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "coin"
+ },
+ "audio/example/w0030.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Look at the grammar!"
+ },
+ "audio/word/w0030.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "grammar"
+ },
+ "audio/word/w0032.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "pig"
+ },
+ "audio/word/w0031.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "soup"
+ },
+ "audio/example/w0032.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Look at the pig!"
+ },
+ "audio/example/w0031.mp3": {
+  "status": "ok",
+  "size": 14544,
+  "text": "The soup is very nice."
+ },
+ "audio/word/w0033.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "hurry"
+ },
+ "audio/example/w0033.mp3": {
+  "status": "ok",
+  "size": 10944,
+  "text": "I like hurry."
+ },
+ "audio/word/w0034.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "tent"
+ },
+ "audio/word/w0035.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "menu"
+ },
+ "audio/example/w0034.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Do you have a tent?"
+ },
+ "audio/word/w0036.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "glove"
+ },
+ "audio/example/w0035.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "Look at the menu!"
+ },
+ "audio/example/w0036.mp3": {
+  "status": "ok",
+  "size": 14688,
+  "text": "The glove is very nice."
+ },
+ "audio/word/w0037.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "silk"
+ },
+ "audio/example/w0037.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Do you have a silk?"
+ },
+ "audio/word/w0039.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "rubbish"
+ },
+ "audio/example/w0038.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "Look at the shower!"
+ },
+ "audio/example/w0039.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "I like rubbish."
+ },
+ "audio/word/w0040.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "piano"
+ },
+ "audio/example/w0040.mp3": {
+  "status": "ok",
+  "size": 15264,
+  "text": "The piano is very nice."
+ },
+ "audio/word/w0038.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "shower"
+ },
+ "audio/word/w0043.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "shine"
+ },
+ "audio/example/w0041.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Do you have a rope?"
+ },
+ "audio/word/w0041.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "rope"
+ },
+ "audio/example/w0043.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "This is a shine."
+ },
+ "audio/example/w0042.mp3": {
+  "status": "ok",
+  "size": 12672,
+  "text": "Do you have a taxi?"
+ },
+ "audio/word/w0042.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "taxi"
+ },
+ "audio/word/w0044.mp3": {
+  "status": "ok",
+  "size": 11088,
+  "text": "dictionary"
+ },
+ "audio/example/w0045.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "This is a lamp."
+ },
+ "audio/word/w0045.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "lamp"
+ },
+ "audio/word/w0046.mp3": {
+  "status": "ok",
+  "size": 10512,
+  "text": "physics"
+ },
+ "audio/example/w0044.mp3": {
+  "status": "ok",
+  "size": 13248,
+  "text": "I like dictionary."
+ },
+ "audio/example/w0046.mp3": {
+  "status": "ok",
+  "size": 12672,
+  "text": "Look at the physics!"
+ },
+ "audio/word/w0047.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "jeans"
+ },
+ "audio/word/w0048.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "candy"
+ },
+ "audio/word/w0049.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "snake"
+ },
+ "audio/example/w0048.mp3": {
+  "status": "ok",
+  "size": 14976,
+  "text": "The candy is very nice."
+ },
+ "audio/example/w0049.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "I like snake."
+ },
+ "audio/word/w0050.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "beef"
+ },
+ "audio/example/w0050.mp3": {
+  "status": "ok",
+  "size": 14400,
+  "text": "The beef is very nice."
+ },
+ "audio/example/w0047.mp3": {
+  "status": "ok",
+  "size": 15120,
+  "text": "The jeans is very nice."
+ },
+ "audio/word/w0051.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "toilet"
+ },
+ "audio/example/w0051.mp3": {
+  "status": "ok",
+  "size": 15408,
+  "text": "The toilet is very nice."
+ },
+ "audio/word/w0052.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "chemistry"
+ },
+ "audio/example/w0052.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "I like chemistry."
+ },
+ "audio/word/w0053.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "skirt"
+ },
+ "audio/example/w0053.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Do you have a skirt?"
+ },
+ "audio/word/w0054.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "towel"
+ },
+ "audio/example/w0054.mp3": {
+  "status": "ok",
+  "size": 14544,
+  "text": "The towel is very nice."
+ },
+ "audio/word/w0055.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "fetch"
+ },
+ "audio/example/w0055.mp3": {
+  "status": "ok",
+  "size": 14400,
+  "text": "The fetch is very nice."
+ },
+ "audio/word/w0056.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "accent"
+ },
+ "audio/example/w0056.mp3": {
+  "status": "ok",
+  "size": 12384,
+  "text": "I like accent."
+ },
+ "audio/word/w0057.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "fork"
+ },
+ "audio/example/w0057.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "Look at the fork!"
+ },
+ "audio/word/w0058.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "pity"
+ },
+ "audio/example/w0058.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "Look at the pity!"
+ },
+ "audio/word/w0059.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "swimming"
+ },
+ "audio/example/w0059.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "I like swimming."
+ },
+ "audio/word/w0060.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "purple"
+ },
+ "audio/example/w0060.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Do you have a purple?"
+ },
+ "audio/word/w0061.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "geography"
+ },
+ "audio/example/w0061.mp3": {
+  "status": "ok",
+  "size": 13536,
+  "text": "Look at the geography!"
+ },
+ "audio/word/w0062.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "ruler"
+ },
+ "audio/example/w0062.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Do you have a ruler?"
+ },
+ "audio/word/w0063.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "drawer"
+ },
+ "audio/example/w0063.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Look at the drawer!"
+ },
+ "audio/word/w0064.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "biscuit"
+ },
+ "audio/example/w0064.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Look at the biscuit!"
+ },
+ "audio/word/w0065.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "soap"
+ },
+ "audio/example/w0065.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Do you have a soap?"
+ },
+ "audio/word/w0066.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "zero"
+ },
+ "audio/example/w0066.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Do you have a zero?"
+ },
+ "audio/word/w0067.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "spoon"
+ },
+ "audio/example/w0067.mp3": {
+  "status": "ok",
+  "size": 14832,
+  "text": "The spoon is very nice."
+ },
+ "audio/word/w0068.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "bicycle"
+ },
+ "audio/example/w0068.mp3": {
+  "status": "ok",
+  "size": 12528,
+  "text": "Look at the bicycle!"
+ },
+ "audio/word/w0069.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "cheat"
+ },
+ "audio/example/w0069.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Look at the cheat!"
+ },
+ "audio/word/w0070.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "fever"
+ },
+ "audio/example/w0070.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "This is a fever."
+ },
+ "audio/word/w0073.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "thread"
+ },
+ "audio/example/w0074.mp3": {
+  "status": "ok",
+  "size": 12528,
+  "text": "Do you have a headache?"
+ },
+ "audio/example/w0075.mp3": {
+  "status": "ok",
+  "size": 15552,
+  "text": "The invention is very nice."
+ },
+ "audio/example/w0071.mp3": {
+  "status": "ok",
+  "size": 13104,
+  "text": "Look at the grandchild!"
+ },
+ "audio/example/w0073.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Do you have a thread?"
+ },
+ "audio/word/w0074.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "headache"
+ },
+ "audio/word/w0072.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "pencil"
+ },
+ "audio/example/w0072.mp3": {
+  "status": "ok",
+  "size": 15120,
+  "text": "The pencil is very nice."
+ },
+ "audio/word/w0075.mp3": {
+  "status": "ok",
+  "size": 10800,
+  "text": "invention"
+ },
+ "audio/word/w0071.mp3": {
+  "status": "ok",
+  "size": 10800,
+  "text": "grandchild"
+ },
+ "audio/example/w0076.mp3": {
+  "status": "ok",
+  "size": 12528,
+  "text": "This is a homework."
+ },
+ "audio/word/w0088.mp3": {
+  "status": "ok",
+  "size": 10656,
+  "text": "grandson"
+ },
+ "audio/example/w0079.mp3": {
+  "status": "ok",
+  "size": 11088,
+  "text": "I like ink."
+ },
+ "audio/word/w0083.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "flu"
+ },
+ "audio/word/w0084.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "hobby"
+ },
+ "audio/word/w0078.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "rubber"
+ },
+ "audio/word/w0085.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "dentist"
+ },
+ "audio/word/w0082.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "umbrella"
+ },
+ "audio/word/w0076.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "homework"
+ },
+ "audio/example/w0083.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "Look at the flu!"
+ },
+ "audio/example/w0081.mp3": {
+  "status": "ok",
+  "size": 15408,
+  "text": "The keyboard is very nice."
+ },
+ "audio/example/w0078.mp3": {
+  "status": "ok",
+  "size": 11232,
+  "text": "I like rubber."
+ },
+ "audio/example/w0084.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "This is a hobby."
+ },
+ "audio/word/w0086.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "motorcycle"
+ },
+ "audio/word/w0077.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "sweater"
+ },
+ "audio/example/w0080.mp3": {
+  "status": "ok",
+  "size": 13248,
+  "text": "This is a passport."
+ },
+ "audio/example/w0087.mp3": {
+  "status": "ok",
+  "size": 15120,
+  "text": "The tidy is very nice."
+ },
+ "audio/example/w0077.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Look at the sweater!"
+ },
+ "audio/word/w0079.mp3": {
+  "status": "ok",
+  "size": 8640,
+  "text": "ink"
+ },
+ "audio/example/w0086.mp3": {
+  "status": "ok",
+  "size": 13536,
+  "text": "I like motorcycle."
+ },
+ "audio/word/w0080.mp3": {
+  "status": "ok",
+  "size": 10656,
+  "text": "passport"
+ },
+ "audio/word/w0081.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "keyboard"
+ },
+ "audio/example/w0082.mp3": {
+  "status": "ok",
+  "size": 12816,
+  "text": "This is a umbrella."
+ },
+ "audio/word/w0087.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "tidy"
+ },
+ "audio/example/w0085.mp3": {
+  "status": "ok",
+  "size": 12816,
+  "text": "Do you have a dentist?"
+ },
+ "audio/example/w0088.mp3": {
+  "status": "ok",
+  "size": 15552,
+  "text": "The grandson is very nice."
+ },
+ "audio/example/w0094.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "This is a up."
+ },
+ "audio/example/w0089.mp3": {
+  "status": "ok",
+  "size": 14688,
+  "text": "The clap is very nice."
+ },
+ "audio/word/w0091.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "cooker"
+ },
+ "audio/example/w0090.mp3": {
+  "status": "ok",
+  "size": 13104,
+  "text": "Let's count together."
+ },
+ "audio/word/w0096.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "satisfy"
+ },
+ "audio/word/w0098.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "disturb"
+ },
+ "audio/word/w0093.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "cent"
+ },
+ "audio/word/w0095.mp3": {
+  "status": "ok",
+  "size": 10800,
+  "text": "translate"
+ },
+ "audio/example/w0099.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "Can you invent?"
+ },
+ "audio/word/w0089.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "clap"
+ },
+ "audio/word/w0092.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "connect"
+ },
+ "audio/example/w0098.mp3": {
+  "status": "ok",
+  "size": 13824,
+  "text": "I disturb every day."
+ },
+ "audio/example/w0093.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Do you have a cent?"
+ },
+ "audio/word/w0090.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "count"
+ },
+ "audio/example/w0091.mp3": {
+  "status": "ok",
+  "size": 11232,
+  "text": "I like cooker."
+ },
+ "audio/example/w0095.mp3": {
+  "status": "ok",
+  "size": 12528,
+  "text": "Can you translate?"
+ },
+ "audio/word/w0094.mp3": {
+  "status": "ok",
+  "size": 8640,
+  "text": "up"
+ },
+ "audio/example/w0097.mp3": {
+  "status": "ok",
+  "size": 12672,
+  "text": "I like kilogram."
+ },
+ "audio/word/w0097.mp3": {
+  "status": "ok",
+  "size": 10512,
+  "text": "kilogram"
+ },
+ "audio/example/w0096.mp3": {
+  "status": "ok",
+  "size": 15696,
+  "text": "I satisfy every day."
+ },
+ "audio/example/w0092.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "Look at the connect!"
+ },
+ "audio/word/w0099.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "invent"
+ },
+ "audio/word/w0100.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "punish"
+ },
+ "audio/example/w0100.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "Can you punish?"
+ },
+ "audio/word/w0103.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "mean"
+ },
+ "audio/word/w0105.mp3": {
+  "status": "ok",
+  "size": 10368,
+  "text": "pronounce"
+ },
+ "audio/word/w0101.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "down"
+ },
+ "audio/word/w0109.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "make"
+ },
+ "audio/example/w0111.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Look at the form!"
+ },
+ "audio/example/w0102.mp3": {
+  "status": "ok",
+  "size": 14688,
+  "text": "The even is very nice."
+ },
+ "audio/word/w0102.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "even"
+ },
+ "audio/word/w0113.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "watch"
+ },
+ "audio/word/w0107.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "right"
+ },
+ "audio/example/w0105.mp3": {
+  "status": "ok",
+  "size": 13104,
+  "text": "Do you have a pronounce?"
+ },
+ "audio/example/w0106.mp3": {
+  "status": "ok",
+  "size": 13536,
+  "text": "Let's excite together."
+ },
+ "audio/word/w0106.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "excite"
+ },
+ "audio/example/w0107.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Do you have a right?"
+ },
+ "audio/example/w0103.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "Look at the mean!"
+ },
+ "audio/word/w0112.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "know"
+ },
+ "audio/word/w0104.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "part"
+ },
+ "audio/example/w0110.mp3": {
+  "status": "ok",
+  "size": 14400,
+  "text": "The long is very nice."
+ },
+ "audio/word/w0108.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "set"
+ },
+ "audio/word/w0110.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "long"
+ },
+ "audio/example/w0101.mp3": {
+  "status": "ok",
+  "size": 14400,
+  "text": "The down is very nice."
+ },
+ "audio/example/w0104.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Do you have a part?"
+ },
+ "audio/example/w0113.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "I like watch."
+ },
+ "audio/word/w0111.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "form"
+ },
+ "audio/word/w0114.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "mind"
+ },
+ "audio/example/w0114.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "Do you have a mind?"
+ },
+ "audio/example/w0109.mp3": {
+  "status": "ok",
+  "size": 12960,
+  "text": "I make every day."
+ },
+ "audio/example/w0115.mp3": {
+  "status": "ok",
+  "size": 14256,
+  "text": "The light is very nice."
+ },
+ "audio/word/w0115.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "light"
+ },
+ "audio/word/w0118.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "pick"
+ },
+ "audio/word/w0119.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "common"
+ },
+ "audio/example/w0121.mp3": {
+  "status": "ok",
+  "size": 13536,
+  "text": "Look at the secretary!"
+ },
+ "audio/example/w0119.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Look at the common!"
+ },
+ "audio/example/w0122.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Do you have a foreign?"
+ },
+ "audio/example/w0123.mp3": {
+  "status": "ok",
+  "size": 12384,
+  "text": "Do you have a close?"
+ },
+ "audio/example/w0120.mp3": {
+  "status": "ok",
+  "size": 14544,
+  "text": "The deal is very nice."
+ },
+ "audio/word/w0122.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "foreign"
+ },
+ "audio/example/w0117.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "I like short."
+ },
+ "audio/example/w0124.mp3": {
+  "status": "ok",
+  "size": 14544,
+  "text": "The fine is very nice."
+ },
+ "audio/word/w0123.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "close"
+ },
+ "audio/word/w0116.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "lie"
+ },
+ "audio/word/w0125.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "march"
+ },
+ "audio/word/w0124.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "fine"
+ },
+ "audio/word/w0120.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "deal"
+ },
+ "audio/example/w0125.mp3": {
+  "status": "ok",
+  "size": 14400,
+  "text": "The march is very nice."
+ },
+ "audio/example/w0118.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "I like pick."
+ },
+ "audio/example/w0108.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "Look at the set!"
+ },
+ "audio/example/w0112.mp3": {
+  "status": "ok",
+  "size": 14256,
+  "text": "The know is very nice."
+ },
+ "audio/example/w0116.mp3": {
+  "status": "ok",
+  "size": 14544,
+  "text": "The lie is very nice."
+ },
+ "audio/word/w0121.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "secretary"
+ },
+ "audio/word/w0117.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "short"
+ },
+ "audio/word/w0126.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "hall"
+ },
+ "audio/word/w0127.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "pupil"
+ },
+ "audio/word/w0128.mp3": {
+  "status": "ok",
+  "size": 10944,
+  "text": "library"
+ },
+ "audio/word/w0129.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "speaker"
+ },
+ "audio/word/w0136.mp3": {
+  "status": "ok",
+  "size": 10368,
+  "text": "accident"
+ },
+ "audio/word/w0137.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "stick"
+ },
+ "audio/example/w0129.mp3": {
+  "status": "ok",
+  "size": 12384,
+  "text": "Look at the speaker!"
+ },
+ "audio/example/w0134.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "Do you have a sky?"
+ },
+ "audio/word/w0131.mp3": {
+  "status": "ok",
+  "size": 10944,
+  "text": "railway"
+ },
+ "audio/example/w0128.mp3": {
+  "status": "ok",
+  "size": 12816,
+  "text": "This is a library."
+ },
+ "audio/word/w0138.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "meaning"
+ },
+ "audio/word/w0135.mp3": {
+  "status": "ok",
+  "size": 10368,
+  "text": "primary"
+ },
+ "audio/word/w0134.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "sky"
+ },
+ "audio/example/w0136.mp3": {
+  "status": "ok",
+  "size": 16128,
+  "text": "The accident is very nice."
+ },
+ "audio/example/w0130.mp3": {
+  "status": "ok",
+  "size": 12384,
+  "text": "This is a text."
+ },
+ "audio/word/w0133.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "hill"
+ },
+ "audio/word/w0130.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "text"
+ },
+ "audio/example/w0133.mp3": {
+  "status": "ok",
+  "size": 10656,
+  "text": "I like hill."
+ },
+ "audio/example/w0131.mp3": {
+  "status": "ok",
+  "size": 15408,
+  "text": "The railway is very nice."
+ },
+ "audio/example/w0138.mp3": {
+  "status": "ok",
+  "size": 14976,
+  "text": "The meaning is very nice."
+ },
+ "audio/word/w0139.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "truck"
+ },
+ "audio/example/w0132.mp3": {
+  "status": "ok",
+  "size": 12672,
+  "text": "This is a forest."
+ },
+ "audio/example/w0126.mp3": {
+  "status": "ok",
+  "size": 10800,
+  "text": "I like hall."
+ },
+ "audio/example/w0137.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "This is a stick."
+ },
+ "audio/example/w0139.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Look at the truck!"
+ },
+ "audio/example/w0135.mp3": {
+  "status": "ok",
+  "size": 12816,
+  "text": "Do you have a primary?"
+ },
+ "audio/example/w0127.mp3": {
+  "status": "ok",
+  "size": 14976,
+  "text": "The pupil is very nice."
+ },
+ "audio/example/w0140.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "I like winter."
+ },
+ "audio/word/w0132.mp3": {
+  "status": "ok",
+  "size": 10368,
+  "text": "forest"
+ },
+ "audio/example/w0149.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "This is a gift."
+ },
+ "audio/word/w0150.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "coffee"
+ },
+ "audio/example/w0141.mp3": {
+  "status": "ok",
+  "size": 14976,
+  "text": "The hide is very nice."
+ },
+ "audio/word/w0147.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "visitor"
+ },
+ "audio/example/w0147.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Do you have a visitor?"
+ },
+ "audio/example/w0146.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "This is a ear."
+ },
+ "audio/word/w0148.mp3": {
+  "status": "ok",
+  "size": 10656,
+  "text": "background"
+ },
+ "audio/word/w0149.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "gift"
+ },
+ "audio/example/w0142.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "I like path."
+ },
+ "audio/word/w0144.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "ring"
+ },
+ "audio/example/w0144.mp3": {
+  "status": "ok",
+  "size": 11232,
+  "text": "This is a ring."
+ },
+ "audio/word/w0146.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "ear"
+ },
+ "audio/example/w0148.mp3": {
+  "status": "ok",
+  "size": 13104,
+  "text": "Look at the background!"
+ },
+ "audio/word/w0141.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "hide"
+ },
+ "audio/word/w0145.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "lesson"
+ },
+ "audio/example/w0145.mp3": {
+  "status": "ok",
+  "size": 14976,
+  "text": "The lesson is very nice."
+ },
+ "audio/word/w0142.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "path"
+ },
+ "audio/example/w0143.mp3": {
+  "status": "ok",
+  "size": 14688,
+  "text": "The tool is very nice."
+ },
+ "audio/word/w0140.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "winter"
+ },
+ "audio/example/w0150.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Do you have a coffee?"
+ },
+ "audio/word/w0143.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "tool"
+ },
+ "audio/example/w0153.mp3": {
+  "status": "ok",
+  "size": 14544,
+  "text": "The meal is very nice."
+ },
+ "audio/word/w0151.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "bus"
+ },
+ "audio/word/w0161.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "plate"
+ },
+ "audio/example/w0157.mp3": {
+  "status": "ok",
+  "size": 12384,
+  "text": "I like gentleman."
+ },
+ "audio/example/w0156.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "I like grade."
+ },
+ "audio/example/w0159.mp3": {
+  "status": "ok",
+  "size": 15408,
+  "text": "The medicine is very nice."
+ },
+ "audio/example/w0158.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "This is a one."
+ },
+ "audio/word/w0155.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "traffic"
+ },
+ "audio/example/w0161.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "This is a plate."
+ },
+ "audio/example/w0160.mp3": {
+  "status": "ok",
+  "size": 10944,
+  "text": "Look at the knee!"
+ },
+ "audio/example/w0162.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "Do you have a birth?"
+ },
+ "audio/word/w0156.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "grade"
+ },
+ "audio/word/w0158.mp3": {
+  "status": "ok",
+  "size": 8784,
+  "text": "one"
+ },
+ "audio/word/w0159.mp3": {
+  "status": "ok",
+  "size": 10368,
+  "text": "medicine"
+ },
+ "audio/example/w0155.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "I like traffic."
+ },
+ "audio/example/w0152.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "Do you have a blow?"
+ },
+ "audio/word/w0163.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "neck"
+ },
+ "audio/example/w0154.mp3": {
+  "status": "ok",
+  "size": 11232,
+  "text": "I like shoe."
+ },
+ "audio/word/w0153.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "meal"
+ },
+ "audio/example/w0151.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "This is a bus."
+ },
+ "audio/word/w0157.mp3": {
+  "status": "ok",
+  "size": 10368,
+  "text": "gentleman"
+ },
+ "audio/word/w0162.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "birth"
+ },
+ "audio/word/w0152.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "blow"
+ },
+ "audio/word/w0154.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "shoe"
+ },
+ "audio/example/w0163.mp3": {
+  "status": "ok",
+  "size": 14400,
+  "text": "The neck is very nice."
+ },
+ "audio/word/w0160.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "knee"
+ },
+ "audio/word/w0164.mp3": {
+  "status": "ok",
+  "size": 10656,
+  "text": "intention"
+ },
+ "audio/example/w0164.mp3": {
+  "status": "ok",
+  "size": 15696,
+  "text": "The intention is very nice."
+ },
+ "audio/word/w0166.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "hate"
+ },
+ "audio/word/w0168.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "shut"
+ },
+ "audio/word/w0170.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "leaf"
+ },
+ "audio/word/w0172.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "sweet"
+ },
+ "audio/example/w0168.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "I like shut."
+ },
+ "audio/word/w0174.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "salt"
+ },
+ "audio/example/w0167.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Look at the chicken!"
+ },
+ "audio/example/w0171.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "Look at the pool!"
+ },
+ "audio/example/w0170.mp3": {
+  "status": "ok",
+  "size": 14256,
+  "text": "The leaf is very nice."
+ },
+ "audio/word/w0167.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "chicken"
+ },
+ "audio/word/w0165.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "plastic"
+ },
+ "audio/example/w0169.mp3": {
+  "status": "ok",
+  "size": 14544,
+  "text": "The map is very nice."
+ },
+ "audio/example/w0172.mp3": {
+  "status": "ok",
+  "size": 11088,
+  "text": "I like sweet."
+ },
+ "audio/word/w0175.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "metal"
+ },
+ "audio/word/w0169.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "map"
+ },
+ "audio/word/w0173.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "bedroom"
+ },
+ "audio/example/w0165.mp3": {
+  "status": "ok",
+  "size": 13248,
+  "text": "Do you have a plastic?"
+ },
+ "audio/word/w0171.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "pool"
+ },
+ "audio/example/w0173.mp3": {
+  "status": "ok",
+  "size": 14832,
+  "text": "The bedroom is very nice."
+ },
+ "audio/example/w0175.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "This is a metal."
+ },
+ "audio/example/w0166.mp3": {
+  "status": "ok",
+  "size": 14256,
+  "text": "The hate is very nice."
+ },
+ "audio/example/w0174.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "I like salt."
+ },
+ "audio/word/w0181.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "pleasure"
+ },
+ "audio/word/w0184.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "nurse"
+ },
+ "audio/word/w0179.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "enemy"
+ },
+ "audio/word/w0178.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "planet"
+ },
+ "audio/word/w0180.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "mom"
+ },
+ "audio/example/w0176.mp3": {
+  "status": "ok",
+  "size": 14976,
+  "text": "The shout is very nice."
+ },
+ "audio/word/w0182.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "pocket"
+ },
+ "audio/word/w0176.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "shout"
+ },
+ "audio/example/w0177.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Look at the sugar!"
+ },
+ "audio/example/w0184.mp3": {
+  "status": "ok",
+  "size": 14400,
+  "text": "The nurse is very nice."
+ },
+ "audio/word/w0185.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "experiment"
+ },
+ "audio/example/w0187.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "I like storm."
+ },
+ "audio/example/w0180.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "This is a mom."
+ },
+ "audio/word/w0177.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "sugar"
+ },
+ "audio/word/w0188.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "yellow"
+ },
+ "audio/example/w0182.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "Look at the pocket!"
+ },
+ "audio/example/w0186.mp3": {
+  "status": "ok",
+  "size": 12816,
+  "text": "Look at the silence!"
+ },
+ "audio/word/w0186.mp3": {
+  "status": "ok",
+  "size": 10800,
+  "text": "silence"
+ },
+ "audio/example/w0185.mp3": {
+  "status": "ok",
+  "size": 13248,
+  "text": "I like experiment."
+ },
+ "audio/example/w0178.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "I like planet."
+ },
+ "audio/example/w0181.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "This is a pleasure."
+ },
+ "audio/word/w0187.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "storm"
+ },
+ "audio/example/w0183.mp3": {
+  "status": "ok",
+  "size": 14400,
+  "text": "The breath is very nice."
+ },
+ "audio/word/w0183.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "breath"
+ },
+ "audio/example/w0179.mp3": {
+  "status": "ok",
+  "size": 15264,
+  "text": "The enemy is very nice."
+ },
+ "audio/word/w0189.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "noise"
+ },
+ "audio/word/w0191.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "cat"
+ },
+ "audio/example/w0198.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "Look at the pilot!"
+ },
+ "audio/word/w0194.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "sick"
+ },
+ "audio/word/w0192.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "chest"
+ },
+ "audio/word/w0193.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "nose"
+ },
+ "audio/example/w0190.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "This is a gate."
+ },
+ "audio/example/w0188.mp3": {
+  "status": "ok",
+  "size": 14832,
+  "text": "The yellow is very nice."
+ },
+ "audio/example/w0194.mp3": {
+  "status": "ok",
+  "size": 14688,
+  "text": "The sick is very nice."
+ },
+ "audio/word/w0196.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "coal"
+ },
+ "audio/example/w0193.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "I like nose."
+ },
+ "audio/example/w0195.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "Do you have a tooth?"
+ },
+ "audio/word/w0197.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "shirt"
+ },
+ "audio/example/w0191.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "Look at the cat!"
+ },
+ "audio/example/w0197.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Do you have a shirt?"
+ },
+ "audio/example/w0196.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "This is a coal."
+ },
+ "audio/word/w0195.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "tooth"
+ },
+ "audio/word/w0190.mp3": {
+  "status": "ok",
+  "size": 8784,
+  "text": "gate"
+ },
+ "audio/example/w0192.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "This is a chest."
+ },
+ "audio/word/w0199.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "suggestion"
+ },
+ "audio/example/w0189.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "Do you have a noise?"
+ },
+ "audio/word/w0198.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "pilot"
+ },
+ "audio/example/w0200.mp3": {
+  "status": "ok",
+  "size": 14544,
+  "text": "The snow is very nice."
+ },
+ "audio/example/w0199.mp3": {
+  "status": "ok",
+  "size": 13392,
+  "text": "This is a suggestion."
+ },
+ "audio/word/w0200.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "snow"
+ },
+ "audio/example/w0203.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "This is a lake."
+ },
+ "audio/word/w0201.mp3": {
+  "status": "ok",
+  "size": 10512,
+  "text": "passage"
+ },
+ "audio/example/w0209.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "Look at the iron!"
+ },
+ "audio/word/w0202.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "meat"
+ },
+ "audio/example/w0204.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "Do you have a bowl?"
+ },
+ "audio/word/w0210.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "servant"
+ },
+ "audio/word/w0212.mp3": {
+  "status": "ok",
+  "size": 10512,
+  "text": "engineer"
+ },
+ "audio/example/w0211.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "Do you have a milk?"
+ },
+ "audio/example/w0201.mp3": {
+  "status": "ok",
+  "size": 13104,
+  "text": "Do you have a passage?"
+ },
+ "audio/example/w0210.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "This is a servant."
+ },
+ "audio/word/w0204.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "bowl"
+ },
+ "audio/word/w0206.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "neighbour"
+ },
+ "audio/example/w0212.mp3": {
+  "status": "ok",
+  "size": 12816,
+  "text": "I like engineer."
+ },
+ "audio/word/w0207.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "mirror"
+ },
+ "audio/example/w0202.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Do you have a meat?"
+ },
+ "audio/word/w0209.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "iron"
+ },
+ "audio/example/w0208.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "I like wash."
+ },
+ "audio/word/w0208.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "wash"
+ },
+ "audio/word/w0205.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "ocean"
+ },
+ "audio/example/w0206.mp3": {
+  "status": "ok",
+  "size": 13968,
+  "text": "I neighbour every day."
+ },
+ "audio/word/w0211.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "milk"
+ },
+ "audio/example/w0207.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "This is a mirror."
+ },
+ "audio/example/w0205.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "Look at the ocean!"
+ },
+ "audio/word/w0203.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "lake"
+ },
+ "audio/example/w0214.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "This is a hero."
+ },
+ "audio/word/w0214.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "hero"
+ },
+ "audio/word/w0213.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "beach"
+ },
+ "audio/example/w0213.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "Do you have a beach?"
+ },
+ "audio/example/w0215.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "Do you have a height?"
+ },
+ "audio/word/w0215.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "height"
+ },
+ "audio/word/w0223.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "wheel"
+ },
+ "audio/word/w0221.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "knock"
+ },
+ "audio/word/w0224.mp3": {
+  "status": "ok",
+  "size": 10656,
+  "text": "passenger"
+ },
+ "audio/example/w0225.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "Do you have a grass?"
+ },
+ "audio/word/w0225.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "grass"
+ },
+ "audio/example/w0222.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "This is a plenty."
+ },
+ "audio/word/w0220.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "rush"
+ },
+ "audio/example/w0223.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "Look at the wheel!"
+ },
+ "audio/word/w0216.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "cloud"
+ },
+ "audio/example/w0220.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Do you have a rush?"
+ },
+ "audio/example/w0218.mp3": {
+  "status": "ok",
+  "size": 14256,
+  "text": "The dish is very nice."
+ },
+ "audio/word/w0219.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "palace"
+ },
+ "audio/example/w0224.mp3": {
+  "status": "ok",
+  "size": 13104,
+  "text": "Do you have a passenger?"
+ },
+ "audio/example/w0221.mp3": {
+  "status": "ok",
+  "size": 11232,
+  "text": "I like knock."
+ },
+ "audio/example/w0219.mp3": {
+  "status": "ok",
+  "size": 12384,
+  "text": "Look at the palace!"
+ },
+ "audio/example/w0216.mp3": {
+  "status": "ok",
+  "size": 14688,
+  "text": "The cloud is very nice."
+ },
+ "audio/word/w0217.mp3": {
+  "status": "ok",
+  "size": 10512,
+  "text": "vegetable"
+ },
+ "audio/word/w0222.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "plenty"
+ },
+ "audio/word/w0218.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "dish"
+ },
+ "audio/example/w0217.mp3": {
+  "status": "ok",
+  "size": 15984,
+  "text": "The vegetable is very nice."
+ },
+ "audio/example/w0231.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "Look at the bread!"
+ },
+ "audio/word/w0228.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "breakfast"
+ },
+ "audio/word/w0230.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "cheese"
+ },
+ "audio/example/w0227.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "Look at the hat!"
+ },
+ "audio/word/w0231.mp3": {
+  "status": "ok",
+  "size": 8784,
+  "text": "bread"
+ },
+ "audio/word/w0226.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "solid"
+ },
+ "audio/example/w0226.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "This is a solid."
+ },
+ "audio/example/w0228.mp3": {
+  "status": "ok",
+  "size": 13248,
+  "text": "This is a breakfast."
+ },
+ "audio/word/w0227.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "hat"
+ },
+ "audio/example/w0241.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "This is a sand."
+ },
+ "audio/example/w0240.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "This is a poem."
+ },
+ "audio/word/w0229.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "metre"
+ },
+ "audio/word/w0232.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "tower"
+ },
+ "audio/example/w0235.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "This is a time."
+ },
+ "audio/word/w0236.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "year"
+ },
+ "audio/example/w0234.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "I like steel."
+ },
+ "audio/example/w0232.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "This is a tower."
+ },
+ "audio/example/w0237.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "This is a people."
+ },
+ "audio/example/w0229.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "This is a metre."
+ },
+ "audio/word/w0235.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "time"
+ },
+ "audio/word/w0234.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "steel"
+ },
+ "audio/word/w0233.mp3": {
+  "status": "ok",
+  "size": 8784,
+  "text": "coat"
+ },
+ "audio/example/w0236.mp3": {
+  "status": "ok",
+  "size": 14544,
+  "text": "The year is very nice."
+ },
+ "audio/example/w0233.mp3": {
+  "status": "ok",
+  "size": 11232,
+  "text": "I like coat."
+ },
+ "audio/word/w0238.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "inch"
+ },
+ "audio/word/w0240.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "poem"
+ },
+ "audio/word/w0242.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "lock"
+ },
+ "audio/example/w0242.mp3": {
+  "status": "ok",
+  "size": 14544,
+  "text": "The lock is very nice."
+ },
+ "audio/example/w0238.mp3": {
+  "status": "ok",
+  "size": 11232,
+  "text": "I like inch."
+ },
+ "audio/word/w0239.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "dear"
+ },
+ "audio/example/w0239.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "I like dear."
+ },
+ "audio/word/w0244.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "stream"
+ },
+ "audio/example/w0243.mp3": {
+  "status": "ok",
+  "size": 16416,
+  "text": "The discovery is very nice."
+ },
+ "audio/word/w0245.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "habit"
+ },
+ "audio/word/w0247.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "silver"
+ },
+ "audio/word/w0243.mp3": {
+  "status": "ok",
+  "size": 10656,
+  "text": "discovery"
+ },
+ "audio/word/w0248.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "joke"
+ },
+ "audio/example/w0244.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "This is a stream."
+ },
+ "audio/word/w0246.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "knife"
+ },
+ "audio/example/w0245.mp3": {
+  "status": "ok",
+  "size": 12384,
+  "text": "Do you have a habit?"
+ },
+ "audio/example/w0248.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Look at the joke!"
+ },
+ "audio/example/w0246.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "Look at the knife!"
+ },
+ "audio/example/w0247.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "This is a silver."
+ },
+ "audio/word/w0250.mp3": {
+  "status": "ok",
+  "size": 8784,
+  "text": "autumn"
+ },
+ "audio/word/w0249.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "sudden"
+ },
+ "audio/example/w0249.mp3": {
+  "status": "ok",
+  "size": 11232,
+  "text": "I like sudden."
+ },
+ "audio/example/w0250.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "This is a autumn."
+ },
+ "audio/example/w0230.mp3": {
+  "status": "ok",
+  "size": 12384,
+  "text": "This is a cheese."
+ },
+ "audio/word/w0237.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "people"
+ },
+ "audio/word/w0241.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "sand"
+ },
+ "audio/word/w0254.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "uncle"
+ },
+ "audio/example/w0251.mp3": {
+  "status": "ok",
+  "size": 12384,
+  "text": "Look at the potato!"
+ },
+ "audio/word/w0253.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "illness"
+ },
+ "audio/word/w0262.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "wet"
+ },
+ "audio/word/w0260.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "pale"
+ },
+ "audio/example/w0254.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "I like uncle."
+ },
+ "audio/example/w0256.mp3": {
+  "status": "ok",
+  "size": 14544,
+  "text": "The cap is very nice."
+ },
+ "audio/word/w0251.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "potato"
+ },
+ "audio/example/w0252.mp3": {
+  "status": "ok",
+  "size": 12528,
+  "text": "Do you have a jacket?"
+ },
+ "audio/word/w0255.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "kiss"
+ },
+ "audio/word/w0261.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "symbol"
+ },
+ "audio/example/w0255.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "Do you have a kiss?"
+ },
+ "audio/example/w0262.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "Look at the wet!"
+ },
+ "audio/word/w0259.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "wealth"
+ },
+ "audio/example/w0257.mp3": {
+  "status": "ok",
+  "size": 14256,
+  "text": "The cake is very nice."
+ },
+ "audio/word/w0256.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "cap"
+ },
+ "audio/word/w0258.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "juice"
+ },
+ "audio/word/w0263.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "monitor"
+ },
+ "audio/word/w0252.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "jacket"
+ },
+ "audio/example/w0258.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "Do you have a juice?"
+ },
+ "audio/example/w0259.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Do you have a wealth?"
+ },
+ "audio/example/w0253.mp3": {
+  "status": "ok",
+  "size": 15408,
+  "text": "The illness is very nice."
+ },
+ "audio/example/w0261.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Look at the symbol!"
+ },
+ "audio/example/w0263.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "I like monitor."
+ },
+ "audio/word/w0257.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "cake"
+ },
+ "audio/example/w0260.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "Do you have a pale?"
+ },
+ "audio/word/w0264.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "honour"
+ },
+ "audio/word/w0266.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "smell"
+ },
+ "audio/word/w0267.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "tourist"
+ },
+ "audio/example/w0266.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "I like smell."
+ },
+ "audio/example/w0265.mp3": {
+  "status": "ok",
+  "size": 11232,
+  "text": "I like luck."
+ },
+ "audio/word/w0268.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "butter"
+ },
+ "audio/example/w0264.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "This is a honour."
+ },
+ "audio/word/w0269.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "bathroom"
+ },
+ "audio/word/w0265.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "luck"
+ },
+ "audio/example/w0268.mp3": {
+  "status": "ok",
+  "size": 14544,
+  "text": "The butter is very nice."
+ },
+ "audio/example/w0267.mp3": {
+  "status": "ok",
+  "size": 15408,
+  "text": "The tourist is very nice."
+ },
+ "audio/example/w0269.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "Look at the bathroom!"
+ },
+ "audio/example/w0274.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "This is a apple."
+ },
+ "audio/word/w0272.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "birthday"
+ },
+ "audio/word/w0275.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "moon"
+ },
+ "audio/example/w0273.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "Do you have a flag?"
+ },
+ "audio/example/w0271.mp3": {
+  "status": "ok",
+  "size": 12384,
+  "text": "I like furniture."
+ },
+ "audio/example/w0272.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "I like birthday."
+ },
+ "audio/word/w0271.mp3": {
+  "status": "ok",
+  "size": 10368,
+  "text": "furniture"
+ },
+ "audio/example/w0275.mp3": {
+  "status": "ok",
+  "size": 13968,
+  "text": "The moon is very nice."
+ },
+ "audio/word/w0273.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "flag"
+ },
+ "audio/word/w0274.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "apple"
+ },
+ "audio/example/w0270.mp3": {
+  "status": "ok",
+  "size": 14976,
+  "text": "The toy is very nice."
+ },
+ "audio/word/w0270.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "toy"
+ },
+ "audio/word/w0276.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "swing"
+ },
+ "audio/example/w0278.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "Do you have a stomach?"
+ },
+ "audio/word/w0277.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "mail"
+ },
+ "audio/example/w0279.mp3": {
+  "status": "ok",
+  "size": 15552,
+  "text": "The concert is very nice."
+ },
+ "audio/word/w0284.mp3": {
+  "status": "ok",
+  "size": 10368,
+  "text": "chocolate"
+ },
+ "audio/word/w0283.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "heaven"
+ },
+ "audio/word/w0287.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "blind"
+ },
+ "audio/word/w0285.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "sweep"
+ },
+ "audio/word/w0286.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "bell"
+ },
+ "audio/example/w0285.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Look at the sweep!"
+ },
+ "audio/example/w0277.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "This is a mail."
+ },
+ "audio/word/w0282.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "tail"
+ },
+ "audio/example/w0281.mp3": {
+  "status": "ok",
+  "size": 12384,
+  "text": "This is a helpful."
+ },
+ "audio/word/w0280.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "clock"
+ },
+ "audio/example/w0280.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "This is a clock."
+ },
+ "audio/example/w0286.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "I like bell."
+ },
+ "audio/example/w0276.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "This is a swing."
+ },
+ "audio/example/w0287.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "I like blind."
+ },
+ "audio/example/w0282.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "Look at the tail!"
+ },
+ "audio/word/w0278.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "stomach"
+ },
+ "audio/word/w0279.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "concert"
+ },
+ "audio/example/w0284.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "I like chocolate."
+ },
+ "audio/word/w0281.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "helpful"
+ },
+ "audio/word/w0288.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "rice"
+ },
+ "audio/example/w0288.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Look at the rice!"
+ },
+ "audio/word/w0290.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "silly"
+ },
+ "audio/example/w0290.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "I like silly."
+ },
+ "audio/example/w0299.mp3": {
+  "status": "ok",
+  "size": 12816,
+  "text": "Look at the trousers!"
+ },
+ "audio/word/w0289.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "plain"
+ },
+ "audio/example/w0289.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "Look at the plain!"
+ },
+ "audio/example/w0291.mp3": {
+  "status": "ok",
+  "size": 14688,
+  "text": "The pride is very nice."
+ },
+ "audio/word/w0291.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "pride"
+ },
+ "audio/word/w0297.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "repair"
+ },
+ "audio/word/w0299.mp3": {
+  "status": "ok",
+  "size": 10512,
+  "text": "trousers"
+ },
+ "audio/example/w0295.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Do you have a deaf?"
+ },
+ "audio/word/w0298.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "cow"
+ },
+ "audio/example/w0292.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "I like joy."
+ },
+ "audio/word/w0296.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "diary"
+ },
+ "audio/example/w0297.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "Look at the repair!"
+ },
+ "audio/example/w0296.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "Look at the diary!"
+ },
+ "audio/example/w0294.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "Do you have a sail?"
+ },
+ "audio/example/w0298.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "Look at the cow!"
+ },
+ "audio/word/w0294.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "sail"
+ },
+ "audio/word/w0295.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "deaf"
+ },
+ "audio/word/w0292.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "joy"
+ },
+ "audio/example/w0293.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Look at the swim!"
+ },
+ "audio/example/w0300.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "This is a pen."
+ },
+ "audio/word/w0300.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "pen"
+ },
+ "audio/example/w0283.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "This is a heaven."
+ },
+ "audio/word/w0293.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "swim"
+ },
+ "audio/word/w0307.mp3": {
+  "status": "ok",
+  "size": 8640,
+  "text": "good"
+ },
+ "audio/word/w0306.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "give"
+ },
+ "audio/example/w0303.mp3": {
+  "status": "ok",
+  "size": 13968,
+  "text": "This is a upstairs."
+ },
+ "audio/word/w0302.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "asleep"
+ },
+ "audio/example/w0311.mp3": {
+  "status": "ok",
+  "size": 14256,
+  "text": "The use is very nice."
+ },
+ "audio/word/w0301.mp3": {
+  "status": "ok",
+  "size": 10656,
+  "text": "friendship"
+ },
+ "audio/example/w0302.mp3": {
+  "status": "ok",
+  "size": 12528,
+  "text": "Do you have a asleep?"
+ },
+ "audio/word/w0305.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "orange"
+ },
+ "audio/word/w0308.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "look"
+ },
+ "audio/word/w0303.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "upstairs"
+ },
+ "audio/example/w0306.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "Look at the give!"
+ },
+ "audio/example/w0305.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "I like orange."
+ },
+ "audio/example/w0310.mp3": {
+  "status": "ok",
+  "size": 14256,
+  "text": "The way is very nice."
+ },
+ "audio/word/w0312.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "day"
+ },
+ "audio/word/w0313.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "man"
+ },
+ "audio/example/w0309.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "Look at the want!"
+ },
+ "audio/word/w0304.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "cotton"
+ },
+ "audio/example/w0301.mp3": {
+  "status": "ok",
+  "size": 12816,
+  "text": "Look at the friendship!"
+ },
+ "audio/example/w0304.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "Look at the cotton!"
+ },
+ "audio/word/w0309.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "want"
+ },
+ "audio/example/w0312.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "This is a day."
+ },
+ "audio/word/w0310.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "way"
+ },
+ "audio/example/w0308.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "Look at the look!"
+ },
+ "audio/example/w0307.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "Do you have a good?"
+ },
+ "audio/word/w0311.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "use"
+ },
+ "audio/word/w0316.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "cancel"
+ },
+ "audio/example/w0313.mp3": {
+  "status": "ok",
+  "size": 14112,
+  "text": "The man is very nice."
+ },
+ "audio/word/w0315.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "hungry"
+ },
+ "audio/word/w0319.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "ugly"
+ },
+ "audio/word/w0318.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "brush"
+ },
+ "audio/example/w0314.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "Do you have a thing?"
+ },
+ "audio/example/w0316.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "This is a cancel."
+ },
+ "audio/example/w0318.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "This is a brush."
+ },
+ "audio/word/w0317.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "dare"
+ },
+ "audio/example/w0315.mp3": {
+  "status": "ok",
+  "size": 14976,
+  "text": "The hungry is very nice."
+ },
+ "audio/word/w0320.mp3": {
+  "status": "ok",
+  "size": 8784,
+  "text": "pet"
+ },
+ "audio/word/w0321.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "cinema"
+ },
+ "audio/example/w0319.mp3": {
+  "status": "ok",
+  "size": 15264,
+  "text": "The ugly is very nice."
+ },
+ "audio/example/w0320.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "Look at the pet!"
+ },
+ "audio/example/w0322.mp3": {
+  "status": "ok",
+  "size": 12384,
+  "text": "Look at the courage!"
+ },
+ "audio/example/w0324.mp3": {
+  "status": "ok",
+  "size": 15552,
+  "text": "The magic is very nice."
+ },
+ "audio/example/w0325.mp3": {
+  "status": "ok",
+  "size": 14976,
+  "text": "The spare is very nice."
+ },
+ "audio/example/w0321.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "I like cinema."
+ },
+ "audio/word/w0323.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "spell"
+ },
+ "audio/word/w0325.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "spare"
+ },
+ "audio/word/w0324.mp3": {
+  "status": "ok",
+  "size": 10512,
+  "text": "magic"
+ },
+ "audio/word/w0322.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "courage"
+ },
+ "audio/example/w0323.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "This is a spell."
+ },
+ "audio/example/w0317.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "I like dare."
+ },
+ "audio/word/w0314.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "thing"
+ },
+ "audio/word/w0327.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "praise"
+ },
+ "audio/word/w0334.mp3": {
+  "status": "ok",
+  "size": 10368,
+  "text": "exam"
+ },
+ "audio/example/w0329.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Do you have a stamp?"
+ },
+ "audio/word/w0331.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "drum"
+ },
+ "audio/word/w0328.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "regret"
+ },
+ "audio/word/w0326.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "shame"
+ },
+ "audio/example/w0328.mp3": {
+  "status": "ok",
+  "size": 15264,
+  "text": "The regret is very nice."
+ },
+ "audio/example/w0331.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "Look at the drum!"
+ },
+ "audio/word/w0329.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "stamp"
+ },
+ "audio/example/w0334.mp3": {
+  "status": "ok",
+  "size": 12528,
+  "text": "Look at the exam!"
+ },
+ "audio/example/w0332.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Look at the boring!"
+ },
+ "audio/word/w0333.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "lively"
+ },
+ "audio/word/w0332.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "boring"
+ },
+ "audio/example/w0327.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "This is a praise."
+ },
+ "audio/example/w0326.mp3": {
+  "status": "ok",
+  "size": 14544,
+  "text": "The shame is very nice."
+ },
+ "audio/word/w0330.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "ton"
+ },
+ "audio/example/w0333.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "Look at the lively!"
+ },
+ "audio/word/w0338.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "cruel"
+ },
+ "audio/word/w0336.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "penny"
+ },
+ "audio/word/w0337.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "shy"
+ },
+ "audio/example/w0337.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "This is a shy."
+ },
+ "audio/example/w0335.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "I like absent."
+ },
+ "audio/example/w0336.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "This is a penny."
+ },
+ "audio/word/w0335.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "absent"
+ },
+ "audio/example/w0339.mp3": {
+  "status": "ok",
+  "size": 12816,
+  "text": "Let's say together."
+ },
+ "audio/example/w0340.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "This is a woman."
+ },
+ "audio/word/w0341.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "still"
+ },
+ "audio/word/w0339.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "say"
+ },
+ "audio/example/w0338.mp3": {
+  "status": "ok",
+  "size": 11088,
+  "text": "I like cruel."
+ },
+ "audio/word/w0345.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "call"
+ },
+ "audio/example/w0349.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "This is a old."
+ },
+ "audio/example/w0346.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "This is a world."
+ },
+ "audio/word/w0344.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "work"
+ },
+ "audio/example/w0343.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "This is a life."
+ },
+ "audio/example/w0342.mp3": {
+  "status": "ok",
+  "size": 14976,
+  "text": "The child is very nice."
+ },
+ "audio/word/w0343.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "life"
+ },
+ "audio/example/w0344.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "Do you have a work?"
+ },
+ "audio/word/w0347.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "government"
+ },
+ "audio/word/w0346.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "world"
+ },
+ "audio/example/w0341.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "Do you have a still?"
+ },
+ "audio/word/w0340.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "woman"
+ },
+ "audio/example/w0345.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "This is a call."
+ },
+ "audio/word/w0349.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "old"
+ },
+ "audio/example/w0347.mp3": {
+  "status": "ok",
+  "size": 15696,
+  "text": "The government is very nice."
+ },
+ "audio/word/w0342.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "child"
+ },
+ "audio/word/w0350.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "leave"
+ },
+ "audio/example/w0350.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Do you have a leave?"
+ },
+ "audio/example/w0348.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "Do you have a school?"
+ },
+ "audio/word/w0348.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "school"
+ },
+ "audio/example/w0330.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "Look at the ton!"
+ },
+ "audio/example/w0351.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "Look at the try!"
+ },
+ "audio/word/w0360.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "sour"
+ },
+ "audio/example/w0354.mp3": {
+  "status": "ok",
+  "size": 11232,
+  "text": "I like high."
+ },
+ "audio/example/w0356.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "This is a number."
+ },
+ "audio/word/w0352.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "need"
+ },
+ "audio/example/w0357.mp3": {
+  "status": "ok",
+  "size": 13680,
+  "text": "Let's compare together."
+ },
+ "audio/word/w0355.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "group"
+ },
+ "audio/word/w0356.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "number"
+ },
+ "audio/word/w0363.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "lazy"
+ },
+ "audio/word/w0353.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "state"
+ },
+ "audio/example/w0360.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "This is a sour."
+ },
+ "audio/word/w0357.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "compare"
+ },
+ "audio/example/w0358.mp3": {
+  "status": "ok",
+  "size": 14832,
+  "text": "The awake is very nice."
+ },
+ "audio/example/w0361.mp3": {
+  "status": "ok",
+  "size": 12528,
+  "text": "Do you have a fridge?"
+ },
+ "audio/example/w0352.mp3": {
+  "status": "ok",
+  "size": 14256,
+  "text": "The need is very nice."
+ },
+ "audio/example/w0359.mp3": {
+  "status": "ok",
+  "size": 12384,
+  "text": "Do you have a polite?"
+ },
+ "audio/word/w0358.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "awake"
+ },
+ "audio/word/w0362.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "cough"
+ },
+ "audio/word/w0359.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "polite"
+ },
+ "audio/word/w0361.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "fridge"
+ },
+ "audio/example/w0353.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Do you have a state?"
+ },
+ "audio/word/w0351.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "try"
+ },
+ "audio/example/w0362.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "Look at the cough!"
+ },
+ "audio/word/w0354.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "high"
+ },
+ "audio/example/w0363.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Look at the lazy!"
+ },
+ "audio/word/w0364.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "family"
+ },
+ "audio/example/w0364.mp3": {
+  "status": "ok",
+  "size": 15408,
+  "text": "The family is very nice."
+ },
+ "audio/word/w0366.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "house"
+ },
+ "audio/word/w0370.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "problem"
+ },
+ "audio/example/w0369.mp3": {
+  "status": "ok",
+  "size": 11088,
+  "text": "I like while."
+ },
+ "audio/example/w0366.mp3": {
+  "status": "ok",
+  "size": 14400,
+  "text": "The house is very nice."
+ },
+ "audio/word/w0372.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "student"
+ },
+ "audio/word/w0373.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "service"
+ },
+ "audio/example/w0367.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "Do you have a area?"
+ },
+ "audio/example/w0373.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "Look at the service!"
+ },
+ "audio/word/w0374.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "hand"
+ },
+ "audio/example/w0372.mp3": {
+  "status": "ok",
+  "size": 15408,
+  "text": "The student is very nice."
+ },
+ "audio/word/w0371.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "keep"
+ },
+ "audio/example/w0365.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "This is a show."
+ },
+ "audio/word/w0368.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "company"
+ },
+ "audio/example/w0370.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "Do you have a problem?"
+ },
+ "audio/example/w0368.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Look at the company!"
+ },
+ "audio/example/w0371.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Do you have a keep?"
+ },
+ "audio/example/w0374.mp3": {
+  "status": "ok",
+  "size": 11232,
+  "text": "I like hand."
+ },
+ "audio/example/w0375.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "Do you have a country?"
+ },
+ "audio/word/w0375.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "country"
+ },
+ "audio/word/w0365.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "show"
+ },
+ "audio/word/w0369.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "while"
+ },
+ "audio/word/w0367.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "area"
+ },
+ "audio/example/w0355.mp3": {
+  "status": "ok",
+  "size": 11088,
+  "text": "I like group."
+ },
+ "audio/word/w0385.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "end"
+ },
+ "audio/word/w0376.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "party"
+ },
+ "audio/word/w0379.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "turn"
+ },
+ "audio/word/w0381.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "point"
+ },
+ "audio/example/w0378.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "Look at the talk!"
+ },
+ "audio/word/w0380.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "start"
+ },
+ "audio/example/w0384.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "Look at the member!"
+ },
+ "audio/example/w0379.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Look at the turn!"
+ },
+ "audio/example/w0380.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "Do you have a start?"
+ },
+ "audio/example/w0376.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Do you have a party?"
+ },
+ "audio/example/w0383.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "Do you have a week?"
+ },
+ "audio/word/w0378.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "talk"
+ },
+ "audio/word/w0382.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "hold"
+ },
+ "audio/example/w0377.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "Look at the help!"
+ },
+ "audio/word/w0377.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "help"
+ },
+ "audio/example/w0387.mp3": {
+  "status": "ok",
+  "size": 15264,
+  "text": "The question is very nice."
+ },
+ "audio/word/w0387.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "question"
+ },
+ "audio/example/w0382.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Do you have a hold?"
+ },
+ "audio/word/w0386.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "word"
+ },
+ "audio/word/w0383.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "week"
+ },
+ "audio/example/w0385.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "I like end."
+ },
+ "audio/word/w0384.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "member"
+ },
+ "audio/word/w0388.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "next"
+ },
+ "audio/example/w0386.mp3": {
+  "status": "ok",
+  "size": 10944,
+  "text": "I like word."
+ },
+ "audio/example/w0388.mp3": {
+  "status": "ok",
+  "size": 14688,
+  "text": "The next is very nice."
+ },
+ "audio/word/w0390.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "fact"
+ },
+ "audio/word/w0395.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "side"
+ },
+ "audio/word/w0396.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "month"
+ },
+ "audio/word/w0392.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "move"
+ },
+ "audio/word/w0398.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "business"
+ },
+ "audio/example/w0395.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Do you have a side?"
+ },
+ "audio/example/w0391.mp3": {
+  "status": "ok",
+  "size": 14112,
+  "text": "The run is very nice."
+ },
+ "audio/example/w0389.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "Do you have a play?"
+ },
+ "audio/example/w0390.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "This is a fact."
+ },
+ "audio/word/w0397.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "today"
+ },
+ "audio/example/w0394.mp3": {
+  "status": "ok",
+  "size": 11088,
+  "text": "I like night."
+ },
+ "audio/example/w0397.mp3": {
+  "status": "ok",
+  "size": 11232,
+  "text": "I like today."
+ },
+ "audio/word/w0389.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "play"
+ },
+ "audio/word/w0394.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "night"
+ },
+ "audio/example/w0396.mp3": {
+  "status": "ok",
+  "size": 11088,
+  "text": "I like month."
+ },
+ "audio/example/w0398.mp3": {
+  "status": "ok",
+  "size": 12672,
+  "text": "Do you have a business?"
+ },
+ "audio/word/w0393.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "head"
+ },
+ "audio/word/w0400.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "humorous"
+ },
+ "audio/example/w0399.mp3": {
+  "status": "ok",
+  "size": 12816,
+  "text": "Do you have a careless?"
+ },
+ "audio/word/w0391.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "run"
+ },
+ "audio/example/w0393.mp3": {
+  "status": "ok",
+  "size": 10800,
+  "text": "I like head."
+ },
+ "audio/word/w0399.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "careless"
+ },
+ "audio/example/w0400.mp3": {
+  "status": "ok",
+  "size": 12960,
+  "text": "Do you have a humorous?"
+ },
+ "audio/example/w0392.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Look at the move!"
+ },
+ "audio/example/w0381.mp3": {
+  "status": "ok",
+  "size": 14688,
+  "text": "The point is very nice."
+ },
+ "audio/word/w0405.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "water"
+ },
+ "audio/example/w0401.mp3": {
+  "status": "ok",
+  "size": 12960,
+  "text": "I go every day."
+ },
+ "audio/word/w0404.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "change"
+ },
+ "audio/word/w0402.mp3": {
+  "status": "ok",
+  "size": 8640,
+  "text": "get"
+ },
+ "audio/example/w0404.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "I like change."
+ },
+ "audio/word/w0408.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "mother"
+ },
+ "audio/example/w0410.mp3": {
+  "status": "ok",
+  "size": 11232,
+  "text": "I like money."
+ },
+ "audio/word/w0407.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "room"
+ },
+ "audio/word/w0410.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "money"
+ },
+ "audio/example/w0411.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Look at the story!"
+ },
+ "audio/word/w0401.mp3": {
+  "status": "ok",
+  "size": 8784,
+  "text": "go"
+ },
+ "audio/word/w0409.mp3": {
+  "status": "ok",
+  "size": 10368,
+  "text": "interest"
+ },
+ "audio/word/w0403.mp3": {
+  "status": "ok",
+  "size": 8640,
+  "text": "eye"
+ },
+ "audio/example/w0412.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "Look at the book!"
+ },
+ "audio/example/w0402.mp3": {
+  "status": "ok",
+  "size": 12816,
+  "text": "I get every day."
+ },
+ "audio/example/w0406.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "This is a pay."
+ },
+ "audio/word/w0413.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "study"
+ },
+ "audio/example/w0405.mp3": {
+  "status": "ok",
+  "size": 11088,
+  "text": "I like water."
+ },
+ "audio/example/w0408.mp3": {
+  "status": "ok",
+  "size": 11088,
+  "text": "I like mother."
+ },
+ "audio/example/w0409.mp3": {
+  "status": "ok",
+  "size": 12672,
+  "text": "Look at the interest!"
+ },
+ "audio/word/w0412.mp3": {
+  "status": "ok",
+  "size": 8784,
+  "text": "book"
+ },
+ "audio/word/w0411.mp3": {
+  "status": "ok",
+  "size": 10368,
+  "text": "story"
+ },
+ "audio/example/w0403.mp3": {
+  "status": "ok",
+  "size": 14544,
+  "text": "The eye is very nice."
+ },
+ "audio/word/w0406.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "pay"
+ },
+ "audio/example/w0413.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "This is a study."
+ },
+ "audio/word/w0414.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "level"
+ },
+ "audio/example/w0414.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "Look at the level!"
+ },
+ "audio/example/w0415.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "This is a second."
+ },
+ "audio/example/w0417.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "I like car."
+ },
+ "audio/word/w0415.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "second"
+ },
+ "audio/word/w0416.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "job"
+ },
+ "audio/example/w0407.mp3": {
+  "status": "ok",
+  "size": 14112,
+  "text": "The room is very nice."
+ },
+ "audio/word/w0425.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "friend"
+ },
+ "audio/example/w0423.mp3": {
+  "status": "ok",
+  "size": 14256,
+  "text": "The meet is very nice."
+ },
+ "audio/word/w0423.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "meet"
+ },
+ "audio/example/w0416.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "I like job."
+ },
+ "audio/word/w0418.mp3": {
+  "status": "ok",
+  "size": 10512,
+  "text": "policy"
+ },
+ "audio/example/w0425.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Look at the friend!"
+ },
+ "audio/example/w0419.mp3": {
+  "status": "ok",
+  "size": 12384,
+  "text": "Do you have a black?"
+ },
+ "audio/example/w0421.mp3": {
+  "status": "ok",
+  "size": 10656,
+  "text": "I like little."
+ },
+ "audio/word/w0417.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "car"
+ },
+ "audio/example/w0422.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "I like nothing."
+ },
+ "audio/example/w0418.mp3": {
+  "status": "ok",
+  "size": 13104,
+  "text": "This is a policy."
+ },
+ "audio/example/w0420.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "I like market."
+ },
+ "audio/word/w0419.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "black"
+ },
+ "audio/word/w0421.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "little"
+ },
+ "audio/word/w0424.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "result"
+ },
+ "audio/word/w0420.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "market"
+ },
+ "audio/word/w0422.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "nothing"
+ },
+ "audio/example/w0424.mp3": {
+  "status": "ok",
+  "size": 12528,
+  "text": "Do you have a result?"
+ },
+ "audio/example/w0426.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "This is a father."
+ },
+ "audio/word/w0434.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "law"
+ },
+ "audio/word/w0426.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "father"
+ },
+ "audio/word/w0427.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "idea"
+ },
+ "audio/word/w0431.mp3": {
+  "status": "ok",
+  "size": 10368,
+  "text": "stand"
+ },
+ "audio/word/w0430.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "game"
+ },
+ "audio/example/w0430.mp3": {
+  "status": "ok",
+  "size": 14256,
+  "text": "The game is very nice."
+ },
+ "audio/example/w0428.mp3": {
+  "status": "ok",
+  "size": 14256,
+  "text": "The name is very nice."
+ },
+ "audio/word/w0432.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "line"
+ },
+ "audio/example/w0433.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "I like report."
+ },
+ "audio/word/w0433.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "report"
+ },
+ "audio/example/w0427.mp3": {
+  "status": "ok",
+  "size": 15552,
+  "text": "The idea is very nice."
+ },
+ "audio/word/w0429.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "hour"
+ },
+ "audio/example/w0432.mp3": {
+  "status": "ok",
+  "size": 11088,
+  "text": "I like line."
+ },
+ "audio/word/w0438.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "city"
+ },
+ "audio/example/w0429.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Look at the hour!"
+ },
+ "audio/word/w0435.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "face"
+ },
+ "audio/example/w0437.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Do you have a road?"
+ },
+ "audio/word/w0436.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "carry"
+ },
+ "audio/example/w0431.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "This is a stand."
+ },
+ "audio/example/w0435.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "Do you have a face?"
+ },
+ "audio/word/w0437.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "road"
+ },
+ "audio/example/w0438.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "This is a city."
+ },
+ "audio/example/w0434.mp3": {
+  "status": "ok",
+  "size": 11088,
+  "text": "Look at the law!"
+ },
+ "audio/word/w0428.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "name"
+ },
+ "audio/example/w0436.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Do you have a carry?"
+ },
+ "audio/word/w0439.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "produce"
+ },
+ "audio/word/w0447.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "offer"
+ },
+ "audio/word/w0442.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "white"
+ },
+ "audio/word/w0446.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "war"
+ },
+ "audio/word/w0441.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "general"
+ },
+ "audio/example/w0443.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "Do you have a least?"
+ },
+ "audio/example/w0440.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Look at the door!"
+ },
+ "audio/example/w0439.mp3": {
+  "status": "ok",
+  "size": 12672,
+  "text": "This is a produce."
+ },
+ "audio/word/w0449.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "person"
+ },
+ "audio/word/w0443.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "least"
+ },
+ "audio/example/w0444.mp3": {
+  "status": "ok",
+  "size": 12816,
+  "text": "This is a office."
+ },
+ "audio/example/w0442.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "Look at the white!"
+ },
+ "audio/example/w0449.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "I like person."
+ },
+ "audio/example/w0448.mp3": {
+  "status": "ok",
+  "size": 14256,
+  "text": "The team is very nice."
+ },
+ "audio/word/w0440.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "door"
+ },
+ "audio/example/w0447.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "This is a offer."
+ },
+ "audio/word/w0450.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "full"
+ },
+ "audio/example/w0450.mp3": {
+  "status": "ok",
+  "size": 14544,
+  "text": "The full is very nice."
+ },
+ "audio/word/w0445.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "president"
+ },
+ "audio/example/w0445.mp3": {
+  "status": "ok",
+  "size": 12672,
+  "text": "This is a president."
+ },
+ "audio/word/w0448.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "team"
+ },
+ "audio/example/w0446.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "Do you have a war?"
+ },
+ "audio/example/w0441.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "I like general."
+ },
+ "audio/word/w0444.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "office"
+ },
+ "audio/word/w0453.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "term"
+ },
+ "audio/example/w0452.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "Look at the kid!"
+ },
+ "audio/word/w0451.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "reason"
+ },
+ "audio/example/w0456.mp3": {
+  "status": "ok",
+  "size": 13536,
+  "text": "Let's advise together."
+ },
+ "audio/word/w0452.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "kid"
+ },
+ "audio/example/w0453.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "This is a term."
+ },
+ "audio/example/w0455.mp3": {
+  "status": "ok",
+  "size": 11232,
+  "text": "Can you afford?"
+ },
+ "audio/word/w0461.mp3": {
+  "status": "ok",
+  "size": 10224,
+  "text": "thirsty"
+ },
+ "audio/word/w0457.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "wake"
+ },
+ "audio/word/w0456.mp3": {
+  "status": "ok",
+  "size": 10512,
+  "text": "advise"
+ },
+ "audio/word/w0463.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "think"
+ },
+ "audio/word/w0455.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "afford"
+ },
+ "audio/word/w0459.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "fix"
+ },
+ "audio/example/w0462.mp3": {
+  "status": "ok",
+  "size": 12528,
+  "text": "Let's see together."
+ },
+ "audio/example/w0459.mp3": {
+  "status": "ok",
+  "size": 13248,
+  "text": "Let's fix together."
+ },
+ "audio/example/w0457.mp3": {
+  "status": "ok",
+  "size": 10944,
+  "text": "Can you wake?"
+ },
+ "audio/word/w0458.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "steal"
+ },
+ "audio/word/w0462.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "see"
+ },
+ "audio/example/w0451.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "I like reason."
+ },
+ "audio/example/w0454.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Look at the climb!"
+ },
+ "audio/example/w0461.mp3": {
+  "status": "ok",
+  "size": 12528,
+  "text": "This is a thirsty."
+ },
+ "audio/example/w0458.mp3": {
+  "status": "ok",
+  "size": 13824,
+  "text": "I steal every day."
+ },
+ "audio/example/w0463.mp3": {
+  "status": "ok",
+  "size": 10800,
+  "text": "Can you think?"
+ },
+ "audio/word/w0454.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "climb"
+ },
+ "audio/example/w0460.mp3": {
+  "status": "ok",
+  "size": 16128,
+  "text": "The celebrate is very nice."
+ },
+ "audio/word/w0460.mp3": {
+  "status": "ok",
+  "size": 11088,
+  "text": "celebrate"
+ },
+ "audio/word/w0464.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "come"
+ },
+ "audio/word/w0466.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "public"
+ },
+ "audio/word/w0465.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "low"
+ },
+ "audio/example/w0466.mp3": {
+  "status": "ok",
+  "size": 12384,
+  "text": "Do you have a public?"
+ },
+ "audio/example/w0465.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "Look at the low!"
+ },
+ "audio/example/w0464.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "Can you come?"
+ },
+ "audio/word/w0467.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "period"
+ },
+ "audio/word/w0471.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "police"
+ },
+ "audio/word/w0468.mp3": {
+  "status": "ok",
+  "size": 11088,
+  "text": "society"
+ },
+ "audio/word/w0469.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "centre"
+ },
+ "audio/example/w0467.mp3": {
+  "status": "ok",
+  "size": 12384,
+  "text": "This is a period."
+ },
+ "audio/example/w0468.mp3": {
+  "status": "ok",
+  "size": 12960,
+  "text": "Do you have a society?"
+ },
+ "audio/word/w0470.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "parent"
+ },
+ "audio/example/w0475.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "I like control."
+ },
+ "audio/word/w0474.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "price"
+ },
+ "audio/example/w0471.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "I like police."
+ },
+ "audio/example/w0474.mp3": {
+  "status": "ok",
+  "size": 11808,
+  "text": "I like price."
+ },
+ "audio/word/w0475.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "control"
+ },
+ "audio/example/w0469.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "This is a centre."
+ },
+ "audio/word/w0473.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "fall"
+ },
+ "audio/example/w0473.mp3": {
+  "status": "ok",
+  "size": 14400,
+  "text": "The fall is very nice."
+ },
+ "audio/example/w0470.mp3": {
+  "status": "ok",
+  "size": 12096,
+  "text": "Look at the parent!"
+ },
+ "audio/word/w0472.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "stop"
+ },
+ "audio/example/w0472.mp3": {
+  "status": "ok",
+  "size": 14832,
+  "text": "The stop is very nice."
+ },
+ "audio/word/w0476.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "action"
+ },
+ "audio/example/w0476.mp3": {
+  "status": "ok",
+  "size": 15264,
+  "text": "The action is very nice."
+ },
+ "audio/example/w0479.mp3": {
+  "status": "ok",
+  "size": 12528,
+  "text": "This is a position."
+ },
+ "audio/word/w0482.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "history"
+ },
+ "audio/word/w0483.mp3": {
+  "status": "ok",
+  "size": 11232,
+  "text": "education"
+ },
+ "audio/example/w0481.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Look at the course!"
+ },
+ "audio/example/w0478.mp3": {
+  "status": "ok",
+  "size": 11376,
+  "text": "Look at the health!"
+ },
+ "audio/word/w0480.mp3": {
+  "status": "ok",
+  "size": 8784,
+  "text": "art"
+ },
+ "audio/example/w0485.mp3": {
+  "status": "ok",
+  "size": 11664,
+  "text": "This is a morning."
+ },
+ "audio/word/w0481.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "course"
+ },
+ "audio/word/w0486.mp3": {
+  "status": "ok",
+  "size": 10368,
+  "text": "research"
+ },
+ "audio/word/w0488.mp3": {
+  "status": "ok",
+  "size": 10368,
+  "text": "programme"
+ },
+ "audio/word/w0484.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "open"
+ },
+ "audio/word/w0487.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "walk"
+ },
+ "audio/example/w0484.mp3": {
+  "status": "ok",
+  "size": 11232,
+  "text": "I like open."
+ },
+ "audio/example/w0477.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Look at the cost!"
+ },
+ "audio/word/w0477.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "cost"
+ },
+ "audio/word/w0478.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "health"
+ },
+ "audio/example/w0480.mp3": {
+  "status": "ok",
+  "size": 14688,
+  "text": "The art is very nice."
+ },
+ "audio/example/w0483.mp3": {
+  "status": "ok",
+  "size": 13680,
+  "text": "Do you have a education?"
+ },
+ "audio/word/w0485.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "morning"
+ },
+ "audio/example/w0486.mp3": {
+  "status": "ok",
+  "size": 12672,
+  "text": "This is a research."
+ },
+ "audio/word/w0479.mp3": {
+  "status": "ok",
+  "size": 10080,
+  "text": "position"
+ },
+ "audio/example/w0487.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "Do you have a walk?"
+ },
+ "audio/word/w0489.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "moment"
+ },
+ "audio/example/w0488.mp3": {
+  "status": "ok",
+  "size": 12528,
+  "text": "Do you have a programme?"
+ },
+ "audio/example/w0489.mp3": {
+  "status": "ok",
+  "size": 14976,
+  "text": "The moment is very nice."
+ },
+ "audio/word/w0490.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "girl"
+ },
+ "audio/example/w0493.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "This is a value."
+ },
+ "audio/example/w0491.mp3": {
+  "status": "ok",
+  "size": 12240,
+  "text": "Look at the age!"
+ },
+ "audio/example/w0490.mp3": {
+  "status": "ok",
+  "size": 14256,
+  "text": "The girl is very nice."
+ },
+ "audio/word/w0494.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "order"
+ },
+ "audio/word/w0500.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "main"
+ },
+ "audio/word/w0498.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "teacher"
+ },
+ "audio/word/w0493.mp3": {
+  "status": "ok",
+  "size": 10512,
+  "text": "value"
+ },
+ "audio/word/w0499.mp3": {
+  "status": "ok",
+  "size": 9648,
+  "text": "enough"
+ },
+ "audio/word/w0491.mp3": {
+  "status": "ok",
+  "size": 9792,
+  "text": "age"
+ },
+ "audio/example/w0494.mp3": {
+  "status": "ok",
+  "size": 14688,
+  "text": "The order is very nice."
+ },
+ "audio/word/w0495.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "force"
+ },
+ "audio/example/w0496.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "Do you have a air?"
+ },
+ "audio/example/w0492.mp3": {
+  "status": "ok",
+  "size": 14544,
+  "text": "The food is very nice."
+ },
+ "audio/example/w0495.mp3": {
+  "status": "ok",
+  "size": 11952,
+  "text": "I like force."
+ },
+ "audio/word/w0497.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "act"
+ },
+ "audio/example/w0500.mp3": {
+  "status": "ok",
+  "size": 14112,
+  "text": "The main is very nice."
+ },
+ "audio/example/w0497.mp3": {
+  "status": "ok",
+  "size": 11088,
+  "text": "I like act."
+ },
+ "audio/example/w0498.mp3": {
+  "status": "ok",
+  "size": 11520,
+  "text": "I like teacher."
+ },
+ "audio/word/w0492.mp3": {
+  "status": "ok",
+  "size": 9360,
+  "text": "food"
+ },
+ "audio/example/w0499.mp3": {
+  "status": "ok",
+  "size": 14688,
+  "text": "The enough is very nice."
+ },
+ "audio/word/w0496.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "air"
+ },
+ "audio/example/w0482.mp3": {
+  "status": "ok",
+  "size": 12384,
+  "text": "Look at the history!"
+ }
+}

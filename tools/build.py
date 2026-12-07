@@ -153,6 +153,24 @@ TOPIC_INDEX = {}
 for k, arr in TOPIC_SEED.items():
     for w in arr:
         TOPIC_INDEX.setdefault(w, k)
+# 补充映射（覆盖上面 top 1000 中大量归入 other 的实义词）
+TOPIC_EXTRA = {
+    "school": "place lead bank grammar dictionary physics chemistry piano keyboard umbrella invention ink rubber cent translate pronounce accent thread fetch tidy clap hobby cooker drawer shower toilet",
+    "food":   "tomato salad beef biscuit spoon fork silk flour sauce",
+    "home":   "ceiling shelf tent post coin rub pillow towel rope mat blanket",
+    "body":   "fever headache flu",
+    "action": "fit cross shine disturb punish excite satisfy connect invent",
+    "feeling":"pity",
+    "time":   "vacation hurry",
+    "numbers":"zero",
+    "family": "stranger grandchild grandson",
+    "transport":"motorcycle",
+    "nature": "fire",
+    "clothing":"silk",
+}
+for k, arr in TOPIC_EXTRA.items():
+    for w in arr.split():
+        TOPIC_INDEX.setdefault(w, k)
 
 # ---------- 4) Emoji 兜底（覆盖高频小学词，其余留空） ----------
 EMOJI_MAP = {
@@ -521,6 +539,18 @@ COMPARE_SEED = {
     "few":   {"target": "a few", "note": "few 几乎没有（否定），a few 有几个（肯定）。"},
     "other": {"target": "others","note": "others 其他人/物，other 是形容词。"},
 }
+
+# 加载补充对比条目（若存在）
+_extra_cmp = os.path.join(TOOLS, "..", "data", "compare-extra.json")
+_extra_cmp = os.path.abspath(_extra_cmp)
+if os.path.exists(_extra_cmp):
+    try:
+        _loaded = json.load(open(_extra_cmp, encoding='utf-8'))
+        for k, v in _loaded.items():
+            COMPARE_SEED.setdefault(k.strip(), v)
+        print("[build] compare-extra merged:", len(_loaded))
+    except Exception as e:
+        print("[build] compare-extra load failed:", e)
 
 # ---------- 11) 年级分层（1-3 年级） ----------
 def guess_grade(idx, total):
