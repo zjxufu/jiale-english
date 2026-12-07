@@ -220,6 +220,46 @@ def main():
         print(f"[qc] index 闸门异常: {e}")
         sys.exit(2)
 
+    # ===== 音频 磁盘↔数据 引用 双向对账闸门 =====
+    # 不变量：每个音频目录里「磁盘文件集合」必须等于「数据引用集合」。
+    # 孤儿(磁盘有/数据无)或 缺失(数据有/磁盘无) 都属数字矛盾，必须显式列出名单并非零退出，
+    # 杜绝「门禁只查数据侧、孤儿文件永远漏检」(曾 audio.story 磁盘6575 vs 门禁6219 差356)。
+    print("\n" + "=" * 60)
+    print("[qc] 音频 磁盘↔数据 双向对账闸门（orphan / missing 名单）")
+    try:
+        import reconcile_audio as _ra
+        _refs, _disk = _ra.data_refs(), _ra.disk_files()
+        reconcile = {}
+        orphans_all, missing_all = [], []
+        for c in _ra.CATS:
+            orph = sorted(_disk[c] - _refs[c]); miss = sorted(_refs[c] - _disk[c])
+            reconcile[c] = {"disk": len(_disk[c]), "refs": len(_refs[c]), "orphan": len(orph), "missing": len(miss)}
+            orphans_all += [(c, o) for o in orph]; missing_all += [(c, m) for m in miss]
+        report["audio_reconcile"] = reconcile
+        report["orphan_audio_count"] = len(orphans_all)
+        report["missing_audio_count"] = len(missing_all)
+        with open(os.path.join(ROOT, "tools", "orphan-audio.txt"), "w", encoding="utf-8") as f:
+            for c, o in orphans_all: f.write(o + "\n")
+        with open(os.path.join(ROOT, "qc-report.json"), 'w', encoding='utf-8') as f:
+            json.dump(report, f, ensure_ascii=False, indent=2)
+        bad = []
+        if orphans_all:
+            bad.append("孤儿 %d 个（磁盘有/数据无）" % len(orphans_all))
+            for c, o in orphans_all[:20]: print("  ORPHAN:", o)
+            if len(orphans_all) > 20: print("  …见 tools/orphan-audio.txt（共%d）" % len(orphans_all))
+        if missing_all:
+            bad.append("缺失 %d 个（数据有/磁盘无）" % len(missing_all))
+            for c, m in missing_all[:20]: print("  MISSING:", m)
+        if bad:
+            print("[qc] ✗ 对账不平：" + "；".join(bad) + "。跑 python3 tools/reconcile_audio.py --apply 清理孤儿，或补数据引用。qc 非零退出。")
+            sys.exit(4)
+        print("[qc] ✓ 磁盘↔数据对账平衡：四类 orphan=0 missing=0 " + str({c: "%d/%d" % (reconcile[c]['disk'], reconcile[c]['refs']) for c in _ra.CATS}))
+    except SystemExit:
+        raise
+    except Exception as e:
+        print(f"[qc] 对账闸门异常: {e}")
+        sys.exit(2)
+
     # ===== 音频↔数据 文本等值固化闸门（qc_audio.py）=====
     # 四类（word/example/sentence/story）任一「不一致>0 或 缺文件>0」即硬失败，story 同权。
     print("\n" + "=" * 60)

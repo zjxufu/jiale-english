@@ -59,8 +59,8 @@
       "size_mb": 13.54
     },
     "story": {
-      "count": 6575,
-      "size_mb": 95.51
+      "count": 6219,
+      "size_mb": 90.77
     }
   },
   "images": {
@@ -73,14 +73,39 @@
   },
   "issues": [],
   "index_gate": {
-    "index_audioCount": 9575,
-    "disk_audio": 9575,
+    "index_audioCount": 9219,
+    "disk_audio": 9219,
     "index_imgCount": 0,
     "disk_realimg": 0
   },
-  "notes": [
-    "story 反向对账：磁盘 6575 个 mp3，数据仅引用 6219 个，遗留 356 个孤儿（故事行数缩减所致，非缺音；清单见 qc-orphan-audio.txt）"
-  ],
+  "audio_reconcile": {
+    "word": {
+      "disk": 1000,
+      "refs": 1000,
+      "orphan": 0,
+      "missing": 0
+    },
+    "example": {
+      "disk": 1000,
+      "refs": 1000,
+      "orphan": 0,
+      "missing": 0
+    },
+    "sentence": {
+      "disk": 1000,
+      "refs": 1000,
+      "orphan": 0,
+      "missing": 0
+    },
+    "story": {
+      "disk": 6219,
+      "refs": 6219,
+      "orphan": 0,
+      "missing": 0
+    }
+  },
+  "orphan_audio_count": 0,
+  "missing_audio_count": 0,
   "qc_audio_gate": {
     "word": {
       "total": 1000,
@@ -108,7 +133,7 @@
       "consistent": 6219,
       "mismatch": 0,
       "missing_files": 0,
-      "unreferenced_files": 356
+      "unreferenced_files": 0
     }
   },
   "qc_audio_exit": 0
