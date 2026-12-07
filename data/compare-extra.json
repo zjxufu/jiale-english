@@ -4,24 +4,24 @@
   "note": "see/saw/seen。"
  },
  "sea": {
-  "target": "see",
-  "note": "sea 大海，see 看见，同音。"
+  "target": "ocean",
+  "note": "sea 海（近陆），ocean 洋（远洋大水体）。"
  },
  "son": {
   "target": "sun",
   "note": "son 儿子，sun 太阳，同音 /sʌn/。"
  },
  "sun": {
-  "target": "son",
-  "note": "sun 太阳，son 儿子，同音。"
+  "target": "moon",
+  "note": "sun 太阳（自发光），moon 月亮（反射光）。"
  },
  "flower": {
-  "target": "flour",
-  "note": "flower 花，flour 面粉，同音 /ˈflaʊər/。"
+  "target": "rose",
+  "note": "flower 花（总称），rose 玫瑰（一种）。"
  },
  "meat": {
-  "target": "meet",
-  "note": "meat 肉，meet 见面，同音 /miːt/。"
+  "target": "veg",
+  "note": "meat 肉类，veg 蔬菜。"
  },
  "write": {
   "target": "wrote",
@@ -196,8 +196,8 @@
   "note": "water 通常不可数，加 s 指水域/多种水。"
  },
  "food": {
-  "target": "foods",
-  "note": "food 一般不可数，foods 指多种食品。"
+  "target": "meal",
+  "note": "food 食物（总称），meal 一顿饭。"
  },
  "money": {
   "target": "moneys",
@@ -208,8 +208,8 @@
   "note": "information 永远不可数，用 pieces of information。"
  },
  "news": {
-  "target": "newspaper",
-  "note": "news 单数形式却是不可数（The news is…）；newspaper 可数。"
+  "target": "information",
+  "note": "news 新闻（时事），information 信息（泛）。"
  },
  "bread": {
   "target": "breads",
@@ -253,11 +253,11 @@
  },
  "leaf": {
   "target": "leaves",
-  "note": "-f/-fe 结尾变 -ves。"
+  "note": "leaf 单数，leaves 复数（f→ves）。"
  },
  "knife": {
-  "target": "knives",
-  "note": "knife→knives。"
+  "target": "fork",
+  "note": "knife 刀（切），fork 叉（叉取）。"
  },
  "wife": {
   "target": "wives",
@@ -280,8 +280,8 @@
   "note": "hero 英雄（男），heroine 女英雄/女主角。"
  },
  "photo": {
-  "target": "picture",
-  "note": "photo 相机拍的，picture 泛指图片/画。"
+  "target": "camera",
+  "note": "photo 照片，camera 相机。"
  },
  "zoo": {
   "target": "zoos",
@@ -420,8 +420,8 @@
   "note": "job 可数一份工作，work 不可数泛指工作。"
  },
  "trip": {
-  "target": "travel",
-  "note": "trip 短途/具体旅行，travel 抽象/较长。"
+  "target": "journey",
+  "note": "trip 短途/一般旅行，journey 长途/陆路。"
  },
  "game": {
   "target": "match",
@@ -556,8 +556,8 @@
   "note": "swim/swam/swum（三段不同）。"
  },
  "drink": {
-  "target": "drank",
-  "note": "drink/drank/drunk。"
+  "target": "food",
+  "note": "drink 喝的，food 吃的。"
  },
  "give": {
   "target": "gave",
@@ -744,8 +744,8 @@
   "note": "home 家（情感+副词，go home），house 房子（建筑，可数）。"
  },
  "picture": {
-  "target": "photo",
-  "note": "picture 泛指图画/照片，photo 特指照片（photograph 缩）。"
+  "target": "painting",
+  "note": "picture 图片（含照片），painting 油画/水彩。"
  },
  "race": {
   "target": "match",
@@ -1096,8 +1096,8 @@
   "note": "morning 早上，noon 正午，evening 傍晚。"
  },
  "breakfast": {
-  "target": "lunch",
-  "note": "breakfast 早饭，lunch 午饭，dinner 晚饭。"
+  "target": "brunch",
+  "note": "breakfast 早餐，brunch 早午餐（合并）。"
  },
  "lunch": {
   "target": "dinner",
@@ -1142,5 +1142,285 @@
  "ill": {
   "target": "sick",
   "note": "ill 病（多作表语，英式），sick 病（可作定语，美式也可作「恶心」）。"
+ },
+ "pencil": {
+  "target": "pen",
+  "note": "pencil 铅笔（可擦），pen 钢笔（不易擦）。"
+ },
+ "eraser": {
+  "target": "rubber",
+  "note": "eraser 是美式「橡皮」，rubber 是英式同词。"
+ },
+ "bag": {
+  "target": "sack",
+  "note": "bag 常用包/袋，sack 多指麻袋/大袋。"
+ },
+ "book": {
+  "target": "booklet",
+  "note": "book 书（成册），booklet 小册子。"
+ },
+ "desk": {
+  "target": "table",
+  "note": "desk 学习桌（带抽屉），table 餐桌/普通桌。"
+ },
+ "chair": {
+  "target": "seat",
+  "note": "chair 椅子（可挪动），seat 座位（含固定）。"
+ },
+ "door": {
+  "target": "gate",
+  "note": "door 房门，gate 大门/栅栏门。"
+ },
+ "room": {
+  "target": "floor",
+  "note": "room 房间，floor 地板/楼层。"
+ },
+ "glass": {
+  "target": "cup",
+  "note": "glass 玻璃杯，cup 带把杯/茶杯。"
+ },
+ "bottle": {
+  "target": "cup",
+  "note": "bottle 瓶（带盖），cup 杯（敞口）。"
+ },
+ "spoon": {
+  "target": "stick",
+  "note": "spoon 勺，stick 棒/枝条。"
+ },
+ "plate": {
+  "target": "tray",
+  "note": "plate 盘，tray 托盘。"
+ },
+ "dinner": {
+  "target": "supper",
+  "note": "dinner 主餐（可中可晚），supper 夜宵/简晚餐。"
+ },
+ "meal": {
+  "target": "dish",
+  "note": "meal 一餐，dish 一道菜/餐具。"
+ },
+ "fruit": {
+  "target": "vegetable",
+  "note": "fruit 水果（甜），vegetable 蔬菜（多咸食）。"
+ },
+ "soup": {
+  "target": "sauce",
+  "note": "soup 汤（可饮），sauce 酱（调味）。"
+ },
+ "salt": {
+  "target": "sugar",
+  "note": "salt 咸，sugar 甜。"
+ },
+ "oil": {
+  "target": "vinegar",
+  "note": "oil 油，vinegar 醋。"
+ },
+ "clock": {
+  "target": "watch",
+  "note": "clock 挂钟/座钟，watch 手表。"
+ },
+ "phone": {
+  "target": "call",
+  "note": "phone 电话（机），call 打（动作）。"
+ },
+ "paper": {
+  "target": "page",
+  "note": "paper 纸张（材料），page 页。"
+ },
+ "letter": {
+  "target": "message",
+  "note": "letter 书信（长），message 短信/留言（短）。"
+ },
+ "mail": {
+  "target": "email",
+  "note": "mail 邮件（实体），email 电子邮件。"
+ },
+ "story": {
+  "target": "news",
+  "note": "story 故事（叙述），news 新闻（事实）。"
+ },
+ "movie": {
+  "target": "film",
+  "note": "movie 美式电影，film 英式同词（也可指胶片）。"
+ },
+ "song": {
+  "target": "music",
+  "note": "song 一首歌（有词），music 音乐（总称）。"
+ },
+ "band": {
+  "target": "orchestra",
+  "note": "band 乐队（小），orchestra 管弦乐队（大）。"
+ },
+ "toy": {
+  "target": "game",
+  "note": "toy 玩具（物），game 游戏（活动）。"
+ },
+ "ball": {
+  "target": "bat",
+  "note": "ball 球，bat 球棒。"
+ },
+ "kite": {
+  "target": "balloon",
+  "note": "kite 风筝（放飞），balloon 气球。"
+ },
+ "gift": {
+  "target": "present",
+  "note": "gift 礼物（较正式/含赠品），present 礼物（口语）。"
+ },
+ "party": {
+  "target": "festival",
+  "note": "party 聚会（小型），festival 节日（公众）。"
+ },
+ "holiday": {
+  "target": "vacation",
+  "note": "英 holiday=假，美 vacation=假；holiday 也指节日。"
+ },
+ "tour": {
+  "target": "travel",
+  "note": "tour 巡回/参观（含路线），travel 泛指旅行。"
+ },
+ "map": {
+  "target": "chart",
+  "note": "map 地图（地域），chart 图表/数据。"
+ },
+ "road": {
+  "target": "street",
+  "note": "road 公路/马路，street 城区街道（两旁建筑）。"
+ },
+ "way": {
+  "target": "path",
+  "note": "way 方法/道路（抽象/通用），path 小径。"
+ },
+ "bridge": {
+  "target": "tunnel",
+  "note": "bridge 桥（跨水/跨谷），tunnel 隧道（穿山）。"
+ },
+ "car": {
+  "target": "truck",
+  "note": "car 轿车，truck 卡车。"
+ },
+ "bus": {
+  "target": "coach",
+  "note": "bus 市内公交，coach 长途大巴。"
+ },
+ "bike": {
+  "target": "motorbike",
+  "note": "bike 脚踏车（bike/bicycle），motorbike 摩托。"
+ },
+ "train": {
+  "target": "tram",
+  "note": "train 火车（城际），tram 有轨电车（市内）。"
+ },
+ "plane": {
+  "target": "airport",
+  "note": "plane 飞机，airport 机场。"
+ },
+ "ship": {
+  "target": "boat",
+  "note": "ship 大船（远洋），boat 小船。"
+ },
+ "port": {
+  "target": "harbor",
+  "note": "port 港口，harbor 避风港；同义。"
+ },
+ "station": {
+  "target": "stop",
+  "note": "station 大站（火车/地铁），stop 小站（公交）。"
+ },
+ "ticket": {
+  "target": "pass",
+  "note": "ticket 单次票，pass 通票/月票。"
+ },
+ "passenger": {
+  "target": "driver",
+  "note": "passenger 乘客，driver 司机。"
+ },
+ "captain": {
+  "target": "pilot",
+  "note": "captain 船长/机长（负责整船/机），pilot 驾驶员。"
+ },
+ "police": {
+  "target": "policeman",
+  "note": "police 警察（总称），policeman 一名男警。"
+ },
+ "fire": {
+  "target": "flame",
+  "note": "fire 火（现象），flame 火焰（具体形状）。"
+ },
+ "smoke": {
+  "target": "steam",
+  "note": "smoke 烟（燃烧），steam 蒸汽（水沸）。"
+ },
+ "light": {
+  "target": "shadow",
+  "note": "light 光，shadow 影。"
+ },
+ "star": {
+  "target": "planet",
+  "note": "star 恒星（发光），planet 行星（反射）。"
+ },
+ "sky": {
+  "target": "space",
+  "note": "sky 天空（大气层），space 宇宙（大气外）。"
+ },
+ "cloud": {
+  "target": "fog",
+  "note": "cloud 云（高空），fog 雾（近地面）。"
+ },
+ "rain": {
+  "target": "snow",
+  "note": "rain 雨（液态），snow 雪（固态）。"
+ },
+ "wind": {
+  "target": "breeze",
+  "note": "wind 风（通用），breeze 微风（轻柔）。"
+ },
+ "storm": {
+  "target": "typhoon",
+  "note": "storm 风暴（通用），typhoon 台风（特定海域）。"
+ },
+ "weather": {
+  "target": "climate",
+  "note": "weather 天气（短期），climate 气候（长期）。"
+ },
+ "tree": {
+  "target": "bush",
+  "note": "tree 树（高大），bush 灌木（矮）。"
+ },
+ "forest": {
+  "target": "wood",
+  "note": "forest 大森林，wood 小树林。"
+ },
+ "grass": {
+  "target": "weed",
+  "note": "grass 草（有益），weed 杂草。"
+ },
+ "seed": {
+  "target": "root",
+  "note": "seed 种子（起点），root 根（地下部分）。"
+ },
+ "hill": {
+  "target": "mountain",
+  "note": "hill 小山，mountain 大山。"
+ },
+ "valley": {
+  "target": "canyon",
+  "note": "valley 谷（宽），canyon 峡谷（窄深）。"
+ },
+ "river": {
+  "target": "stream",
+  "note": "river 大河，stream 小溪。"
+ },
+ "lake": {
+  "target": "pond",
+  "note": "lake 湖（大），pond 池塘（小）。"
+ },
+ "beach": {
+  "target": "coast",
+  "note": "beach 沙滩，coast 海岸线（含岩）。"
+ },
+ "island": {
+  "target": "peninsula",
+  "note": "island 岛（四面环水），peninsula 半岛（连陆）。"
  }
 }

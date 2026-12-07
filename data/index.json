@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "builtAt": "2026-12-07 17:25:21",
+  "builtAt": "2026-12-07 17:32:39",
   "counts": {
     "words": 1000,
     "sentences": 423,
@@ -132,7 +132,7 @@
       "count": 100
     }
   ],
-  "audioCount": 400,
+  "audioCount": 1700,
   "imgCount": 0,
   "topics": {
     "animals": "动物",

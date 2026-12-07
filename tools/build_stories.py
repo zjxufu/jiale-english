@@ -1,39 +1,3 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-build_stories.py — 生成 1000 篇分级小故事
-数据策略：
-- 用「模板 + 词表主题槽」批量组合，保证：
-  * 每句 ≤ 8 词，只用已选词表的高频词（生词表从词表内挑）
-  * 每篇 6-10 句，含起承转合
-  * 附 3 题小测（每题为 story 内一句提问）
-- 生词表用 story 中出现的第一次主题词，字段带 word/id
-Schema：
-{
-  "id": "t0001",
-  "title": "The Little Red Car",
-  "titleZh": "小红色汽车",
-  "level": 1,                 # 1-3
-  "topicCode": "transport",
-  "emoji": "🚗",
-  "lines": [ {"en":..., "zh":..., "audio":"audio/story/t0001-01.mp3"}, ... ],
-  "vocab": [ {"word":"car","id":"w0012","zh":"小汽车","emoji":"🚗"} ],
-  "quiz": [ {"q":"What color is the car?","options":["Red","Blue"],"answer":0,"explain":"故事里说 It is red."} ],
-  "src": "authored-template-v1"
-}
-"""
-import os, json, re, random
-from collections import defaultdict
-
-ROOT = "/home/huarun/brightstart-english"
-DATA = os.path.join(ROOT, "data")
-WORDS_SHARD = os.path.join(DATA, "words")
-STORY_SHARD = os.path.join(DATA, "stories")
-os.makedirs(STORY_SHARD, exist_ok=True)
-
-random.seed(20261207)
-
-# 故事骨架模板：每套 5 段，槽位由主题词填充
 TEMPLATES = {
     "animals": [
         ("The Little {A}", "小{Az}", [
@@ -177,6 +141,155 @@ TEMPLATES = {
     ],
 }
 
+# 追加多套骨架：降低「Part N」重复感
+TEMPLATES["animals"].extend([
+    ("{A} and the {B}", "{A1}和{B1}", [
+        ("A little {A} lived near a farm.", "一只小{A1}住在农场旁。"),
+        ("One day, {A_cap} met a {B}.", "一天，{A1}遇到了{B1}。"),
+        ("\"Do you want to play?\" asked {A}.", "\"你想玩吗？\"{A1}问。"),
+        ("\"Yes!\" said {B_cap} happily.", "\"好！\"{B1}开心地说。"),
+        ("They chased butterflies all day.", "他们追蝴蝶玩了一整天。"),
+        ("At sunset, they said goodbye.", "夕阳下，他们说了再见。"),
+    ]),
+    ("The Lost {A}", "走丢的{A1}", [
+        ("A {A} wandered far from home.", "一只{A1}走得很远。"),
+        ("{A_cap} looked left and right.", "{A1}左看右看。"),
+        ("\"Where is my home?\" {A_cap} asked.", "\"我的家在哪里？\"{A1}问。"),
+        ("A kind {B} helped {A}.", "一只善良的{B1}帮了{A1}。"),
+        ("Together they found the farm.", "他们一起找到了农场。"),
+        ("{A_cap} was home before dark.", "{A1}在天黑前回到家。"),
+    ]),
+])
+TEMPLATES["food"].extend([
+    ("A Day of {F}", "{F1}的一天", [
+        ("Today we learn about {F}.", "今天我们来了解{F1}。"),
+        ("{F_cap} is sweet and small.", "{F1}又小又甜。"),
+        ("Mom puts {F} in a bowl.", "妈妈把{F1}放在碗里。"),
+        ("I wash and peel the {F}.", "我洗净又剥开{F1}。"),
+        ("Yummy! I eat them all.", "好吃！我全吃了。"),
+        ("Can I have one more {F}?", "我能再来一个{F1}吗？"),
+    ]),
+    ("The {F} Tree", "{F1}树", [
+        ("There is a {F} tree in our yard.", "我院子里有一棵{F1}树。"),
+        ("In spring, it has white flowers.", "春天它开白花。"),
+        ("In summer, {F}s grow big.", "夏天{F1}长大了。"),
+        ("I pick one {F} today.", "我今天摘了一个{F1}。"),
+        ("It tastes so good.", "尝起来真好吃。"),
+        ("I save one for my friend.", "我给朋友留了一个。"),
+    ]),
+])
+TEMPLATES["family"].extend([
+    ("A Letter to My {Rel}", "给{Rel1}的一封信", [
+        ("Dear {Rel_cap},", "亲爱的{Rel1}："),
+        ("Thank you for all your love.", "谢谢你所有的爱。"),
+        ("You read stories to me at night.", "你每晚给我读故事。"),
+        ("You help me with my homework.", "你帮我做作业。"),
+        ("I love you very much.", "我非常爱你。"),
+        ("From your {A} friend.", "——你的朋友{A1}。"),
+    ]),
+])
+TEMPLATES["colors"].extend([
+    ("The {C} Balloon", "{C1}气球", [
+        ("I have a {C} balloon.", "我有一个{C1}气球。"),
+        ("It floats up in the sky.", "它飘到天上。"),
+        ("The sun makes it shine.", "太阳照得它发亮。"),
+        ("A bird sees the {C} light.", "一只鸟看到{C1}的光。"),
+        ("It dances in the wind.", "它在风里跳舞。"),
+        ("Finally it lands on grass.", "最后它落到草地上。"),
+    ]),
+])
+TEMPLATES["transport"].extend([
+    ("The Little {V}", "小{V1}", [
+        ("There is a little {V} in the garage.", "车库里有一辆小{V1}。"),
+        ("Every morning, it wakes up.", "每天早上，它醒了。"),
+        ("It drives to the school gate.", "它开到学校门口。"),
+        ("Kids climb in with big smiles.", "孩子们笑着上车。"),
+        ("The {V} honks, \"Let's go!\"", "{V1}按喇叭：\"出发！\""),
+        ("At night, the {V} rests.", "夜里，{V1}休息。"),
+    ]),
+])
+TEMPLATES["nature"].extend([
+    ("The Wind and the Tree", "风与树", [
+        ("A tall tree stood on the hill.", "山上有棵高树。"),
+        ("The wind came and pushed.", "风吹过又推它。"),
+        ("The tree bent but did not break.", "树弯腰但没断。"),
+        ("The wind blew harder.", "风吹得更猛。"),
+        ("The tree danced in the storm.", "树在风里跳舞。"),
+        ("Next day, it stood even taller.", "第二天，它站得更挺。"),
+    ]),
+])
+TEMPLATES["home"].extend([
+    ("My {Room}", "我的{Room1}", [
+        ("My {Room} is small and warm.", "我的{Room1}又小又暖。"),
+        ("A {A} is painted on the wall.", "墙上画着一只{A1}。"),
+        ("My bed is next to the window.", "我的床在窗子旁边。"),
+        ("I keep my toys in a box.", "我把玩具放在盒子里。"),
+        ("At night, the moon peeks in.", "夜里月亮偷偷看进来。"),
+        ("I love my little {Room}.", "我爱我的小{Room1}。"),
+    ]),
+])
+TEMPLATES["clothing"].extend([
+    ("The {Cloth} for Winter", "冬天要穿的{Cloth1}", [
+        ("Winter is coming, it's cold.", "冬天来了，天冷了。"),
+        ("Mom buys me a warm {Cloth}.", "妈妈给我买了件暖和的{Cloth1}。"),
+        ("I put on the {Cloth} happily.", "我开心地穿上{Cloth1}。"),
+        ("It is red with a soft hood.", "它是红色的，有软帽兜。"),
+        ("I run outside in the snow.", "我穿着它去雪地里跑。"),
+        ("Warm from head to toes!", "从头暖到脚！"),
+    ]),
+])
+TEMPLATES["feeling"].extend([
+    ("My {Feel} Day", "我{Feel1}的一天", [
+        ("Today, I woke up feeling {Feel1}.", "今天我醒来觉得{Feel1}。"),
+        ("I didn't know why.", "我不知道为什么。"),
+        ("Mom asked, \"What's wrong?\"", "妈妈问：\"怎么了？\""),
+        ("I told her about my dream.", "我告诉了她我的梦。"),
+        ("She gave me a big hug.", "她给了我一个大大的拥抱。"),
+        ("Then I smiled again.", "我又笑了。"),
+    ]),
+])
+TEMPLATES["numbers"].extend([
+    ("Counting on the Farm", "农场数数", [
+        ("On the farm, we can count.", "农场里我们数数。"),
+        ("One {A} sits on the wall.", "一只{A1}坐在墙上。"),
+        ("Two {A}s eat green grass.", "两只{A1}吃青草。"),
+        ("Three {F}s hang on the tree.", "三个{F1}挂在树上。"),
+        ("Four ducks swim in the pond.", "四只鸭在池塘游泳。"),
+        ("Let's count again, one to ten!", "我们再数一次，一到十！"),
+    ]),
+])
+TEMPLATES["time"].extend([
+    ("A Day of Mine", "我的一天", [
+        ("I wake up at seven o'clock.", "我七点醒。"),
+        ("I brush my teeth and eat {F}.", "我刷牙，吃{F1}。"),
+        ("At eight, I go to school.", "八点我去学校。"),
+        ("At noon, we eat lunch together.", "中午我们一起吃午饭。"),
+        ("After school, I play outside.", "放学后我在外面玩。"),
+        ("At nine, I say good night.", "九点我说晚安。"),
+    ]),
+])
+TEMPLATES["school"].extend([
+    ("Show and Tell", "分享时间", [
+        ("Today is show and tell day.", "今天是分享日。"),
+        ("I bring my favorite {A}.", "我带上了我最喜欢的{A1}。"),
+        ("I stand up and speak.", "我站起来讲。"),
+        ("My {A} can hop and run.", "我的{A1}会跳会跑。"),
+        ("Everyone claps and smiles.", "大家鼓掌微笑。"),
+        ("School is fun with friends!", "有朋友在学校真开心！"),
+    ]),
+])
+TEMPLATES["body"].extend([
+    ("Head, Shoulders, Knees and Toes", "头肩膝脚趾", [
+        ("Touch your head, nice and slow.", "慢慢摸你的头。"),
+        ("Now shoulders, here we go.", "再摸肩膀，我们开始。"),
+        ("Knees are bendy, one-two-three.", "膝盖能弯，一二三。"),
+        ("Toes wiggle happily.", "脚趾开心地动。"),
+        ("We do it twice, then again.", "我们做两次，再做一次。"),
+        ("Now jump up — ten, nine, eight!", "现在跳起来——十、九、八！"),
+    ]),
+])
+
+
 SLOT_POOL = {
     "A":  {"pandas": None},  # placeholder; populated from words below
 }
@@ -213,6 +326,18 @@ ZH_LABEL = {
 }
 
 WORD_INDEX = {}
+
+import os, json, re, random
+from collections import defaultdict
+
+ROOT = "/home/huarun/brightstart-english"
+DATA = os.path.join(ROOT, "data")
+WORDS_SHARD = os.path.join(DATA, "words")
+STORY_SHARD = os.path.join(DATA, "stories")
+os.makedirs(STORY_SHARD, exist_ok=True)
+random.seed(20261207)
+WORD_INDEX = {}
+
 
 def load_words():
     if not os.path.isdir(WORDS_SHARD): return []
@@ -262,7 +387,10 @@ def build_stories(target=200):
         i += 1
         tp = topics[i % len(topics)]
         if tp == "action": continue
-        tpl = TEMPLATES[tp][0]
+        # 同主题多模板轮询，减少标题重复
+        variants = TEMPLATES.get(tp, [])
+        if not variants: continue
+        tpl = variants[(i // len(topics)) % len(variants)]
         title_tpl, title_zh_tpl, lines = tpl
         # 生成槽
         s = {}
@@ -344,6 +472,11 @@ def write_shards(items, size=100):
     return out
 
 if __name__ == "__main__":
-    st = build_stories(200)
+    import sys
+    target = 1000
+    if len(sys.argv) > 1:
+        try: target = int(sys.argv[1])
+        except: pass
+    st = build_stories(target)
     shards = write_shards(st)
     print(f"[story] built {len(st)} stories in {len(shards)} shards")
