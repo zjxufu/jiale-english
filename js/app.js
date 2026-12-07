@@ -7,7 +7,7 @@
   var Audio = window.AppAudio;
   var NativeAudio = window.Audio;
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v1.0.3';
+  var APP_VERSION = 'jiale-v1.0.4';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
@@ -68,6 +68,15 @@
     else if (ev === 'end') { b.classList.remove('is-tap', 'is-play'); b.classList.add('is-done'); setTimeout(function () { b.classList.remove('is-done'); }, 1200); }
     else if (ev === 'stop') { b.classList.remove('is-play', 'is-press', 'is-done'); }
   });
+
+  // 六类条目/生词表的发音入口：带 id 的直接播已有 audio/word/<id>.mp3（零成本），否则回落 TTS
+  function playEntry(x) {
+    if (x && x.id) {
+      Audio.play({ kind: 'word-extra', id: x.id, text: x.word || x.en || x.value || '', path: 'audio/word/' + x.id + '.mp3', label: x.word || x.en || '' }, { lang: 'en-US' });
+    } else {
+      Audio.speakReport(typeof x === 'string' ? x : ((x && (x.word || x.en || x.value)) || ''));
+    }
+  }
 
   function setNavActive(name) {
     document.querySelectorAll('.tabs .tab').forEach((b) => {
@@ -447,16 +456,15 @@
   function listBlock(items, emptyMsg, withSpeak) {
     if (!items || !items.length) return empty(emptyMsg || '暂无');
     const box = h('div', { class: 'chip-list' });
-    items.forEach((x) => box.appendChild(h('button', { class: 'chip-word', onclick: () => withSpeak !== false && Audio.speakReport(typeof x === 'string' ? x : x.en) }, typeof x === 'string' ? x : (x.en || ''))));
+    items.forEach((x) => box.appendChild(h('button', { class: 'chip-word play-btn', onclick: () => { if (withSpeak !== false) playEntry(x); } }, typeof x === 'string' ? x : (x.en || x.word || ''))));
     return box;
   }
   function similarBlock(items) {
     if (!items || !items.length) return empty();
     const box = h('div', { class: 'chip-list' });
-    items.forEach((s) => box.appendChild(h('button', { class: 'chip-word', onclick: () => {
-      if (s.id) go('word', { id: s.id }); else Audio.speakReport(s.word);
-    } },
+    items.forEach((s) => box.appendChild(h('button', { class: 'chip-word play-btn', onclick: () => playEntry(s) },
       s.word, s.note ? h('span', { style: 'color:var(--ink-2);font-size:12px;margin-left:6px;' }, s.note) : null,
+      s.id ? h('span', { class: 'chip-goto', title: '查看该词', onclick: (e) => { e.stopPropagation(); go('word', { id: s.id }); } }, '↗') : null,
     )));
     return box;
   }
@@ -529,11 +537,11 @@
     ));
     const box = h('div', { class: 'accordion' });
     if (s.keywords && s.keywords.length) {
-      box.appendChild(accItem('关键词', h('div', { class: 'chip-list' }, s.keywords.map((k) => h('button', { class: 'chip-word', onclick: () => Audio.speakReport(k) }, k)))));
+      box.appendChild(accItem('关键词', h('div', { class: 'chip-list' }, s.keywords.map((k) => h('button', { class: 'chip-word play-btn', onclick: () => Audio.speakReport(k) }, k)))), true);
     }
-    if (s.scene) box.appendChild(accItem('场景', h('div', null, s.scene + (s.sceneNote ? ' · ' + s.sceneNote : ''))));
-    if (s.grade) box.appendChild(accItem('年级', h('div', null, s.grade)));
-    if (s.note) box.appendChild(accItem('讲解', h('div', null, s.note)));
+    if (s.scene) box.appendChild(accItem('场景', h('div', null, s.scene + (s.sceneNote ? ' · ' + s.sceneNote : '')), true));
+    if (s.grade) box.appendChild(accItem('年级', h('div', null, s.grade), true));
+    if (s.note) box.appendChild(accItem('讲解', h('div', null, s.note), true));
     if (box.children.length) $app.appendChild(box);
   }
 
@@ -652,9 +660,11 @@
     if (s.vocab && s.vocab.length) {
       const box = h('div', { class: 'accordion' });
       box.appendChild(accItem('生词表', h('div', { class: 'chip-list' }, s.vocab.map((v) => h('button', {
-        class: 'chip-word',
-        onclick: () => { if (v.id) go('word', { id: v.id }); else Audio.speakReport(v.word); },
-      }, (v.emoji || '') + ' ' + v.word + (v.zh ? ' · ' + v.zh : ''))))));
+        class: 'chip-word play-btn',
+        onclick: () => playEntry(v),
+      }, (v.emoji || '') + ' ' + v.word + (v.zh ? ' · ' + v.zh : ''),
+        v.id ? h('span', { class: 'chip-goto', title: '查看该词', onclick: (e) => { e.stopPropagation(); go('word', { id: v.id }); } }, '↗') : null
+      )))), true);
       $app.appendChild(box);
     }
     $app.appendChild(h('div', { style: 'text-align:center;margin-top:16px;' },

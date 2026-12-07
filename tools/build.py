@@ -929,7 +929,10 @@ def find_similar(word, candidates_idx, limit=5):
                 score -= 0.5
             out.append((score, c, d))
     out.sort()
-    return [(w, "编辑距离 %d" % d) for s, w, d in out[:limit]]
+    # 面向家长/孩子的业务话术，不出现算法术语「编辑距离」：1→只差1个字母,2→差2个字母,≥3→拼写有些像
+    def _ed_note(d):
+        return "只差 1 个字母" if d == 1 else ("差 2 个字母" if d == 2 else "拼写有些像")
+    return [(w, _ed_note(d)) for s, w, d in out[:limit]]
 
 # ---------- 6) 反义词：仅收录少量公认对（宁缺勿假） ----------
 ANTONYM_PAIRS = [

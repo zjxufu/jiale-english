@@ -50,6 +50,9 @@ RUN python3 tools/gen_letter_svg.py
 #       build.py 会把 emoji 重置回 EMOJI_MAP/TOPIC 兜底，必须紧跟本步覆盖回来；
 #       只改 emoji/topicIllustration，不碰例句与音频路径，故不影响第 4/5 步。
 RUN python3 tools/apply_visuals.py
+# ── 3a. similar note 术语改人话（编辑距离→只差N个字母；不重跑 build）──
+RUN python3 tools/fix_similar_note.py
+
 
 # ── 4. 例句终返工（手写覆盖 + 增量重生成改动的 example 音频）───
 #      这一步是排雷核心：漏跑 = 例句退回通用模板且音频文本不一致

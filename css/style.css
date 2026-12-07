@@ -475,3 +475,7 @@ main {
 @media (prefers-reduced-motion: reduce) {
   .story-stage, .story-stage .stage-bg { animation: none !important; }
 }
+
+/* ---- 六类/生词表 chip 发音 + 查看词条角标 ---- */
+.chip-goto { margin-left: 6px; color: var(--brand); font-weight: 700; padding: 0 4px; }
+.chip-word.is-fail { box-shadow: 0 0 0 2px var(--warn); }
