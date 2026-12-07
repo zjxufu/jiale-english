@@ -1,180 +1,180 @@
 {
- "version": "0.1.0",
- "builtAt": "2026-12-07 18:42:34",
- "counts": {
-  "words": 1000,
-  "sentences": 1000,
-  "stories": 1000
- },
- "words": [
-  {
-   "path": "data/words/shard-001.json",
-   "count": 100,
-   "from": 0,
-   "to": 99
+  "version": "0.1.0",
+  "builtAt": "2026-12-08 00:07:21",
+  "counts": {
+    "words": 1000,
+    "sentences": 1000,
+    "stories": 1000
   },
-  {
-   "path": "data/words/shard-002.json",
-   "count": 100,
-   "from": 100,
-   "to": 199
+  "words": [
+    {
+      "path": "data/words/shard-001.json",
+      "count": 100,
+      "from": 0,
+      "to": 99
+    },
+    {
+      "path": "data/words/shard-002.json",
+      "count": 100,
+      "from": 100,
+      "to": 199
+    },
+    {
+      "path": "data/words/shard-003.json",
+      "count": 100,
+      "from": 200,
+      "to": 299
+    },
+    {
+      "path": "data/words/shard-004.json",
+      "count": 100,
+      "from": 300,
+      "to": 399
+    },
+    {
+      "path": "data/words/shard-005.json",
+      "count": 100,
+      "from": 400,
+      "to": 499
+    },
+    {
+      "path": "data/words/shard-006.json",
+      "count": 100,
+      "from": 500,
+      "to": 599
+    },
+    {
+      "path": "data/words/shard-007.json",
+      "count": 100,
+      "from": 600,
+      "to": 699
+    },
+    {
+      "path": "data/words/shard-008.json",
+      "count": 100,
+      "from": 700,
+      "to": 799
+    },
+    {
+      "path": "data/words/shard-009.json",
+      "count": 100,
+      "from": 800,
+      "to": 899
+    },
+    {
+      "path": "data/words/shard-010.json",
+      "count": 100,
+      "from": 900,
+      "to": 999
+    }
+  ],
+  "sentences": [
+    {
+      "path": "data/sentences/shard-001.json",
+      "count": 100
+    },
+    {
+      "path": "data/sentences/shard-002.json",
+      "count": 100
+    },
+    {
+      "path": "data/sentences/shard-003.json",
+      "count": 100
+    },
+    {
+      "path": "data/sentences/shard-004.json",
+      "count": 100
+    },
+    {
+      "path": "data/sentences/shard-005.json",
+      "count": 100
+    },
+    {
+      "path": "data/sentences/shard-006.json",
+      "count": 100
+    },
+    {
+      "path": "data/sentences/shard-007.json",
+      "count": 100
+    },
+    {
+      "path": "data/sentences/shard-008.json",
+      "count": 100
+    },
+    {
+      "path": "data/sentences/shard-009.json",
+      "count": 100
+    },
+    {
+      "path": "data/sentences/shard-010.json",
+      "count": 100
+    }
+  ],
+  "stories": [
+    {
+      "path": "data/stories/shard-001.json",
+      "count": 100
+    },
+    {
+      "path": "data/stories/shard-002.json",
+      "count": 100
+    },
+    {
+      "path": "data/stories/shard-003.json",
+      "count": 100
+    },
+    {
+      "path": "data/stories/shard-004.json",
+      "count": 100
+    },
+    {
+      "path": "data/stories/shard-005.json",
+      "count": 100
+    },
+    {
+      "path": "data/stories/shard-006.json",
+      "count": 100
+    },
+    {
+      "path": "data/stories/shard-007.json",
+      "count": 100
+    },
+    {
+      "path": "data/stories/shard-008.json",
+      "count": 100
+    },
+    {
+      "path": "data/stories/shard-009.json",
+      "count": 100
+    },
+    {
+      "path": "data/stories/shard-010.json",
+      "count": 100
+    }
+  ],
+  "audioCount": 9575,
+  "imgCount": 0,
+  "topics": {
+    "animals": "动物",
+    "food": "食物",
+    "family": "家人",
+    "school": "学校",
+    "colors": "颜色",
+    "body": "身体",
+    "nature": "自然",
+    "transport": "交通",
+    "home": "家庭",
+    "clothing": "衣物",
+    "action": "动作",
+    "feeling": "情感",
+    "numbers": "数字",
+    "time": "时间",
+    "other": "其他"
   },
-  {
-   "path": "data/words/shard-003.json",
-   "count": 100,
-   "from": 200,
-   "to": 299
-  },
-  {
-   "path": "data/words/shard-004.json",
-   "count": 100,
-   "from": 300,
-   "to": 399
-  },
-  {
-   "path": "data/words/shard-005.json",
-   "count": 100,
-   "from": 400,
-   "to": 499
-  },
-  {
-   "path": "data/words/shard-006.json",
-   "count": 100,
-   "from": 500,
-   "to": 599
-  },
-  {
-   "path": "data/words/shard-007.json",
-   "count": 100,
-   "from": 600,
-   "to": 699
-  },
-  {
-   "path": "data/words/shard-008.json",
-   "count": 100,
-   "from": 700,
-   "to": 799
-  },
-  {
-   "path": "data/words/shard-009.json",
-   "count": 100,
-   "from": 800,
-   "to": 899
-  },
-  {
-   "path": "data/words/shard-010.json",
-   "count": 100,
-   "from": 900,
-   "to": 999
+  "sources": {
+    "ecdict": "https://github.com/skywind3000/ECDICT (MIT)",
+    "wordset": "https://github.com/wordset/wordset-dictionary (NOASSERTION 但按 CC-BY 使用)",
+    "emoji": "Unicode Emoji (公共字符集)",
+    "wikimedia": "Wikimedia Commons 按每图 CC/PD 记录"
   }
- ],
- "sentences": [
-  {
-   "path": "data/sentences/shard-001.json",
-   "count": 100
-  },
-  {
-   "path": "data/sentences/shard-002.json",
-   "count": 100
-  },
-  {
-   "path": "data/sentences/shard-003.json",
-   "count": 100
-  },
-  {
-   "path": "data/sentences/shard-004.json",
-   "count": 100
-  },
-  {
-   "path": "data/sentences/shard-005.json",
-   "count": 100
-  },
-  {
-   "path": "data/sentences/shard-006.json",
-   "count": 100
-  },
-  {
-   "path": "data/sentences/shard-007.json",
-   "count": 100
-  },
-  {
-   "path": "data/sentences/shard-008.json",
-   "count": 100
-  },
-  {
-   "path": "data/sentences/shard-009.json",
-   "count": 100
-  },
-  {
-   "path": "data/sentences/shard-010.json",
-   "count": 100
-  }
- ],
- "stories": [
-  {
-   "path": "data/stories/shard-001.json",
-   "count": 100
-  },
-  {
-   "path": "data/stories/shard-002.json",
-   "count": 100
-  },
-  {
-   "path": "data/stories/shard-003.json",
-   "count": 100
-  },
-  {
-   "path": "data/stories/shard-004.json",
-   "count": 100
-  },
-  {
-   "path": "data/stories/shard-005.json",
-   "count": 100
-  },
-  {
-   "path": "data/stories/shard-006.json",
-   "count": 100
-  },
-  {
-   "path": "data/stories/shard-007.json",
-   "count": 100
-  },
-  {
-   "path": "data/stories/shard-008.json",
-   "count": 100
-  },
-  {
-   "path": "data/stories/shard-009.json",
-   "count": 100
-  },
-  {
-   "path": "data/stories/shard-010.json",
-   "count": 100
-  }
- ],
- "audioCount": 7998,
- "imgCount": 0,
- "topics": {
-  "animals": "动物",
-  "food": "食物",
-  "family": "家人",
-  "school": "学校",
-  "colors": "颜色",
-  "body": "身体",
-  "nature": "自然",
-  "transport": "交通",
-  "home": "家庭",
-  "clothing": "衣物",
-  "action": "动作",
-  "feeling": "情感",
-  "numbers": "数字",
-  "time": "时间",
-  "other": "其他"
- },
- "sources": {
-  "ecdict": "https://github.com/skywind3000/ECDICT (MIT)",
-  "wordset": "https://github.com/wordset/wordset-dictionary (NOASSERTION 但按 CC-BY 使用)",
-  "emoji": "Unicode Emoji (公共字符集)",
-  "wikimedia": "Wikimedia Commons 按每图 CC/PD 记录"
- }
 }

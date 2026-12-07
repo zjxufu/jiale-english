@@ -3,7 +3,7 @@
   const { h, clear, toast, debounce, escapeAttr } = UI;
   const $app = document.getElementById('app');
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v0.9.0';
+  var APP_VERSION = 'jiale-v0.9.1';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
@@ -157,15 +157,16 @@
     };
     const link = h('button', { class: 'link', onclick: () => go('sound') }, '高级诊断（部分浏览器会卡，仅供排查）→');
     let L = null; try { L = Audio.getLastDiag && Audio.getLastDiag(); } catch (_) {}
-    const engineLimited = L && L.s1 && (L.s1.ok === false || (L.s1.state && L.s1.state !== 'running') || L.s1.timeout);
-    const ttsNone = L && L.s4 && L.s4.en === 0;
-    const compat = (engineLimited && ttsNone) ? h('div', { class: 'probe-compat' },
-      '⚠ 本机音频引擎受限——已用兼容模式直接播预置 mp3（HTMLAudio）。绝大多数词有声；个别缺 mp3 的词无法朗读。') : null;
+    // 只走预置 mp3 后，AudioContext.state 与出声无关——不再据它报"引擎受限"（会误报）。
+    // 仅当本机无英文 TTS 时给一条【事实性、非告警】说明：影响的是无 mp3 的词组/同义词点读，单词/例句/故事不受影响。
+    const ttsNone = !!(L && L.s4 && L.s4.en === 0);
+    const ttsNote = ttsNone ? h('div', { class: 'probe-compat' },
+      'ℹ 本机无英文语音引擎：词组、同义词等没有预置音频的条目不能点读；单词/例句/故事都有 mp3，正常有声。') : null;
     return h('section', { class: 'probe' },
       h('div', { class: 'probe-title' }, '设备能不能出声？点「快速试音」直连播一个 mp3；要一锤定音用判定页 → ',
         h('a', { href: 'audio-test.html', class: 'link' }, '打开判定页')),
       h('div', { class: 'probe-row' }, btn, status),
-      compat,
+      ttsNote,
       h('div', { style: 'margin-top:8px;' }, link),
     );
   }

@@ -61,6 +61,11 @@ RUN python3 tools/gen_audio.py --concurrency 6 --chunk 20
 # ── 5b. 故事动画标记（缺陷三：scene + 每行 fx；幂等、不碰音频）──
 RUN python3 tools/gen_story_anim.py
 
+# ── 5c. 刷新 index.json 展示数字（audioCount/imgCount/counts）────────
+#      漏了这步 = 首页「音频 N」等数字停在旧构建快照（曾 audioCount 报 7998、实际 9575）。
+#      只重算 index.json，绝不跑 build.py（那会重写 word 分片、冲掉例句返工）。
+RUN python3 tools/refresh_index.py
+
 # ── 6. 质检闸门（qc.py 末尾已接 qc_audio.run(strict=True)）─────
 #      非零退出 = 本次重建判失败，禁止直接交付/推库
 RUN python3 tools/qc.py

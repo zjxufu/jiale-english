@@ -72,6 +72,12 @@
     "letter_svg_size_mb": 0.29
   },
   "issues": [],
+  "index_gate": {
+    "index_audioCount": 9575,
+    "disk_audio": 9575,
+    "index_imgCount": 0,
+    "disk_realimg": 0
+  },
   "qc_audio_gate": {
     "word": {
       "total": 1000,

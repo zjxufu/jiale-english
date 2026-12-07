@@ -178,6 +178,48 @@ def main():
     with open(os.path.join(ROOT, "qc-report.json"), 'w', encoding='utf-8') as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
 
+    # ===== index.json 展示数字一致性闸门（防「首页数字与实际资产脱钩且没人报警」）=====
+    # index.audioCount 必须==磁盘四目录 mp3 实数；index.imgCount 必须==img/wikimedia 真图数。
+    # 不等即硬失败并打印两侧值——以后每批内容跑完自动卡，不靠人记得跑 refresh_index.py。
+    print("\n" + "=" * 60)
+    print("[qc] index.json 数字一致性闸门（audioCount/imgCount vs 磁盘实测）")
+    try:
+        idxp = os.path.join(DATA, "index.json")
+        idx = json.load(open(idxp, encoding='utf-8'))
+        disk_audio = 0
+        for d in ("audio/word", "audio/example", "audio/sentence", "audio/story"):
+            dp = os.path.join(ROOT, d)
+            if os.path.isdir(dp):
+                disk_audio += len([f for f in os.listdir(dp) if f.endswith('.mp3')])
+        disk_img = 0
+        wp = os.path.join(ROOT, "img", "wikimedia")
+        if os.path.isdir(wp):
+            disk_img = len([f for f in os.listdir(wp) if not f.startswith('.')
+                            and f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))])
+        ia, im = idx.get("audioCount"), idx.get("imgCount")
+        report["index_gate"] = {"index_audioCount": ia, "disk_audio": disk_audio,
+                                "index_imgCount": im, "disk_realimg": disk_img}
+        problems = []
+        if ia != disk_audio:
+            problems.append(f"audioCount 不一致：index={ia} vs 磁盘={disk_audio}")
+        if im != disk_img:
+            problems.append(f"imgCount 不一致：index={im} vs 磁盘真图={disk_img}")
+        with open(os.path.join(ROOT, "qc-report.json"), 'w', encoding='utf-8') as f:
+            json.dump(report, f, ensure_ascii=False, indent=2)
+        if problems:
+            for p in problems:
+                print("[qc] ✗ " + p); report["issues"].append("index-gate: " + p)
+            print("[qc] 请先跑 python3 tools/refresh_index.py 重算 index.json，再复检。qc.py 非零退出。")
+            with open(os.path.join(ROOT, "qc-report.json"), 'w', encoding='utf-8') as f:
+                json.dump(report, f, ensure_ascii=False, indent=2)
+            sys.exit(3)
+        print(f"[qc] ✓ index 数字一致：audioCount={ia}==磁盘{disk_audio}、imgCount={im}==真图{disk_img}")
+    except SystemExit:
+        raise
+    except Exception as e:
+        print(f"[qc] index 闸门异常: {e}")
+        sys.exit(2)
+
     # ===== 音频↔数据 文本等值固化闸门（qc_audio.py）=====
     # 四类（word/example/sentence/story）任一「不一致>0 或 缺文件>0」即硬失败，story 同权。
     print("\n" + "=" * 60)
