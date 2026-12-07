@@ -1,0 +1,17 @@
+# 临时/中间文件
+.DS_Store
+*.log
+*.tmp
+__pycache__/
+*.pyc
+recycle/
+tools/*.bak
+
+# 数据源原始文件（66MB+，不入库）
+sources/
+*.csv
+!data/*.csv
+
+# 本地调试备份
+.bak-*
+*.bak-*

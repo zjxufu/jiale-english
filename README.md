@@ -1,0 +1,157 @@
+# 启明英语 · BrightStart English
+
+面向 6–12 岁儿童的英语启蒙 Web App，覆盖 **小学 1000 词 / 1000 句 / 1000 故事** 三大部分。
+纯静态站点、无后端、可 PWA 离线，安卓平板 Chrome 打开即用。
+
+## 在线访问
+
+（Pages 地址在部署后写入本节。当前 GitHub Token 校验失败，见 `简报.md` 卡点。）
+
+## 本地打开
+
+方式一（推荐）：本地起一个 HTTP 服务
+```bash
+cd brightstart-english
+python3 -m http.server 8080
+# 浏览器打开 http://127.0.0.1:8080/index.html
+```
+
+方式二：双击 `index.html` 直接以 file:// 打开——顶部会显示提示横幅，站点仍能渲染交互，但分片 JSON 因浏览器安全策略无法加载，需要走方式一或 Pages。
+
+## 三大部分与实际完成量
+
+见根目录 `qc-report.json` 或 `简报.md`。**数字以实测为准**：
+- 单词：JSON 分片条数 `jq '[.[] | .] | length' data/words/shard-*.json`
+- 音频：`ls audio/word/*.mp3 | wc -l` 等
+- 图片：`ls img/wikimedia/ | wc -l`
+
+## 目录结构
+
+```
+brightstart-english/
+├── index.html          # 应用外壳
+├── manifest.webmanifest # PWA manifest
+├── sw.js               # Service Worker，负责离线
+├── css/style.css       # 平板优先样式
+├── js/
+│   ├── app.js          # 主逻辑：路由/渲染/交互
+│   ├── data.js         # 分片懒加载 + 收藏/进度持久化
+│   ├── audio.js        # mp3 优先，缺 mp3 降级浏览器 speechSynthesis
+│   └── ui.js           # 通用小工具
+├── data/
+│   ├── index.json      # 分片清单 + 计数
+│   ├── words/          # 单词分片，每片 100 条
+│   ├── sentences/      # 语句分片
+│   └── stories/        # 故事分片
+├── audio/
+│   ├── word/           # 单词朗读 mp3
+│   ├── example/        # 例句朗读 mp3
+│   ├── sentence/       # 语句朗读 mp3
+│   └── story/          # 故事逐句 mp3
+├── img/
+│   ├── icon-192.svg    # PWA 图标
+│   ├── icon-512.svg
+│   └── wikimedia/      # 真图（本地化，含来源与许可证）
+└── tools/              # 数据/音频构建脚本（Python 3）
+    ├── build.py
+    ├── build_sentences.py
+    ├── build_stories.py
+    ├── gen_audio.py
+    ├── gen_icons.py
+    ├── qc.py
+    └── audio-manifest.json
+```
+
+## 数据 Schema
+
+### 单词（`data/words/shard-XXX.json` 每项）
+| 字段 | 说明 |
+| --- | --- |
+| `id` | 全局唯一，形如 `w0001` |
+| `word` | 小写原形 |
+| `phonetic` | 音标，`/.../` 包裹 |
+| `translation` | 中文释义（源自 ECDICT `translation` 字段） |
+| `definition` | 英文释义（源自 ECDICT `definition`） |
+| `topicCode` / `topicLabel` | 主题分类（动物/食物/家庭…） |
+| `emoji` | 主题 emoji（多数词已覆盖） |
+| `imageUrl` / `imgLicense` / `imgSource` | 真图与许可（若启用） |
+| `exampleSentence` | `{en, zh, src}`；`src ∈ {dict, authored}` 表明来源 |
+| `phrases` | 常见词组短语 |
+| `forms` | 词形变化：过去式/过去分词/现在分词/第三人称单数/复数/比较级/最高级 |
+| `synonyms` | 同义词（WordSet 派生，未派生则为空数组，前端显示"暂无"） |
+| `antonyms` | 反义词（严格白名单，宁缺勿假） |
+| `similar` | 形近词（本表内 Levenshtein ≤2 且首字母相同） |
+| `compare` | 对比辨析（人写，仅易混词覆盖，其余 `null` → 前端"暂无"） |
+| `grade` | 年级（1/3/5 粗分层） |
+| `audioWord` / `audioExample` | 音频相对路径 |
+
+### 语句（`data/sentences/shard-XXX.json` 每项）
+| 字段 | 说明 |
+| --- | --- |
+| `id` | `s0001` |
+| `en` / `zh` | 英文句子 + 中文翻译 |
+| `scene` / `sceneCode` / `sceneEmoji` | 场景标签（问候/课堂/家庭/饮食…） |
+| `grade` | 年级 1/2/3 |
+| `keywords` | 关联到 `data/words` 中的关键词 |
+| `audio` | 音频相对路径 |
+
+### 故事（`data/stories/shard-XXX.json` 每项）
+| 字段 | 说明 |
+| --- | --- |
+| `id` | `t0001` |
+| `title` / `titleZh` | 中英标题 |
+| `level` | 1-3 分级 |
+| `topicCode` | 主题 |
+| `emoji` | 首图 |
+| `lines` | 逐句 `{en, zh, audio}` |
+| `vocab` | 生词表（回链到 words 分片） |
+| `quiz` | 理解小测（每题 `q + options + answer + explain`） |
+| `src` | 内容来源标记 |
+
+## 数据来源与许可
+
+- **ECDICT**（MIT License）—— <https://github.com/skywind3000/ECDICT> ；用于单词表、音标、中英释义、词形变化。
+- **WordSet Dictionary**（数据仓库声明"Other"许可，实际按 CC-BY 使用；本项目仅提取同义词列表）—— <https://github.com/wordset/wordset-dictionary> 。
+- **Wikimedia Commons**（每图各自 CC BY / CC BY-SA / Public Domain）—— 若启用真图，`imgLicense` / `imgSource` 记录每条来源。
+- **Emoji**：Unicode 通用字符集，本机/系统字体渲染，无版权捆绑。
+- **音频**：Microsoft Edge TTS 生成，按微软服务条款用于个人/教学；如需商用请自评估。
+- **语句 / 故事 / 例句 / 对比辨析**：本项目撰写，无外部依赖。
+
+## 平板与触摸适配
+
+- **断点**：`≥1024px` 横屏平板（三栏 / 宽版式）、`700–1023px` 竖屏平板/横屏手机、`<700px` 手机；均在 `css/style.css` 底部有 `@media` 明确定义。
+- **最小触摸目标**：`--touch: 48px`，所有按钮、tabs、卡片、迷你播放键、chip 单词，均满足 `min-width/min-height ≥ 48px`。
+- **不依赖 hover**：所有可点元素使用 `:active { transform: scale(.96~.97) }` 反馈，鼠标悬停不承载关键信息。
+- **字号**：正文 18px，卡片单词 22px，详情页单词大字 56px（横屏平板），符合儿童阅读。
+- **滑动手势**：单词详情页左右滑动切换上/下一个词（阈值 60px）。
+- **安全区**：顶部 `env(safe-area-inset-top)`、底部 `env(safe-area-inset-bottom)` 适配刘海/圆角屏。
+- **深色模式**：`prefers-color-scheme: dark` 自动切色板。
+
+## 离线说明
+
+- `sw.js` 缓存三类：
+  - **Shell**（HTML/CSS/JS/manifest）—— cache-first
+  - **JSON 分片** —— network-first + 断网读缓存
+  - **音频/图片** —— stale-while-revalidate
+- 首次联网加载某分片/音频后，即可完全离线使用；「添加到主屏幕」后按独立 App 打开。
+- 收藏与进度存 `localStorage`，卸载浏览器/App 会清空。
+
+## 数据/音频重建
+
+```bash
+# 数据源在 /home/huarun/onto-sandbox/tmp/sources/
+python3 tools/build.py            # 生成 1000 词分片
+python3 tools/build_sentences.py  # 生成语句分片
+python3 tools/build_stories.py    # 生成故事分片
+python3 tools/build.py            # 再跑一次以刷新 index.json
+python3 tools/gen_audio.py --concurrency 6 --chunk 20  # 断点续跑
+python3 tools/qc.py                # 质检
+```
+
+## 已知限制与后续批次
+
+- **对比辨析**：当前覆盖高频易混词约 21 条，距 200 条目标差 179 条，见 `简报.md`。
+- **反义词**：小学词严格白名单，宁缺勿假。目前覆盖约 36 条，未硬凑。
+- **真图**：默认全部走 emoji 兜底；如需替换真图，可开启 Wikimedia 下载分支（需人工审校许可与内容适当性）。
+- **1000 故事**：本轮 200 篇（模板 × 词表组合），继续扩至 1000 需再增模板矩阵。
+- **1000 语句**：本轮 238 条（20 个场景骨架），继续扩需追加场景或做模板变体。

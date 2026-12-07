@@ -1,0 +1,109 @@
+/* data.js — 分片懒加载器 + file:// 兜底 + 收藏/进度存储
+ * 约定：/data/index.json 列出三类资源的分片清单与总数
+ *      /data/words/shard-XXX.json 每片 ≤100 条
+ */
+(function (global) {
+  const State = {
+    isFile: location.protocol === 'file:',
+    index: null,
+    words: { shards: new Map(), byId: new Map(), allLoaded: false },
+    sentences: { shards: new Map(), byId: new Map(), allLoaded: false },
+    stories: { shards: new Map(), byId: new Map(), allLoaded: false },
+    favorites: loadLocal('bse-fav', { words: [], sentences: [], stories: [] }),
+    progress: loadLocal('bse-prog', { seen: {}, completed: {} }),
+  };
+
+  function loadLocal(key, def) {
+    // PWA 环境 localStorage 可用；无则退化为内存（file:// 也可用）
+    try {
+      const raw = (global.localStorage && global.localStorage.getItem(key)) || null;
+      if (raw) return Object.assign({}, def, JSON.parse(raw));
+    } catch (_) {}
+    global['__bse_' + key] = def;
+    return JSON.parse(JSON.stringify(def));
+  }
+  function saveLocal(key, val) {
+    try { if (global.localStorage) global.localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+    global['__bse_' + key] = val;
+  }
+
+  async function fetchJson(path) {
+    const res = await fetch(path, { cache: 'no-store' });
+    if (!res.ok) throw new Error('fetch failed: ' + path + ' ' + res.status);
+    return res.json();
+  }
+
+  async function ensureIndex() {
+    if (State.index) return State.index;
+    try {
+      State.index = await fetchJson('data/index.json');
+    } catch (err) {
+      State.index = { error: String(err), words: [], sentences: [], stories: {} };
+      throw err;
+    }
+    return State.index;
+  }
+
+  async function loadShard(kind, shardPath) {
+    const bucket = State[kind];
+    if (bucket.shards.has(shardPath)) return bucket.shards.get(shardPath);
+    const arr = await fetchJson(shardPath);
+    bucket.shards.set(shardPath, arr);
+    (Array.isArray(arr) ? arr : []).forEach((x) => { if (x && x.id) bucket.byId.set(x.id, x); });
+    return arr;
+  }
+
+  async function loadAll(kind) {
+    await ensureIndex();
+    const shards = (State.index[kind] || []);
+    const bucket = State[kind];
+    await Promise.all(shards.map((s) => loadShard(kind, s.path || s)));
+    bucket.allLoaded = true;
+    return Array.from(bucket.byId.values());
+  }
+
+  async function getWord(id) {
+    if (State.words.byId.has(id)) return State.words.byId.get(id);
+    await ensureIndex();
+    const meta = (State.index.wordById || {})[id];
+    if (meta && meta.shard) {
+      await loadShard('words', meta.shard);
+      return State.words.byId.get(id) || null;
+    }
+    // 兜底：全量扫片（数据量小可接受）
+    await loadAll('words');
+    return State.words.byId.get(id) || null;
+  }
+
+  function toggleFav(kind, id) {
+    const list = State.favorites[kind] || (State.favorites[kind] = []);
+    const i = list.indexOf(id);
+    if (i >= 0) list.splice(i, 1); else list.push(id);
+    saveLocal('bse-fav', State.favorites);
+    return i < 0;
+  }
+  function isFav(kind, id) {
+    return (State.favorites[kind] || []).indexOf(id) >= 0;
+  }
+  function markSeen(kind, id) {
+    State.progress.seen[kind] = State.progress.seen[kind] || {};
+    State.progress.seen[kind][id] = Date.now();
+    saveLocal('bse-prog', State.progress);
+  }
+  function markDone(kind, id) {
+    State.progress.completed[kind] = State.progress.completed[kind] || {};
+    State.progress.completed[kind][id] = Date.now();
+    saveLocal('bse-prog', State.progress);
+  }
+  function isDone(kind, id) {
+    return !!((State.progress.completed[kind] || {})[id]);
+  }
+  function seenCount(kind) { return Object.keys(State.progress.seen[kind] || {}).length; }
+  function doneCount(kind) { return Object.keys(State.progress.completed[kind] || {}).length; }
+
+  global.Data = {
+    State, ensureIndex, loadShard, loadAll, getWord,
+    toggleFav, isFav, markSeen, markDone, isDone, seenCount, doneCount,
+    saveLocal,
+  };
+})(window);

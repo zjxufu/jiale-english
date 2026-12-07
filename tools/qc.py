@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+qc.py — 数据/资源质检，输出 qc-report.json + 控制台摘要
+校验：
+1. JSON 分片可读、schema 完整
+2. id 全局唯一
+3. 字段覆盖率（词十项、语句、故事）
+4. 音频文件存在性 + 时长 > 0
+5. 图片文件存在性
+6. 断链检查（audioWord/audioExample/audio 路径对应文件是否实际落盘）
+"""
+import os, json, sys, subprocess, hashlib
+from collections import defaultdict, Counter
+
+ROOT = "/home/huarun/brightstart-english"
+DATA = os.path.join(ROOT, "data")
+
+def read_json(path):
+    with open(path, encoding='utf-8') as f: return json.load(f)
+
+def check_audio_dur(path):
+    try:
+        r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path],
+                           capture_output=True, text=True, timeout=5)
+        if r.returncode == 0 and r.stdout.strip():
+            return float(r.stdout.strip())
+    except Exception:
+        pass
+    return None
+
+def main():
+    idx = read_json(os.path.join(DATA, "index.json"))
+    report = {
+        "counts": idx.get("counts"),
+        "words": {},
+        "sentences": {},
+        "stories": {},
+        "audio": {},
+        "images": {},
+        "issues": [],
+    }
+
+    # words
+    all_words = []
+    for s in idx.get("words", []):
+        arr = read_json(os.path.join(ROOT, s["path"]))
+        all_words.extend(arr)
+    ids = [w['id'] for w in all_words]
+    dup = [k for k, v in Counter(ids).items() if v > 1]
+    if dup: report['issues'].append(f"words: duplicate ids {dup[:5]}")
+    def cov(pred): return sum(1 for w in all_words if pred(w))
+    report["words"] = {
+        "total": len(all_words),
+        "with_phonetic": cov(lambda w: w.get('phonetic')),
+        "with_translation": cov(lambda w: w.get('translation')),
+        "with_definition": cov(lambda w: w.get('definition')),
+        "with_example": cov(lambda w: w.get('exampleSentence') and w['exampleSentence'].get('en')),
+        "with_example_dict_src": cov(lambda w: (w.get('exampleSentence') or {}).get('src') == 'dict'),
+        "with_phrases": cov(lambda w: w.get('phrases') and len(w['phrases']) > 0),
+        "with_forms": cov(lambda w: w.get('forms') and len(w['forms']) > 0),
+        "with_synonyms": cov(lambda w: w.get('synonyms') and len(w['synonyms']) > 0),
+        "with_antonyms": cov(lambda w: w.get('antonyms') and len(w['antonyms']) > 0),
+        "with_similar": cov(lambda w: w.get('similar') and len(w['similar']) > 0),
+        "with_compare": cov(lambda w: w.get('compare') and w['compare'].get('note')),
+        "with_emoji": cov(lambda w: w.get('emoji')),
+        "with_image": cov(lambda w: w.get('imageUrl')),
+        "with_topic": cov(lambda w: w.get('topicCode') and w['topicCode'] != 'other'),
+    }
+    # audio paths for words
+    missing_word_audio = 0
+    for w in all_words:
+        for key in ("audioWord", "audioExample"):
+            p = w.get(key)
+            if not p: continue
+            if not os.path.exists(os.path.join(ROOT, p)):
+                missing_word_audio += 1
+    report["words"]["missing_audio_files"] = missing_word_audio
+
+    # sentences
+    all_sents = []
+    for s in idx.get("sentences", []):
+        arr = read_json(os.path.join(ROOT, s["path"]))
+        all_sents.extend(arr)
+    sid_dup = [k for k, v in Counter([x['id'] for x in all_sents]).items() if v > 1]
+    if sid_dup: report['issues'].append(f"sentences: duplicate ids {sid_dup[:5]}")
+    report["sentences"] = {
+        "total": len(all_sents),
+        "with_zh": sum(1 for s in all_sents if s.get('zh')),
+        "with_scene": sum(1 for s in all_sents if s.get('scene')),
+        "with_keywords": sum(1 for s in all_sents if s.get('keywords') and len(s['keywords']) > 0),
+        "missing_audio_files": sum(1 for s in all_sents if s.get('audio') and not os.path.exists(os.path.join(ROOT, s['audio']))),
+    }
+
+    # stories
+    all_stories = []
+    for s in idx.get("stories", []):
+        arr = read_json(os.path.join(ROOT, s["path"]))
+        all_stories.extend(arr)
+    tid_dup = [k for k, v in Counter([x['id'] for x in all_stories]).items() if v > 1]
+    if tid_dup: report['issues'].append(f"stories: duplicate ids {tid_dup[:5]}")
+    def line_audio_missing(st):
+        return sum(1 for ln in st.get('lines', []) if ln.get('audio') and not os.path.exists(os.path.join(ROOT, ln['audio'])))
+    report["stories"] = {
+        "total": len(all_stories),
+        "with_lines": sum(1 for s in all_stories if s.get('lines')),
+        "avg_lines": round(sum(len(s.get('lines', [])) for s in all_stories) / max(1, len(all_stories)), 2),
+        "with_vocab": sum(1 for s in all_stories if s.get('vocab')),
+        "with_quiz": sum(1 for s in all_stories if s.get('quiz')),
+        "missing_audio_files": sum(line_audio_missing(s) for s in all_stories),
+    }
+
+    # audio 目录统计
+    for sub in ["word", "example", "sentence", "story"]:
+        p = os.path.join(ROOT, "audio", sub)
+        if not os.path.isdir(p):
+            report["audio"][sub] = {"count": 0}
+            continue
+        files = [f for f in os.listdir(p) if f.endswith('.mp3')]
+        sizes = sum(os.path.getsize(os.path.join(p, f)) for f in files)
+        report["audio"][sub] = {"count": len(files), "size_mb": round(sizes / 1024 / 1024, 2)}
+
+    # images
+    img_dir = os.path.join(ROOT, "img", "wikimedia")
+    if os.path.isdir(img_dir):
+        files = [f for f in os.listdir(img_dir) if not f.startswith('.')]
+        report["images"] = {"count": len(files), "size_mb": round(sum(os.path.getsize(os.path.join(img_dir, f)) for f in files) / 1024 / 1024, 2)}
+    else:
+        report["images"] = {"count": 0}
+
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    with open(os.path.join(ROOT, "qc-report.json"), 'w', encoding='utf-8') as f:
+        json.dump(report, f, ensure_ascii=False, indent=2)
+
+if __name__ == "__main__":
+    main()

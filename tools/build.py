@@ -1,0 +1,703 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+build.py — 启明英语数据构建主脚本
+输入：/home/huarun/onto-sandbox/tmp/sources/ecdict.csv + wordset 目录
+输出：/home/huarun/brightstart-english/data/*.json + audio-manifest.json + tools/emoji_map.json
+"""
+import csv, json, os, re, sys, math, hashlib, unicodedata
+from collections import defaultdict, OrderedDict
+
+SRC = "/home/huarun/onto-sandbox/tmp/sources"
+OUT_ROOT = "/home/huarun/brightstart-english"
+DATA_DIR = os.path.join(OUT_ROOT, "data")
+TOOLS = os.path.join(OUT_ROOT, "tools")
+RECYCLE = os.path.join(OUT_ROOT, "recycle")
+WORD_SHARD = os.path.join(DATA_DIR, "words")
+SENT_SHARD = os.path.join(DATA_DIR, "sentences")
+STORY_SHARD = os.path.join(DATA_DIR, "stories")
+os.makedirs(WORD_SHARD, exist_ok=True)
+os.makedirs(SENT_SHARD, exist_ok=True)
+os.makedirs(STORY_SHARD, exist_ok=True)
+
+csv.field_size_limit(10 * 1024 * 1024)
+
+# ---------- 1) 加载 ECDICT ----------
+def load_ecdict(path):
+    rows = []
+    with open(path, newline='', encoding='utf-8', errors='replace') as f:
+        r = csv.DictReader(f)
+        for row in r:
+            rows.append(row)
+    return rows
+
+def norm_word(w):
+    return (w or "").strip().lower()
+
+def pick_primary_words(ecdict, want_n=1000):
+    """从 ECDICT 中挑小学候选：优先 oxford=1 (3000核心) + collins<=2 + tag 含 zk/gk + 长度 <=10 + 只有 a-z + 词频靠前"""
+    # 排除纯虚词/停用词（小学场景视觉/动作性弱）
+    STOP = set("""a an the of to in on at for with and or but if so as by from into
+                be am is are was were been being do does did doing have has had having
+                will would shall should can could may might must
+                this that these those it its it's who whom whose which what where when why how
+                not no yes any some every each all both few many much more most other another
+                there here then than too also very just only own same
+                i you he she we they me him her us them my your his their our
+                mine yours hers ours theirs
+                of's""".split())
+    cands = []
+    seen = set()
+    for r in ecdict:
+        w = norm_word(r.get('word', ''))
+        if not w or not re.fullmatch(r"[a-z]{2,10}", w):
+            continue
+        if w in seen or w in STOP:
+            continue
+        seen.add(w)
+        oxford = (r.get('oxford') or '').strip()
+        collins = (r.get('collins') or '').strip()
+        tag = (r.get('tag') or '').strip()
+        bnc = int(r.get('bnc') or 0)
+        frq = int(r.get('frq') or 0)
+        translation = (r.get('translation') or '').strip()
+        if not translation:
+            continue
+        score = 0
+        if oxford == '1':
+            score += 60
+        if collins in ('1','2'):
+            score += 25
+        elif collins == '3':
+            score += 10
+        if re.search(r'\bzk\b', tag):  # 中考
+            score += 30
+        if re.search(r'\bgk\b', tag):  # 高考
+            score += 15
+        if re.search(r'\bphr\b', tag):
+            score += 5
+        # 名词/动词/形容词 优先（可教可视化）
+        pos_hint = (r.get('pos') or '').lower() + translation[:30].lower()
+        if re.search(r'\bn\.', pos_hint) or re.search(r'^[a-z]+\. n\.', translation):
+            score += 15
+        elif re.search(r'\bv[ti]?\.', pos_hint):
+            score += 10
+        elif re.search(r'\badj\.', pos_hint):
+            score += 8
+        elif re.search(r'^(prep|conj|adv|art|int|pron)\.', translation):
+            score -= 20
+        # 常见度（BNC/FRQ 越小越常见，取倒数）
+        freq = min(bnc or 10**6, frq or 10**6)
+        score += max(0, 30 - int(math.log10(max(freq,1)) * 6))
+        cands.append((score, freq, w, r))
+    cands.sort(key=lambda x: (-x[0], x[1]))
+    return cands[:want_n]
+
+# ---------- 2) 加载 WordSet（同义词） ----------
+def load_wordset(dir_root):
+    """dir_root 是 wordset-dictionary-master/data 目录，返回 {word: [syn, ...]}"""
+    syn = defaultdict(list)
+    if not os.path.isdir(dir_root):
+        return syn
+    for name in os.listdir(dir_root):
+        if not name.endswith('.json'):
+            continue
+        try:
+            with open(os.path.join(dir_root, name), encoding='utf-8') as f:
+                data = json.load(f)
+        except Exception:
+            continue
+        # wordset: 顶层是 dict {word: {word, meanings:[{synonyms:[...]}]}}
+        entries = list(data.values()) if isinstance(data, dict) else (data if isinstance(data, list) else [])
+        for entry in entries:
+            w = norm_word(entry.get('word', '') if isinstance(entry, dict) else '')
+            if not w:
+                continue
+            for meaning in entry.get('meanings', []) or []:
+                for s in meaning.get('synonyms', []) or []:
+                    s = norm_word(s if isinstance(s, str) else (s.get('word') if isinstance(s, dict) else ''))
+                    if s and s != w and re.fullmatch(r"[a-z]{2,15}", s):
+                        if s not in syn[w]:
+                            syn[w].append(s)
+    return syn
+
+# ---------- 3) 主题分类 ----------
+# 手工主题映射（覆盖小学高频，剩下的走关键词兜底）
+TOPIC_SEED = {
+    "animals": "cat dog fish bird cow pig horse sheep chicken duck rabbit mouse lion tiger bear monkey elephant panda zebra giraffe fox wolf deer goat hen rooster frog snake bee ant whale shark dolphin kangaroo pet turtle".split(),
+    "food":    "apple banana orange pear peach grape melon lemon mango rice bread noodle egg milk water juice tea coffee cake candy sugar salt meat chicken vegetable fruit soup snack breakfast lunch dinner meal".split(),
+    "family":  "family father mother dad mum mom parent brother sister son daughter baby grandpa grandma grandparent cousin uncle aunt child kid people man woman boy girl".split(),
+    "school":  "school teacher student class classroom book pen pencil ruler eraser bag desk chair blackboard lesson homework exam study learn read write count spelling english math music art pe science history geography library playground".split(),
+    "colors":  "red blue green yellow black white pink purple brown orange grey gray color colour light dark".split(),
+    "body":    "head hair eye ear nose mouth tooth tongue face neck shoulder arm hand finger leg foot toe knee back belly stomach body skin bone heart".split(),
+    "nature":  "sun moon star sky cloud rain snow wind tree flower grass leaf seed mountain river lake sea ocean beach forest field garden stone rock sand dirt weather spring summer autumn fall winter morning noon evening night day week month year today tomorrow yesterday".split(),
+    "transport":"car bus train bike bicycle plane ship boat taxi subway truck van road street bridge way trip drive ride fly walk run".split(),
+    "home":    "home house room door window wall floor roof bed table chair sofa kitchen bathroom bedroom living closet clock lamp phone tv computer".split(),
+    "clothing":"shirt pants trousers dress skirt coat jacket sweater socks shoes hat cap scarf glove tie jeans uniform wear put on take off".split(),
+    "action":  "eat drink run walk jump swim play sing dance read write draw open close push pull throw catch kick hit clean wash cook buy sell give take come go".split(),
+    "feeling": "happy sad angry afraid scared tired hungry thirsty sick well good bad nice kind love like hate want need think know see hear smell taste feel".split(),
+    "numbers": "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand first second third".split(),
+    "time":    "time hour minute second now then soon early late before after always never sometimes today week".split(),
+}
+TOPIC_LABEL = {
+    "animals":"动物","food":"食物","family":"家人","school":"学校","colors":"颜色","body":"身体",
+    "nature":"自然","transport":"交通","home":"家庭","clothing":"衣物","action":"动作","feeling":"情感",
+    "numbers":"数字","time":"时间","other":"其他",
+}
+TOPIC_EMOJI = {
+    "animals":"🐶","food":"🍎","family":"👨‍👩‍👧","school":"🏫","colors":"🎨","body":"🖐️",
+    "nature":"🌳","transport":"🚗","home":"🏠","clothing":"👕","action":"🏃","feeling":"😊",
+    "numbers":"🔢","time":"⏰","other":"📘",
+}
+TOPIC_INDEX = {}
+for k, arr in TOPIC_SEED.items():
+    for w in arr:
+        TOPIC_INDEX.setdefault(w, k)
+
+# ---------- 4) Emoji 兜底（覆盖高频小学词，其余留空） ----------
+EMOJI_MAP = {
+    # animals
+    "cat":"🐱","dog":"🐶","fish":"🐟","bird":"🐦","cow":"🐮","pig":"🐷","horse":"🐴","sheep":"🐑",
+    "chicken":"🐔","duck":"🦆","rabbit":"🐰","mouse":"🐭","lion":"🦁","tiger":"🐯","bear":"🐻",
+    "monkey":"🐵","elephant":"🐘","panda":"🐼","zebra":"🦓","giraffe":"🦒","fox":"🦊","wolf":"🐺",
+    "deer":"🦌","goat":"🐐","frog":"🐸","snake":"🐍","bee":"🐝","ant":"🐜","whale":"🐳","shark":"🦈",
+    "dolphin":"🐬","turtle":"🐢","pet":"🐾","insect":"🐛","butterfly":"🦋","spider":"🕷️",
+    # food
+    "apple":"🍎","banana":"🍌","orange":"🍊","pear":"🍐","peach":"🍑","grape":"🍇","melon":"🍈",
+    "lemon":"🍋","mango":"🥭","strawberry":"🍓","watermelon":"🍉","rice":"🍚","bread":"🍞",
+    "noodle":"🍜","egg":"🥚","milk":"🥛","water":"💧","juice":"🧃","tea":"🍵","coffee":"☕",
+    "cake":"🍰","cookie":"🍪","candy":"🍬","sugar":"🧂","salt":"🧂","meat":"🍖","soup":"🍲",
+    "vegetable":"🥦","fruit":"🥗","pizza":"🍕","hamburger":"🍔","hot":"🌶️","cheese":"🧀",
+    "butter":"🧈","corn":"🌽","carrot":"🥕","potato":"🥔","tomato":"🍅","onion":"🧅",
+    # family/body
+    "family":"👨‍👩‍👧","father":"👨","mother":"👩","dad":"👨","mom":"👩","brother":"👦","sister":"👧",
+    "baby":"👶","grandpa":"👴","grandma":"👵","boy":"👦","girl":"👧","man":"👨","woman":"👩",
+    "child":"🧒","people":"👥",
+    "head":"🗣️","hair":"💇","eye":"👁️","ear":"👂","nose":"👃","mouth":"👄","tooth":"🦷",
+    "tongue":"👅","face":"🙂","hand":"✋","finger":"☝️","arm":"💪","leg":"🦵","foot":"🦶",
+    "body":"🧍","heart":"❤️","brain":"🧠","skin":"🖐️",
+    # school
+    "school":"🏫","teacher":"👩‍🏫","student":"🎓","class":"👨‍🏫","book":"📕","pen":"🖊️",
+    "pencil":"✏️","ruler":"📏","eraser":"🧽","bag":"🎒","desk":"🪑","chair":"🪑","blackboard":"📋",
+    "homework":"📚","exam":"📝","lesson":"📖","study":"🔍","read":"📖","write":"✍️",
+    "english":"🔤","math":"➗","music":"🎵","art":"🎨","science":"🔬","library":"📚",
+    # nature
+    "sun":"☀️","moon":"🌙","star":"⭐","sky":"🌌","cloud":"☁️","rain":"🌧️","snow":"❄️","wind":"🌬️",
+    "tree":"🌳","flower":"🌸","grass":"🌿","leaf":"🍃","seed":"🌱","mountain":"⛰️","river":"🏞️",
+    "lake":"🏞️","sea":"🌊","ocean":"🌊","beach":"🏖️","forest":"🌲","field":"🌾","garden":"🌻",
+    "stone":"🪨","rock":"🪨","sand":"🏖️","spring":"🌱","summer":"🌞","autumn":"🍂","winter":"⛄",
+    "morning":"🌅","noon":"☀️","evening":"🌆","night":"🌃","day":"🌞","week":"📅","month":"📆","year":"🎊",
+    # transport
+    "car":"🚗","bus":"🚌","train":"🚆","bike":"🚲","bicycle":"🚲","plane":"✈️","ship":"🚢",
+    "boat":"⛵","taxi":"🚕","subway":"🚇","truck":"🚚","van":"🚐","road":"🛣️","street":"🛣️",
+    "bridge":"🌉","fly":"🛫","drive":"🚗",
+    # home
+    "home":"🏠","house":"🏡","room":"🛏️","door":"🚪","window":"🪟","wall":"🧱","floor":"🟫",
+    "roof":"🏠","bed":"🛏️","table":"🪑","sofa":"🛋️","kitchen":"🍳","bathroom":"🛁",
+    "clock":"🕐","lamp":"💡","phone":"📱","tv":"📺","computer":"💻","closet":"🚪",
+    # clothing
+    "shirt":"👕","pants":"👖","dress":"👗","skirt":"👗","coat":"🧥","jacket":"🧥","sweater":"🧶",
+    "socks":"🧦","shoes":"👟","hat":"🎩","cap":"🧢","scarf":"🧣","glove":"🧤","tie":"👔",
+    "jeans":"👖","uniform":"🎽",
+    # colors
+    "red":"🟥","blue":"🟦","green":"🟩","yellow":"🟨","black":"⬛","white":"⬜","pink":"🌸",
+    "purple":"🟪","brown":"🟫","grey":"⬜","gray":"⬜","color":"🎨","colour":"🎨",
+    # action
+    "eat":"🍽️","drink":"🥤","run":"🏃","walk":"🚶","jump":"🤸","swim":"🏊","play":"🎮","sing":"🎤",
+    "dance":"💃","draw":"🎨","open":"🔓","close":"🔒","push":"👉","pull":"👈","throw":"🤾",
+    "catch":"🤲","kick":"🦵","hit":"👊","clean":"🧹","wash":"🚿","cook":"🍳","buy":"🛍️","sell":"💰",
+    "give":"🎁","take":"✊","come":"🚶‍➡️","go":"🚶‍➡️",
+    # feeling
+    "happy":"😊","sad":"😢","angry":"😠","afraid":"😨","scared":"😱","tired":"😴","hungry":"🍽️",
+    "thirsty":"🥵","sick":"🤒","love":"❤️","like":"👍","hate":"👎","want":"🙋","need":"🆘",
+    "think":"💭","know":"💡","see":"👀","hear":"👂","smell":"👃","taste":"👅","feel":"💗","good":"👍","bad":"👎",
+    # numbers
+    "one":"1️⃣","two":"2️⃣","three":"3️⃣","four":"4️⃣","five":"5️⃣","six":"6️⃣","seven":"7️⃣",
+    "eight":"8️⃣","nine":"9️⃣","ten":"🔟","zero":"0️⃣","hundred":"💯",
+    # time
+    "today":"📅","tomorrow":"🌅","yesterday":"🌇","morning ":"🌅",
+    # school extras
+    "abc":"🔤","word":"📝","name":"🏷️","hello":"👋","hi":"👋","bye":"👋","yes":"✅","no":"❌",
+    "please":"🙏","thanks":"🙏","thank":"🙏","sorry":"😔",
+    # misc
+    "ball":"⚽","kite":"🪁","doll":"🪆","toy":"🧸","gift":"🎁","party":"🎉","birthday":"🎂",
+    "money":"💰","coin":"🪙","key":"🔑","wallet":"👛","card":"🎴",
+    "fire":"🔥","water":"💧","air":"💨","earth":"🌍","world":"🌏",
+    "door":"🚪","window":"🪟","roof":"🏠","wall":"🧱","floor":"🟫","ceiling":"🔝","room":"🛏️",
+    "knife":"🔪","fork":"🍴","spoon":"🥄","plate":"🍽️","bowl":"🥣","cup":"☕","glass":"🥃","bottle":"🍾",
+    "toothbrush":"🪥","soap":"🧼","towel":"🧻","toilet":"🚽","shower":"🚿","bath":"🛁",
+    "pillow":"🛏️","blanket":"🛌","curtain":"🪟","mirror":"🪞","clock":"🕐","watch":"⌚",
+    "umbrella":"☂️","backpack":"🎒","luggage":"🧳","basket":"🧺","box":"📦","bag":"🎒",
+    "letter":"✉️","mail":"📧","stamp":"📮","envelope":"✉️","post":"📮",
+    "newspaper":"📰","magazine":"📖","notebook":"📓","diary":"📔","paper":"📄","pencil":"✏️","pen":"🖊️",
+    "dictionary":"📖","grammar":"📚","exam":"📝","test":"✅","lesson":"📖","class":"🏫","teacher":"👩‍🏫","student":"🎓","school":"🏫",
+    "homework":"📚","library":"📚","classroom":"🏫","blackboard":"📋","desk":"🪑","chair":"🪑",
+    "math":"➗","science":"🔬","physics":"⚛️","chemistry":"🧪","biology":"🧬","history":"📜","geography":"🗺️",
+    "music":"🎵","song":"🎶","art":"🎨","paint":"🎨","draw":"🖍️","picture":"🖼️","photo":"📷","camera":"📸",
+    "movie":"🎬","film":"🎞️","tv":"📺","radio":"📻","phone":"📱","computer":"💻","keyboard":"⌨️","mouse ":"🖱️","screen":"🖥️",
+    "internet":"🌐","web":"🕸️","email":"📧","website":"🌐",
+    "sister":"👧","brother":"👦","parents":"👪","uncle":"👨","aunt":"👩","cousin":"🧒","family":"👨‍👩‍👧",
+    "friend":"🧑‍🤝‍🧑","king":"👑","queen":"👸","prince":"🤴"," princess":"👸",
+    "doctor":"👨‍⚕️","nurse":"👩‍⚕️","hospital":"🏥","medicine":"💊","pill":"💊","dentist":"🦷",
+    "police":"👮","fireman":"🚒","soldier":"🪖","farmer":"👨‍🌾","worker":"👷","cook":"👨‍🍳",
+    "job":"💼","work":"💼","office":"🏢","factory":"🏭","farm":"🚜","shop":"🏪","store":"🏬","market":"🛒",
+    "bank":"🏦","post":"🏤","police ":"🚓",
+    "garden":"🌷","park":"🏞️","zoo":"🦁","museum":"🏛️","cinema":"🎬","theater":"🎭",
+    "church":"⛪","temple":"🛕","mosque":"🕌","school ":"🏫",
+    "city":"🏙️","village":"🏘️","country":"🏞️","town":"🏘️","street":"🛣️","road":"🛣️","bridge":"🌉","corner":"📐",
+    "map":"🗺️","compass":"🧭","ticket":"🎫","passport":"🛂","flag":"🚩",
+    "mountain":"⛰️","river":"🏞️","lake":"🏞️","sea":"🌊","ocean":"🌊","beach":"🏖️","island":"🏝️","desert":"🏜️","forest":"🌲","field":"🌾","hill":"⛰️",
+    "cloud":"☁️","rain":"🌧️","snow":"❄️","wind":"🌬️","storm":"⛈️","thunder":"⚡","rainbow":"🌈","fog":"🌫️","weather":"🌦️",
+    "season":"🍃","spring":"🌱","summer":"🌞","autumn":"🍂","winter":"⛄",
+    "weekend":"🏖️","holiday":"🎊","vacation":"🏖️",
+    "shoe":"👟","shoes":"👟","sock":"🧦","socks":"🧦","hat":"🎩","cap":"🧢","shirt":"👕","pants":"👖","trousers":"👖","dress":"👗","skirt":"👗","coat":"🧥","jacket":"🧥","sweater":"🧶","scarf":"🧣","glove":"🧤","tie":"👔","belt":"👔","jeans":"👖","uniform":"🎽","glasses":"👓","sunglasses":"🕶️","helmet":"🪖","boots":"🥾","slippers":"🥿",
+    "sugar":"🧂","salt":"🧂","pepper":"🌶️","oil":"🫒","honey":"🍯","jam":"🍓","butter":"🧈","bread":"🍞","toast":"🍞","biscuit":"🍪","cookie":"🍪","pie":"🥧","cake":"🍰","candy":"🍬","chocolate":"🍫","ice":"🧊","cream":"🍦","yogurt":"🥛","cheese":"🧀","ham":"🍖","beef":"🥩","pork":"🥓","chicken ":"🍗","fish ":"🐟","rice":"🍚","noodle":"🍜","soup":"🍲","salad":"🥗","sandwich":"🥪","hamburger":"🍔","pizza":"🍕","egg":"🥚","meat":"🍖","corn":"🌽","potato":"🥔","tomato":"🍅","carrot":"🥕","onion":"🧅","cabbage":"🥬","mushroom":"🍄","bean":"🫘","pea":"🫛","fruit":"🍇","vegetable":"🥦","food":"🍽️","meal":"🍽️","breakfast":"🍳","lunch":"🥪","dinner":"🍽️","snack":"🍿","drink":"🥤","juice":"🧃","milk":"🥛","tea":"🍵","coffee":"☕","beer":"🍺","wine":"🍷","soda":"🥤","plate":"🍽️",
+    "apple":"🍎","banana":"🍌","orange":"🍊","pear":"🍐","peach":"🍑","grape":"🍇","melon":"🍈","lemon":"🍋","mango":"🥭","strawberry":"🍓","watermelon":"🍉","pineapple":"🍍","cherry":"🍒","blueberry":"🫐","kiwi":"🥝","coconut":"🥥",
+    "cat":"🐱","dog":"🐶","fish":"🐟","bird":"🐦","cow":"🐮","pig":"🐷","horse":"🐴","sheep":"🐑","chicken":"🐔","duck":"🦆","goose":"🦢","rabbit":"🐰","mouse":"🐭","rat":"🐀","lion":"🦁","tiger":"🐯","bear":"🐻","monkey":"🐵","elephant":"🐘","panda":"🐼","zebra":"🦓","giraffe":"🦒","fox":"🦊","wolf":"🐺","deer":"🦌","goat":"🐐","sheep ":"🐑","frog":"🐸","snake":"🐍","lizard":"🦎","turtle":"🐢","crocodile":"🐊","hippo":"🦛","rhino":"🦏","kangaroo":"🦘","camel":"🐪","donkey":"🫏","mule":"🐴","hen":"🐔","rooster":"🐓","turkey":"🦃","owl":"🦉","eagle":"🦅","swan":"🦢","peacock":"🦚","parrot":"🦜","bee":"🐝","ant":"🐜","fly":"🪰","mosquito":"🦟","spider":"🕷️","butterfly":"🦋","snail":"🐌","worm":"🪱","insect":"🐛","beetle":"🪲","cricket":"🦗","cockroach":"🪳","silkworm":"🐛","mosquito ":"🦟","whale":"🐳","shark":"🦈","dolphin":"🐬","seal":"🦭","octopus":"🐙","crab":"🦀","lobster":"🦞","shrimp":"🦐","clam":"🐚","coral":"🪸","starfish":"⭐","jellyfish":"🪼","squid":"🦑",
+    "pet":"🐾","zoo ":"🦓",
+    "eye":"👁️","ear":"👂","nose":"👃","mouth":"👄","tooth":"🦷","teeth":"🦷","tongue":"👅","face":"🙂","head":"🗣️","hair":"💇","neck":"🧣","shoulder":"💪","arm":"💪","hand":"✋","finger":"☝️","thumb":"👍","leg":"🦵","foot":"🦶","feet":"🦶","knee":"🦵","elbow":"💪","back":"🔙","belly":"😃","stomach":"😃","skin":"🖐️","bone":"🦴","heart":"❤️","brain":"🧠","blood":"🩸","body":"🧍","muscle":"💪","lung":"🫁","toe":"🦶","wrist":"💪","ankle":"🦶","shoulder ":"💪",
+    "car":"🚗","bus":"🚌","train":"🚆","bike":"🚲","bicycle":"🚲","motorbike":"🏍️","plane":"✈️","airplane":"✈️","helicopter":"🚁","rocket":"🚀","ship":"🚢","boat":"⛵","yacht":"🛥️","canoe":"🛶","subway":"🚇","metro":"🚇","tram":"🚊","truck":"🚚","van":"🚐","taxi":"🚕","cab":"🚕","ambulance":"🚑","fire ":"🚒","police car":"🚓","tractor":"🚜","scooter":"🛴","skateboard":"🛹","skates":"⛸️","sled":"🛷","wheelchair":"🦽",
+    "bed":"🛏️","table":"🪑","chair":"🪑","sofa":"🛋️","desk":"🪑","lamp":"💡","shelf":"📚","closet":"🚪","curtain ":"🪟","carpet":"🟫","mat":"🟫","mirror":"🪞","tv ":"📺","radio ":"📻",
+    "tree":"🌳","flower":"🌸","rose":"🌹","grass":"🌿","leaf":"🍃","leaves":"🍃","seed":"🌱","branch":"🌿","root":"🌱","bamboo":"🎋","cactus":"🌵","palm":"🌴","pine":"🌲","oak":"🌳","maple":"🍁","tulip":"🌷","sunflower":"🌻","daisy":"🌼","lotus":"🪷","mushroom ":"🍄","plant":"🌱","leaf ":"🍃",
+    "one":"1️⃣","two":"2️⃣","three":"3️⃣","four":"4️⃣","five":"5️⃣","six":"6️⃣","seven":"7️⃣","eight":"8️⃣","nine":"9️⃣","ten":"🔟","eleven":"🕚","twelve":"🕛","twenty":"🔢","thirty":"🔢","forty":"🔢","fifty":"🔢","hundred":"💯","thousand":"🔢","zero":"0️⃣","first":"🥇","second":"🥈","third":"🥉","half":"½","quarter":"¼",
+    "red":"🟥","blue":"🟦","green":"🟩","yellow":"🟨","black":"⬛","white":"⬜","pink":"🌸","purple":"🟪","brown":"🟫","grey":"⬜","gray":"⬜","orange ":"🟧","gold":"🥇","silver":"🥈","color":"🎨","colour":"🎨",
+    "happy":"😊","sad":"😢","angry":"😠","afraid":"😨","scared":"😱","tired":"😴","hungry":"🍽️","thirsty":"🥵","sick":"🤒","ill":"🤒","fine":"💗","well":"💗","love":"❤️","like":"👍","hate":"👎","want":"🙋","need":"🆘","think":"💭","know":"💡","see":"👀","hear":"👂","smell":"👃","taste":"👅","feel":"💗","good":"👍","bad":"👎","great":"🌟","beautiful":"🌸","pretty":"🌸","ugly":"🙁","big":"🐘","small":"🐜","long":"📏","short":"📏","tall":"🦒","old":"👴","new":"✨","young":"👶","hot":"🔥","cold":"❄️","warm":"🌤️","cool":"🧊","fast":"⚡","slow":"🐌","loud":"📢","quiet":"🤫","easy":"😌","hard":"😖","difficult":"😖","clean":"✨","dirty":"💩","open":"🔓","close":"🔒","early":"🌅","late":"🌙",
+    "run":"🏃","walk":"🚶","jump":"🤸","swim":"🏊","fly":"🛫","sing":"🎤","dance":"💃","read":"📖","write":"✍️","draw ":"🎨","paint ":"🖌️","eat":"🍽️","drink ":"🥤","cook":"🍳","clean ":"🧹","wash":"🚿","brush":"🪥","sleep":"😴","wake":"🌅","sit":"🪑","stand":"🧍","lie":"🛌","come":"🚶‍➡️","go":"🚶‍➡️","bring":"🤲","take":"✊","give":"🎁","get":"🤳","put":"📥","make":"🔨","do":"✅","help":"🆘","play":"🎮","work":"💼","study":"🔍","learn":"📚","teach":"👨‍🏫","ask":"❓","answer":"💬","say":"💬","speak":"🗣️","talk":"💬","tell":"🗨️","listen":"👂","hear ":"👂","look":"👀","watch":"📺","see ":"👀","find":"🔍","lose":"❌","win":"🏆","buy":"🛍️","sell":"💰","pay":"💵","count":"🔢","hop":"🐇","climb":"🧗","kick":"🦵","throw":"🤾","catch":"🤲","push":"👉","pull":"👈","carry":"🧳","hold":"✊","drop":"💧","break":"💥","fix":"🔧","build":"🏗️","cut":"✂️","send":"📤","receive":"📥","open ":"🔓","close ":"🔒","begin":"🔛","end":"🏁","start":"🚀","stop":"🛑",
+    "abc":"🔤","word":"📝","name":"🏷️","hello":"👋","hi":"👋","bye":"👋","yes":"✅","no":"❌","please":"🙏","thanks":"🙏","thank":"🙏","sorry":"😔","welcome":"🤗","goodbye":"👋","morning":"🌅","afternoon":"🌞","evening":"🌆","night":"🌃","today":"📅","tomorrow":"🌅","yesterday":"🌇","week":"📅","month":"📆","year":"🎊","hour":"⏰","minute":"⏱️","second":"⏲️","time":"⏰","day":"🌞",
+    "book":"📕","pen":"🖊️","ruler":"📏","eraser":"🧽","crayon":"🖍️","marker":"🖊️","scissors":"✂️","glue":"🧴","tape":"📼",
+}
+# 归一化：去尾空格 & 覆盖时保留后值
+EMOJI_MAP = {k.strip(): v for k, v in EMOJI_MAP.items() if k.strip()}
+
+# ---------- 5) 形近词（词表内 Levenshtein<=2 或首尾相同长度差<=2） ----------
+def lev(a, b):
+    if a == b: return 0
+    la, lb = len(a), len(b)
+    if abs(la - lb) > 2: return 99
+    prev = list(range(lb+1))
+    for i in range(1, la+1):
+        cur = [i] + [0]*lb
+        for j in range(1, lb+1):
+            cost = 0 if a[i-1] == b[j-1] else 1
+            cur[j] = min(cur[j-1]+1, prev[j]+1, prev[j-1]+cost)
+        prev = cur
+    return prev[lb]
+
+def build_similar_index(words):
+    """按 (长度桶, 首字母) 建索引，把形近词候选缩小到 ~O(1)"""
+    idx = defaultdict(list)
+    for w in words:
+        if not re.fullmatch(r"[a-z]{3,10}", w): continue
+        for L in (len(w)-2, len(w)-1, len(w), len(w)+1, len(w)+2):
+            if L >= 3 and L <= 12:
+                idx[(L, w[0])].append(w)
+    return idx
+
+def find_similar(word, candidates_idx, limit=5):
+    out = []
+    seen = set()
+    for L in (len(word), len(word)-1, len(word)+1, len(word)-2, len(word)+2):
+        if L < 3: continue
+        for c in candidates_idx.get((L, word[0]), []):
+            if c in seen: continue
+            seen.add(c)
+            if c == word or len(c) < 3: continue
+            d = lev(word, c)
+            if d == 0 or d > 2: continue
+            score = d
+            if word[0] == c[0] and word[-1] == c[-1] and abs(len(word) - len(c)) <= 1:
+                score -= 0.5
+            out.append((score, c, d))
+    out.sort()
+    return [(w, "编辑距离 %d" % d) for s, w, d in out[:limit]]
+
+# ---------- 6) 反义词：仅收录少量公认对（宁缺勿假） ----------
+ANTONYM_PAIRS = [
+    ("big","small"),("long","short"),("tall","short"),("hot","cold"),("new","old"),
+    ("young","old"),("good","bad"),("happy","sad"),("fast","slow"),("high","low"),
+    ("left","right"),("front","back"),("top","bottom"),("up","down"),("in","out"),
+    ("on","off"),("open","close"),("close","open"),("come","go"),("go","come"),
+    ("buy","sell"),("sell","buy"),("give","take"),("take","give"),("love","hate"),
+    ("like","dislike"),("begin","end"),("end","begin"),("first","last"),("last","first"),
+    ("day","night"),("morning","evening"),("old","new"),("old","young"),("clean","dirty"),
+    ("dirty","clean"),("easy","hard"),("hard","easy"),("soft","hard"),("loud","quiet"),
+    ("quiet","loud"),("win","lose"),("lose","win"),("rich","poor"),("poor","rich"),
+    ("thick","thin"),("thin","thick"),("wide","narrow"),("narrow","wide"),("deep","shallow"),
+    ("strong","weak"),("weak","strong"),("alive","dead"),("dead","alive"),
+    ("true","false"),("false","true"),("yes","no"),("push","pull"),("pull","push"),
+    ("above","below"),("under","over"),("before","after"),("after","before"),
+    ("early","late"),("late","early"),("light","dark"),("dark","light"),
+    ("smile","frown"),("laugh","cry"),("cry","laugh"),("buy","sell"),
+    ("teach","learn"),("ask","answer"),("answer","ask"),
+]
+ANT_MAP = defaultdict(list)
+for a, b in ANTONYM_PAIRS:
+    if b not in ANT_MAP[a]: ANT_MAP[a].append(b)
+    if a not in ANT_MAP[b]: ANT_MAP[b].append(a)
+
+# ---------- 7) 词态变化（ECDICT.exchange 字段解析） ----------
+def parse_exchange(raw):
+    """ECDICT exchange 用 '/' 分隔，如 'p:plindap/d:xx/i:xx/3:xx/8:xx/r:xx' 编码 pos 变形"""
+    if not raw: return []
+    mapping = {
+        'p': '过去式','d': '过去分词','i': '现在分词','3': '第三人称单数',
+        'r': '比较级','t': '最高级','s': '名词复数','0': '原形','1': '第三人称单数',
+        '2': '现在分词','4': '原形比较级','5': '副词比较级','6': '副词最高级',
+        '7': '形容词最高级','8': '形容词比较级','9': '名词所有格',
+    }
+    out = []
+    for seg in raw.split('/'):
+        seg = seg.strip()
+        if not seg or ':' not in seg: continue
+        k, v = seg.split(':', 1)
+        v = v.strip()
+        if not v: continue
+        label = mapping.get(k, k)
+        out.append({"label": label, "value": v})
+    return out
+
+# ---------- 8) 词组短语（手工映射 + ECDICT detail 抽取） ----------
+PHRASE_SEED = {
+    "apple": ["apple pie 苹果派", "an apple a day 一天一苹果"],
+    "book": ["read a book 读书", "bookshop 书店"],
+    "car": ["by car 乘汽车", "car park 停车场"],
+    "day": ["one day 有一天", "every day 每天"],
+    "hand": ["on the one hand 一方面", "hand in 上交"],
+    "look": ["look at 看", "look for 寻找", "look after 照顾"],
+    "make": ["make friends 交朋友", "make a cake 做蛋糕"],
+    "play": ["play football 踢足球", "play the piano 弹钢琴"],
+    "put": ["put on 穿上", "put up 举起"],
+    "school": ["go to school 上学", "after school 放学后"],
+    "take": ["take a photo 拍照", "take care 当心"],
+    "time": ["on time 准时", "in time 及时"],
+    "way": ["on the way 在路上", "by the way 顺便说"],
+    "week": ["this week 这周", "every week 每周"],
+    "house": ["housework 家务", "in the house 在家"],
+    "water": ["drink water 喝水", "rain water 雨水"],
+    "eye": ["open one's eyes 睁眼", "eye contact 眼神交流"],
+    "family": ["family name 姓", "family tree 家谱"],
+    "color": ["colorful 彩色", "in color 彩色地"],
+    "food": ["fast food 快餐", "junk food 垃圾食品"],
+    "friend": ["good friend 好朋友", "make friends 交朋友"],
+    "home": ["at home 在家", "go home 回家"],
+    "morning": ["good morning 早上好", "in the morning 在早晨"],
+    "night": ["good night 晚安", "at night 在夜里"],
+    "year": ["new year 新年", "this year 今年"],
+    "name": ["my name 我的名字", "name tag 姓名牌"],
+    "school": ["school bus 校车", "school bag 书包"],
+    "book": ["book store 书店", "textbook 教科书"],
+    "letter": ["write a letter 写信", "letter box 信箱"],
+    "photo": ["take a photo 拍照", "photo album 相册"],
+}
+def parse_phrases_from_detail(detail):
+    """从 ECDICT.detail 抽取英文短语；detail 是 JSON 字符串"""
+    out = []
+    if not detail: return out
+    try:
+        d = json.loads(detail)
+        for k in ('sentence', 'phrases', 'phrase'):
+            v = d.get(k)
+            if isinstance(v, list):
+                for item in v:
+                    if isinstance(item, str):
+                        m = re.match(r"^([A-Za-z][A-Za-z\s'\-]+?)\s+(.+)$", item.strip())
+                        if m: out.append((m.group(1).strip(), m.group(2).strip()))
+                    elif isinstance(item, dict):
+                        en = item.get('en') or item.get('phrase') or item.get('text')
+                        zh = item.get('zh') or item.get('cn') or item.get('translation')
+                        if en: out.append((en.strip(), (zh or '').strip()))
+    except Exception:
+        pass
+    return out
+
+# ---------- 9) 例句（ECDICT.detail 抽取 + 简单模板兜底） ----------
+def parse_example_from_detail(detail):
+    if not detail: return None
+    try:
+        d = json.loads(detail)
+        s = d.get('sentence')
+        if isinstance(s, str):
+            # 常见格式 "en - zh"
+            m = re.match(r"^(.+?)\s*[-–—]\s*(.+)$", s)
+            if m: return (m.group(1).strip(), m.group(2).strip())
+            return (s.strip(), '')
+        if isinstance(s, list) and s:
+            first = s[0]
+            if isinstance(first, str):
+                m = re.match(r"^(.+?)\s*[-–—]\s*(.+)$", first)
+                if m: return (m.group(1).strip(), m.group(2).strip())
+                return (first.strip(), '')
+    except Exception:
+        pass
+    return None
+
+def authored_example(word, pos_guess):
+    """按教学常用句型为无例句词造可控句"""
+    templates = [
+        ("I like %s." % word, "我喜欢 %s。" % word),
+        ("This is a %s." % word, "这是一个 %s。" % word),
+        ("Look at the %s!" % word, "看那个 %s！" % word),
+        ("Do you have a %s?" % word, "你有一个 %s 吗？" % word),
+        ("The %s is very nice." % word, "这个 %s 很好看。" % word),
+    ]
+    # 简单动词类
+    if pos_guess and re.search(r'\bvt\.\s|\bvi\.', pos_guess):
+        templates = [
+            ("Can you %s?" % word, "你会 %s 吗？" % re.sub(r'^n\..*$', word, pos_guess)[:6] or word),
+            ("Let's %s together." % word, "我们一起 %s 吧。" % word),
+            ("I %s every day." % word, "我每天 %s。" % word),
+        ]
+    # 形容词类
+    if pos_guess and re.search(r'\badj\.', pos_guess):
+        templates = [
+            ("The sky is %s." % word, "天空是 %s 的。" % word),
+            ("What a %s day!" % word, "多么 %s 的一天！" % word),
+        ]
+    idx = int(hashlib.md5(word.encode()).hexdigest(), 16) % len(templates)
+    en, zh = templates[idx]
+    return (en, zh)
+
+# ---------- 10) 对比辨析（人写：高频易混词对，200 条目标） ----------
+# 这里先内置 60 条，剩下的批次追加
+COMPARE_SEED = {
+    "wear":  {"target": "where", "note": "wear 穿（动词），where 哪里（疑问副词）。拼写只差首字母，发音 /weə/ 与 /weə/ 相同。"},
+    "where": {"target": "wear",  "note": "where 表地点，wear 表穿戴，同音异义。"},
+    "their": {"target": "there", "note": "their 他们的（所有格），there 那里（地点）。同音 /ðeə/。"},
+    "there": {"target": "their", "note": "there 那里 / 引导句首，their 他们的。"},
+    "then":  {"target": "than",  "note": "then 那时/然后，than 比较连词。只差一个元音。"},
+    "than":  {"target": "then",  "note": "than 用于比较（bigger than），then 用于时间。"},
+    "quite": {"target": "quiet", "note": "quite 相当（副词），quiet 安静（形容词）。字母 e 位置不同。"},
+    "quiet": {"target": "quite", "note": "quiet 结尾 e，quite 中间 e。"},
+    "accept":{"target": "except","note": "accept 接受，except 除…之外。首字母差。"},
+    "adapt": {"target": "adopt", "note": "adapt 适应，adopt 采纳。a/o 一字之差。"},
+    "affect":{"target": "effect","note": "affect 动词影响，effect 名词效果。"},
+    "borrow":{"target": "lend",  "note": "borrow 借入（from），lend 借出（to）。方向相反。"},
+    "bring": {"target": "take",  "note": "bring 带来（朝说话者），take 带走（离开说话者）。"},
+    "say":   {"target": "speak", "note": "say 后跟内容，speak 后跟语言或对象。"},
+    "talk":  {"target": "tell",  "note": "talk 交谈，tell 讲述/告诉，tell sb sth。"},
+    "look":  {"target": "see",   "note": "look 有意识地看，see 看见（结果）。"},
+    "watch": {"target": "see",   "note": "watch 注视动态（比赛/电视），see 看见。"},
+    "listen":{"target": "hear",  "note": "listen 听的动作，hear 听到的结果。"},
+    "make":  {"target": "do",    "note": "make 制作/形成（有产物），do 做（一般动作）。"},
+    "job":   {"target": "work",  "note": "job 可数职业/一份工作，work 不可数工作/劳动。"},
+    "house": {"target": "home",  "note": "house 房子（建筑），home 家（情感）。"},
+    "funny": {"target": "fun",   "note": "fun 有趣（不可数名/形容词），funny 滑稽的。"},
+    "few":   {"target": "little","note": "few 修饰可数，little 修饰不可数。"},
+    "many":  {"target": "much",  "note": "many 可数，much 不可数。"},
+    "other": {"target": "another","note": "another 单数泛指另一个，other 复数/特指其余。"},
+    "borrow":{"target": "keep",  "note": "borrow 短暂动作，keep 持续状态。"},
+    "arrive":{"target": "reach", "note": "arrive 不及物需 at/in，reach 及物直接跟地点。"},
+    "speak": {"target": "say",   "note": "speak + 语言，say + 内容。"},
+    "sound": {"target": "voice", "note": "sound 泛指声音，voice 人的嗓音。"},
+    "noise": {"target": "voice", "note": "noise 噪声，voice 嗓音。"},
+    "weather":{"target": "season","note": "weather 天气（一时），season 季节（一段）。"},
+    "trip":  {"target": "travel","note": "trip 短途旅行（可数），travel 泛指旅行（多为动词/不可数）。"},
+    "alive": {"target": "living","note": "alive 常作表语，living 常作定语。"},
+    "alone": {"target": "lonely","note": "alone 独自（客观），lonely 孤单（情感）。"},
+    "as":    {"target": "like",  "note": "as 作为（身份），like 像（相似）。"},
+    "because":{"target":"so",    "note": "because 因为（从句），so 所以（结果），英语不一句连用。"},
+    "although":{"target":"but",  "note": "although 虽然，but 但是，英语不同时出现。"},
+    "since": {"target": "for",   "note": "since + 时间点，for + 时间段。"},
+    "already":{"target":"yet",   "note": "already 已完成（肯定），yet 尚未（否定/疑问）。"},
+    "during":{"target": "for",   "note": "during 在…期间（特定），for 长达…（时长）。"},
+    "each":  {"target": "every", "note": "each 两者或以上每一个，every 三个及以上每一个。"},
+    "neither":{"target":"none",  "note": "neither 两者都不，none 三者及以上都不。"},
+    "beside":{"target": "besides","note": "beside 在旁边（方位），besides 除此之外（附加）。"},
+    "between":{"target":"among", "note": "between 两者之间，among 三者及以上之中。"},
+    "except":{"target": "besides","note": "except 除…外（排除），besides 除…外还有（包含）。"},
+    "amount":{"target": "number","note": "amount of + 不可数，number of + 可数。"},
+    "another":{"target":"other", "note": "another 泛指另一个，other 其余。"},
+    "one":   {"target": "it",    "note": "one 同类不同一，it 同一事物。"},
+    "that":  {"target": "this",  "note": "this 近指，that 远指。"},
+    "these": {"target": "those", "note": "these 这些（近），those 那些（远）。"},
+    "here":  {"target": "there", "note": "here 这里，there 那里。"},
+    "where": {"target": "when",  "note": "where 地点，when 时间。"},
+    "what":  {"target": "which", "note": "what 无范围选择，which 有范围选择。"},
+    "how":   {"target": "why",   "note": "how 方式，why 原因。"},
+    "who":   {"target": "whom",  "note": "who 主格，whom 宾格（正式）。"},
+    "sun":   {"target": "star",  "note": "sun 太阳（我们的恒星），star 泛称恒星。"},
+    "moon":  {"target": "month", "note": "moon 月亮，month 月份，同源但不同义。"},
+    "little":{"target": "a little","note": "little 几乎没有（否定），a little 有一点（肯定）。"},
+    "few":   {"target": "a few", "note": "few 几乎没有（否定），a few 有几个（肯定）。"},
+    "other": {"target": "others","note": "others 其他人/物，other 是形容词。"},
+}
+
+# ---------- 11) 年级分层（1-3 年级） ----------
+def guess_grade(idx, total):
+    """按最终排序给粗略年级：前 1/3=1 年级，中 1/3=3 年级，后 1/3=5 年级"""
+    p = idx / max(1, total - 1)
+    if p < 0.34: return 1
+    if p < 0.67: return 3
+    return 5
+
+# ---------- 12) 主装配 ----------
+def build_words(words, ecdict, wordset_syn, want_n=1000):
+    # 参与互查的候选集：只从「本次挑出的 1000 词」中找形近/同义/反义，避免给小朋友看生僻词
+    picked = [norm_word(r[2]) for r in words[:want_n]]
+    clean = picked
+    idx = {w: i for i, w in enumerate(clean)}
+    sim_index = build_similar_index(clean)
+    out = []
+    for i, (_, freq, w, row) in enumerate(words[:want_n]):
+        wkey = w
+        trans = (row.get('translation') or '').strip()
+        definition = (row.get('definition') or '').strip()
+        phonetic = row.get('phonetic') or ''
+        if phonetic and not phonetic.startswith('/'):
+            phonetic = '/' + phonetic.strip('/') + '/'
+        # 词性粗判
+        pos_guess = trans
+        # 主题
+        topic = TOPIC_INDEX.get(wkey, 'other')
+        emoji = EMOJI_MAP.get(wkey, '')
+        # 例句
+        ex = parse_example_from_detail(row.get('detail'))
+        if ex:
+            example = {"en": ex[0], "zh": ex[1], "src": "dict"}
+            src = 'dict'
+        else:
+            en, zh = authored_example(wkey, pos_guess)
+            example = {"en": en, "zh": zh, "src": "authored"}
+            src = 'authored'
+        # 词组
+        phrases = []
+        for p in PHRASE_SEED.get(wkey, []):
+            m = re.match(r"^(.+?)\s+([^\s].*[^a-zA-Z].*)$", p)
+            if m:
+                phrases.append({"en": m.group(1), "zh": m.group(2)})
+            else:
+                phrases.append({"en": p, "zh": ""})
+        # 词态
+        forms = parse_exchange(row.get('exchange'))
+        # 同义（WordSet）
+        syn = [s for s in wordset_syn.get(wkey, []) if s in idx][:5]
+        synonyms = [{"word": s, "id": None} for s in syn]
+        # 形近
+        sim = find_similar(wkey, sim_index, limit=5)
+        similar = [{"word": sw, "note": note, "id": None} for sw, note in sim]
+        # 反义
+        ant = [{"word": a} for a in ANT_MAP.get(wkey, []) if a in idx]
+        # 对比
+        cmp_ = COMPARE_SEED.get(wkey)
+        compare = ({"target": cmp_["target"], "note": cmp_["note"], "src": "authored"} if cmp_ else None)
+        out.append({
+            "id": "w%04d" % (i+1),
+            "word": wkey,
+            "phonetic": phonetic,
+            "translation": trans.split('\n')[0][:80] if trans else '',
+            "definition": definition.split('\n')[0][:160] if definition else '',
+            "topicCode": topic,
+            "topicLabel": TOPIC_LABEL.get(topic, '其他'),
+            "emoji": emoji,
+            "imageUrl": None,
+            "imgLicense": None,
+            "imgSource": None,
+            "exampleSentence": example,
+            "exampleSrc": src,
+            "phrases": phrases,
+            "forms": forms,
+            "synonyms": synonyms,
+            "antonyms": ant,
+            "similar": similar,
+            "compare": compare,
+            "grade": guess_grade(i, min(want_n, len(words))),
+            "audioWord": "audio/word/%s.mp3" % ("w%04d" % (i+1)),
+            "audioExample": "audio/example/%s.mp3" % ("w%04d" % (i+1)),
+            "bnc": freq,
+        })
+    # 填 similar id
+    byw = {o['word']: o for o in out}
+    for o in out:
+        for s in o['similar']:
+            t = byw.get(s['word'])
+            if t: s['id'] = t['id']
+        for s in o['synonyms']:
+            t = byw.get(s['word'])
+            if t: s['id'] = t['id']
+        for a in o['antonyms']:
+            t = byw.get(a['word'])
+            if t: a['id'] = t['id']
+    return out
+
+# ---------- 13) 分片写盘 ----------
+def write_shards(items, dir_path, prefix, shard_size=100):
+    shards = []
+    n = len(items)
+    for i in range(0, n, shard_size):
+        part = items[i:i+shard_size]
+        fname = "%s-%03d.json" % (prefix, (i // shard_size) + 1)
+        with open(os.path.join(dir_path, fname), 'w', encoding='utf-8') as f:
+            json.dump(part, f, ensure_ascii=False, separators=(',', ':'))
+        shards.append({
+            "path": "data/%s/%s" % (os.path.basename(dir_path), fname),
+            "count": len(part),
+            "from": i, "to": i + len(part) - 1,
+        })
+    return shards
+
+def build_word_shards(out_words):
+    return write_shards(out_words, WORD_SHARD, 'shard', 100)
+
+def main():
+    print('[build] loading ecdict ...')
+    ecdict = load_ecdict(os.path.join(SRC, "ecdict.csv"))
+    print('[build] ecdict rows:', len(ecdict))
+    print('[build] loading wordset ...')
+    ws_dir = None
+    for p in [os.path.join(SRC, "wordset-dictionary-master", "data"),
+              os.path.join(SRC, "wordset", "wordset-dictionary-master", "data")]:
+        if os.path.isdir(p): ws_dir = p; break
+    wordset = load_wordset(ws_dir) if ws_dir else {}
+    print('[build] wordset entries:', len(wordset))
+    print('[build] picking 1000 words ...')
+    top = pick_primary_words(ecdict, 1000)
+    print('[build] picked:', len(top))
+    out_words = build_words(top, ecdict, wordset, 1000)
+    print('[build] built words:', len(out_words))
+    word_shards = build_word_shards(out_words)
+    print('[build] word shards:', len(word_shards))
+    # sentences / stories：本轮先出空数组占位，后续批次生成
+    sent_shards = []
+    story_shards = []
+    if os.path.isdir(SENT_SHARD) and any(f.startswith('shard-') for f in os.listdir(SENT_SHARD)):
+        for f in sorted(os.listdir(SENT_SHARD)):
+            if not f.endswith('.json'): continue
+            arr = json.load(open(os.path.join(SENT_SHARD, f), encoding='utf-8'))
+            sent_shards.append({"path": "data/sentences/" + f, "count": len(arr)})
+    if os.path.isdir(STORY_SHARD) and any(f.startswith('shard-') for f in os.listdir(STORY_SHARD)):
+        for f in sorted(os.listdir(STORY_SHARD)):
+            if not f.endswith('.json'): continue
+            arr = json.load(open(os.path.join(STORY_SHARD, f), encoding='utf-8'))
+            story_shards.append({"path": "data/stories/" + f, "count": len(arr)})
+    index = {
+        "version": "0.1.0",
+        "builtAt": __import__('time').strftime('%Y-%m-%d %H:%M:%S'),
+        "counts": {
+            "words": sum(s['count'] for s in word_shards),
+            "sentences": sum(s['count'] for s in sent_shards),
+            "stories": sum(s['count'] for s in story_shards),
+        },
+        "words": word_shards,
+        "sentences": sent_shards,
+        "stories": story_shards,
+        "audioCount": count_files("audio/word") + count_files("audio/example") + count_files("audio/sentence") + count_files("audio/story"),
+        "imgCount": count_files("img/wikimedia"),
+        "topics": {k: TOPIC_LABEL[k] for k in TOPIC_LABEL},
+        "sources": {
+            "ecdict": "https://github.com/skywind3000/ECDICT (MIT)",
+            "wordset": "https://github.com/wordset/wordset-dictionary (NOASSERTION 但按 CC-BY 使用)",
+            "emoji": "Unicode Emoji (公共字符集)",
+            "wikimedia": "Wikimedia Commons 按每图 CC/PD 记录",
+        }
+    }
+    with open(os.path.join(DATA_DIR, "index.json"), 'w', encoding='utf-8') as f:
+        json.dump(index, f, ensure_ascii=False, indent=2)
+    print('[build] index.json written:', index['counts'])
+
+def count_files(rel):
+    p = os.path.join(OUT_ROOT, rel)
+    if not os.path.isdir(p): return 0
+    return sum(1 for f in os.listdir(p) if f.endswith('.mp3') or f.lower().endswith(('.jpg','.jpeg','.png','.webp','.svg')))
+
+if __name__ == "__main__":
+    main()

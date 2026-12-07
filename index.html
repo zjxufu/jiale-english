@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0e7c86">
+<meta name="description" content="启明英语 · BrightStart English —— 小学 1000 词 / 1000 句 / 1000 故事，安卓平板 PWA 离线学习">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<title>启明英语 · BrightStart English</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<noscript>本应用需要浏览器启用 JavaScript。</noscript>
+
+<!-- 顶部导航 -->
+<header class="topbar" role="banner">
+  <button class="icon-btn" id="btn-home" aria-label="首页" data-nav="home">🏠</button>
+  <div class="brand">
+    <span class="brand-cn">启明英语</span>
+    <span class="brand-en">BrightStart English</span>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="主导航">
+    <button class="tab" data-nav="words" role="tab">单词</button>
+    <button class="tab" data-nav="sentences" role="tab">语句</button>
+    <button class="tab" data-nav="stories" role="tab">故事</button>
+    <button class="tab" data-nav="favorites" role="tab">收藏</button>
+    <button class="tab" data-nav="progress" role="tab">进度</button>
+  </nav>
+</header>
+
+<main id="app" role="main"></main>
+
+<!-- 全局播放器 dock -->
+<div class="dock" id="dock" hidden>
+  <button class="dock-btn" id="dock-close" aria-label="停止">✕</button>
+  <div class="dock-info">
+    <div class="dock-title" id="dock-title">—</div>
+    <div class="dock-sub" id="dock-sub">正在播放…</div>
+  </div>
+  <button class="dock-btn" id="dock-repeat" aria-label="重复" aria-pressed="false">🔁</button>
+</div>
+
+<!-- 底部提示 -->
+<div class="toast" id="toast" hidden></div>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
