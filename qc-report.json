@@ -78,6 +78,7 @@
     "index_imgCount": 0,
     "disk_realimg": 0
   },
+  "index_gate_ok": true,
   "audio_reconcile": {
     "word": {
       "disk": 1000,
@@ -111,6 +112,28 @@
     "example": [],
     "sentence": [],
     "story": []
+  },
+  "uncovered_summary": {
+    "word": {
+      "count": 0,
+      "samples": [],
+      "cause": "无"
+    },
+    "example": {
+      "count": 0,
+      "samples": [],
+      "cause": "无"
+    },
+    "sentence": {
+      "count": 0,
+      "samples": [],
+      "cause": "无"
+    },
+    "story": {
+      "count": 0,
+      "samples": [],
+      "cause": "无"
+    }
   },
   "gate_vs_disk_ok": true,
   "qc_audio_gate": {

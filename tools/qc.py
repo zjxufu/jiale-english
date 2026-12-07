@@ -199,26 +199,23 @@ def main():
         ia, im = idx.get("audioCount"), idx.get("imgCount")
         report["index_gate"] = {"index_audioCount": ia, "disk_audio": disk_audio,
                                 "index_imgCount": im, "disk_realimg": disk_img}
-        problems = []
+        index_problems = []
         if ia != disk_audio:
-            problems.append(f"audioCount 不一致：index={ia} vs 磁盘={disk_audio}")
+            index_problems.append(f"audioCount 不一致：index={ia} vs 磁盘={disk_audio}")
         if im != disk_img:
-            problems.append(f"imgCount 不一致：index={im} vs 磁盘真图={disk_img}")
+            index_problems.append(f"imgCount 不一致：index={im} vs 磁盘真图={disk_img}")
+        report["index_gate_ok"] = not index_problems
         with open(os.path.join(ROOT, "qc-report.json"), 'w', encoding='utf-8') as f:
             json.dump(report, f, ensure_ascii=False, indent=2)
-        if problems:
-            for p in problems:
+        if index_problems:
+            for p in index_problems:
                 print("[qc] ✗ " + p); report["issues"].append("index-gate: " + p)
-            print("[qc] 请先跑 python3 tools/refresh_index.py 重算 index.json，再复检。qc.py 非零退出。")
-            with open(os.path.join(ROOT, "qc-report.json"), 'w', encoding='utf-8') as f:
-                json.dump(report, f, ensure_ascii=False, indent=2)
-            sys.exit(3)
-        print(f"[qc] ✓ index 数字一致：audioCount={ia}==磁盘{disk_audio}、imgCount={im}==真图{disk_img}")
-    except SystemExit:
-        raise
+            print("[qc] index 数字与磁盘不符（先跑 refresh_index.py）；退出判定交给后面的双向对账闸门（以便失败报告里带漏检名单）。")
+        else:
+            print(f"[qc] ✓ index 数字一致：audioCount={ia}==磁盘{disk_audio}、imgCount={im}==真图{disk_img}")
     except Exception as e:
         print(f"[qc] index 闸门异常: {e}")
-        sys.exit(2)
+        index_problems = ["index 闸门异常: %s" % e]
 
     # ===== 音频 磁盘↔数据 引用 双向对账闸门 =====
     # 不变量：每个音频目录里「磁盘文件集合」必须等于「数据引用集合」。
@@ -238,6 +235,14 @@ def main():
         report["audio_reconcile"] = reconcile
         report["orphan_audio_count"] = len(orphans_all)
         report["missing_audio_count"] = len(missing_all)
+        # 漏检名单写进 report（含条数/样例/成因），失败时 qc-report 自带可核对的名单
+        unc_by_cat = {c: sorted(_disk[c] - _refs[c]) for c in _ra.CATS}
+        report["uncovered_audio"] = unc_by_cat
+        report["uncovered_summary"] = {
+            c: {"count": len(unc_by_cat[c]), "samples": unc_by_cat[c][:20],
+                "cause": "命名规则不匹配/索引未收录/分批增量后数据未回填引用" if unc_by_cat[c] else "无"}
+            for c in _ra.CATS}
+        report["gate_vs_disk_ok"] = all(not unc_by_cat[c] for c in _ra.CATS)
         with open(os.path.join(ROOT, "tools", "orphan-audio.txt"), "w", encoding="utf-8") as f:
             for c, o in orphans_all: f.write(o + "\n")
         with open(os.path.join(ROOT, "qc-report.json"), 'w', encoding='utf-8') as f:
@@ -250,10 +255,16 @@ def main():
         if missing_all:
             bad.append("缺失 %d 个（数据有/磁盘无）" % len(missing_all))
             for c, m in missing_all[:20]: print("  MISSING:", m)
-        if bad:
-            print("[qc] ✗ 对账不平：" + "；".join(bad) + "。跑 python3 tools/reconcile_audio.py --apply 清理孤儿，或补数据引用。qc 非零退出。")
-            sys.exit(4)
-        print("[qc] ✓ 磁盘↔数据对账平衡：四类 orphan=0 missing=0 " + str({c: "%d/%d" % (reconcile[c]['disk'], reconcile[c]['refs']) for c in _ra.CATS}))
+        if bad or index_problems:
+            for ip in index_problems:
+                print("[qc] ✗ " + ip)
+            for c, o in orphans_all[:5]:
+                print("  ORPHAN:", o)
+            globals()['_reconcile_bad'] = True
+            print("[qc] ✗ 双向对账/index 不平（详见 qc-report 的 gate.*.uncovered / uncovered_audio）；稍后统一非零退出。")
+        else:
+            globals()['_reconcile_bad'] = False
+            print("[qc] ✓ 磁盘↔数据对账平衡：四类 orphan=0 missing=0，且 index 数字与磁盘一致 " + str({c: "%d/%d" % (reconcile[c]['disk'], reconcile[c]['refs']) for c in _ra.CATS}))
     except SystemExit:
         raise
     except Exception as e:
@@ -338,6 +349,12 @@ def main():
     except Exception as e:
         print(f"[qc] qc_audio 调用异常: {e}")
         sys.exit(2)
+
+    # 统一退出点：此时 gate.*.uncovered 与 uncovered_audio 已写入 qc-report.json
+    if globals().get('_reconcile_bad'):
+        print("[qc] ✗ 双向对账/index 不平——漏检名单已落 qc-report 的 gate.<cat>.uncovered(count/samples/cause) 与 uncovered_audio；qc 非零退出。清孤儿: python3 tools/reconcile_audio.py --apply；刷数字: python3 tools/refresh_index.py")
+        sys.exit(4)
+    print("[qc] ✅ 全部闸门通过：index 数字一致、磁盘↔数据双向对账平衡、四类音频文本等值。")
 
 if __name__ == "__main__":
     main()
