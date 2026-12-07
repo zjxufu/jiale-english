@@ -163,8 +163,32 @@ HAND = {
     "picture": ("He drew a picture of his dog.", "他画了一幅狗的画。"),
     "photo":   ("Let's take a photo together.", "我们一起拍张照。"),
     "game":    ("Let's play a card game.", "我们玩纸牌游戏吧。"),
-    "toy":     ("My favorite toy is a robot.", "我最喜欢的玩具是机器人。"),
-    "gift":    ("This gift is for my mom.", "这个礼物是给妈妈的。"),
+    "today":   ("Today is Sunday.", "今天是星期天。"),
+    "tomorrow":("We'll see the movie tomorrow.", "我们明天看电影。"),
+    "yesterday":("Yesterday was Saturday.", "昨天是星期六。"),
+    "this":    ("This is my book.", "这是我的书。"),
+    "that":    ("That is your bag.", "那是你的书包。"),
+    "these":   ("These are red apples.", "这些是红苹果。"),
+    "those":   ("Those birds sing loudly.", "那些鸟唱得响亮。"),
+    "there":   ("There is a cat under the table.", "桌子下有只猫。"),
+    "here":    ("Come here, please.", "请到这边来。"),
+    "where":   ("Where is my book?", "我的书在哪里？"),
+    "when":    ("When is your birthday?", "你的生日是什么时候？"),
+    "why":     ("Why are you late?", "你为什么迟到？"),
+    "how":     ("How do you go to school?", "你怎么去学校？"),
+    "what":    ("What is your name?", "你叫什么名字？"),
+    "who":     ("Who is that boy?", "那个男孩是谁？"),
+    "which":   ("Which color do you like?", "你喜欢哪个颜色？"),
+    "yes":     ("Yes, I like apples.", "是的，我喜欢苹果。"),
+    "no":      ("No, thank you.", "不用了，谢谢。"),
+    "hello":   ("Hello, how are you?", "你好，你还好吗？"),
+    "please":  ("Give me the pen, please.", "请把笔给我。"),
+    "thanks":  ("Thanks for your help.", "谢谢你的帮助。"),
+    "sorry":   ("I'm sorry I'm late.", "抱歉我迟到了。"),
+    "goodbye": ("Goodbye, see you tomorrow!", "再见，明天见！"),
+    "am":      ("I am eight years old.", "我八岁了。"),
+    "is":      ("She is my sister.", "她是我妹妹。"),
+    "are":     ("We are good friends.", "我们是好朋友。"),
     # 动词
     "run":     ("I can run very fast.", "我能跑得非常快。"),
     "walk":    ("We walk to the park after school.", "我们放学后走路上公园。"),
@@ -574,8 +598,6 @@ BAD_TEMPLATE = re.compile(r"^(I like {W}\.|This is a? ?{W}\.|The {W} is very nic
 def is_bad(en, word):
     if not en: return True
     if BAD_TEMPLATE.match(en.replace(word, '{W}')): return True
-    # 首字母是 word 后接 is/are + 空句（如 "Well is nice."）
-    if en.strip().startswith(word.capitalize() + ' is ') and len(en.split()) <= 3: return True
     return False
 
 def rewrite_shards(force=False):
