@@ -3,9 +3,9 @@
   "id": "s0401",
   "en": "Visit the Great Wall on day one.",
   "zh": "第一天参观长城。",
-  "scene": "出行 2",
-  "sceneCode": "travel2",
-  "sceneEmoji": "✈️",
+  "scene": "出行",
+  "sceneCode": "travel",
+  "sceneEmoji": "🚗",
   "grade": 3,
   "keywords": [
    {
@@ -27,9 +27,9 @@
   "id": "s0402",
   "en": "Take lots of photos.",
   "zh": "多拍些照片。",
-  "scene": "出行 2",
-  "sceneCode": "travel2",
-  "sceneEmoji": "✈️",
+  "scene": "出行",
+  "sceneCode": "travel",
+  "sceneEmoji": "🚗",
   "grade": 1,
   "keywords": [
    {
@@ -43,9 +43,9 @@
   "id": "s0403",
   "en": "Buy gifts for friends.",
   "zh": "给朋友买礼物。",
-  "scene": "出行 2",
-  "sceneCode": "travel2",
-  "sceneEmoji": "✈️",
+  "scene": "出行",
+  "sceneCode": "travel",
+  "sceneEmoji": "🚗",
   "grade": 2,
   "keywords": [
    {
@@ -385,16 +385,16 @@
  },
  {
   "id": "s0418",
-  "en": "No problem.",
-  "zh": "没问题。",
+  "en": "You are very welcome.",
+  "zh": "别客气，不客气。",
   "scene": "礼貌用语",
   "sceneCode": "polite",
   "sceneEmoji": "🙏",
   "grade": 2,
   "keywords": [
    {
-    "word": "problem",
-    "id": "w0579"
+    "word": "very",
+    "id": "w0618"
    }
   ],
   "audio": "audio/sentence/s0418.mp3"
@@ -473,16 +473,20 @@
  },
  {
   "id": "s0423",
-  "en": "Never mind.",
-  "zh": "没关系。",
+  "en": "Please try again tomorrow.",
+  "zh": "请明天再试一次。",
   "scene": "礼貌用语",
   "sceneCode": "polite",
   "sceneEmoji": "🙏",
   "grade": 1,
   "keywords": [
    {
-    "word": "mind",
-    "id": "w0347"
+    "word": "try",
+    "id": "w0549"
+   },
+   {
+    "word": "tomorrow",
+    "id": "w0122"
    }
   ],
   "audio": "audio/sentence/s0423.mp3"

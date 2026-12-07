@@ -1,1 +1,2029 @@
-[{"id":"s0301","en":"I keep a pet rabbit.","zh":"我养了一只宠物兔。","scene":"兴趣","sceneCode":"hobby","sceneEmoji":"🎨","grade":2,"keywords":[{"word":"keep","id":"w0580"},{"word":"pet","id":"w0523"},{"word":"rabbit","id":"w0203"}],"audio":"audio/sentence/s0301.mp3"},{"id":"s0302","en":"Cooking is fun for me.","zh":"做饭对我来说很有趣。","scene":"兴趣","sceneCode":"hobby","sceneEmoji":"🎨","grade":3,"keywords":[{"word":"for","id":"w0162"}],"audio":"audio/sentence/s0302.mp3"},{"id":"s0303","en":"Do exercise every day.","zh":"每天做运动。","scene":"健康","sceneCode":"health","sceneEmoji":"💪","grade":1,"keywords":[{"word":"every","id":"w0760"},{"word":"day","id":"w0051"}],"audio":"audio/sentence/s0303.mp3"},{"id":"s0304","en":"Eat more vegetables.","zh":"多吃蔬菜。","scene":"健康","sceneCode":"health","sceneEmoji":"💪","grade":2,"keywords":[{"word":"eat","id":"w0146"}],"audio":"audio/sentence/s0304.mp3"},{"id":"s0305","en":"Don't eat too much candy.","zh":"不要吃太多糖。","scene":"健康","sceneCode":"health","sceneEmoji":"💪","grade":3,"keywords":[{"word":"eat","id":"w0146"},{"word":"much","id":"w0556"},{"word":"candy","id":"w0011"}],"audio":"audio/sentence/s0305.mp3"},{"id":"s0306","en":"Go to bed early.","zh":"早点睡觉。","scene":"健康","sceneCode":"health","sceneEmoji":"💪","grade":1,"keywords":[{"word":"bed","id":"w0806"},{"word":"early","id":"w0863"}],"audio":"audio/sentence/s0306.mp3"},{"id":"s0307","en":"Wash your hands before meals.","zh":"饭前洗手。","scene":"健康","sceneCode":"health","sceneEmoji":"💪","grade":2,"keywords":[{"word":"wash","id":"w0429"},{"word":"your","id":"w0189"}],"audio":"audio/sentence/s0307.mp3"},{"id":"s0308","en":"Sit up straight.","zh":"坐直。","scene":"健康","sceneCode":"health","sceneEmoji":"💪","grade":3,"keywords":[],"audio":"audio/sentence/s0308.mp3"},{"id":"s0309","en":"Look at green trees often.","zh":"多看绿树。","scene":"健康","sceneCode":"health","sceneEmoji":"💪","grade":1,"keywords":[{"word":"look","id":"w0511"},{"word":"green","id":"w0114"}],"audio":"audio/sentence/s0309.mp3"},{"id":"s0310","en":"Run in the park every morning.","zh":"每天早上在公园跑步。","scene":"健康","sceneCode":"health","sceneEmoji":"💪","grade":2,"keywords":[{"word":"run","id":"w0065"},{"word":"park","id":"w0929"},{"word":"every","id":"w0760"}],"audio":"audio/sentence/s0310.mp3"},{"id":"s0311","en":"Drink eight glasses of water a day.","zh":"一天喝八杯水。","scene":"健康","sceneCode":"health","sceneEmoji":"💪","grade":3,"keywords":[{"word":"drink","id":"w0129"},{"word":"eight","id":"w0223"},{"word":"water","id":"w0076"}],"audio":"audio/sentence/s0311.mp3"},{"id":"s0312","en":"A healthy body makes a happy mind.","zh":"健康的身体带来快乐的心情。","scene":"健康","sceneCode":"health","sceneEmoji":"💪","grade":1,"keywords":[{"word":"healthy","id":"w0558"},{"word":"body","id":"w0156"},{"word":"happy","id":"w0144"}],"audio":"audio/sentence/s0312.mp3"},{"id":"s0313","en":"I feel proud of you.","zh":"我为你感到骄傲。","scene":"情绪 2","sceneCode":"feelings2","sceneEmoji":"😃","grade":2,"keywords":[{"word":"feel","id":"w0857"},{"word":"proud","id":"w0569"},{"word":"you","id":"w0163"}],"audio":"audio/sentence/s0313.mp3"},{"id":"s0314","en":"Don't be shy.","zh":"别害羞。","scene":"情绪 2","sceneCode":"feelings2","sceneEmoji":"😃","grade":3,"keywords":[{"word":"shy","id":"w0537"}],"audio":"audio/sentence/s0314.mp3"},{"id":"s0315","en":"Are you nervous?","zh":"你紧张吗？","scene":"情绪 2","sceneCode":"feelings2","sceneEmoji":"😃","grade":1,"keywords":[{"word":"you","id":"w0163"},{"word":"nervous","id":"w0602"}],"audio":"audio/sentence/s0315.mp3"},{"id":"s0316","en":"Take a deep breath.","zh":"深呼吸。","scene":"情绪 2","sceneCode":"feelings2","sceneEmoji":"😃","grade":2,"keywords":[{"word":"take","id":"w0003"},{"word":"breath","id":"w0410"}],"audio":"audio/sentence/s0316.mp3"},{"id":"s0317","en":"You did a great job!","zh":"你做得非常好！","scene":"情绪 2","sceneCode":"feelings2","sceneEmoji":"😃","grade":3,"keywords":[{"word":"you","id":"w0163"},{"word":"great","id":"w0671"},{"word":"job","id":"w0627"}],"audio":"audio/sentence/s0317.mp3"},{"id":"s0318","en":"I'm worried about my test.","zh":"我担心我的考试。","scene":"情绪 2","sceneCode":"feelings2","sceneEmoji":"😃","grade":1,"keywords":[{"word":"about","id":"w0183"},{"word":"test","id":"w0812"}],"audio":"audio/sentence/s0318.mp3"},{"id":"s0319","en":"Cheer up! Things will get better.","zh":"振作起来！会好起来的。","scene":"情绪 2","sceneCode":"feelings2","sceneEmoji":"😃","grade":2,"keywords":[{"word":"will","id":"w0361"},{"word":"get","id":"w0613"}],"audio":"audio/sentence/s0319.mp3"},{"id":"s0320","en":"I'm excited about the trip.","zh":"我对这次旅行很兴奋。","scene":"情绪 2","sceneCode":"feelings2","sceneEmoji":"😃","grade":3,"keywords":[{"word":"about","id":"w0183"},{"word":"trip","id":"w0963"}],"audio":"audio/sentence/s0320.mp3"},{"id":"s0321","en":"What made you laugh?","zh":"什么让你笑了？","scene":"情绪 2","sceneCode":"feelings2","sceneEmoji":"😃","grade":1,"keywords":[{"word":"what","id":"w0176"},{"word":"you","id":"w0163"},{"word":"laugh","id":"w0933"}],"audio":"audio/sentence/s0321.mp3"},{"id":"s0322","en":"Don't be jealous.","zh":"不要嫉妒。","scene":"情绪 2","sceneCode":"feelings2","sceneEmoji":"😃","grade":2,"keywords":[],"audio":"audio/sentence/s0322.mp3"},{"id":"s0323","en":"I feel sorry for him.","zh":"我为他感到难过。","scene":"情绪 2","sceneCode":"feelings2","sceneEmoji":"😃","grade":3,"keywords":[{"word":"feel","id":"w0857"},{"word":"for","id":"w0162"},{"word":"him","id":"w0190"}],"audio":"audio/sentence/s0323.mp3"},{"id":"s0324","en":"Pass me the salt, please.","zh":"请把盐递给我。","scene":"饮食 2","sceneCode":"food2","sceneEmoji":"🍽️","grade":1,"keywords":[{"word":"pass","id":"w0738"},{"word":"salt","id":"w0402"}],"audio":"audio/sentence/s0324.mp3"},{"id":"s0325","en":"Would you like some more soup?","zh":"你想再来点汤吗？","scene":"饮食 2","sceneCode":"food2","sceneEmoji":"🍽️","grade":2,"keywords":[{"word":"you","id":"w0163"},{"word":"like","id":"w0616"},{"word":"soup","id":"w0009"}],"audio":"audio/sentence/s0325.mp3"},{"id":"s0326","en":"I'm full.","zh":"我吃饱了。","scene":"饮食 2","sceneCode":"food2","sceneEmoji":"🍽️","grade":3,"keywords":[{"word":"full","id":"w0655"}],"audio":"audio/sentence/s0326.mp3"},{"id":"s0327","en":"Use your spoon.","zh":"用勺子。","scene":"饮食 2","sceneCode":"food2","sceneEmoji":"🍽️","grade":1,"keywords":[{"word":"use","id":"w0515"},{"word":"your","id":"w0189"},{"word":"spoon","id":"w0292"}],"audio":"audio/sentence/s0327.mp3"},{"id":"s0328","en":"Don't waste food.","zh":"不要浪费食物。","scene":"饮食 2","sceneCode":"food2","sceneEmoji":"🍽️","grade":2,"keywords":[{"word":"food","id":"w0698"}],"audio":"audio/sentence/s0328.mp3"},{"id":"s0329","en":"Let's set the table.","zh":"我们摆桌子吧。","scene":"饮食 2","sceneCode":"food2","sceneEmoji":"🍽️","grade":3,"keywords":[{"word":"let","id":"w0980"},{"word":"set","id":"w0343"},{"word":"table","id":"w0721"}],"audio":"audio/sentence/s0329.mp3"},{"id":"s0330","en":"Chew your food slowly.","zh":"慢慢嚼食物。","scene":"饮食 2","sceneCode":"food2","sceneEmoji":"🍽️","grade":1,"keywords":[{"word":"your","id":"w0189"},{"word":"food","id":"w0698"}],"audio":"audio/sentence/s0330.mp3"},{"id":"s0331","en":"This dish is too spicy.","zh":"这道菜太辣了。","scene":"饮食 2","sceneCode":"food2","sceneEmoji":"🍽️","grade":2,"keywords":[{"word":"this","id":"w0167"},{"word":"dish","id":"w0437"}],"audio":"audio/sentence/s0331.mp3"},{"id":"s0332","en":"My favorite fruit is watermelon.","zh":"我最喜欢的水果是西瓜。","scene":"饮食 2","sceneCode":"food2","sceneEmoji":"🍽️","grade":3,"keywords":[],"audio":"audio/sentence/s0332.mp3"},{"id":"s0333","en":"We eat dumplings on New Year's Eve.","zh":"我们除夕吃饺子。","scene":"饮食 2","sceneCode":"food2","sceneEmoji":"🍽️","grade":1,"keywords":[{"word":"eat","id":"w0146"},{"word":"new","id":"w0074"},{"word":"year","id":"w0039"}],"audio":"audio/sentence/s0333.mp3"},{"id":"s0334","en":"Have a glass of orange juice.","zh":"喝一杯橙汁。","scene":"饮食 2","sceneCode":"food2","sceneEmoji":"🍽️","grade":2,"keywords":[{"word":"have","id":"w0452"},{"word":"glass","id":"w0919"},{"word":"orange","id":"w0048"}],"audio":"audio/sentence/s0334.mp3"},{"id":"s0335","en":"It's time for English class.","zh":"该上英语课了。","scene":"学校 2","sceneCode":"school2","sceneEmoji":"🏫","grade":3,"keywords":[{"word":"time","id":"w0453"},{"word":"for","id":"w0162"},{"word":"class","id":"w0093"}],"audio":"audio/sentence/s0335.mp3"},{"id":"s0336","en":"Put your things in your desk.","zh":"把东西放进课桌。","scene":"学校 2","sceneCode":"school2","sceneEmoji":"🏫","grade":1,"keywords":[{"word":"put","id":"w0104"},{"word":"your","id":"w0189"},{"word":"desk","id":"w0138"}],"audio":"audio/sentence/s0336.mp3"},{"id":"s0337","en":"Raise your hand to answer.","zh":"举手回答。","scene":"学校 2","sceneCode":"school2","sceneEmoji":"🏫","grade":2,"keywords":[{"word":"raise","id":"w0732"},{"word":"your","id":"w0189"},{"word":"hand","id":"w0062"}],"audio":"audio/sentence/s0337.mp3"},{"id":"s0338","en":"Don't run in the hallway.","zh":"不要在走廊里跑。","scene":"学校 2","sceneCode":"school2","sceneEmoji":"🏫","grade":3,"keywords":[{"word":"run","id":"w0065"}],"audio":"audio/sentence/s0338.mp3"},{"id":"s0339","en":"Turn to page twenty.","zh":"翻到第二十页。","scene":"学校 2","sceneCode":"school2","sceneEmoji":"🏫","grade":1,"keywords":[{"word":"turn","id":"w0586"},{"word":"page","id":"w0848"}],"audio":"audio/sentence/s0339.mp3"},{"id":"s0340","en":"Let's have group work.","zh":"我们分组做。","scene":"学校 2","sceneCode":"school2","sceneEmoji":"🏫","grade":2,"keywords":[{"word":"let","id":"w0980"},{"word":"have","id":"w0452"},{"word":"group","id":"w0553"}],"audio":"audio/sentence/s0340.mp3"},{"id":"s0341","en":"Clean the blackboard, please.","zh":"请擦黑板。","scene":"学校 2","sceneCode":"school2","sceneEmoji":"🏫","grade":3,"keywords":[{"word":"clean","id":"w0149"}],"audio":"audio/sentence/s0341.mp3"},{"id":"s0342","en":"Line up outside the classroom.","zh":"在教室外排队。","scene":"学校 2","sceneCode":"school2","sceneEmoji":"🏫","grade":1,"keywords":[{"word":"line","id":"w0640"},{"word":"outside","id":"w0916"},{"word":"classroom","id":"w0250"}],"audio":"audio/sentence/s0342.mp3"},{"id":"s0343","en":"Lunch is at noon.","zh":"午饭在中午。","scene":"学校 2","sceneCode":"school2","sceneEmoji":"🏫","grade":2,"keywords":[],"audio":"audio/sentence/s0343.mp3"},{"id":"s0344","en":"Recess is ten minutes.","zh":"课间十分钟。","scene":"学校 2","sceneCode":"school2","sceneEmoji":"🏫","grade":3,"keywords":[{"word":"ten","id":"w0221"}],"audio":"audio/sentence/s0344.mp3"},{"id":"s0345","en":"My favorite sport is basketball.","zh":"我最喜欢的运动是篮球。","scene":"运动","sceneCode":"sports","sceneEmoji":"⚽","grade":1,"keywords":[{"word":"sport","id":"w0850"}],"audio":"audio/sentence/s0345.mp3"},{"id":"s0346","en":"Let's play ping-pong.","zh":"我们打乒乓球吧。","scene":"运动","sceneCode":"sports","sceneEmoji":"⚽","grade":2,"keywords":[{"word":"let","id":"w0980"},{"word":"play","id":"w0064"}],"audio":"audio/sentence/s0346.mp3"},{"id":"s0347","en":"Can you swim fast?","zh":"你游得快吗？","scene":"运动","sceneCode":"sports","sceneEmoji":"⚽","grade":3,"keywords":[{"word":"can","id":"w0232"},{"word":"you","id":"w0163"},{"word":"swim","id":"w0045"}],"audio":"audio/sentence/s0347.mp3"},{"id":"s0348","en":"I can jump high.","zh":"我能跳得高。","scene":"运动","sceneCode":"sports","sceneEmoji":"⚽","grade":1,"keywords":[{"word":"can","id":"w0232"},{"word":"jump","id":"w0131"},{"word":"high","id":"w0552"}],"audio":"audio/sentence/s0348.mp3"},{"id":"s0349","en":"The race is on Saturday.","zh":"比赛在星期六。","scene":"运动","sceneCode":"sports","sceneEmoji":"⚽","grade":2,"keywords":[{"word":"race","id":"w0884"}],"audio":"audio/sentence/s0349.mp3"},{"id":"s0350","en":"Cheer for your team!","zh":"为你的队伍加油！","scene":"运动","sceneCode":"sports","sceneEmoji":"⚽","grade":3,"keywords":[{"word":"for","id":"w0162"},{"word":"your","id":"w0189"},{"word":"team","id":"w0653"}],"audio":"audio/sentence/s0350.mp3"},{"id":"s0351","en":"Keep your eye on the ball.","zh":"眼睛盯住球。","scene":"运动","sceneCode":"sports","sceneEmoji":"⚽","grade":1,"keywords":[{"word":"keep","id":"w0580"},{"word":"your","id":"w0189"},{"word":"eye","id":"w0075"}],"audio":"audio/sentence/s0351.mp3"},{"id":"s0352","en":"Pass me the ball!","zh":"把球传给我！","scene":"运动","sceneCode":"sports","sceneEmoji":"⚽","grade":2,"keywords":[{"word":"pass","id":"w0738"},{"word":"ball","id":"w0952"}],"audio":"audio/sentence/s0352.mp3"},{"id":"s0353","en":"Good shot!","zh":"好球！","scene":"运动","sceneCode":"sports","sceneEmoji":"⚽","grade":3,"keywords":[{"word":"good","id":"w0050"}],"audio":"audio/sentence/s0353.mp3"},{"id":"s0354","en":"Sports make us strong.","zh":"运动使我们强壮。","scene":"运动","sceneCode":"sports","sceneEmoji":"⚽","grade":1,"keywords":[{"word":"make","id":"w0018"},{"word":"strong","id":"w0993"}],"audio":"audio/sentence/s0354.mp3"},{"id":"s0355","en":"The alarm clock rings at six.","zh":"闹钟六点亮。","scene":"早晨","sceneCode":"morning","sceneEmoji":"🌅","grade":2,"keywords":[{"word":"clock","id":"w0495"},{"word":"six","id":"w0219"}],"audio":"audio/sentence/s0355.mp3"},{"id":"s0356","en":"Wake up, sleepy head!","zh":"醒醒，小懒虫！","scene":"早晨","sceneCode":"morning","sceneEmoji":"🌅","grade":3,"keywords":[{"word":"wake","id":"w0662"},{"word":"head","id":"w0066"}],"audio":"audio/sentence/s0356.mp3"},{"id":"s0357","en":"Stretch your arms.","zh":"伸展一下手臂。","scene":"早晨","sceneCode":"morning","sceneEmoji":"🌅","grade":1,"keywords":[{"word":"your","id":"w0189"}],"audio":"audio/sentence/s0357.mp3"},{"id":"s0358","en":"Wash your face with cold water.","zh":"用冷水洗脸。","scene":"早晨","sceneCode":"morning","sceneEmoji":"🌅","grade":2,"keywords":[{"word":"wash","id":"w0429"},{"word":"your","id":"w0189"},{"word":"face","id":"w0083"}],"audio":"audio/sentence/s0358.mp3"},{"id":"s0359","en":"Comb your hair.","zh":"梳梳头发。","scene":"早晨","sceneCode":"morning","sceneEmoji":"🌅","grade":3,"keywords":[{"word":"your","id":"w0189"},{"word":"hair","id":"w0101"}],"audio":"audio/sentence/s0359.mp3"},{"id":"s0360","en":"Put on your school uniform.","zh":"穿上校服。","scene":"早晨","sceneCode":"morning","sceneEmoji":"🌅","grade":1,"keywords":[{"word":"put","id":"w0104"},{"word":"your","id":"w0189"},{"word":"school","id":"w0055"}],"audio":"audio/sentence/s0360.mp3"},{"id":"s0361","en":"Have a good breakfast.","zh":"好好吃早饭。","scene":"早晨","sceneCode":"morning","sceneEmoji":"🌅","grade":2,"keywords":[{"word":"have","id":"w0452"},{"word":"good","id":"w0050"},{"word":"breakfast","id":"w0446"}],"audio":"audio/sentence/s0361.mp3"},{"id":"s0362","en":"Don't forget your lunch box.","zh":"别忘带饭盒。","scene":"早晨","sceneCode":"morning","sceneEmoji":"🌅","grade":3,"keywords":[{"word":"your","id":"w0189"},{"word":"box","id":"w0912"}],"audio":"audio/sentence/s0362.mp3"},{"id":"s0363","en":"Leave home before seven.","zh":"七点前出门。","scene":"早晨","sceneCode":"morning","sceneEmoji":"🌅","grade":1,"keywords":[{"word":"leave","id":"w0548"},{"word":"home","id":"w0233"},{"word":"seven","id":"w0222"}],"audio":"audio/sentence/s0363.mp3"},{"id":"s0364","en":"Say goodbye to mom and dad.","zh":"和爸妈再见。","scene":"早晨","sceneCode":"morning","sceneEmoji":"🌅","grade":2,"keywords":[{"word":"say","id":"w0054"},{"word":"mom","id":"w0027"},{"word":"and","id":"w0158"}],"audio":"audio/sentence/s0364.mp3"},{"id":"s0365","en":"The sun goes down.","zh":"太阳下山了。","scene":"晚上","sceneCode":"evening","sceneEmoji":"🌙","grade":3,"keywords":[{"word":"sun","id":"w0005"},{"word":"down","id":"w0236"}],"audio":"audio/sentence/s0365.mp3"},{"id":"s0366","en":"Turn on the light.","zh":"打开灯。","scene":"晚上","sceneCode":"evening","sceneEmoji":"🌙","grade":1,"keywords":[{"word":"turn","id":"w0586"},{"word":"light","id":"w0348"}],"audio":"audio/sentence/s0366.mp3"},{"id":"s0367","en":"Have dinner with family.","zh":"和家人一起吃晚饭。","scene":"晚上","sceneCode":"evening","sceneEmoji":"🌙","grade":2,"keywords":[{"word":"have","id":"w0452"},{"word":"with","id":"w0164"},{"word":"family","id":"w0060"}],"audio":"audio/sentence/s0367.mp3"},{"id":"s0368","en":"Do homework first, then play.","zh":"先写作业再玩。","scene":"晚上","sceneCode":"evening","sceneEmoji":"🌙","grade":3,"keywords":[{"word":"homework","id":"w0015"},{"word":"first","id":"w0192"},{"word":"play","id":"w0064"}],"audio":"audio/sentence/s0368.mp3"},{"id":"s0369","en":"Take a shower.","zh":"洗个澡。","scene":"晚上","sceneCode":"evening","sceneEmoji":"🌙","grade":1,"keywords":[{"word":"take","id":"w0003"},{"word":"shower","id":"w0266"}],"audio":"audio/sentence/s0369.mp3"},{"id":"s0370","en":"Read a story before bed.","zh":"睡前读个故事。","scene":"晚上","sceneCode":"evening","sceneEmoji":"🌙","grade":2,"keywords":[{"word":"read","id":"w0141"},{"word":"story","id":"w0624"},{"word":"bed","id":"w0806"}],"audio":"audio/sentence/s0370.mp3"},{"id":"s0371","en":"Set your alarm for tomorrow.","zh":"设好明天的闹钟。","scene":"晚上","sceneCode":"evening","sceneEmoji":"🌙","grade":3,"keywords":[{"word":"set","id":"w0343"},{"word":"your","id":"w0189"},{"word":"for","id":"w0162"}],"audio":"audio/sentence/s0371.mp3"},{"id":"s0372","en":"Close the window at night.","zh":"夜里把窗户关上。","scene":"晚上","sceneCode":"evening","sceneEmoji":"🌙","grade":1,"keywords":[{"word":"close","id":"w0019"},{"word":"window","id":"w0787"},{"word":"night","id":"w0067"}],"audio":"audio/sentence/s0372.mp3"},{"id":"s0373","en":"Sweet dreams!","zh":"好梦！","scene":"晚上","sceneCode":"evening","sceneEmoji":"🌙","grade":2,"keywords":[{"word":"sweet","id":"w0400"}],"audio":"audio/sentence/s0373.mp3"},{"id":"s0374","en":"A panda eats bamboo.","zh":"熊猫吃竹子。","scene":"动物 2","sceneCode":"animals2","sceneEmoji":"🐘","grade":3,"keywords":[],"audio":"audio/sentence/s0374.mp3"},{"id":"s0375","en":"A kangaroo can jump high.","zh":"袋鼠能跳得很高。","scene":"动物 2","sceneCode":"animals2","sceneEmoji":"🐘","grade":1,"keywords":[{"word":"can","id":"w0232"},{"word":"jump","id":"w0131"},{"word":"high","id":"w0552"}],"audio":"audio/sentence/s0375.mp3"},{"id":"s0376","en":"Fish live in water.","zh":"鱼生活在水里。","scene":"动物 2","sceneCode":"animals2","sceneEmoji":"🐘","grade":2,"keywords":[{"word":"fish","id":"w0116"},{"word":"live","id":"w0350"},{"word":"water","id":"w0076"}],"audio":"audio/sentence/s0376.mp3"},{"id":"s0377","en":"Birds build nests in trees.","zh":"鸟在树上筑巢。","scene":"动物 2","sceneCode":"animals2","sceneEmoji":"🐘","grade":3,"keywords":[],"audio":"audio/sentence/s0377.mp3"},{"id":"s0378","en":"A bee makes honey.","zh":"蜜蜂酿蜜。","scene":"动物 2","sceneCode":"animals2","sceneEmoji":"🐘","grade":1,"keywords":[],"audio":"audio/sentence/s0378.mp3"},{"id":"s0379","en":"Spiders make webs.","zh":"蜘蛛结网。","scene":"动物 2","sceneCode":"animals2","sceneEmoji":"🐘","grade":2,"keywords":[{"word":"make","id":"w0018"}],"audio":"audio/sentence/s0379.mp3"},{"id":"s0380","en":"A caterpillar becomes a butterfly.","zh":"毛毛虫变成蝴蝶。","scene":"动物 2","sceneCode":"animals2","sceneEmoji":"🐘","grade":3,"keywords":[],"audio":"audio/sentence/s0380.mp3"},{"id":"s0381","en":"Snakes have no legs.","zh":"蛇没有腿。","scene":"动物 2","sceneCode":"animals2","sceneEmoji":"🐘","grade":1,"keywords":[{"word":"have","id":"w0452"}],"audio":"audio/sentence/s0381.mp3"},{"id":"s0382","en":"Whales are the biggest animals.","zh":"鲸鱼是最大的动物。","scene":"动物 2","sceneCode":"animals2","sceneEmoji":"🐘","grade":2,"keywords":[],"audio":"audio/sentence/s0382.mp3"},{"id":"s0383","en":"Rabbits love carrots.","zh":"兔子爱吃胡萝卜。","scene":"动物 2","sceneCode":"animals2","sceneEmoji":"🐘","grade":3,"keywords":[{"word":"love","id":"w0710"}],"audio":"audio/sentence/s0383.mp3"},{"id":"s0384","en":"Red and yellow make orange.","zh":"红加黄变橙。","scene":"颜色 2","sceneCode":"colors2","sceneEmoji":"🌈","grade":1,"keywords":[{"word":"red","id":"w0136"},{"word":"and","id":"w0158"},{"word":"yellow","id":"w0028"}],"audio":"audio/sentence/s0384.mp3"},{"id":"s0385","en":"Blue and yellow make green.","zh":"蓝加黄变绿。","scene":"颜色 2","sceneCode":"colors2","sceneEmoji":"🌈","grade":2,"keywords":[{"word":"blue","id":"w0198"},{"word":"and","id":"w0158"},{"word":"yellow","id":"w0028"}],"audio":"audio/sentence/s0385.mp3"},{"id":"s0386","en":"Mix all colors and you get black.","zh":"所有颜色混在一起变成黑。","scene":"颜色 2","sceneCode":"colors2","sceneEmoji":"🌈","grade":3,"keywords":[{"word":"all","id":"w0538"},{"word":"and","id":"w0158"},{"word":"you","id":"w0163"}],"audio":"audio/sentence/s0386.mp3"},{"id":"s0387","en":"White is the color of snow.","zh":"白色是雪的颜色。","scene":"颜色 2","sceneCode":"colors2","sceneEmoji":"🌈","grade":1,"keywords":[{"word":"white","id":"w0085"},{"word":"snow","id":"w0033"}],"audio":"audio/sentence/s0387.mp3"},{"id":"s0388","en":"Green is the color of spring.","zh":"绿色是春天的颜色。","scene":"颜色 2","sceneCode":"colors2","sceneEmoji":"🌈","grade":2,"keywords":[{"word":"green","id":"w0114"},{"word":"spring","id":"w0946"}],"audio":"audio/sentence/s0388.mp3"},{"id":"s0389","en":"My favorite color is blue.","zh":"我最喜欢的颜色是蓝色。","scene":"颜色 2","sceneCode":"colors2","sceneEmoji":"🌈","grade":3,"keywords":[{"word":"blue","id":"w0198"}],"audio":"audio/sentence/s0389.mp3"},{"id":"s0390","en":"Rainbows have seven colors.","zh":"彩虹有七种颜色。","scene":"颜色 2","sceneCode":"colors2","sceneEmoji":"🌈","grade":1,"keywords":[{"word":"have","id":"w0452"},{"word":"seven","id":"w0222"}],"audio":"audio/sentence/s0390.mp3"},{"id":"s0391","en":"Dark colors look warm.","zh":"深色看起来暖。","scene":"颜色 2","sceneCode":"colors2","sceneEmoji":"🌈","grade":2,"keywords":[{"word":"dark","id":"w0931"},{"word":"look","id":"w0511"},{"word":"warm","id":"w0148"}],"audio":"audio/sentence/s0391.mp3"},{"id":"s0392","en":"Light colors look cool.","zh":"浅色看起来清爽。","scene":"颜色 2","sceneCode":"colors2","sceneEmoji":"🌈","grade":3,"keywords":[{"word":"light","id":"w0348"},{"word":"look","id":"w0511"},{"word":"cool","id":"w0134"}],"audio":"audio/sentence/s0392.mp3"},{"id":"s0393","en":"Color the picture with your crayons.","zh":"用蜡笔给画涂色。","scene":"颜色 2","sceneCode":"colors2","sceneEmoji":"🌈","grade":1,"keywords":[{"word":"picture","id":"w0805"},{"word":"with","id":"w0164"},{"word":"your","id":"w0189"}],"audio":"audio/sentence/s0393.mp3"},{"id":"s0394","en":"We are going to Beijing this summer.","zh":"今年夏天我们去北京。","scene":"出行 2","sceneCode":"travel2","sceneEmoji":"✈️","grade":2,"keywords":[{"word":"this","id":"w0167"},{"word":"summer","id":"w0829"}],"audio":"audio/sentence/s0394.mp3"},{"id":"s0395","en":"Pack your suitcase tonight.","zh":"今晚打包行李。","scene":"出行 2","sceneCode":"travel2","sceneEmoji":"✈️","grade":3,"keywords":[{"word":"your","id":"w0189"},{"word":"tonight","id":"w0950"}],"audio":"audio/sentence/s0395.mp3"},{"id":"s0396","en":"Don't forget your passport.","zh":"别忘了护照。","scene":"出行 2","sceneCode":"travel2","sceneEmoji":"✈️","grade":1,"keywords":[{"word":"your","id":"w0189"},{"word":"passport","id":"w0303"}],"audio":"audio/sentence/s0396.mp3"},{"id":"s0397","en":"Check in at the airport two hours early.","zh":"提前两小时到机场办登机。","scene":"出行 2","sceneCode":"travel2","sceneEmoji":"✈️","grade":2,"keywords":[{"word":"check","id":"w0930"},{"word":"two","id":"w0214"},{"word":"early","id":"w0863"}],"audio":"audio/sentence/s0397.mp3"},{"id":"s0398","en":"Fasten your seat belt.","zh":"系好安全带。","scene":"出行 2","sceneCode":"travel2","sceneEmoji":"✈️","grade":3,"keywords":[{"word":"your","id":"w0189"},{"word":"seat","id":"w0945"}],"audio":"audio/sentence/s0398.mp3"},{"id":"s0399","en":"Look out of the window on the plane.","zh":"在飞机上看看窗外。","scene":"出行 2","sceneCode":"travel2","sceneEmoji":"✈️","grade":1,"keywords":[{"word":"look","id":"w0511"},{"word":"out","id":"w0573"},{"word":"window","id":"w0787"}],"audio":"audio/sentence/s0399.mp3"},{"id":"s0400","en":"We'll take a taxi to the hotel.","zh":"我们坐出租车去酒店。","scene":"出行 2","sceneCode":"travel2","sceneEmoji":"✈️","grade":2,"keywords":[{"word":"take","id":"w0003"},{"word":"taxi","id":"w0270"},{"word":"hotel","id":"w0890"}],"audio":"audio/sentence/s0400.mp3"}]
+[
+ {
+  "id": "s0301",
+  "en": "I keep a pet rabbit.",
+  "zh": "我养了一只宠物兔。",
+  "scene": "兴趣",
+  "sceneCode": "hobby",
+  "sceneEmoji": "🎨",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "keep",
+    "id": "w0580"
+   },
+   {
+    "word": "pet",
+    "id": "w0523"
+   },
+   {
+    "word": "rabbit",
+    "id": "w0203"
+   }
+  ],
+  "audio": "audio/sentence/s0301.mp3"
+ },
+ {
+  "id": "s0302",
+  "en": "Cooking is fun for me.",
+  "zh": "做饭对我来说很有趣。",
+  "scene": "兴趣",
+  "sceneCode": "hobby",
+  "sceneEmoji": "🎨",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "for",
+    "id": "w0162"
+   }
+  ],
+  "audio": "audio/sentence/s0302.mp3"
+ },
+ {
+  "id": "s0303",
+  "en": "Do exercise every day.",
+  "zh": "每天做运动。",
+  "scene": "健康",
+  "sceneCode": "health",
+  "sceneEmoji": "💪",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "every",
+    "id": "w0760"
+   },
+   {
+    "word": "day",
+    "id": "w0051"
+   }
+  ],
+  "audio": "audio/sentence/s0303.mp3"
+ },
+ {
+  "id": "s0304",
+  "en": "Eat more vegetables.",
+  "zh": "多吃蔬菜。",
+  "scene": "健康",
+  "sceneCode": "health",
+  "sceneEmoji": "💪",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "eat",
+    "id": "w0146"
+   }
+  ],
+  "audio": "audio/sentence/s0304.mp3"
+ },
+ {
+  "id": "s0305",
+  "en": "Don't eat too much candy.",
+  "zh": "不要吃太多糖。",
+  "scene": "健康",
+  "sceneCode": "health",
+  "sceneEmoji": "💪",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "eat",
+    "id": "w0146"
+   },
+   {
+    "word": "much",
+    "id": "w0556"
+   },
+   {
+    "word": "candy",
+    "id": "w0011"
+   }
+  ],
+  "audio": "audio/sentence/s0305.mp3"
+ },
+ {
+  "id": "s0306",
+  "en": "Go to bed early.",
+  "zh": "早点睡觉。",
+  "scene": "健康",
+  "sceneCode": "health",
+  "sceneEmoji": "💪",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "bed",
+    "id": "w0806"
+   },
+   {
+    "word": "early",
+    "id": "w0863"
+   }
+  ],
+  "audio": "audio/sentence/s0306.mp3"
+ },
+ {
+  "id": "s0307",
+  "en": "Wash your hands before meals.",
+  "zh": "饭前洗手。",
+  "scene": "健康",
+  "sceneCode": "health",
+  "sceneEmoji": "💪",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "wash",
+    "id": "w0429"
+   },
+   {
+    "word": "your",
+    "id": "w0189"
+   }
+  ],
+  "audio": "audio/sentence/s0307.mp3"
+ },
+ {
+  "id": "s0308",
+  "en": "Sit up straight.",
+  "zh": "坐直。",
+  "scene": "健康",
+  "sceneCode": "health",
+  "sceneEmoji": "💪",
+  "grade": 3,
+  "keywords": [],
+  "audio": "audio/sentence/s0308.mp3"
+ },
+ {
+  "id": "s0309",
+  "en": "Look at green trees often.",
+  "zh": "多看绿树。",
+  "scene": "健康",
+  "sceneCode": "health",
+  "sceneEmoji": "💪",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "look",
+    "id": "w0511"
+   },
+   {
+    "word": "green",
+    "id": "w0114"
+   }
+  ],
+  "audio": "audio/sentence/s0309.mp3"
+ },
+ {
+  "id": "s0310",
+  "en": "Run in the park every morning.",
+  "zh": "每天早上在公园跑步。",
+  "scene": "健康",
+  "sceneCode": "health",
+  "sceneEmoji": "💪",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "run",
+    "id": "w0065"
+   },
+   {
+    "word": "park",
+    "id": "w0929"
+   },
+   {
+    "word": "every",
+    "id": "w0760"
+   }
+  ],
+  "audio": "audio/sentence/s0310.mp3"
+ },
+ {
+  "id": "s0311",
+  "en": "Drink eight glasses of water a day.",
+  "zh": "一天喝八杯水。",
+  "scene": "健康",
+  "sceneCode": "health",
+  "sceneEmoji": "💪",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "drink",
+    "id": "w0129"
+   },
+   {
+    "word": "eight",
+    "id": "w0223"
+   },
+   {
+    "word": "water",
+    "id": "w0076"
+   }
+  ],
+  "audio": "audio/sentence/s0311.mp3"
+ },
+ {
+  "id": "s0312",
+  "en": "A healthy body makes a happy mind.",
+  "zh": "健康的身体带来快乐的心情。",
+  "scene": "健康",
+  "sceneCode": "health",
+  "sceneEmoji": "💪",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "healthy",
+    "id": "w0558"
+   },
+   {
+    "word": "body",
+    "id": "w0156"
+   },
+   {
+    "word": "happy",
+    "id": "w0144"
+   }
+  ],
+  "audio": "audio/sentence/s0312.mp3"
+ },
+ {
+  "id": "s0313",
+  "en": "I feel proud of you.",
+  "zh": "我为你感到骄傲。",
+  "scene": "情感",
+  "sceneCode": "feel",
+  "sceneEmoji": "😊",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "feel",
+    "id": "w0857"
+   },
+   {
+    "word": "proud",
+    "id": "w0569"
+   },
+   {
+    "word": "you",
+    "id": "w0163"
+   }
+  ],
+  "audio": "audio/sentence/s0313.mp3"
+ },
+ {
+  "id": "s0314",
+  "en": "Don't be shy.",
+  "zh": "别害羞。",
+  "scene": "情感",
+  "sceneCode": "feel",
+  "sceneEmoji": "😊",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "shy",
+    "id": "w0537"
+   }
+  ],
+  "audio": "audio/sentence/s0314.mp3"
+ },
+ {
+  "id": "s0315",
+  "en": "Are you nervous?",
+  "zh": "你紧张吗？",
+  "scene": "情感",
+  "sceneCode": "feel",
+  "sceneEmoji": "😊",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "you",
+    "id": "w0163"
+   },
+   {
+    "word": "nervous",
+    "id": "w0602"
+   }
+  ],
+  "audio": "audio/sentence/s0315.mp3"
+ },
+ {
+  "id": "s0316",
+  "en": "Take a deep breath.",
+  "zh": "深呼吸。",
+  "scene": "情感",
+  "sceneCode": "feel",
+  "sceneEmoji": "😊",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "take",
+    "id": "w0003"
+   },
+   {
+    "word": "breath",
+    "id": "w0410"
+   }
+  ],
+  "audio": "audio/sentence/s0316.mp3"
+ },
+ {
+  "id": "s0317",
+  "en": "You did a great job!",
+  "zh": "你做得非常好！",
+  "scene": "情感",
+  "sceneCode": "feel",
+  "sceneEmoji": "😊",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "you",
+    "id": "w0163"
+   },
+   {
+    "word": "great",
+    "id": "w0671"
+   },
+   {
+    "word": "job",
+    "id": "w0627"
+   }
+  ],
+  "audio": "audio/sentence/s0317.mp3"
+ },
+ {
+  "id": "s0318",
+  "en": "I'm worried about my test.",
+  "zh": "我担心我的考试。",
+  "scene": "情感",
+  "sceneCode": "feel",
+  "sceneEmoji": "😊",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "about",
+    "id": "w0183"
+   },
+   {
+    "word": "test",
+    "id": "w0812"
+   }
+  ],
+  "audio": "audio/sentence/s0318.mp3"
+ },
+ {
+  "id": "s0319",
+  "en": "Cheer up! Things will get better.",
+  "zh": "振作起来！会好起来的。",
+  "scene": "情感",
+  "sceneCode": "feel",
+  "sceneEmoji": "😊",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "will",
+    "id": "w0361"
+   },
+   {
+    "word": "get",
+    "id": "w0613"
+   }
+  ],
+  "audio": "audio/sentence/s0319.mp3"
+ },
+ {
+  "id": "s0320",
+  "en": "I'm excited about the trip.",
+  "zh": "我对这次旅行很兴奋。",
+  "scene": "情感",
+  "sceneCode": "feel",
+  "sceneEmoji": "😊",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "about",
+    "id": "w0183"
+   },
+   {
+    "word": "trip",
+    "id": "w0963"
+   }
+  ],
+  "audio": "audio/sentence/s0320.mp3"
+ },
+ {
+  "id": "s0321",
+  "en": "What made you laugh?",
+  "zh": "什么让你笑了？",
+  "scene": "情感",
+  "sceneCode": "feel",
+  "sceneEmoji": "😊",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "what",
+    "id": "w0176"
+   },
+   {
+    "word": "you",
+    "id": "w0163"
+   },
+   {
+    "word": "laugh",
+    "id": "w0933"
+   }
+  ],
+  "audio": "audio/sentence/s0321.mp3"
+ },
+ {
+  "id": "s0322",
+  "en": "Don't be jealous.",
+  "zh": "不要嫉妒。",
+  "scene": "情感",
+  "sceneCode": "feel",
+  "sceneEmoji": "😊",
+  "grade": 2,
+  "keywords": [],
+  "audio": "audio/sentence/s0322.mp3"
+ },
+ {
+  "id": "s0323",
+  "en": "I feel sorry for him.",
+  "zh": "我为他感到难过。",
+  "scene": "情感",
+  "sceneCode": "feel",
+  "sceneEmoji": "😊",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "feel",
+    "id": "w0857"
+   },
+   {
+    "word": "for",
+    "id": "w0162"
+   },
+   {
+    "word": "him",
+    "id": "w0190"
+   }
+  ],
+  "audio": "audio/sentence/s0323.mp3"
+ },
+ {
+  "id": "s0324",
+  "en": "Pass me the salt, please.",
+  "zh": "请把盐递给我。",
+  "scene": "饮食",
+  "sceneCode": "food",
+  "sceneEmoji": "🍽️",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "pass",
+    "id": "w0738"
+   },
+   {
+    "word": "salt",
+    "id": "w0402"
+   }
+  ],
+  "audio": "audio/sentence/s0324.mp3"
+ },
+ {
+  "id": "s0325",
+  "en": "Would you like some more soup?",
+  "zh": "你想再来点汤吗？",
+  "scene": "饮食",
+  "sceneCode": "food",
+  "sceneEmoji": "🍽️",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "you",
+    "id": "w0163"
+   },
+   {
+    "word": "like",
+    "id": "w0616"
+   },
+   {
+    "word": "soup",
+    "id": "w0009"
+   }
+  ],
+  "audio": "audio/sentence/s0325.mp3"
+ },
+ {
+  "id": "s0326",
+  "en": "I'm full.",
+  "zh": "我吃饱了。",
+  "scene": "饮食",
+  "sceneCode": "food",
+  "sceneEmoji": "🍽️",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "full",
+    "id": "w0655"
+   }
+  ],
+  "audio": "audio/sentence/s0326.mp3"
+ },
+ {
+  "id": "s0327",
+  "en": "Use your spoon.",
+  "zh": "用勺子。",
+  "scene": "饮食",
+  "sceneCode": "food",
+  "sceneEmoji": "🍽️",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "use",
+    "id": "w0515"
+   },
+   {
+    "word": "your",
+    "id": "w0189"
+   },
+   {
+    "word": "spoon",
+    "id": "w0292"
+   }
+  ],
+  "audio": "audio/sentence/s0327.mp3"
+ },
+ {
+  "id": "s0328",
+  "en": "Don't waste food.",
+  "zh": "不要浪费食物。",
+  "scene": "饮食",
+  "sceneCode": "food",
+  "sceneEmoji": "🍽️",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "food",
+    "id": "w0698"
+   }
+  ],
+  "audio": "audio/sentence/s0328.mp3"
+ },
+ {
+  "id": "s0329",
+  "en": "Let's set the table.",
+  "zh": "我们摆桌子吧。",
+  "scene": "饮食",
+  "sceneCode": "food",
+  "sceneEmoji": "🍽️",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "let",
+    "id": "w0980"
+   },
+   {
+    "word": "set",
+    "id": "w0343"
+   },
+   {
+    "word": "table",
+    "id": "w0721"
+   }
+  ],
+  "audio": "audio/sentence/s0329.mp3"
+ },
+ {
+  "id": "s0330",
+  "en": "Chew your food slowly.",
+  "zh": "慢慢嚼食物。",
+  "scene": "饮食",
+  "sceneCode": "food",
+  "sceneEmoji": "🍽️",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "your",
+    "id": "w0189"
+   },
+   {
+    "word": "food",
+    "id": "w0698"
+   }
+  ],
+  "audio": "audio/sentence/s0330.mp3"
+ },
+ {
+  "id": "s0331",
+  "en": "This dish is too spicy.",
+  "zh": "这道菜太辣了。",
+  "scene": "饮食",
+  "sceneCode": "food",
+  "sceneEmoji": "🍽️",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "this",
+    "id": "w0167"
+   },
+   {
+    "word": "dish",
+    "id": "w0437"
+   }
+  ],
+  "audio": "audio/sentence/s0331.mp3"
+ },
+ {
+  "id": "s0332",
+  "en": "My favorite fruit is watermelon.",
+  "zh": "我最喜欢的水果是西瓜。",
+  "scene": "饮食",
+  "sceneCode": "food",
+  "sceneEmoji": "🍽️",
+  "grade": 3,
+  "keywords": [],
+  "audio": "audio/sentence/s0332.mp3"
+ },
+ {
+  "id": "s0333",
+  "en": "We eat dumplings on New Year's Eve.",
+  "zh": "我们除夕吃饺子。",
+  "scene": "饮食",
+  "sceneCode": "food",
+  "sceneEmoji": "🍽️",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "eat",
+    "id": "w0146"
+   },
+   {
+    "word": "new",
+    "id": "w0074"
+   },
+   {
+    "word": "year",
+    "id": "w0039"
+   }
+  ],
+  "audio": "audio/sentence/s0333.mp3"
+ },
+ {
+  "id": "s0334",
+  "en": "Have a glass of orange juice.",
+  "zh": "喝一杯橙汁。",
+  "scene": "饮食",
+  "sceneCode": "food",
+  "sceneEmoji": "🍽️",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "have",
+    "id": "w0452"
+   },
+   {
+    "word": "glass",
+    "id": "w0919"
+   },
+   {
+    "word": "orange",
+    "id": "w0048"
+   }
+  ],
+  "audio": "audio/sentence/s0334.mp3"
+ },
+ {
+  "id": "s0335",
+  "en": "It's time for English class.",
+  "zh": "该上英语课了。",
+  "scene": "课堂",
+  "sceneCode": "class",
+  "sceneEmoji": "🏫",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "time",
+    "id": "w0453"
+   },
+   {
+    "word": "for",
+    "id": "w0162"
+   },
+   {
+    "word": "class",
+    "id": "w0093"
+   }
+  ],
+  "audio": "audio/sentence/s0335.mp3"
+ },
+ {
+  "id": "s0336",
+  "en": "Put your things in your desk.",
+  "zh": "把东西放进课桌。",
+  "scene": "课堂",
+  "sceneCode": "class",
+  "sceneEmoji": "🏫",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "put",
+    "id": "w0104"
+   },
+   {
+    "word": "your",
+    "id": "w0189"
+   },
+   {
+    "word": "desk",
+    "id": "w0138"
+   }
+  ],
+  "audio": "audio/sentence/s0336.mp3"
+ },
+ {
+  "id": "s0337",
+  "en": "Raise your hand to answer.",
+  "zh": "举手回答。",
+  "scene": "课堂",
+  "sceneCode": "class",
+  "sceneEmoji": "🏫",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "raise",
+    "id": "w0732"
+   },
+   {
+    "word": "your",
+    "id": "w0189"
+   },
+   {
+    "word": "hand",
+    "id": "w0062"
+   }
+  ],
+  "audio": "audio/sentence/s0337.mp3"
+ },
+ {
+  "id": "s0338",
+  "en": "Don't run in the hallway.",
+  "zh": "不要在走廊里跑。",
+  "scene": "课堂",
+  "sceneCode": "class",
+  "sceneEmoji": "🏫",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "run",
+    "id": "w0065"
+   }
+  ],
+  "audio": "audio/sentence/s0338.mp3"
+ },
+ {
+  "id": "s0339",
+  "en": "Turn to page twenty.",
+  "zh": "翻到第二十页。",
+  "scene": "课堂",
+  "sceneCode": "class",
+  "sceneEmoji": "🏫",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "turn",
+    "id": "w0586"
+   },
+   {
+    "word": "page",
+    "id": "w0848"
+   }
+  ],
+  "audio": "audio/sentence/s0339.mp3"
+ },
+ {
+  "id": "s0340",
+  "en": "Let's have group work.",
+  "zh": "我们分组做。",
+  "scene": "课堂",
+  "sceneCode": "class",
+  "sceneEmoji": "🏫",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "let",
+    "id": "w0980"
+   },
+   {
+    "word": "have",
+    "id": "w0452"
+   },
+   {
+    "word": "group",
+    "id": "w0553"
+   }
+  ],
+  "audio": "audio/sentence/s0340.mp3"
+ },
+ {
+  "id": "s0341",
+  "en": "Clean the blackboard, please.",
+  "zh": "请擦黑板。",
+  "scene": "课堂",
+  "sceneCode": "class",
+  "sceneEmoji": "🏫",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "clean",
+    "id": "w0149"
+   }
+  ],
+  "audio": "audio/sentence/s0341.mp3"
+ },
+ {
+  "id": "s0342",
+  "en": "Line up outside the classroom.",
+  "zh": "在教室外排队。",
+  "scene": "课堂",
+  "sceneCode": "class",
+  "sceneEmoji": "🏫",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "line",
+    "id": "w0640"
+   },
+   {
+    "word": "outside",
+    "id": "w0916"
+   },
+   {
+    "word": "classroom",
+    "id": "w0250"
+   }
+  ],
+  "audio": "audio/sentence/s0342.mp3"
+ },
+ {
+  "id": "s0343",
+  "en": "Lunch is at noon.",
+  "zh": "午饭在中午。",
+  "scene": "课堂",
+  "sceneCode": "class",
+  "sceneEmoji": "🏫",
+  "grade": 2,
+  "keywords": [],
+  "audio": "audio/sentence/s0343.mp3"
+ },
+ {
+  "id": "s0344",
+  "en": "Recess is ten minutes.",
+  "zh": "课间十分钟。",
+  "scene": "课堂",
+  "sceneCode": "class",
+  "sceneEmoji": "🏫",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "ten",
+    "id": "w0221"
+   }
+  ],
+  "audio": "audio/sentence/s0344.mp3"
+ },
+ {
+  "id": "s0345",
+  "en": "My favorite sport is basketball.",
+  "zh": "我最喜欢的运动是篮球。",
+  "scene": "运动",
+  "sceneCode": "sports",
+  "sceneEmoji": "⚽",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "sport",
+    "id": "w0850"
+   }
+  ],
+  "audio": "audio/sentence/s0345.mp3"
+ },
+ {
+  "id": "s0346",
+  "en": "Let's play ping-pong.",
+  "zh": "我们打乒乓球吧。",
+  "scene": "运动",
+  "sceneCode": "sports",
+  "sceneEmoji": "⚽",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "let",
+    "id": "w0980"
+   },
+   {
+    "word": "play",
+    "id": "w0064"
+   }
+  ],
+  "audio": "audio/sentence/s0346.mp3"
+ },
+ {
+  "id": "s0347",
+  "en": "Can you swim fast?",
+  "zh": "你游得快吗？",
+  "scene": "运动",
+  "sceneCode": "sports",
+  "sceneEmoji": "⚽",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "can",
+    "id": "w0232"
+   },
+   {
+    "word": "you",
+    "id": "w0163"
+   },
+   {
+    "word": "swim",
+    "id": "w0045"
+   }
+  ],
+  "audio": "audio/sentence/s0347.mp3"
+ },
+ {
+  "id": "s0348",
+  "en": "I can jump high.",
+  "zh": "我能跳得高。",
+  "scene": "运动",
+  "sceneCode": "sports",
+  "sceneEmoji": "⚽",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "can",
+    "id": "w0232"
+   },
+   {
+    "word": "jump",
+    "id": "w0131"
+   },
+   {
+    "word": "high",
+    "id": "w0552"
+   }
+  ],
+  "audio": "audio/sentence/s0348.mp3"
+ },
+ {
+  "id": "s0349",
+  "en": "The race is on Saturday.",
+  "zh": "比赛在星期六。",
+  "scene": "运动",
+  "sceneCode": "sports",
+  "sceneEmoji": "⚽",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "race",
+    "id": "w0884"
+   }
+  ],
+  "audio": "audio/sentence/s0349.mp3"
+ },
+ {
+  "id": "s0350",
+  "en": "Cheer for your team!",
+  "zh": "为你的队伍加油！",
+  "scene": "运动",
+  "sceneCode": "sports",
+  "sceneEmoji": "⚽",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "for",
+    "id": "w0162"
+   },
+   {
+    "word": "your",
+    "id": "w0189"
+   },
+   {
+    "word": "team",
+    "id": "w0653"
+   }
+  ],
+  "audio": "audio/sentence/s0350.mp3"
+ },
+ {
+  "id": "s0351",
+  "en": "Keep your eye on the ball.",
+  "zh": "眼睛盯住球。",
+  "scene": "运动",
+  "sceneCode": "sports",
+  "sceneEmoji": "⚽",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "keep",
+    "id": "w0580"
+   },
+   {
+    "word": "your",
+    "id": "w0189"
+   },
+   {
+    "word": "eye",
+    "id": "w0075"
+   }
+  ],
+  "audio": "audio/sentence/s0351.mp3"
+ },
+ {
+  "id": "s0352",
+  "en": "Pass me the ball!",
+  "zh": "把球传给我！",
+  "scene": "运动",
+  "sceneCode": "sports",
+  "sceneEmoji": "⚽",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "pass",
+    "id": "w0738"
+   },
+   {
+    "word": "ball",
+    "id": "w0952"
+   }
+  ],
+  "audio": "audio/sentence/s0352.mp3"
+ },
+ {
+  "id": "s0353",
+  "en": "Good shot!",
+  "zh": "好球！",
+  "scene": "运动",
+  "sceneCode": "sports",
+  "sceneEmoji": "⚽",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "good",
+    "id": "w0050"
+   }
+  ],
+  "audio": "audio/sentence/s0353.mp3"
+ },
+ {
+  "id": "s0354",
+  "en": "Sports make us strong.",
+  "zh": "运动使我们强壮。",
+  "scene": "运动",
+  "sceneCode": "sports",
+  "sceneEmoji": "⚽",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "make",
+    "id": "w0018"
+   },
+   {
+    "word": "strong",
+    "id": "w0993"
+   }
+  ],
+  "audio": "audio/sentence/s0354.mp3"
+ },
+ {
+  "id": "s0355",
+  "en": "The alarm clock rings at six.",
+  "zh": "闹钟六点亮。",
+  "scene": "早晨",
+  "sceneCode": "morning",
+  "sceneEmoji": "🌅",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "clock",
+    "id": "w0495"
+   },
+   {
+    "word": "six",
+    "id": "w0219"
+   }
+  ],
+  "audio": "audio/sentence/s0355.mp3"
+ },
+ {
+  "id": "s0356",
+  "en": "Wake up, sleepy head!",
+  "zh": "醒醒，小懒虫！",
+  "scene": "早晨",
+  "sceneCode": "morning",
+  "sceneEmoji": "🌅",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "wake",
+    "id": "w0662"
+   },
+   {
+    "word": "head",
+    "id": "w0066"
+   }
+  ],
+  "audio": "audio/sentence/s0356.mp3"
+ },
+ {
+  "id": "s0357",
+  "en": "Stretch your arms.",
+  "zh": "伸展一下手臂。",
+  "scene": "早晨",
+  "sceneCode": "morning",
+  "sceneEmoji": "🌅",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "your",
+    "id": "w0189"
+   }
+  ],
+  "audio": "audio/sentence/s0357.mp3"
+ },
+ {
+  "id": "s0358",
+  "en": "Wash your face with cold water.",
+  "zh": "用冷水洗脸。",
+  "scene": "早晨",
+  "sceneCode": "morning",
+  "sceneEmoji": "🌅",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "wash",
+    "id": "w0429"
+   },
+   {
+    "word": "your",
+    "id": "w0189"
+   },
+   {
+    "word": "face",
+    "id": "w0083"
+   }
+  ],
+  "audio": "audio/sentence/s0358.mp3"
+ },
+ {
+  "id": "s0359",
+  "en": "Comb your hair.",
+  "zh": "梳梳头发。",
+  "scene": "早晨",
+  "sceneCode": "morning",
+  "sceneEmoji": "🌅",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "your",
+    "id": "w0189"
+   },
+   {
+    "word": "hair",
+    "id": "w0101"
+   }
+  ],
+  "audio": "audio/sentence/s0359.mp3"
+ },
+ {
+  "id": "s0360",
+  "en": "Put on your school uniform.",
+  "zh": "穿上校服。",
+  "scene": "早晨",
+  "sceneCode": "morning",
+  "sceneEmoji": "🌅",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "put",
+    "id": "w0104"
+   },
+   {
+    "word": "your",
+    "id": "w0189"
+   },
+   {
+    "word": "school",
+    "id": "w0055"
+   }
+  ],
+  "audio": "audio/sentence/s0360.mp3"
+ },
+ {
+  "id": "s0361",
+  "en": "Have a good breakfast.",
+  "zh": "好好吃早饭。",
+  "scene": "早晨",
+  "sceneCode": "morning",
+  "sceneEmoji": "🌅",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "have",
+    "id": "w0452"
+   },
+   {
+    "word": "good",
+    "id": "w0050"
+   },
+   {
+    "word": "breakfast",
+    "id": "w0446"
+   }
+  ],
+  "audio": "audio/sentence/s0361.mp3"
+ },
+ {
+  "id": "s0362",
+  "en": "Don't forget your lunch box.",
+  "zh": "别忘带饭盒。",
+  "scene": "早晨",
+  "sceneCode": "morning",
+  "sceneEmoji": "🌅",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "your",
+    "id": "w0189"
+   },
+   {
+    "word": "box",
+    "id": "w0912"
+   }
+  ],
+  "audio": "audio/sentence/s0362.mp3"
+ },
+ {
+  "id": "s0363",
+  "en": "Leave home before seven.",
+  "zh": "七点前出门。",
+  "scene": "早晨",
+  "sceneCode": "morning",
+  "sceneEmoji": "🌅",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "leave",
+    "id": "w0548"
+   },
+   {
+    "word": "home",
+    "id": "w0233"
+   },
+   {
+    "word": "seven",
+    "id": "w0222"
+   }
+  ],
+  "audio": "audio/sentence/s0363.mp3"
+ },
+ {
+  "id": "s0364",
+  "en": "Say goodbye to mom and dad.",
+  "zh": "和爸妈再见。",
+  "scene": "早晨",
+  "sceneCode": "morning",
+  "sceneEmoji": "🌅",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "say",
+    "id": "w0054"
+   },
+   {
+    "word": "mom",
+    "id": "w0027"
+   },
+   {
+    "word": "and",
+    "id": "w0158"
+   }
+  ],
+  "audio": "audio/sentence/s0364.mp3"
+ },
+ {
+  "id": "s0365",
+  "en": "The sun goes down.",
+  "zh": "太阳下山了。",
+  "scene": "晚上",
+  "sceneCode": "evening",
+  "sceneEmoji": "🌙",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "sun",
+    "id": "w0005"
+   },
+   {
+    "word": "down",
+    "id": "w0236"
+   }
+  ],
+  "audio": "audio/sentence/s0365.mp3"
+ },
+ {
+  "id": "s0366",
+  "en": "Turn on the light.",
+  "zh": "打开灯。",
+  "scene": "晚上",
+  "sceneCode": "evening",
+  "sceneEmoji": "🌙",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "turn",
+    "id": "w0586"
+   },
+   {
+    "word": "light",
+    "id": "w0348"
+   }
+  ],
+  "audio": "audio/sentence/s0366.mp3"
+ },
+ {
+  "id": "s0367",
+  "en": "Have dinner with family.",
+  "zh": "和家人一起吃晚饭。",
+  "scene": "晚上",
+  "sceneCode": "evening",
+  "sceneEmoji": "🌙",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "have",
+    "id": "w0452"
+   },
+   {
+    "word": "with",
+    "id": "w0164"
+   },
+   {
+    "word": "family",
+    "id": "w0060"
+   }
+  ],
+  "audio": "audio/sentence/s0367.mp3"
+ },
+ {
+  "id": "s0368",
+  "en": "Do homework first, then play.",
+  "zh": "先写作业再玩。",
+  "scene": "晚上",
+  "sceneCode": "evening",
+  "sceneEmoji": "🌙",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "homework",
+    "id": "w0015"
+   },
+   {
+    "word": "first",
+    "id": "w0192"
+   },
+   {
+    "word": "play",
+    "id": "w0064"
+   }
+  ],
+  "audio": "audio/sentence/s0368.mp3"
+ },
+ {
+  "id": "s0369",
+  "en": "Take a shower.",
+  "zh": "洗个澡。",
+  "scene": "晚上",
+  "sceneCode": "evening",
+  "sceneEmoji": "🌙",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "take",
+    "id": "w0003"
+   },
+   {
+    "word": "shower",
+    "id": "w0266"
+   }
+  ],
+  "audio": "audio/sentence/s0369.mp3"
+ },
+ {
+  "id": "s0370",
+  "en": "Read a story before bed.",
+  "zh": "睡前读个故事。",
+  "scene": "晚上",
+  "sceneCode": "evening",
+  "sceneEmoji": "🌙",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "read",
+    "id": "w0141"
+   },
+   {
+    "word": "story",
+    "id": "w0624"
+   },
+   {
+    "word": "bed",
+    "id": "w0806"
+   }
+  ],
+  "audio": "audio/sentence/s0370.mp3"
+ },
+ {
+  "id": "s0371",
+  "en": "Set your alarm for tomorrow.",
+  "zh": "设好明天的闹钟。",
+  "scene": "晚上",
+  "sceneCode": "evening",
+  "sceneEmoji": "🌙",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "set",
+    "id": "w0343"
+   },
+   {
+    "word": "your",
+    "id": "w0189"
+   },
+   {
+    "word": "for",
+    "id": "w0162"
+   }
+  ],
+  "audio": "audio/sentence/s0371.mp3"
+ },
+ {
+  "id": "s0372",
+  "en": "Close the window at night.",
+  "zh": "夜里把窗户关上。",
+  "scene": "晚上",
+  "sceneCode": "evening",
+  "sceneEmoji": "🌙",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "close",
+    "id": "w0019"
+   },
+   {
+    "word": "window",
+    "id": "w0787"
+   },
+   {
+    "word": "night",
+    "id": "w0067"
+   }
+  ],
+  "audio": "audio/sentence/s0372.mp3"
+ },
+ {
+  "id": "s0373",
+  "en": "Sweet dreams!",
+  "zh": "好梦！",
+  "scene": "晚上",
+  "sceneCode": "evening",
+  "sceneEmoji": "🌙",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "sweet",
+    "id": "w0400"
+   }
+  ],
+  "audio": "audio/sentence/s0373.mp3"
+ },
+ {
+  "id": "s0374",
+  "en": "A panda eats bamboo.",
+  "zh": "熊猫吃竹子。",
+  "scene": "动物",
+  "sceneCode": "animal",
+  "sceneEmoji": "🐶",
+  "grade": 3,
+  "keywords": [],
+  "audio": "audio/sentence/s0374.mp3"
+ },
+ {
+  "id": "s0375",
+  "en": "A kangaroo can jump high.",
+  "zh": "袋鼠能跳得很高。",
+  "scene": "动物",
+  "sceneCode": "animal",
+  "sceneEmoji": "🐶",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "can",
+    "id": "w0232"
+   },
+   {
+    "word": "jump",
+    "id": "w0131"
+   },
+   {
+    "word": "high",
+    "id": "w0552"
+   }
+  ],
+  "audio": "audio/sentence/s0375.mp3"
+ },
+ {
+  "id": "s0376",
+  "en": "Fish live in water.",
+  "zh": "鱼生活在水里。",
+  "scene": "动物",
+  "sceneCode": "animal",
+  "sceneEmoji": "🐶",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "fish",
+    "id": "w0116"
+   },
+   {
+    "word": "live",
+    "id": "w0350"
+   },
+   {
+    "word": "water",
+    "id": "w0076"
+   }
+  ],
+  "audio": "audio/sentence/s0376.mp3"
+ },
+ {
+  "id": "s0377",
+  "en": "Birds build nests in trees.",
+  "zh": "鸟在树上筑巢。",
+  "scene": "动物",
+  "sceneCode": "animal",
+  "sceneEmoji": "🐶",
+  "grade": 3,
+  "keywords": [],
+  "audio": "audio/sentence/s0377.mp3"
+ },
+ {
+  "id": "s0378",
+  "en": "A bee makes honey.",
+  "zh": "蜜蜂酿蜜。",
+  "scene": "动物",
+  "sceneCode": "animal",
+  "sceneEmoji": "🐶",
+  "grade": 1,
+  "keywords": [],
+  "audio": "audio/sentence/s0378.mp3"
+ },
+ {
+  "id": "s0379",
+  "en": "Spiders make webs.",
+  "zh": "蜘蛛结网。",
+  "scene": "动物",
+  "sceneCode": "animal",
+  "sceneEmoji": "🐶",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "make",
+    "id": "w0018"
+   }
+  ],
+  "audio": "audio/sentence/s0379.mp3"
+ },
+ {
+  "id": "s0380",
+  "en": "A caterpillar becomes a butterfly.",
+  "zh": "毛毛虫变成蝴蝶。",
+  "scene": "动物",
+  "sceneCode": "animal",
+  "sceneEmoji": "🐶",
+  "grade": 3,
+  "keywords": [],
+  "audio": "audio/sentence/s0380.mp3"
+ },
+ {
+  "id": "s0381",
+  "en": "Snakes have no legs.",
+  "zh": "蛇没有腿。",
+  "scene": "动物",
+  "sceneCode": "animal",
+  "sceneEmoji": "🐶",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "have",
+    "id": "w0452"
+   }
+  ],
+  "audio": "audio/sentence/s0381.mp3"
+ },
+ {
+  "id": "s0382",
+  "en": "Whales are the biggest animals.",
+  "zh": "鲸鱼是最大的动物。",
+  "scene": "动物",
+  "sceneCode": "animal",
+  "sceneEmoji": "🐶",
+  "grade": 2,
+  "keywords": [],
+  "audio": "audio/sentence/s0382.mp3"
+ },
+ {
+  "id": "s0383",
+  "en": "Rabbits love carrots.",
+  "zh": "兔子爱吃胡萝卜。",
+  "scene": "动物",
+  "sceneCode": "animal",
+  "sceneEmoji": "🐶",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "love",
+    "id": "w0710"
+   }
+  ],
+  "audio": "audio/sentence/s0383.mp3"
+ },
+ {
+  "id": "s0384",
+  "en": "Red and yellow make orange.",
+  "zh": "红加黄变橙。",
+  "scene": "颜色",
+  "sceneCode": "color",
+  "sceneEmoji": "🎨",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "red",
+    "id": "w0136"
+   },
+   {
+    "word": "and",
+    "id": "w0158"
+   },
+   {
+    "word": "yellow",
+    "id": "w0028"
+   }
+  ],
+  "audio": "audio/sentence/s0384.mp3"
+ },
+ {
+  "id": "s0385",
+  "en": "Blue and yellow make green.",
+  "zh": "蓝加黄变绿。",
+  "scene": "颜色",
+  "sceneCode": "color",
+  "sceneEmoji": "🎨",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "blue",
+    "id": "w0198"
+   },
+   {
+    "word": "and",
+    "id": "w0158"
+   },
+   {
+    "word": "yellow",
+    "id": "w0028"
+   }
+  ],
+  "audio": "audio/sentence/s0385.mp3"
+ },
+ {
+  "id": "s0386",
+  "en": "Mix all colors and you get black.",
+  "zh": "所有颜色混在一起变成黑。",
+  "scene": "颜色",
+  "sceneCode": "color",
+  "sceneEmoji": "🎨",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "all",
+    "id": "w0538"
+   },
+   {
+    "word": "and",
+    "id": "w0158"
+   },
+   {
+    "word": "you",
+    "id": "w0163"
+   }
+  ],
+  "audio": "audio/sentence/s0386.mp3"
+ },
+ {
+  "id": "s0387",
+  "en": "White is the color of snow.",
+  "zh": "白色是雪的颜色。",
+  "scene": "颜色",
+  "sceneCode": "color",
+  "sceneEmoji": "🎨",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "white",
+    "id": "w0085"
+   },
+   {
+    "word": "snow",
+    "id": "w0033"
+   }
+  ],
+  "audio": "audio/sentence/s0387.mp3"
+ },
+ {
+  "id": "s0388",
+  "en": "Green is the color of spring.",
+  "zh": "绿色是春天的颜色。",
+  "scene": "颜色",
+  "sceneCode": "color",
+  "sceneEmoji": "🎨",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "green",
+    "id": "w0114"
+   },
+   {
+    "word": "spring",
+    "id": "w0946"
+   }
+  ],
+  "audio": "audio/sentence/s0388.mp3"
+ },
+ {
+  "id": "s0389",
+  "en": "My favorite color is blue.",
+  "zh": "我最喜欢的颜色是蓝色。",
+  "scene": "颜色",
+  "sceneCode": "color",
+  "sceneEmoji": "🎨",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "blue",
+    "id": "w0198"
+   }
+  ],
+  "audio": "audio/sentence/s0389.mp3"
+ },
+ {
+  "id": "s0390",
+  "en": "Rainbows have seven colors.",
+  "zh": "彩虹有七种颜色。",
+  "scene": "颜色",
+  "sceneCode": "color",
+  "sceneEmoji": "🎨",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "have",
+    "id": "w0452"
+   },
+   {
+    "word": "seven",
+    "id": "w0222"
+   }
+  ],
+  "audio": "audio/sentence/s0390.mp3"
+ },
+ {
+  "id": "s0391",
+  "en": "Dark colors look warm.",
+  "zh": "深色看起来暖。",
+  "scene": "颜色",
+  "sceneCode": "color",
+  "sceneEmoji": "🎨",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "dark",
+    "id": "w0931"
+   },
+   {
+    "word": "look",
+    "id": "w0511"
+   },
+   {
+    "word": "warm",
+    "id": "w0148"
+   }
+  ],
+  "audio": "audio/sentence/s0391.mp3"
+ },
+ {
+  "id": "s0392",
+  "en": "Light colors look cool.",
+  "zh": "浅色看起来清爽。",
+  "scene": "颜色",
+  "sceneCode": "color",
+  "sceneEmoji": "🎨",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "light",
+    "id": "w0348"
+   },
+   {
+    "word": "look",
+    "id": "w0511"
+   },
+   {
+    "word": "cool",
+    "id": "w0134"
+   }
+  ],
+  "audio": "audio/sentence/s0392.mp3"
+ },
+ {
+  "id": "s0393",
+  "en": "Color the picture with your crayons.",
+  "zh": "用蜡笔给画涂色。",
+  "scene": "颜色",
+  "sceneCode": "color",
+  "sceneEmoji": "🎨",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "picture",
+    "id": "w0805"
+   },
+   {
+    "word": "with",
+    "id": "w0164"
+   },
+   {
+    "word": "your",
+    "id": "w0189"
+   }
+  ],
+  "audio": "audio/sentence/s0393.mp3"
+ },
+ {
+  "id": "s0394",
+  "en": "We are going to Beijing this summer.",
+  "zh": "今年夏天我们去北京。",
+  "scene": "出行",
+  "sceneCode": "travel",
+  "sceneEmoji": "🚗",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "this",
+    "id": "w0167"
+   },
+   {
+    "word": "summer",
+    "id": "w0829"
+   }
+  ],
+  "audio": "audio/sentence/s0394.mp3"
+ },
+ {
+  "id": "s0395",
+  "en": "Pack your suitcase tonight.",
+  "zh": "今晚打包行李。",
+  "scene": "出行",
+  "sceneCode": "travel",
+  "sceneEmoji": "🚗",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "your",
+    "id": "w0189"
+   },
+   {
+    "word": "tonight",
+    "id": "w0950"
+   }
+  ],
+  "audio": "audio/sentence/s0395.mp3"
+ },
+ {
+  "id": "s0396",
+  "en": "Don't forget your passport.",
+  "zh": "别忘了护照。",
+  "scene": "出行",
+  "sceneCode": "travel",
+  "sceneEmoji": "🚗",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "your",
+    "id": "w0189"
+   },
+   {
+    "word": "passport",
+    "id": "w0303"
+   }
+  ],
+  "audio": "audio/sentence/s0396.mp3"
+ },
+ {
+  "id": "s0397",
+  "en": "Check in at the airport two hours early.",
+  "zh": "提前两小时到机场办登机。",
+  "scene": "出行",
+  "sceneCode": "travel",
+  "sceneEmoji": "🚗",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "check",
+    "id": "w0930"
+   },
+   {
+    "word": "two",
+    "id": "w0214"
+   },
+   {
+    "word": "early",
+    "id": "w0863"
+   }
+  ],
+  "audio": "audio/sentence/s0397.mp3"
+ },
+ {
+  "id": "s0398",
+  "en": "Fasten your seat belt.",
+  "zh": "系好安全带。",
+  "scene": "出行",
+  "sceneCode": "travel",
+  "sceneEmoji": "🚗",
+  "grade": 3,
+  "keywords": [
+   {
+    "word": "your",
+    "id": "w0189"
+   },
+   {
+    "word": "seat",
+    "id": "w0945"
+   }
+  ],
+  "audio": "audio/sentence/s0398.mp3"
+ },
+ {
+  "id": "s0399",
+  "en": "Look out of the window on the plane.",
+  "zh": "在飞机上看看窗外。",
+  "scene": "出行",
+  "sceneCode": "travel",
+  "sceneEmoji": "🚗",
+  "grade": 1,
+  "keywords": [
+   {
+    "word": "look",
+    "id": "w0511"
+   },
+   {
+    "word": "out",
+    "id": "w0573"
+   },
+   {
+    "word": "window",
+    "id": "w0787"
+   }
+  ],
+  "audio": "audio/sentence/s0399.mp3"
+ },
+ {
+  "id": "s0400",
+  "en": "We'll take a taxi to the hotel.",
+  "zh": "我们坐出租车去酒店。",
+  "scene": "出行",
+  "sceneCode": "travel",
+  "sceneEmoji": "🚗",
+  "grade": 2,
+  "keywords": [
+   {
+    "word": "take",
+    "id": "w0003"
+   },
+   {
+    "word": "taxi",
+    "id": "w0270"
+   },
+   {
+    "word": "hotel",
+    "id": "w0890"
+   }
+  ],
+  "audio": "audio/sentence/s0400.mp3"
+ }
+]
