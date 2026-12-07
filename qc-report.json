@@ -73,8 +73,8 @@
   },
   "issues": [],
   "index_gate": {
-    "index_audioCount": 9219,
-    "disk_audio": 9219,
+    "index_audioCount": 11427,
+    "disk_audio": 11427,
     "index_imgCount": 0,
     "disk_realimg": 0
   },
@@ -101,6 +101,12 @@
     "story": {
       "disk": 6219,
       "refs": 6219,
+      "orphan": 0,
+      "missing": 0
+    },
+    "phrase": {
+      "disk": 2208,
+      "refs": 2208,
       "orphan": 0,
       "missing": 0
     }
@@ -130,6 +136,11 @@
       "cause": "无"
     },
     "story": {
+      "count": 0,
+      "samples": [],
+      "cause": "无"
+    },
+    "phrase": {
       "count": 0,
       "samples": [],
       "cause": "无"

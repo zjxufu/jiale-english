@@ -10,7 +10,9 @@ import json, glob, os, sys, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IDX = os.path.join(ROOT, "data", "index.json")
-AUDIO_DIRS = ("audio/word", "audio/example", "audio/sentence", "audio/story")
+# audioCount 口径 = word+example+sentence+story+phrase 五目录内 .mp3 实测合计；
+# 不含测试工具音 audio/test-tone.mp3（audio/ 根、非内容目录）
+AUDIO_DIRS = ("audio/word", "audio/example", "audio/sentence", "audio/story", "audio/phrase")
 
 
 def count_audio():

@@ -64,6 +64,12 @@ RUN python3 tools/gen_audio.py --concurrency 6 --chunk 20
 # ── 5b. 故事动画标记（缺陷三：scene + 每行 fx；幂等、不碰音频）──
 RUN python3 tools/gen_story_anim.py
 
+# ── 5b2. phrases/forms 扩展音频（六类里无 id 者）+ 回填 audio 字段 ──
+#      生成 audio/phrase/pNNNN.mp3（去重排序编号）+ map，再回填；必须在 5c 刷 index 之前，
+#      否则 index.audioCount 不含 audio/phrase、qc 的 phrase 类对账会缺。断点续跑、失败清单单独出。
+RUN python3 tools/gen_extra_audio.py --all
+RUN python3 tools/gen_extra_audio.py --backfill
+
 # ── 5c. 刷新 index.json 展示数字（audioCount/imgCount/counts）────────
 #      漏了这步 = 首页「音频 N」等数字停在旧构建快照（曾 audioCount 报 7998、实际 9575）。
 #      只重算 index.json，绝不跑 build.py（那会重写 word 分片、冲掉例句返工）。

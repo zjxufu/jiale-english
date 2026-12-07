@@ -12,7 +12,7 @@ missing（数据有、磁盘无）；把 orphan 名单写到 tools/orphan-audio.
 import json, glob, os, sys, time, shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CATS = ("word", "example", "sentence", "story")
+CATS = ("word", "example", "sentence", "story", "phrase")
 
 
 def data_refs():
@@ -22,6 +22,12 @@ def data_refs():
         for w in json.load(open(f, encoding="utf-8")):
             if w.get("audioWord"): refs["word"].add(w["audioWord"])
             if w.get("audioExample"): refs["example"].add(w["audioExample"])
+            for key in ("phrases", "forms"):
+                for it in (w.get(key) or []):
+                    if isinstance(it, dict) and str(it.get("audio", "")).startswith("audio/phrase"):
+                        refs["phrase"].add(it["audio"])
+            cmpath = str(((w.get("compare") or {}).get("audio")) or "")
+            if cmpath.startswith("audio/phrase"): refs["phrase"].add(cmpath)
     for f in sorted(glob.glob(os.path.join(ROOT, "data/sentences/shard-*.json"))):
         for s in json.load(open(f, encoding="utf-8")):
             if s.get("audio"): refs["sentence"].add(s["audio"])

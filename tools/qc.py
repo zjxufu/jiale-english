@@ -187,7 +187,7 @@ def main():
         idxp = os.path.join(DATA, "index.json")
         idx = json.load(open(idxp, encoding='utf-8'))
         disk_audio = 0
-        for d in ("audio/word", "audio/example", "audio/sentence", "audio/story"):
+        for d in ("audio/word", "audio/example", "audio/sentence", "audio/story", "audio/phrase"):
             dp = os.path.join(ROOT, d)
             if os.path.isdir(dp):
                 disk_audio += len([f for f in os.listdir(dp) if f.endswith('.mp3')])

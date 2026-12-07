@@ -7,7 +7,7 @@
   var Audio = window.AppAudio;
   var NativeAudio = window.Audio;
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v1.0.5';
+  var APP_VERSION = 'jiale-v1.0.6';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
@@ -444,14 +444,15 @@
   function phraseBlock(w) {
     if (!w.phrases || !w.phrases.length) return empty();
     return w.phrases.map((p) => h('div', { class: 'row' },
-      h('button', { class: 'mini-play', onclick: () => Audio.speakReport(p.en) }, '▶'),
+      h('button', { class: 'mini-play play-btn', onclick: (e) => playEntry(p) }, '▶'),
       h('div', null, h('div', { class: 'en' }, p.en), h('div', { class: 'zh' }, p.zh || ''))
     ));
   }
   function formBlock(w) {
     if (!w.forms || !w.forms.length) return empty();
     const box = h('div', { class: 'forms' });
-    w.forms.forEach((f) => box.appendChild(h('span', { class: 'form' }, h('b', null, f.label || f.pos), ' ', f.value)));
+    w.forms.forEach((f) => box.appendChild(h('button', { class: 'form play-btn', onclick: () => playEntry(f) },
+      h('b', null, f.label || f.pos), ' ', f.value, h('span', { class: 'form-sp', 'aria-hidden': 'true' }, ' 🔊'))));
     return box;
   }
   function listBlock(items, emptyMsg, withSpeak) {

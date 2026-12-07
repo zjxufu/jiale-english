@@ -3,6 +3,14 @@
 > sw.js 的 `VERSION` 每次发布必须取「严格递增且从未用过」的新值，否则平板命中旧缓存看不到改动。
 > 下面记录每个版本号到底改了什么，避免"版本号跳得快却被当成小修"。
 
+## v1.0.6（② 定稿落地：phrases/forms 2208 条新音频生成+回填+入库）
+- tools/gen_extra_audio.py --all 生成 **audio/phrase/pNNNN.mp3**（去重字典序编号，2208 条全成功、失败 0）+ tools/extra-audio-map.json（归一文本→文件名，幂等可复现）+ 失败清单
+- --backfill：3,298 处 phrases/forms/compare 补 `audio` 字段（指向 audio/phrase 或复用 audio/word）
+- app.js：phraseBlock 走 playEntry(p.audio)、formBlock 改可点 button + playEntry(f.audio)，无音频则可见提示不静默
+- refresh_index 口径扩到 **5 目录**(含 audio/phrase)：audioCount 9219→**11427**；qc audio_reconcile 加 **phrase 第五类**(disk2208/refs2208/orphan0/missing0)；重跑顺序.sh 加 5b2 gen_extra+backfill(在刷 index 前)
+- 自检 §16「六类均有可发音路径」断言 ✓；audio/phrase 全量入 git(26MB)
+- sw/APP v1.0.5→v1.0.6
+
 ## v1.0.5（六类发音按定稿口径落数据字段 + 故事区块展开断言）
 - data/words：3,878 条 synonyms/antonyms/similar 补 `audio:'audio/word/<id>.mp3'`（mp3 实测全在，零成本、数据驱动），chip 点击即播
 - app.js playEntry：优先用 `x.audio` 字段→再按 id 推 path→再回落 TTS；仍同步栈起播
