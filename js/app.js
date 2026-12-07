@@ -139,27 +139,29 @@
   /* ---------- 试音自检组件（首页一次性，复用诊断引擎） ---------- */
   function renderAudioProbe() {
     const status = h('div', { class: 'probe-status', id: 'probe-status' }, '未测试');
-    const btn = h('button', { class: 'btn secondary', id: 'btn-probe' }, '🔊 试音自检');
+    const btn = h('button', { class: 'btn secondary', id: 'btn-probe' }, '🔊 快速试音');
     btn.onclick = () => {
-      status.textContent = '测试中…（约 1 秒，会播测试音）'; status.className = 'probe-status run';
-      btn.disabled = true;
-      // probe 在按钮 click 的同步栈里解锁 AudioContext，跨 await 也保住授权
-      Promise.resolve(Audio.probe()).then((R) => {
-        btn.disabled = false;
-        const cls = (R.conclusion && R.conclusion.cls) || '';
-        status.className = 'probe-status ' + (cls === 'ok' ? 'ok' : cls === 'warn' ? 'warn' : cls === 'bad' ? 'bad' : 'run');
-        status.textContent = R.conclusion ? R.conclusion.text : '完成';
+      // 纯 HTMLAudio，直接播一个预置 mp3——不经诊断引擎、不会卡住
+      status.textContent = '播放中…'; status.className = 'probe-status run'; btn.disabled = true;
+      const a = new Audio('audio/word/w0001.mp3');
+      a.onended = () => { btn.disabled = false; status.className = 'probe-status ok'; status.textContent = '✓ 有声（预置 mp3 正常）'; };
+      a.onerror = () => { btn.disabled = false; status.className = 'probe-status bad'; status.textContent = '✗ 没播开（404/解码）→ 开判定页查'; };
+      let p; try { p = a.play(); } catch (e) { btn.disabled = false; status.className = 'probe-status bad'; status.textContent = '✗ ' + String(e && e.name || e); return; }
+      if (p && p.then) p.then(() => { /* 等 onended 定论 */ }).catch((e) => {
+        btn.disabled = false; const n = e && e.name;
+        if (n === 'NotAllowedError') { status.className = 'probe-status warn'; status.textContent = '△ 被拦自动播放，请再点一次'; }
+        else { status.className = 'probe-status bad'; status.textContent = '✗ ' + (n || '失败') + ' → 开判定页查'; }
       });
     };
-    const link = h('button', { class: 'link', onclick: () => go('sound') }, '打开完整声音诊断面板 →');
-    // 兼容模式提示：若上次诊断显示本机 Web Audio/TTS 受限，明确告诉用户已用 HTMLAudio 播 mp3
+    const link = h('button', { class: 'link', onclick: () => go('sound') }, '高级诊断（部分浏览器会卡，仅供排查）→');
     let L = null; try { L = Audio.getLastDiag && Audio.getLastDiag(); } catch (_) {}
     const engineLimited = L && L.s1 && (L.s1.ok === false || (L.s1.state && L.s1.state !== 'running') || L.s1.timeout);
     const ttsNone = L && L.s4 && L.s4.en === 0;
     const compat = (engineLimited && ttsNone) ? h('div', { class: 'probe-compat' },
-      '⚠ 本机音频引擎受限（Web Audio' + (engineLimited && L.s1.state !== 'running' && L.s1.state !== 'none' ? ' 未解锁' : ' 不可用') + '、无英文 TTS）——已用兼容模式直接播放内置 mp3（HTMLAudio）。绝大多数词有声；个别缺 mp3 的词将无法朗读。') : null;
+      '⚠ 本机音频引擎受限——已用兼容模式直接播预置 mp3（HTMLAudio）。绝大多数词有声；个别缺 mp3 的词无法朗读。') : null;
     return h('section', { class: 'probe' },
-      h('div', { class: 'probe-title' }, '设备能不能出声？先自检（引擎/音量/设备/TTS 一眼定位）'),
+      h('div', { class: 'probe-title' }, '设备能不能出声？点「快速试音」直连播一个 mp3；要一锤定音用判定页 → ',
+        h('a', { href: 'audio-test.html', class: 'link' }, '打开判定页')),
       h('div', { class: 'probe-row' }, btn, status),
       compat,
       h('div', { style: 'margin-top:8px;' }, link),
@@ -729,7 +731,9 @@
       h('div', { class: 'diag-ua' }, env.ua)));
 
     $app.appendChild(h('div', { class: 'diag-guide' },
-      h('b', null, '先做这一步：'), '把系统『媒体音量』拉起来（不是铃声音量）。安卓自带浏览器/WebView 的 Web Audio 与 TTS 支持差异很大，下面每项都带硬超时，任一项卡住也不会拖累其余项显示。'));
+      h('b', null, '先只做这一步（判定这台设备能不能出声，最可靠）：'),
+      h('a', { href: 'audio-test.html', class: 'btn', style: 'display:inline-block;margin-top:8px;text-decoration:none' }, '▶▶ 打开「能否出声」判定页'),
+      h('div', { class: 'diag-detail', style: 'margin-top:8px' }, '那是一个不加载本 App 代码的极简页，点一下就把 play() 的成功/报错原样显示。自带浏览器（HeyTapBrowser 等）常无 speechSynthesis / enumerateDevices，只走预置 mp3——若判定页有声而 App 里没声，才是 App 的问题。下面的「高级诊断」在部分浏览器会卡住，仅供排查，非必须。')));
 
     // 上次结果（内存缓存，不用 localStorage）——防护点：可只看结果不重跑
     const lastWrap = h('div', { class: 'diag-last' });
@@ -743,13 +747,16 @@
     showLast();
     $app.appendChild(lastWrap);
 
-    const runBtn = h('button', { class: 'btn', id: 'btn-diag' }, '▶ 开始诊断（会播 0.5s 测试音）');
+    const adv = h('details', { class: 'diag-adv' });
+    adv.appendChild(h('summary', null, '高级诊断（部分浏览器会卡住，仅供排查）'));
+    const runBtn = h('button', { class: 'btn secondary', id: 'btn-diag' }, '▶ 运行高级诊断（会播 0.5s 测试音）');
     const onlyBtn = h('button', { class: 'btn secondary' }, '👁 只看上次结果');
     onlyBtn.onclick = () => { const L = Audio.getLastDiag && Audio.getLastDiag(); if (!L) { toast('还没有结果'); return; } renderFromCache(L); };
-    $app.appendChild(h('div', { class: 'diag-actions' }, runBtn, onlyBtn));
+    adv.appendChild(h('div', { class: 'diag-actions' }, runBtn, onlyBtn));
 
     const out = h('div', { class: 'diag-out', id: 'diag-out' });
-    $app.appendChild(out);
+    adv.appendChild(out);
+    $app.appendChild(adv);
 
     const KEYS = ['s1', 's2', 's3', 's4', 's5'];
     const NAMES = { s1: '① 音频引擎 AudioContext', s2: '② 输出信号峰值', s3: '③ 预置音频(mp3)', s4: '④ TTS 语音引擎', s5: '⑤ 输出设备' };

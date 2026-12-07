@@ -440,3 +440,11 @@ main {
 .play-btn.is-fail { box-shadow: 0 0 0 3px var(--warn); background: rgba(224,91,61,.14); }
 @keyframes jle-blink { 0%,100%{ opacity:1;} 50%{ opacity:.25;} }
 @media (prefers-reduced-motion: reduce) { .play-btn.is-play::after { animation: none; } }
+
+/* ---- 高级诊断默认折叠 ---- */
+.diag-adv { margin-top: 10px; }
+.diag-adv > summary { cursor: pointer; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; font-weight: 700; color: var(--ink-2); list-style: none; }
+.diag-adv > summary::-webkit-details-marker { display: none; }
+.diag-adv > summary::before { content: "▸ "; color: var(--brand); }
+.diag-adv[open] > summary::before { content: "▾ "; }
+.diag-adv[open] > summary { border-radius: 12px 12px 0 0; }

@@ -3,36 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>能不能出声 · 一步判定</title>
-<style>
- body{font-family:-apple-system,"PingFang SC",sans-serif;margin:0;padding:24px;background:#0f1a1d;color:#ecf6f7;line-height:1.6}
- h1{font-size:20px}
- button{font-size:22px;padding:16px 28px;border:0;border-radius:14px;background:#0e7c86;color:#fff;min-height:48px}
- #log{margin-top:18px;font-size:16px;white-space:pre-wrap;word-break:break-all;background:#16242a;padding:14px;border-radius:12px;min-height:60px}
- .ok{color:#21b573}.bad{color:#ff8f3c}.muted{color:#a7bec2;font-size:13px}
-</style>
+<title>能否出声 · 判定</title>
 </head>
-<body>
-<h1>一步判定：这台设备到底能不能出声</h1>
-<p class="muted">本页不加载任何 App 代码，只原生播一个 1 秒 mp3。先确认系统【媒体音量】不是 0。</p>
-<p class="muted" id="ua"></p>
-<button id="go">▶ 播放测试音</button>
-<div id="log">待点。</div>
+<body style="font-family:sans-serif;padding:20px;line-height:1.7;font-size:17px">
+<div id="env"></div>
+<button id="go" style="font-size:22px;padding:14px 26px">▶ 播放测试音</button>
+<pre id="out" style="white-space:pre-wrap;word-break:break-all;background:#f2f2f2;padding:12px;margin-top:16px">点按钮测试。</pre>
 <script>
-document.getElementById('ua').textContent = navigator.userAgent;
-var log = document.getElementById('log');
-function say(t, cls){ log.className = cls || ''; log.textContent = t; }
+var SRC = 'audio/word/w0001.mp3'; // 用现有 mp3（无下划线，避开 Pages/Jekyll 丢 _ 文件的坑）
+var out = document.getElementById('out');
+function line(t){ out.textContent += '\n' + t; }
+document.getElementById('env').textContent =
+  'UA: ' + navigator.userAgent +
+  '\nAudio in window: ' + ('Audio' in window) +
+  ' | speechSynthesis in window: ' + ('speechSynthesis' in window);
 document.getElementById('go').onclick = function(){
-  say('点了，正在调用 play() …');
-  var a = new Audio('audio/_test.mp3');
-  a.onended  = function(){ say('✓ 有声：play() 成功且播放结束（→ App 里若没声，是引擎链挡了，与该设备无关）', 'ok'); };
-  a.onerror  = function(){ say('✗ 加载/解码失败：' + (a.error && a.error.message || a.error), 'bad'); };
+  out.textContent = '点击，调用 play() …';
+  var a = new Audio(SRC);
+  a.oncanplay = function(){ line('oncanplay 触发（可播放）'); };
+  a.onerror   = function(){ line('onerror：' + (a.error ? ('code=' + a.error.code + ' ' + a.error.message) : '无 error 对象')); };
+  a.onended   = function(){ line('onended：播放正常结束（说明真的出声了）'); };
   var p = a.play();
   if (p && p.then) {
-    p.then(function(){ say('play() 已 resolve，正在播放…若马上变绿=有声；若一直停这行=无声（媒体音量/路由）', 'muted'); })
-     .catch(function(e){ say('✗ play() 被拒/抛错：' + (e && (e.name + ' ' + e.message) || e) +
-        (e && e.name === 'NotAllowedError' ? '（→ 浏览器自动播放策略，需先有用户手势/换 Chrome）' : ''), 'bad'); });
-  } else { say('play() 无 Promise 返回值（旧内核），等 onended/onerror…', 'muted'); }
+    p.then(function(){ line('play() resolve：duration=' + a.duration + ' currentTime=' + a.currentTime + ' paused=' + a.paused); })
+     .catch(function(e){ line('play() 抛错：' + (e && (e.name + ' — ' + e.message) || e)); });
+  } else {
+    line('play() 无返回值（旧内核），看后续 oncanplay/onended/onerror');
+  }
 };
 </script>
 </body>
