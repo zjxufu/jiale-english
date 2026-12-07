@@ -120,13 +120,21 @@ def main():
         sizes = sum(os.path.getsize(os.path.join(p, f)) for f in files)
         report["audio"][sub] = {"count": len(files), "size_mb": round(sizes / 1024 / 1024, 2)}
 
-    # images
+    # images：先算真图（img/wikimedia），再算首字色块 SVG（img/letter）
     img_dir = os.path.join(ROOT, "img", "wikimedia")
+    letter_dir = os.path.join(ROOT, "img", "letter")
+    real_imgs = []
     if os.path.isdir(img_dir):
-        files = [f for f in os.listdir(img_dir) if not f.startswith('.')]
-        report["images"] = {"count": len(files), "size_mb": round(sum(os.path.getsize(os.path.join(img_dir, f)) for f in files) / 1024 / 1024, 2)}
-    else:
-        report["images"] = {"count": 0}
+        real_imgs = [f for f in os.listdir(img_dir) if not f.startswith('.')]
+    letter_imgs = []
+    if os.path.isdir(letter_dir):
+        letter_imgs = [f for f in os.listdir(letter_dir) if f.endswith('.svg')]
+    report["images"] = {
+        "real_count": len(real_imgs),
+        "real_size_mb": round(sum(os.path.getsize(os.path.join(img_dir, f)) for f in real_imgs) / 1024 / 1024, 2) if real_imgs else 0,
+        "letter_svg_count": len(letter_imgs),
+        "letter_svg_size_mb": round(sum(os.path.getsize(os.path.join(letter_dir, f)) for f in letter_imgs) / 1024 / 1024, 2) if letter_imgs else 0,
+    }
 
     print(json.dumps(report, ensure_ascii=False, indent=2))
     with open(os.path.join(ROOT, "qc-report.json"), 'w', encoding='utf-8') as f:
