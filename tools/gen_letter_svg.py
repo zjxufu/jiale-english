@@ -6,7 +6,7 @@ gen_emoji_svg.py — 为无 emoji 的词生成主题色块 + 首字母 SVG（作
 """
 import os, json, re
 
-ROOT = "/home/huarun/brightstart-english"
+ROOT = "/home/huarun/jiale-english"
 OUT = os.path.join(ROOT, "img", "letter")
 DATA = os.path.join(ROOT, "data", "words")
 os.makedirs(OUT, exist_ok=True)

@@ -1,4 +1,6 @@
-# 启明英语 · BrightStart English
+# 家乐英语启蒙 · Jiale English
+
+> 本项目 2026-12-07 由旧品牌「启明英语 · BrightStart English」更名而来；GitHub 仓库由 `brightstart-english` 更名为 `jiale-english`，旧 Pages 地址 `https://<login>.github.io/brightstart-english/` 随之失效，统一使用新地址。
 
 面向 6–12 岁儿童的英语启蒙 Web App，覆盖 **小学 1000 词 / 1000 句 / 1000 故事** 三大部分。
 纯静态站点、无后端、可 PWA 离线，安卓平板 Chrome 打开即用。
@@ -11,7 +13,7 @@
 
 方式一（推荐）：本地起一个 HTTP 服务
 ```bash
-cd brightstart-english
+cd jiale-english
 python3 -m http.server 8080
 # 浏览器打开 http://127.0.0.1:8080/index.html
 ```
@@ -28,7 +30,7 @@ python3 -m http.server 8080
 ## 目录结构
 
 ```
-brightstart-english/
+jiale-english/
 ├── index.html          # 应用外壳
 ├── manifest.webmanifest # PWA manifest
 ├── sw.js               # Service Worker，负责离线

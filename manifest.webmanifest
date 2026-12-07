@@ -1,6 +1,6 @@
 {
-  "name": "启明英语 · BrightStart English",
-  "short_name": "启明英语",
+  "name": "家乐英语启蒙 · Jiale English",
+  "short_name": "家乐英语启蒙",
   "description": "小学英语启蒙 · 1000 词 / 1000 句 / 1000 故事 · 平板 PWA 离线学习",
   "start_url": "./index.html",
   "scope": "./",

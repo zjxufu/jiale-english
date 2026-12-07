@@ -11,7 +11,7 @@ gen_audio.py — 批量为词/例句/语句/故事生成 edge-tts mp3
 import os, sys, json, time, asyncio, hashlib, shutil, argparse
 import urllib.request, urllib.error
 
-ROOT = "/home/huarun/brightstart-english"
+ROOT = "/home/huarun/jiale-english"
 DATA = os.path.join(ROOT, "data")
 AUDIO = os.path.join(ROOT, "audio")
 MANIFEST = os.path.join(ROOT, "tools", "audio-manifest.json")

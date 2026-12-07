@@ -4,7 +4,7 @@
 gen_icons.py — 由 SVG 生 PNG（PIL 若有则用；否则退回简单纯色 PNG）
 """
 import os, struct, zlib, base64
-ROOT = "/home/huarun/brightstart-english/img"
+ROOT = "/home/huarun/jiale-english/img"
 
 def write_png_solid(path, size, rgb):
     """生成简单纯色 PNG（无依赖）"""

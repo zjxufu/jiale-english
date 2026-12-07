@@ -13,7 +13,7 @@ audio/sentence、audio/story 四类，输出「总数／一致／不一致／文
 """
 import os, sys, json, glob
 
-ROOT = "/home/huarun/brightstart-english"
+ROOT = "/home/huarun/jiale-english"
 MANIFEST = os.path.join(ROOT, "tools", "audio-manifest.json")
 CATS = ["word", "example", "sentence", "story"]
 

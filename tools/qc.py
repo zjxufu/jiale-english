@@ -13,7 +13,7 @@ qc.py — 数据/资源质检，输出 qc-report.json + 控制台摘要
 import os, json, sys, subprocess, hashlib
 from collections import defaultdict, Counter
 
-ROOT = "/home/huarun/brightstart-english"
+ROOT = "/home/huarun/jiale-english"
 DATA = os.path.join(ROOT, "data")
 
 # 载入 build.py 的 EMOJI_MAP 用于判定"精确命中 vs 主题兜底"

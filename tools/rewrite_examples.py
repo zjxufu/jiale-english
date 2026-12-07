@@ -9,7 +9,7 @@ rewrite_examples.py — 例句重写：把模板套句换成与该词搭配的�
 """
 import json, os, re, csv, hashlib
 
-ROOT = "/home/huarun/brightstart-english"
+ROOT = "/home/huarun/jiale-english"
 DATA = os.path.join(ROOT, "data", "words")
 CSV = "/home/huarun/onto-sandbox/tmp/sources/ecdict.csv"
 csv.field_size_limit(10*1024*1024)
@@ -604,7 +604,7 @@ def rewrite_shards(force=False):
     """判定 is_concrete：优先看 EMOJI_MAP 里是否命中（build.py 里那份），否则看 topicCode 非 other"""
     try:
         import importlib.util
-        _spec = importlib.util.spec_from_file_location("bld", "/home/huarun/brightstart-english/tools/build.py")
+        _spec = importlib.util.spec_from_file_location("bld", "/home/huarun/jiale-english/tools/build.py")
         bld = importlib.util.module_from_spec(_spec)
         _spec.loader.exec_module(bld)
         EMOJI_KEYS = set(bld.EMOJI_MAP.keys())

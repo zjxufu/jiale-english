@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-build.py — 启明英语数据构建主脚本
+build.py — 家乐英语启蒙数据构建主脚本
 输入：/home/huarun/onto-sandbox/tmp/sources/ecdict.csv + wordset 目录
-输出：/home/huarun/brightstart-english/data/*.json + audio-manifest.json + tools/emoji_map.json
+输出：/home/huarun/jiale-english/data/*.json + audio-manifest.json + tools/emoji_map.json
 """
 import csv, json, os, re, sys, math, hashlib, unicodedata
 from collections import defaultdict, OrderedDict
 
 SRC = "/home/huarun/onto-sandbox/tmp/sources"
-OUT_ROOT = "/home/huarun/brightstart-english"
+OUT_ROOT = "/home/huarun/jiale-english"
 DATA_DIR = os.path.join(OUT_ROOT, "data")
 TOOLS = os.path.join(OUT_ROOT, "tools")
 RECYCLE = os.path.join(OUT_ROOT, "recycle")

@@ -9,7 +9,7 @@ example_fix.py — 例句终返工：把 683 条模板形态句按词性+主题+
 import json, os, re, hashlib, csv, sys, subprocess
 from collections import Counter, defaultdict
 
-ROOT = "/home/huarun/brightstart-english"
+ROOT = "/home/huarun/jiale-english"
 D = os.path.join(ROOT, "data", "words")
 FIXLIST = os.path.join(ROOT, "tools", "example-fix-list.json")
 csv.field_size_limit(10*1024*1024)

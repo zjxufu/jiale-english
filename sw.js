@@ -1,7 +1,7 @@
-/* BrightStart English · tablet-first PWA service worker
+/* Jiale English · tablet-first PWA service worker
  * 策略：shell 走 cache-first；音频/图片走 stale-while-revalidate；JSON 分片走 network-first + cache 兜底
  */
-const VERSION = 'brightstart-v0.1.0';
+const VERSION = 'jiale-v0.2.0';
 const SHELL_CACHE = VERSION + '-shell';
 const DATA_CACHE  = VERSION + '-data';
 const MEDIA_CACHE = VERSION + '-media';

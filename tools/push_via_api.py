@@ -33,7 +33,7 @@ def upload_file(root, rel, token, login, repo, branch='main', msg=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--files', nargs='+', required=True, help='要上传的文件（相对仓库根）')
-    ap.add_argument('--root', default='/home/huarun/brightstart-english')
+    ap.add_argument('--root', default='/home/huarun/jiale-english')
     args = ap.parse_args()
     token = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN')
     if not token:
@@ -44,7 +44,7 @@ def main():
     login = d['login']
     ok = 0
     for rel in args.files:
-        code, resp = upload_file(args.root, rel, token, login, 'brightstart-english')
+        code, resp = upload_file(args.root, rel, token, login, 'jiale-english')
         if code in (200, 201):
             ok += 1
             print(f'ok {rel}')

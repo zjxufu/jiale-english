@@ -110,7 +110,7 @@ TEMPLATES = {
     ],
     "feeling": [
         ("The Day I Felt {Feel}", "{Feelz}的那一天", [
-            ("One day, I felt {Feel1}.", "有一天，我感到{Feel1}。"),
+            ("One day, I felt {Feel}.", "有一天，我感到{Feel1}。"),
             ("I didn't know why.", "我不知道为什么。"),
             ("Mom sat down and listened.", "妈妈坐下听我说。"),
             ("Then we went for a walk.", "然后我们去散步。"),
@@ -240,7 +240,7 @@ TEMPLATES["clothing"].extend([
 ])
 TEMPLATES["feeling"].extend([
     ("My {Feel} Day", "我{Feel1}的一天", [
-        ("Today, I woke up feeling {Feel1}.", "今天我醒来觉得{Feel1}。"),
+        ("Today, I woke up feeling {Feel}.", "今天我醒来觉得{Feel1}。"),
         ("I didn't know why.", "我不知道为什么。"),
         ("Mom asked, \"What's wrong?\"", "妈妈问：\"怎么了？\""),
         ("I told her about my dream.", "我告诉了她我的梦。"),
@@ -325,12 +325,27 @@ ZH_LABEL = {
     "Tom":"Tom","Lucy":"Lucy","Lily":"Lily","Amy":"Amy","Sam":"Sam","May":"May",
 }
 
+# 情感槽受控词表：修复「I felt want/see/hear」类非形容词泄漏。
+# 只允许能自然接在 "I felt ___" / "I woke up feeling ___" 后的情感形容词。
+FEEL_EMOTIONS = [
+    ("happy","开心"),("sad","难过"),("tired","累"),("excited","兴奋"),
+    ("nervous","紧张"),("proud","自豪"),("shy","害羞"),("afraid","害怕"),
+    ("hungry","饿"),("sleepy","困"),("glad","高兴"),("worried","担心"),
+    ("calm","平静"),("surprised","惊讶"),("lonely","孤单"),("curious","好奇"),
+    ("brave","勇敢"),("sorry","愧疚"),("hopeful","充满希望"),("confused","困惑"),
+    ("disappointed","失望"),("grateful","感激"),("content","满足"),("kind","友善"),
+]
+
 WORD_INDEX = {}
 
 import os, json, re, random
 from collections import defaultdict
 
-ROOT = "/home/huarun/brightstart-english"
+# 英文正文合法性：不得含中日韩字符，也不得残留未填的 {slot} 占位
+_CJK_RE = re.compile(r'[㐀-䶿一-鿿豈-﫿぀-ヿ]')
+_SLOT_RE = re.compile(r'\{[^}]+\}')
+
+ROOT = "/home/huarun/jiale-english"
 DATA = os.path.join(ROOT, "data")
 WORDS_SHARD = os.path.join(DATA, "words")
 STORY_SHARD = os.path.join(DATA, "stories")
@@ -409,6 +424,12 @@ def build_stories(target=200):
         for k in SLOT_WORDS:
             pat = re.compile(r'\{' + re.escape(k) + r'(?:_cap|1|z)?\}')
             if pat.search(all_text):
+                if k == "Feel":
+                    # 情感槽只用受控形容词池，杜绝 want/see/hear 等泄漏
+                    w_, z_ = random.choice(FEEL_EMOTIONS)
+                    wx = WORD_INDEX.get(w_, {})
+                    s[k] = {"word": w_, "zh": z_, "id": wx.get('id'), "emoji": wx.get('emoji','')}
+                    continue
                 pool = slots.get(SLOT_WORDS[k]['topic'], [])
                 if not pool: continue
                 s[k] = random.choice(pool)
@@ -416,10 +437,14 @@ def build_stories(target=200):
             title = title_tpl
             zh = title_zh_tpl
             for k, v in s.items():
-                w = v['word']; z = zh_label(w); cap = w[0].upper() + w[1:]
+                w = v['word']; z = v.get('zh') or zh_label(w); cap = w[0].upper() + w[1:]
                 title = title.replace('{'+k+'_cap}', cap).replace('{'+k+'1}', z).replace('{'+k+'z}', z).replace('{'+k+'}', cap)
                 zh = zh.replace('{'+k+'_cap}', cap).replace('{'+k+'1}', z).replace('{'+k+'z}', z).replace('{'+k+'}', z)
             filled = fill_template(lines, s)
+            # 生成期断言：英文正文不得含中日韩字符或残留未填槽位，否则丢弃该故事
+            for en_, zh_ in filled:
+                if _CJK_RE.search(en_) or _SLOT_RE.search(en_) or _SLOT_RE.search(zh_):
+                    raise ValueError("unfilled/CJK slot in en line: %r" % en_)
         except Exception:
             continue
         # 生词表

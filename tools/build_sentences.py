@@ -18,7 +18,7 @@ build_sentences.py — 生成 1000 条小学日常语句
 """
 import os, json, re, sys
 
-ROOT = "/home/huarun/brightstart-english"
+ROOT = "/home/huarun/jiale-english"
 DATA = os.path.join(ROOT, "data")
 WORDS_SHARD = os.path.join(DATA, "words")
 SENT_SHARD = os.path.join(DATA, "sentences")

@@ -8,7 +8,7 @@ compare_extra.py — 生成对比辨析（人写风格 + 白名单规则）的�
 - 输出为 JSON 片段（供 build.py 加载）
 """
 import json, os
-ROOT = "/home/huarun/brightstart-english"
+ROOT = "/home/huarun/jiale-english"
 
 # 手写补充：{word: {target, note, src}}
 EXTRA = {

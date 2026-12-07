@@ -79,7 +79,7 @@
 
     $app.appendChild(h('section', { class: 'hero' },
       h('h1', null, '你好，小朋友！'),
-      h('p', null, '启明英语 · BrightStart English，一天一点，从 1000 词到 1000 故事。'),
+      h('p', null, '家乐英语启蒙 · Jiale English，一天一点，从 1000 词到 1000 故事。'),
       h('div', { class: 'stats' },
         h('div', { class: 'stat' }, h('b', null, counts.words), '单词已就绪'),
         h('div', { class: 'stat' }, h('b', null, counts.sentences), '语句已就绪'),
