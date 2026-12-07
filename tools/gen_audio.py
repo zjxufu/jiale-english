@@ -60,7 +60,12 @@ def collect_targets():
 async def gen_one(t, sem, manifest, retries=3):
     rel = t["path"]
     abs_p = t["abs"]
-    if os.path.exists(abs_p) and os.path.getsize(abs_p) > 500:
+    existing = manifest.get(rel)
+    # drift-aware 续跑：仅当【文件在位且体积OK】且【manifest.text 与当前正文一致】才算真续跑；
+    # 正文一旦变化（或从无记录）一律重新合成，避免"刷 text 不重合成"的假一致。
+    if (os.path.exists(abs_p) and os.path.getsize(abs_p) > 500
+            and existing and existing.get("status") == "ok"
+            and existing.get("text", "").strip() == t["text"].strip()):
         manifest[rel] = {"status": "ok", "size": os.path.getsize(abs_p), "text": t["text"]}
         return True
     os.makedirs(os.path.dirname(abs_p), exist_ok=True)
@@ -90,7 +95,9 @@ async def run_batch(concurrency=6, chunk=20):
         batch = targets[i:i+chunk]
         tasks = []
         for t in batch:
-            if t["path"] in manifest and manifest[t["path"]]["status"] == "ok":
+            m = manifest.get(t["path"])
+            # drift-aware 续跑：状态 ok 且文本未变才跳过；文本漂移(正文改过)必须重做
+            if m and m.get("status") == "ok" and m.get("text", "").strip() == t["text"].strip():
                 skip += 1; continue
             tasks.append(gen_one(t, sem, manifest))
         if tasks:
