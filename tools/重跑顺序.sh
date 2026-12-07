@@ -70,6 +70,9 @@ RUN python3 tools/gen_story_anim.py
 RUN python3 tools/gen_extra_audio.py --all
 RUN python3 tools/gen_extra_audio.py --backfill
 
+# ── 5b3. 收编值守投递的图片 incoming/img-word → img/word + 回填 realImageUrl ──
+RUN python3 tools/ingest_images.py
+
 # ── 5c. 刷新 index.json 展示数字（audioCount/imgCount/counts）────────
 #      漏了这步 = 首页「音频 N」等数字停在旧构建快照（曾 audioCount 报 7998、实际 9575）。
 #      只重算 index.json，绝不跑 build.py（那会重写 word 分片、冲掉例句返工）。

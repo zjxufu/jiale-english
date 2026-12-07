@@ -26,3 +26,12 @@ tools/audio-diagnose-static.json
 audio/extra/
 tools/extra-audio-manifest.json
 
+
+# 收件区：值守投递的原始图，不入库（入库后由 ingest 搬进 img/word，原件留本地）
+incoming/*
+!incoming/img-word/
+!incoming/img-word/.gitkeep
+!incoming/_done/
+!incoming/_done/.gitkeep
+!incoming/_unmatched/
+!incoming/_unmatched/.gitkeep
