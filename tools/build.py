@@ -929,7 +929,7 @@ def find_similar(word, candidates_idx, limit=5):
                 score -= 0.5
             out.append((score, c, d))
     out.sort()
-    # 面向家长/孩子的业务话术，不出现算法术语「编辑距离」：1→只差1个字母,2→差2个字母,≥3→拼写有些像
+    # 面向家长/孩子的业务话术（Levenshtein 距离改人话）：1→只差1个字母,2→差2个字母,≥3→拼写有些像
     def _ed_note(d):
         return "只差 1 个字母" if d == 1 else ("差 2 个字母" if d == 2 else "拼写有些像")
     return [(w, _ed_note(d)) for s, w, d in out[:limit]]

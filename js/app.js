@@ -7,7 +7,7 @@
   var Audio = window.AppAudio;
   var NativeAudio = window.Audio;
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v1.0.4';
+  var APP_VERSION = 'jiale-v1.0.5';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
@@ -69,13 +69,14 @@
     else if (ev === 'stop') { b.classList.remove('is-play', 'is-press', 'is-done'); }
   });
 
-  // 六类条目/生词表的发音入口：带 id 的直接播已有 audio/word/<id>.mp3（零成本），否则回落 TTS
+  // 六类条目/生词表发音入口：优先用数据里的 x.audio（syn/ant/similar 已回填 audio/word/<id>.mp3，零成本），
+  // 其次按 id 兜底推 path，都没有才回落 TTS。
   function playEntry(x) {
-    if (x && x.id) {
-      Audio.play({ kind: 'word-extra', id: x.id, text: x.word || x.en || x.value || '', path: 'audio/word/' + x.id + '.mp3', label: x.word || x.en || '' }, { lang: 'en-US' });
-    } else {
-      Audio.speakReport(typeof x === 'string' ? x : ((x && (x.word || x.en || x.value)) || ''));
-    }
+    if (typeof x === 'string') { Audio.speakReport(x); return; }
+    var text = (x && (x.word || x.en || x.value)) || '';
+    var path = (x && x.audio) || (x && x.id ? 'audio/word/' + x.id + '.mp3' : null);
+    if (path) Audio.play({ kind: 'extra', id: x && x.id, text: text, path: path, label: text }, { lang: 'en-US' });
+    else Audio.speakReport(text);
   }
 
   function setNavActive(name) {

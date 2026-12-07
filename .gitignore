@@ -25,3 +25,9 @@ tools/audio-diagnose-static.json
 # ② 扩展音频生成工作区（全量批待口径确认后再正式纳入）
 audio/extra/
 tools/extra-audio-manifest.json
+
+# ② phrase 音频生成中，全量批+回填+qc纳入后一次性入库
+audio/phrase/
+tools/phrase-audio-manifest.json
+tools/extra-audio-map.json
+tools/phrase-audio-fail.txt
