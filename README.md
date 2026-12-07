@@ -7,7 +7,7 @@
 
 ## 在线访问
 
-（Pages 地址在部署后写入本节。当前 GitHub Token 校验失败，见 `简报.md` 卡点。）
+**https://zjxufu.github.io/jiale-english/** （GitHub Pages，main 分支根目录，2026-12-07 已验证可用）
 
 ## 本地打开
 
@@ -25,7 +25,7 @@ python3 -m http.server 8080
 见根目录 `qc-report.json` 或 `简报.md`。**数字以实测为准**：
 - 单词：JSON 分片条数 `jq '[.[] | .] | length' data/words/shard-*.json`
 - 音频：`ls audio/word/*.mp3 | wc -l` 等
-- 图片：`ls img/wikimedia/ | wc -l`
+- 图片：`ls img/letter/*.svg | wc -l`（首字兜底色块；真图 `realImageUrl` 目前全空）
 
 ## 目录结构
 
@@ -53,7 +53,7 @@ jiale-english/
 ├── img/
 │   ├── icon-192.svg    # PWA 图标
 │   ├── icon-512.svg
-│   └── wikimedia/      # 真图（本地化，含来源与许可证）
+│   └── letter/         # 首字主题色块 SVG 兜底（wNNNN.svg）
 └── tools/              # 数据/音频构建脚本（Python 3）
     ├── build.py
     ├── build_sentences.py
@@ -158,10 +158,11 @@ python3 tools/gen_audio.py --concurrency 6 --chunk 20  # 断点续跑
 python3 tools/qc.py                # 质检
 ```
 
-## 已知限制与后续批次
+## 已知限制与后续批次（2026-12-07 19:30 实测刷新）
 
-- **对比辨析**：当前覆盖高频易混词约 21 条，距 200 条目标差 179 条，见 `简报.md`。
-- **反义词**：小学词严格白名单，宁缺勿假。目前覆盖约 36 条，未硬凑。
-- **真图**：默认全部走 emoji 兜底；如需替换真图，可开启 Wikimedia 下载分支（需人工审校许可与内容适当性）。
-- **1000 故事**：本轮 200 篇（模板 × 词表组合），继续扩至 1000 需再增模板矩阵。
-- **1000 语句**：本轮 238 条（20 个场景骨架），继续扩需追加场景或做模板变体。
+- **对比辨析**：实覆盖 253/1000（早期简报里的"21 条"作废）。
+- **反义词**：严格白名单宁缺勿假，实测 54 条；短语 `phrases` 仅 104/1000，属后续批次目标。
+- **真图**：`realImageUrl` 全空（0 张），emoji 主显 + 首字 SVG 兜底全 1000；真图/图形方案已整体搁置（用户 12-07 拍板），`需要插画清单.md`（200 词）仅存档。
+- **1000 语句**：已达成 s0001–s1000 且全量配音；遗留保留段 4 组重复句、72 条 xxx2 历史伪码归并，见交接台账。
+- **story 音频↔数据漂移**：4,296 条在修（修复会话进行中），收口前 `tools/qc.py` 会非零退出，属已知状态。
+- **重建纪律**：禁止裸跑 `tools/build.py`，一律走 `tools/重跑顺序.sh`。
