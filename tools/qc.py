@@ -16,6 +16,15 @@ from collections import defaultdict, Counter
 ROOT = "/home/huarun/brightstart-english"
 DATA = os.path.join(ROOT, "data")
 
+# 载入 build.py 的 EMOJI_MAP 用于判定"精确命中 vs 主题兜底"
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+try:
+    import build as _bld
+    _EMOJI_KEYS = {k: v for k, v in _bld.EMOJI_MAP.items()}
+except Exception as e:
+    _EMOJI_KEYS = {}
+    print(f"[qc] failed to load EMOJI_MAP: {e}")
+
 def read_json(path):
     with open(path, encoding='utf-8') as f: return json.load(f)
 
@@ -50,6 +59,7 @@ def main():
     dup = [k for k, v in Counter(ids).items() if v > 1]
     if dup: report['issues'].append(f"words: duplicate ids {dup[:5]}")
     def cov(pred): return sum(1 for w in all_words if pred(w))
+    # 主显视觉 = emoji 非空（安卓 Noto Color Emoji 直出彩色图形）；SVG 首字块只是 emoji 缺失时的兜底
     report["words"] = {
         "total": len(all_words),
         "with_phonetic": cov(lambda w: w.get('phonetic')),
@@ -63,8 +73,11 @@ def main():
         "with_antonyms": cov(lambda w: w.get('antonyms') and len(w['antonyms']) > 0),
         "with_similar": cov(lambda w: w.get('similar') and len(w['similar']) > 0),
         "with_compare": cov(lambda w: w.get('compare') and w['compare'].get('note')),
-        "with_emoji": cov(lambda w: w.get('emoji')),
-        "with_image": cov(lambda w: w.get('imageUrl')),
+        # —— 图形拆两口径 ——
+        "with_primary_visual": cov(lambda w: bool(w.get('emoji'))),          # emoji 主显，应为 1000
+        "with_emoji_precise": cov(lambda w: w.get('emoji') and w['word'] in _EMOJI_KEYS and _EMOJI_KEYS[w['word']] == w['emoji']),  # 精确命中而非 topic 兜底
+        "with_fallback_svg": cov(lambda w: bool(w.get('fallbackImageUrl'))),  # 首字色块 SVG 兜底
+        "with_real_illustration": cov(lambda w: bool(w.get('realImageUrl'))), # 真插画，本轮应为 0
         "with_topic": cov(lambda w: w.get('topicCode') and w['topicCode'] != 'other'),
     }
     # audio paths for words

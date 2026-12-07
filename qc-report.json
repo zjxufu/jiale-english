@@ -17,9 +17,11 @@
     "with_antonyms": 54,
     "with_similar": 737,
     "with_compare": 253,
-    "with_emoji": 1000,
-    "with_image": 1000,
-    "with_topic": 324,
+    "with_primary_visual": 1000,
+    "with_emoji_precise": 497,
+    "with_fallback_svg": 1000,
+    "with_real_illustration": 0,
+    "with_topic": 434,
     "missing_audio_files": 0
   },
   "sentences": {
@@ -44,7 +46,7 @@
     },
     "example": {
       "count": 1000,
-      "size_mb": 15.28
+      "size_mb": 15.24
     },
     "sentence": {
       "count": 423,

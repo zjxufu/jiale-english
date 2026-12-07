@@ -73,8 +73,10 @@ brightstart-english/
 | `translation` | 中文释义（源自 ECDICT `translation` 字段） |
 | `definition` | 英文释义（源自 ECDICT `definition`） |
 | `topicCode` / `topicLabel` | 主题分类（动物/食物/家庭…） |
-| `emoji` | 主题 emoji（多数词已覆盖） |
-| `imageUrl` / `imgLicense` / `imgSource` | 真图与许可（若启用） |
+| **`emoji`** | **主显视觉**——Unicode emoji，安卓真机走 Noto Color Emoji 出彩色图形；`js/app.js` 卡片/详情页/维度② 都优先渲染这个字段 |
+| **`fallbackImageUrl`** | **兜底视觉**——仅当 `emoji` 空时前端才加载的首字主题色块 SVG（`img/letter/wNNNN.svg`）；不再是主显 |
+| **`realImageUrl`** | **真插画槽位**——本轮全部 `null`；上真图后填这里，前端 `imageBlock(w)` 优先渲染它，emoji 降到兜底。清单见根目录 `需要插画清单.md` |
+| `imgLicense` / `imgSource` | 真插画的许可与来源 URL（接图时填） |
 | `exampleSentence` | `{en, zh, src}`；`src ∈ {dict, authored}` 表明来源 |
 | `phrases` | 常见词组短语 |
 | `forms` | 词形变化：过去式/过去分词/现在分词/第三人称单数/复数/比较级/最高级 |
@@ -84,6 +86,12 @@ brightstart-english/
 | `compare` | 对比辨析（人写，仅易混词覆盖，其余 `null` → 前端"暂无"） |
 | `grade` | 年级（1/3/5 粗分层） |
 | `audioWord` / `audioExample` | 音频相对路径 |
+
+**渲染优先级**（`js/app.js` 的 `wordCard()` 与 `imageBlock()` 两处一致）：
+1. `realImageUrl` 有值 → 渲染真插画；
+2. 否则 `emoji` 有值 → 渲染 emoji（**当前全 1000 走这条**）；
+3. 否则 `fallbackImageUrl` 有值 → 渲染首字 SVG 色块（**当前所有词 emoji 都有，SVG 只是保险**）；
+4. 全空 → 📘 兜底。
 
 ### 语句（`data/sentences/shard-XXX.json` 每项）
 | 字段 | 说明 |

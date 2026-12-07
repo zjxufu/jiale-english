@@ -1,3232 +1,7040 @@
 {
- "changed": 456,
+ "changed": 1000,
  "sample_before_after": [
   {
-   "id": "w0024",
-   "word": "that",
-   "old": "This lesson teaches us about that.",
-   "new": "This lesson teaches us about that.",
-   "audioExample": "audio/example/w0024.mp3"
+   "id": "w0001",
+   "word": "well",
+   "old": "I like well.",
+   "new": "I don't feel well today.",
+   "audioExample": "audio/example/w0001.mp3"
   },
   {
-   "id": "w0202",
-   "word": "whose",
-   "old": "Today I learned a new word: whose.",
-   "new": "Today I learned a new word: whose.",
-   "audioExample": "audio/example/w0202.mp3"
+   "id": "w0002",
+   "word": "kind",
+   "old": "Look at the kind!",
+   "new": "Our teacher is very kind.",
+   "audioExample": "audio/example/w0002.mp3"
   },
   {
-   "id": "w0209",
-   "word": "grape",
-   "old": "I have grape for lunch today.",
-   "new": "We eat grape for lunch today.",
-   "audioExample": "audio/example/w0209.mp3"
+   "id": "w0003",
+   "word": "take",
+   "old": "Let's take together.",
+   "new": "Take your umbrella with you.",
+   "audioExample": "audio/example/w0003.mp3"
   },
   {
-   "id": "w0221",
-   "word": "ten",
-   "old": "I have ten fingers.",
-   "new": "Let's count from one to ten.",
-   "audioExample": "audio/example/w0221.mp3"
+   "id": "w0004",
+   "word": "long",
+   "old": "The long is very nice.",
+   "new": "The snake has a long body.",
+   "audioExample": "audio/example/w0004.mp3"
   },
   {
-   "id": "w0225",
-   "word": "these",
-   "old": "Let's talk about these today.",
-   "new": "Let's talk about these today.",
-   "audioExample": "audio/example/w0225.mp3"
+   "id": "w0005",
+   "word": "sun",
+   "old": "Look at the sun!",
+   "new": "The sun gives us light and warmth.",
+   "audioExample": "audio/example/w0005.mp3"
   }
  ],
  "list": [
   {
+   "id": "w0001",
+   "word": "well",
+   "old": "I like well.",
+   "new": "I don't feel well today.",
+   "audioExample": "audio/example/w0001.mp3"
+  },
+  {
+   "id": "w0002",
+   "word": "kind",
+   "old": "Look at the kind!",
+   "new": "Our teacher is very kind.",
+   "audioExample": "audio/example/w0002.mp3"
+  },
+  {
+   "id": "w0003",
+   "word": "take",
+   "old": "Let's take together.",
+   "new": "Take your umbrella with you.",
+   "audioExample": "audio/example/w0003.mp3"
+  },
+  {
+   "id": "w0004",
+   "word": "long",
+   "old": "The long is very nice.",
+   "new": "The snake has a long body.",
+   "audioExample": "audio/example/w0004.mp3"
+  },
+  {
+   "id": "w0005",
+   "word": "sun",
+   "old": "Look at the sun!",
+   "new": "The sun gives us light and warmth.",
+   "audioExample": "audio/example/w0005.mp3"
+  },
+  {
+   "id": "w0006",
+   "word": "short",
+   "old": "I like short.",
+   "new": "His hair is very short.",
+   "audioExample": "audio/example/w0006.mp3"
+  },
+  {
+   "id": "w0007",
+   "word": "sheep",
+   "old": "Do you have a sheep?",
+   "new": "The sheep eat grass on the hill.",
+   "audioExample": "audio/example/w0007.mp3"
+  },
+  {
+   "id": "w0008",
+   "word": "mouse",
+   "old": "This is a mouse.",
+   "new": "A little mouse hides under the chair.",
+   "audioExample": "audio/example/w0008.mp3"
+  },
+  {
+   "id": "w0009",
+   "word": "soup",
+   "old": "The soup is very nice.",
+   "new": "Hot soup warms me up.",
+   "audioExample": "audio/example/w0009.mp3"
+  },
+  {
+   "id": "w0010",
+   "word": "pig",
+   "old": "Look at the pig!",
+   "new": "A pink pig rolls in the mud.",
+   "audioExample": "audio/example/w0010.mp3"
+  },
+  {
+   "id": "w0011",
+   "word": "candy",
+   "old": "The candy is very nice.",
+   "new": "Too much candy is bad for your teeth.",
+   "audioExample": "audio/example/w0011.mp3"
+  },
+  {
+   "id": "w0012",
+   "word": "purple",
+   "old": "Do you have a purple?",
+   "new": "Grapes are purple.",
+   "audioExample": "audio/example/w0012.mp3"
+  },
+  {
+   "id": "w0013",
+   "word": "zero",
+   "old": "Do you have a zero?",
+   "new": "The temperature is zero degrees today.",
+   "audioExample": "audio/example/w0013.mp3"
+  },
+  {
+   "id": "w0014",
+   "word": "pencil",
+   "old": "The pencil is very nice.",
+   "new": "I draw with a soft pencil.",
+   "audioExample": "audio/example/w0014.mp3"
+  },
+  {
+   "id": "w0015",
+   "word": "homework",
+   "old": "This is a homework.",
+   "new": "I finish my homework before dinner.",
+   "audioExample": "audio/example/w0015.mp3"
+  },
+  {
+   "id": "w0016",
+   "word": "hungry",
+   "old": "The hungry is very nice.",
+   "new": "I am hungry; let's eat.",
+   "audioExample": "audio/example/w0016.mp3"
+  },
+  {
+   "id": "w0017",
+   "word": "thirsty",
+   "old": "This is a thirsty.",
+   "new": "After running, I feel thirsty.",
+   "audioExample": "audio/example/w0017.mp3"
+  },
+  {
+   "id": "w0018",
+   "word": "make",
+   "old": "I make every day.",
+   "new": "Let's make a snowman today.",
+   "audioExample": "audio/example/w0018.mp3"
+  },
+  {
+   "id": "w0019",
+   "word": "close",
+   "old": "Do you have a close?",
+   "new": "Close the door quietly.",
+   "audioExample": "audio/example/w0019.mp3"
+  },
+  {
+   "id": "w0020",
+   "word": "sky",
+   "old": "Do you have a sky?",
+   "new": "Look at the blue sky!",
+   "audioExample": "audio/example/w0020.mp3"
+  },
+  {
+   "id": "w0021",
+   "word": "lesson",
+   "old": "The lesson is very nice.",
+   "new": "The English lesson starts at nine.",
+   "audioExample": "audio/example/w0021.mp3"
+  },
+  {
+   "id": "w0022",
+   "word": "ear",
+   "old": "This is a ear.",
+   "new": "Rabbits have long ears.",
+   "audioExample": "audio/example/w0022.mp3"
+  },
+  {
+   "id": "w0023",
+   "word": "bus",
+   "old": "This is a bus.",
+   "new": "I take the bus to school.",
+   "audioExample": "audio/example/w0023.mp3"
+  },
+  {
    "id": "w0024",
    "word": "that",
-   "old": "This lesson teaches us about that.",
+   "old": "Look at the that!",
    "new": "This lesson teaches us about that.",
    "audioExample": "audio/example/w0024.mp3"
   },
   {
+   "id": "w0025",
+   "word": "one",
+   "old": "This is a one.",
+   "new": "There is only one sun in the sky.",
+   "audioExample": "audio/example/w0025.mp3"
+  },
+  {
+   "id": "w0026",
+   "word": "chicken",
+   "old": "Look at the chicken!",
+   "new": "Fried chicken is my favorite.",
+   "audioExample": "audio/example/w0026.mp3"
+  },
+  {
+   "id": "w0027",
+   "word": "mom",
+   "old": "This is a mom.",
+   "new": "The little mom needs a nap.",
+   "audioExample": "audio/example/w0027.mp3"
+  },
+  {
+   "id": "w0028",
+   "word": "yellow",
+   "old": "The yellow is very nice.",
+   "new": "The sun looks yellow at noon.",
+   "audioExample": "audio/example/w0028.mp3"
+  },
+  {
+   "id": "w0029",
+   "word": "cat",
+   "old": "Look at the cat!",
+   "new": "The cat is sleeping on my bed.",
+   "audioExample": "audio/example/w0029.mp3"
+  },
+  {
+   "id": "w0030",
+   "word": "nose",
+   "old": "I like nose.",
+   "new": "A dog uses its nose to find food.",
+   "audioExample": "audio/example/w0030.mp3"
+  },
+  {
+   "id": "w0031",
+   "word": "sick",
+   "old": "The sick is very nice.",
+   "new": "He is sick and stays home.",
+   "audioExample": "audio/example/w0031.mp3"
+  },
+  {
+   "id": "w0032",
+   "word": "tooth",
+   "old": "Do you have a tooth?",
+   "new": "Brush every tooth before bed.",
+   "audioExample": "audio/example/w0032.mp3"
+  },
+  {
+   "id": "w0033",
+   "word": "snow",
+   "old": "The snow is very nice.",
+   "new": "Snow covers the mountain in winter.",
+   "audioExample": "audio/example/w0033.mp3"
+  },
+  {
+   "id": "w0034",
+   "word": "meat",
+   "old": "Do you have a meat?",
+   "new": "Lions eat meat.",
+   "audioExample": "audio/example/w0034.mp3"
+  },
+  {
+   "id": "w0035",
+   "word": "milk",
+   "old": "Do you have a milk?",
+   "new": "I drink a glass of milk at night.",
+   "audioExample": "audio/example/w0035.mp3"
+  },
+  {
+   "id": "w0036",
+   "word": "cloud",
+   "old": "The cloud is very nice.",
+   "new": "A white cloud looks like a sheep.",
+   "audioExample": "audio/example/w0036.mp3"
+  },
+  {
+   "id": "w0037",
+   "word": "grass",
+   "old": "Do you have a grass?",
+   "new": "The sheep eat green grass.",
+   "audioExample": "audio/example/w0037.mp3"
+  },
+  {
+   "id": "w0038",
+   "word": "bread",
+   "old": "Look at the bread!",
+   "new": "Mom cuts the bread for breakfast.",
+   "audioExample": "audio/example/w0038.mp3"
+  },
+  {
+   "id": "w0039",
+   "word": "year",
+   "old": "The year is very nice.",
+   "new": "A baby turns one in a year.",
+   "audioExample": "audio/example/w0039.mp3"
+  },
+  {
+   "id": "w0040",
+   "word": "cake",
+   "old": "The cake is very nice.",
+   "new": "The birthday cake has five candles.",
+   "audioExample": "audio/example/w0040.mp3"
+  },
+  {
+   "id": "w0041",
+   "word": "juice",
+   "old": "Do you have a juice?",
+   "new": "Would you like some orange juice?",
+   "audioExample": "audio/example/w0041.mp3"
+  },
+  {
+   "id": "w0042",
+   "word": "apple",
+   "old": "This is a apple.",
+   "new": "I eat an apple after lunch.",
+   "audioExample": "audio/example/w0042.mp3"
+  },
+  {
+   "id": "w0043",
+   "word": "moon",
+   "old": "The moon is very nice.",
+   "new": "The moon shines at night.",
+   "audioExample": "audio/example/w0043.mp3"
+  },
+  {
+   "id": "w0044",
+   "word": "rice",
+   "old": "Look at the rice!",
+   "new": "We eat rice with chopsticks.",
+   "audioExample": "audio/example/w0044.mp3"
+  },
+  {
+   "id": "w0045",
+   "word": "swim",
+   "old": "Look at the swim!",
+   "new": "Fish swim in water.",
+   "audioExample": "audio/example/w0045.mp3"
+  },
+  {
+   "id": "w0046",
+   "word": "cow",
+   "old": "Look at the cow!",
+   "new": "The cow gives us milk.",
+   "audioExample": "audio/example/w0046.mp3"
+  },
+  {
+   "id": "w0047",
+   "word": "pen",
+   "old": "This is a pen.",
+   "new": "Write your name with a pen.",
+   "audioExample": "audio/example/w0047.mp3"
+  },
+  {
+   "id": "w0048",
+   "word": "orange",
+   "old": "I like orange.",
+   "new": "An orange is round and sweet.",
+   "audioExample": "audio/example/w0048.mp3"
+  },
+  {
+   "id": "w0049",
+   "word": "give",
+   "old": "Look at the give!",
+   "new": "Give the book to your friend.",
+   "audioExample": "audio/example/w0049.mp3"
+  },
+  {
+   "id": "w0050",
+   "word": "good",
+   "old": "Do you have a good?",
+   "new": "You did a good job today.",
+   "audioExample": "audio/example/w0050.mp3"
+  },
+  {
+   "id": "w0051",
+   "word": "day",
+   "old": "This is a day.",
+   "new": "There are twenty-four hours in a day.",
+   "audioExample": "audio/example/w0051.mp3"
+  },
+  {
+   "id": "w0052",
+   "word": "afraid",
+   "old": "Look at the afraid!",
+   "new": "I am afraid of the dark.",
+   "audioExample": "audio/example/w0052.mp3"
+  },
+  {
+   "id": "w0053",
+   "word": "do",
+   "old": "Do you have a do?",
+   "new": "Do you like apples?",
+   "audioExample": "audio/example/w0053.mp3"
+  },
+  {
+   "id": "w0054",
+   "word": "say",
+   "old": "Let's say together.",
+   "new": "Say hello to your grandma.",
+   "audioExample": "audio/example/w0054.mp3"
+  },
+  {
+   "id": "w0055",
+   "word": "school",
+   "old": "Do you have a school?",
+   "new": "We go to school by bus.",
+   "audioExample": "audio/example/w0055.mp3"
+  },
+  {
+   "id": "w0056",
+   "word": "old",
+   "old": "This is a old.",
+   "new": "This old book belongs to grandpa.",
+   "audioExample": "audio/example/w0056.mp3"
+  },
+  {
+   "id": "w0057",
+   "word": "tall",
+   "old": "Do you have a tall?",
+   "new": "My father is tall and kind.",
+   "audioExample": "audio/example/w0057.mp3"
+  },
+  {
+   "id": "w0058",
+   "word": "angry",
+   "old": "I like angry.",
+   "new": "Don't be angry with your sister.",
+   "audioExample": "audio/example/w0058.mp3"
+  },
+  {
+   "id": "w0059",
+   "word": "tired",
+   "old": "This is a tired.",
+   "new": "I feel tired after school.",
+   "audioExample": "audio/example/w0059.mp3"
+  },
+  {
+   "id": "w0060",
+   "word": "family",
+   "old": "The family is very nice.",
+   "new": "Our family eats dinner together.",
+   "audioExample": "audio/example/w0060.mp3"
+  },
+  {
+   "id": "w0061",
+   "word": "student",
+   "old": "The student is very nice.",
+   "new": "Every student has a locker.",
+   "audioExample": "audio/example/w0061.mp3"
+  },
+  {
+   "id": "w0062",
+   "word": "hand",
+   "old": "I like hand.",
+   "new": "Raise your right hand.",
+   "audioExample": "audio/example/w0062.mp3"
+  },
+  {
+   "id": "w0063",
+   "word": "week",
+   "old": "Do you have a week?",
+   "new": "Next week we visit grandma.",
+   "audioExample": "audio/example/w0063.mp3"
+  },
+  {
+   "id": "w0064",
+   "word": "play",
+   "old": "Do you have a play?",
+   "new": "Let's play outside!",
+   "audioExample": "audio/example/w0064.mp3"
+  },
+  {
+   "id": "w0065",
+   "word": "run",
+   "old": "The run is very nice.",
+   "new": "I can run very fast.",
+   "audioExample": "audio/example/w0065.mp3"
+  },
+  {
+   "id": "w0066",
+   "word": "head",
+   "old": "I like head.",
+   "new": "I wear a hat on my head.",
+   "audioExample": "audio/example/w0066.mp3"
+  },
+  {
+   "id": "w0067",
+   "word": "night",
+   "old": "I like night.",
+   "new": "Owls come out at night.",
+   "audioExample": "audio/example/w0067.mp3"
+  },
+  {
+   "id": "w0068",
+   "word": "month",
+   "old": "I like month.",
+   "new": "June is the sixth month of the year.",
+   "audioExample": "audio/example/w0068.mp3"
+  },
+  {
+   "id": "w0069",
+   "word": "today",
+   "old": "I like today.",
+   "new": "Today is a sunny day.",
+   "audioExample": "audio/example/w0069.mp3"
+  },
+  {
+   "id": "w0070",
+   "word": "dirty",
+   "old": "I like dirty.",
+   "new": "His shoes are dirty from the rain.",
+   "audioExample": "audio/example/w0070.mp3"
+  },
+  {
+   "id": "w0071",
+   "word": "loud",
+   "old": "The loud is very nice.",
+   "new": "The music is too loud.",
+   "audioExample": "audio/example/w0071.mp3"
+  },
+  {
+   "id": "w0072",
+   "word": "in",
+   "old": "The in is very nice.",
+   "new": "The book is in my bag.",
+   "audioExample": "audio/example/w0072.mp3"
+  },
+  {
+   "id": "w0073",
+   "word": "go",
+   "old": "I go every day.",
+   "new": "We go to the zoo on Sunday.",
+   "audioExample": "audio/example/w0073.mp3"
+  },
+  {
+   "id": "w0074",
+   "word": "new",
+   "old": "Look at the new!",
+   "new": "I got a new bike for my birthday.",
+   "audioExample": "audio/example/w0074.mp3"
+  },
+  {
+   "id": "w0075",
+   "word": "eye",
+   "old": "The eye is very nice.",
+   "new": "I close my eyes to sleep.",
+   "audioExample": "audio/example/w0075.mp3"
+  },
+  {
+   "id": "w0076",
+   "word": "water",
+   "old": "I like water.",
+   "new": "I need water when I am thirsty.",
+   "audioExample": "audio/example/w0076.mp3"
+  },
+  {
+   "id": "w0077",
+   "word": "mother",
+   "old": "I like mother.",
+   "new": "My mother makes me hot soup.",
+   "audioExample": "audio/example/w0077.mp3"
+  },
+  {
+   "id": "w0078",
+   "word": "book",
+   "old": "Look at the book!",
+   "new": "This book is about animals.",
+   "audioExample": "audio/example/w0078.mp3"
+  },
+  {
+   "id": "w0079",
+   "word": "second",
+   "old": "This is a second.",
+   "new": "The bee flies fast — one, two, seconds!",
+   "audioExample": "audio/example/w0079.mp3"
+  },
+  {
+   "id": "w0080",
+   "word": "car",
+   "old": "I like car.",
+   "new": "Dad drives the car to work.",
+   "audioExample": "audio/example/w0080.mp3"
+  },
+  {
+   "id": "w0081",
+   "word": "black",
+   "old": "Do you have a black?",
+   "new": "My cat has black fur.",
+   "audioExample": "audio/example/w0081.mp3"
+  },
+  {
+   "id": "w0082",
+   "word": "father",
+   "old": "This is a father.",
+   "new": "My father drives me to school.",
+   "audioExample": "audio/example/w0082.mp3"
+  },
+  {
+   "id": "w0083",
+   "word": "face",
+   "old": "Do you have a face?",
+   "new": "I wash my face in the morning.",
+   "audioExample": "audio/example/w0083.mp3"
+  },
+  {
+   "id": "w0084",
+   "word": "road",
+   "old": "Do you have a road?",
+   "new": "Cars drive on the road.",
+   "audioExample": "audio/example/w0084.mp3"
+  },
+  {
+   "id": "w0085",
+   "word": "white",
+   "old": "Look at the white!",
+   "new": "Snow is white and cold.",
+   "audioExample": "audio/example/w0085.mp3"
+  },
+  {
+   "id": "w0086",
+   "word": "come",
+   "old": "Can you come?",
+   "new": "Come to my house after school.",
+   "audioExample": "audio/example/w0086.mp3"
+  },
+  {
+   "id": "w0087",
+   "word": "open",
+   "old": "I like open.",
+   "new": "Open the book to page ten.",
+   "audioExample": "audio/example/w0087.mp3"
+  },
+  {
+   "id": "w0088",
+   "word": "morning",
+   "old": "This is a morning.",
+   "new": "I drink water in the morning.",
+   "audioExample": "audio/example/w0088.mp3"
+  },
+  {
+   "id": "w0089",
+   "word": "walk",
+   "old": "Do you have a walk?",
+   "new": "I walk to school with Sam.",
+   "audioExample": "audio/example/w0089.mp3"
+  },
+  {
+   "id": "w0090",
+   "word": "teacher",
+   "old": "I like teacher.",
+   "new": "Our teacher writes on the blackboard.",
+   "audioExample": "audio/example/w0090.mp3"
+  },
+  {
+   "id": "w0091",
+   "word": "foot",
+   "old": "Do you have a foot?",
+   "new": "Kick the ball with your foot.",
+   "audioExample": "audio/example/w0091.mp3"
+  },
+  {
+   "id": "w0092",
+   "word": "street",
+   "old": "The street is very nice.",
+   "new": "Don't play ball on the street.",
+   "audioExample": "audio/example/w0092.mp3"
+  },
+  {
+   "id": "w0093",
+   "word": "class",
+   "old": "This is a class.",
+   "new": "Our class has thirty students.",
+   "audioExample": "audio/example/w0093.mp3"
+  },
+  {
+   "id": "w0094",
+   "word": "big",
+   "old": "This is a big.",
+   "new": "An elephant is a big animal.",
+   "audioExample": "audio/example/w0094.mp3"
+  },
+  {
+   "id": "w0095",
+   "word": "small",
+   "old": "Do you have a small?",
+   "new": "A mouse is very small.",
+   "audioExample": "audio/example/w0095.mp3"
+  },
+  {
+   "id": "w0096",
+   "word": "arm",
+   "old": "Do you have a arm?",
+   "new": "The baby opens both arms to Mom.",
+   "audioExample": "audio/example/w0096.mp3"
+  },
+  {
+   "id": "w0097",
+   "word": "yesterday",
+   "old": "This is a yesterday.",
+   "new": "Yesterday we had fish for dinner.",
+   "audioExample": "audio/example/w0097.mp3"
+  },
+  {
+   "id": "w0098",
+   "word": "star",
+   "old": "I like star.",
+   "new": "Stars twinkle in the sky.",
+   "audioExample": "audio/example/w0098.mp3"
+  },
+  {
+   "id": "w0099",
+   "word": "baby",
+   "old": "The baby is very nice.",
+   "new": "The baby is sleeping in the cradle.",
+   "audioExample": "audio/example/w0099.mp3"
+  },
+  {
+   "id": "w0100",
+   "word": "tree",
+   "old": "This is a tree.",
+   "new": "Birds build nests in the tree.",
+   "audioExample": "audio/example/w0100.mp3"
+  },
+  {
+   "id": "w0101",
+   "word": "hair",
+   "old": "Look at the hair!",
+   "new": "She combs her long hair.",
+   "audioExample": "audio/example/w0101.mp3"
+  },
+  {
+   "id": "w0102",
+   "word": "brother",
+   "old": "This is a brother.",
+   "new": "My little brother is two years old.",
+   "audioExample": "audio/example/w0102.mp3"
+  },
+  {
+   "id": "w0103",
+   "word": "tell",
+   "old": "Let's tell together.",
+   "new": "Tell me a story tonight.",
+   "audioExample": "audio/example/w0103.mp3"
+  },
+  {
+   "id": "w0104",
+   "word": "put",
+   "old": "Let's put together.",
+   "new": "Put your toys away.",
+   "audioExample": "audio/example/w0104.mp3"
+  },
+  {
+   "id": "w0105",
+   "word": "ask",
+   "old": "I ask every day.",
+   "new": "Ask the teacher if you don't know.",
+   "audioExample": "audio/example/w0105.mp3"
+  },
+  {
+   "id": "w0106",
+   "word": "young",
+   "old": "The young is very nice.",
+   "new": "The young teacher is very nice.",
+   "audioExample": "audio/example/w0106.mp3"
+  },
+  {
+   "id": "w0107",
+   "word": "bad",
+   "old": "This is a bad.",
+   "new": "The weather is bad outside.",
+   "audioExample": "audio/example/w0107.mp3"
+  },
+  {
+   "id": "w0108",
+   "word": "dog",
+   "old": "I like dog.",
+   "new": "My dog barks at the mailman.",
+   "audioExample": "audio/example/w0108.mp3"
+  },
+  {
+   "id": "w0109",
+   "word": "answer",
+   "old": "Look at the answer!",
+   "new": "Answer the question in English.",
+   "audioExample": "audio/example/w0109.mp3"
+  },
+  {
+   "id": "w0110",
+   "word": "horse",
+   "old": "The horse is very nice.",
+   "new": "The horse runs across the field.",
+   "audioExample": "audio/example/w0110.mp3"
+  },
+  {
+   "id": "w0111",
+   "word": "sister",
+   "old": "The sister is very nice.",
+   "new": "My big sister can play the piano.",
+   "audioExample": "audio/example/w0111.mp3"
+  },
+  {
+   "id": "w0112",
+   "word": "leg",
+   "old": "Do you have a leg?",
+   "new": "He broke his left leg playing ball.",
+   "audioExample": "audio/example/w0112.mp3"
+  },
+  {
+   "id": "w0113",
+   "word": "cold",
+   "old": "This is a cold.",
+   "new": "Winter is cold and snowy.",
+   "audioExample": "audio/example/w0113.mp3"
+  },
+  {
+   "id": "w0114",
+   "word": "green",
+   "old": "The green is very nice.",
+   "new": "Grass is green in spring.",
+   "audioExample": "audio/example/w0114.mp3"
+  },
+  {
+   "id": "w0115",
+   "word": "chair",
+   "old": "The chair is very nice.",
+   "new": "Sit on the chair, please.",
+   "audioExample": "audio/example/w0115.mp3"
+  },
+  {
+   "id": "w0116",
+   "word": "fish",
+   "old": "The fish is very nice.",
+   "new": "The fish swims in the river.",
+   "audioExample": "audio/example/w0116.mp3"
+  },
+  {
+   "id": "w0117",
+   "word": "write",
+   "old": "Let's write together.",
+   "new": "Write your name on the paper.",
+   "audioExample": "audio/example/w0117.mp3"
+  },
+  {
+   "id": "w0118",
+   "word": "hard",
+   "old": "Do you have a hard?",
+   "new": "Math homework is hard sometimes.",
+   "audioExample": "audio/example/w0118.mp3"
+  },
+  {
+   "id": "w0119",
+   "word": "bag",
+   "old": "Look at the bag!",
+   "new": "My bag is too heavy today.",
+   "audioExample": "audio/example/w0119.mp3"
+  },
+  {
+   "id": "w0120",
+   "word": "mouth",
+   "old": "This is a mouth.",
+   "new": "Yawning opens your mouth wide.",
+   "audioExample": "audio/example/w0120.mp3"
+  },
+  {
+   "id": "w0121",
+   "word": "bird",
+   "old": "The bird is very nice.",
+   "new": "A little bird sings in our tree.",
+   "audioExample": "audio/example/w0121.mp3"
+  },
+  {
+   "id": "w0122",
+   "word": "tomorrow",
+   "old": "This is a tomorrow.",
+   "new": "Tomorrow I will visit my aunt.",
+   "audioExample": "audio/example/w0122.mp3"
+  },
+  {
+   "id": "w0123",
+   "word": "wind",
+   "old": "The wind is very nice.",
+   "new": "The wind pushes my kite high.",
+   "audioExample": "audio/example/w0123.mp3"
+  },
+  {
+   "id": "w0124",
+   "word": "plane",
+   "old": "Look at the plane!",
+   "new": "The plane flies above the clouds.",
+   "audioExample": "audio/example/w0124.mp3"
+  },
+  {
+   "id": "w0125",
+   "word": "sleep",
+   "old": "Do you have a sleep?",
+   "new": "The baby sleeps for eight hours.",
+   "audioExample": "audio/example/w0125.mp3"
+  },
+  {
+   "id": "w0126",
+   "word": "train",
+   "old": "The train is very nice.",
+   "new": "The train runs very fast.",
+   "audioExample": "audio/example/w0126.mp3"
+  },
+  {
+   "id": "w0127",
+   "word": "ship",
+   "old": "This is a ship.",
+   "new": "A big ship crosses the ocean.",
+   "audioExample": "audio/example/w0127.mp3"
+  },
+  {
+   "id": "w0128",
+   "word": "boat",
+   "old": "I like boat.",
+   "new": "We row a small boat on the lake.",
+   "audioExample": "audio/example/w0128.mp3"
+  },
+  {
+   "id": "w0129",
+   "word": "drink",
+   "old": "The drink is very nice.",
+   "new": "Drink more water every day.",
+   "audioExample": "audio/example/w0129.mp3"
+  },
+  {
+   "id": "w0130",
+   "word": "flower",
+   "old": "I like flower.",
+   "new": "Bees fly to the flower.",
+   "audioExample": "audio/example/w0130.mp3"
+  },
+  {
+   "id": "w0131",
+   "word": "jump",
+   "old": "This is a jump.",
+   "new": "The kangaroo can jump high.",
+   "audioExample": "audio/example/w0131.mp3"
+  },
+  {
+   "id": "w0132",
+   "word": "egg",
+   "old": "I like egg.",
+   "new": "Mom boils an egg for me.",
+   "audioExample": "audio/example/w0132.mp3"
+  },
+  {
+   "id": "w0133",
+   "word": "quiet",
+   "old": "Look at the quiet!",
+   "new": "Please be quiet in the library.",
+   "audioExample": "audio/example/w0133.mp3"
+  },
+  {
+   "id": "w0134",
+   "word": "cool",
+   "old": "Do you have a cool?",
+   "new": "The breeze feels cool today.",
+   "audioExample": "audio/example/w0134.mp3"
+  },
+  {
+   "id": "w0135",
+   "word": "easy",
+   "old": "Look at the easy!",
+   "new": "This test is easy for me.",
+   "audioExample": "audio/example/w0135.mp3"
+  },
+  {
+   "id": "w0136",
+   "word": "red",
+   "old": "Look at the red!",
+   "new": "The rose is red.",
+   "audioExample": "audio/example/w0136.mp3"
+  },
+  {
+   "id": "w0137",
+   "word": "rain",
+   "old": "Do you have a rain?",
+   "new": "Rain falls from gray clouds.",
+   "audioExample": "audio/example/w0137.mp3"
+  },
+  {
+   "id": "w0138",
+   "word": "desk",
+   "old": "Look at the desk!",
+   "new": "Put your books on the desk.",
+   "audioExample": "audio/example/w0138.mp3"
+  },
+  {
+   "id": "w0139",
+   "word": "dance",
+   "old": "Do you have a dance?",
+   "new": "They dance to the music.",
+   "audioExample": "audio/example/w0139.mp3"
+  },
+  {
+   "id": "w0140",
+   "word": "brown",
+   "old": "Look at the brown!",
+   "new": "A bear has brown fur.",
+   "audioExample": "audio/example/w0140.mp3"
+  },
+  {
+   "id": "w0141",
+   "word": "read",
+   "old": "Do you have a read?",
+   "new": "I read a story before bed.",
+   "audioExample": "audio/example/w0141.mp3"
+  },
+  {
+   "id": "w0142",
+   "word": "draw",
+   "old": "Can you draw?",
+   "new": "He likes to draw animals.",
+   "audioExample": "audio/example/w0142.mp3"
+  },
+  {
+   "id": "w0143",
+   "word": "hot",
+   "old": "This is a hot.",
+   "new": "Summer days are very hot.",
+   "audioExample": "audio/example/w0143.mp3"
+  },
+  {
+   "id": "w0144",
+   "word": "happy",
+   "old": "Do you have a happy?",
+   "new": "I am happy to see you.",
+   "audioExample": "audio/example/w0144.mp3"
+  },
+  {
+   "id": "w0145",
+   "word": "nice",
+   "old": "Look at the nice!",
+   "new": "She is a nice girl.",
+   "audioExample": "audio/example/w0145.mp3"
+  },
+  {
+   "id": "w0146",
+   "word": "eat",
+   "old": "I like eat.",
+   "new": "I eat breakfast at seven.",
+   "audioExample": "audio/example/w0146.mp3"
+  },
+  {
+   "id": "w0147",
+   "word": "fast",
+   "old": "Do you have a fast?",
+   "new": "This train is very fast.",
+   "audioExample": "audio/example/w0147.mp3"
+  },
+  {
+   "id": "w0148",
+   "word": "warm",
+   "old": "Do you have a warm?",
+   "new": "Spring is warm and windy.",
+   "audioExample": "audio/example/w0148.mp3"
+  },
+  {
+   "id": "w0149",
+   "word": "clean",
+   "old": "I like clean.",
+   "new": "Keep your desk clean.",
+   "audioExample": "audio/example/w0149.mp3"
+  },
+  {
+   "id": "w0150",
+   "word": "slow",
+   "old": "Do you have a slow?",
+   "new": "The turtle walks slow and steady.",
+   "audioExample": "audio/example/w0150.mp3"
+  },
+  {
+   "id": "w0151",
+   "word": "sad",
+   "old": "Look at the sad!",
+   "new": "She feels sad about the lost dog.",
+   "audioExample": "audio/example/w0151.mp3"
+  },
+  {
+   "id": "w0152",
+   "word": "sing",
+   "old": "Let's sing together.",
+   "new": "My sister sings very well.",
+   "audioExample": "audio/example/w0152.mp3"
+  },
+  {
+   "id": "w0153",
+   "word": "bear",
+   "old": "This is a bear.",
+   "new": "The bear sleeps all winter.",
+   "audioExample": "audio/example/w0153.mp3"
+  },
+  {
+   "id": "w0154",
+   "word": "dad",
+   "old": "Look at the dad!",
+   "new": "Love your dad every day.",
+   "audioExample": "audio/example/w0154.mp3"
+  },
+  {
+   "id": "w0155",
+   "word": "pink",
+   "old": "I like pink.",
+   "new": "She wears a pink dress.",
+   "audioExample": "audio/example/w0155.mp3"
+  },
+  {
+   "id": "w0156",
+   "word": "body",
+   "old": "The body is very nice.",
+   "new": "Exercise keeps the body strong.",
+   "audioExample": "audio/example/w0156.mp3"
+  },
+  {
+   "id": "w0157",
+   "word": "so",
+   "old": "This is a so.",
+   "new": "I was tired, so I went to bed.",
+   "audioExample": "audio/example/w0157.mp3"
+  },
+  {
+   "id": "w0158",
+   "word": "and",
+   "old": "The and is very nice.",
+   "new": "Tom and Anna walk to school.",
+   "audioExample": "audio/example/w0158.mp3"
+  },
+  {
+   "id": "w0159",
+   "word": "to",
+   "old": "Do you have a to?",
+   "new": "Let's go to the park.",
+   "audioExample": "audio/example/w0159.mp3"
+  },
+  {
+   "id": "w0160",
+   "word": "it",
+   "old": "This is a it.",
+   "new": "It is a red ball in the box.",
+   "audioExample": "audio/example/w0160.mp3"
+  },
+  {
+   "id": "w0161",
+   "word": "he",
+   "old": "Do you have a he?",
+   "new": "He can swim very well.",
+   "audioExample": "audio/example/w0161.mp3"
+  },
+  {
+   "id": "w0162",
+   "word": "for",
+   "old": "The for is very nice.",
+   "new": "This gift is for you.",
+   "audioExample": "audio/example/w0162.mp3"
+  },
+  {
+   "id": "w0163",
+   "word": "you",
+   "old": "The you is very nice.",
+   "new": "You are my best friend.",
+   "audioExample": "audio/example/w0163.mp3"
+  },
+  {
+   "id": "w0164",
+   "word": "with",
+   "old": "Look at the with!",
+   "new": "I play with my friends.",
+   "audioExample": "audio/example/w0164.mp3"
+  },
+  {
+   "id": "w0165",
+   "word": "on",
+   "old": "This is a on.",
+   "new": "The cup is on the table.",
+   "audioExample": "audio/example/w0165.mp3"
+  },
+  {
+   "id": "w0166",
+   "word": "they",
+   "old": "Look at the they!",
+   "new": "They play football every day.",
+   "audioExample": "audio/example/w0166.mp3"
+  },
+  {
+   "id": "w0167",
+   "word": "this",
+   "old": "Look at the this!",
+   "new": "This book is about animals.",
+   "audioExample": "audio/example/w0167.mp3"
+  },
+  {
+   "id": "w0168",
+   "word": "she",
+   "old": "Look at the she!",
+   "new": "She sings a pretty song.",
+   "audioExample": "audio/example/w0168.mp3"
+  },
+  {
+   "id": "w0169",
+   "word": "at",
+   "old": "Do you have a at?",
+   "new": "Let's meet at the gate.",
+   "audioExample": "audio/example/w0169.mp3"
+  },
+  {
+   "id": "w0170",
+   "word": "but",
+   "old": "Do you have a but?",
+   "new": "I want cake, but not candy.",
+   "audioExample": "audio/example/w0170.mp3"
+  },
+  {
+   "id": "w0171",
+   "word": "we",
+   "old": "Do you have a we?",
+   "new": "We read a book together.",
+   "audioExample": "audio/example/w0171.mp3"
+  },
+  {
+   "id": "w0172",
+   "word": "his",
+   "old": "Do you have a his?",
+   "new": "He forgot his bag at home.",
+   "audioExample": "audio/example/w0172.mp3"
+  },
+  {
+   "id": "w0173",
+   "word": "from",
+   "old": "The from is very nice.",
+   "new": "I got a letter from grandma.",
+   "audioExample": "audio/example/w0173.mp3"
+  },
+  {
+   "id": "w0174",
+   "word": "which",
+   "old": "I like which.",
+   "new": "Which color do you like?",
+   "audioExample": "audio/example/w0174.mp3"
+  },
+  {
+   "id": "w0175",
+   "word": "or",
+   "old": "Do you have a or?",
+   "new": "Do you want tea or coffee?",
+   "audioExample": "audio/example/w0175.mp3"
+  },
+  {
+   "id": "w0176",
+   "word": "what",
+   "old": "I like what.",
+   "new": "What is your name?",
+   "audioExample": "audio/example/w0176.mp3"
+  },
+  {
+   "id": "w0177",
+   "word": "their",
+   "old": "The their is very nice.",
+   "new": "Their dog is very friendly.",
+   "audioExample": "audio/example/w0177.mp3"
+  },
+  {
+   "id": "w0178",
+   "word": "there",
+   "old": "Do you have a there?",
+   "new": "Look over there!",
+   "audioExample": "audio/example/w0178.mp3"
+  },
+  {
+   "id": "w0179",
+   "word": "who",
+   "old": "The who is very nice.",
+   "new": "Who is that boy?",
+   "audioExample": "audio/example/w0179.mp3"
+  },
+  {
+   "id": "w0180",
+   "word": "if",
+   "old": "Do you have a if?",
+   "new": "I will call you if I am late.",
+   "audioExample": "audio/example/w0180.mp3"
+  },
+  {
+   "id": "w0181",
+   "word": "her",
+   "old": "I like her.",
+   "new": "I gave her a red apple.",
+   "audioExample": "audio/example/w0181.mp3"
+  },
+  {
+   "id": "w0182",
+   "word": "my",
+   "old": "The my is very nice.",
+   "new": "My name is Amy.",
+   "audioExample": "audio/example/w0182.mp3"
+  },
+  {
+   "id": "w0183",
+   "word": "about",
+   "old": "Look at the about!",
+   "new": "We read about animals.",
+   "audioExample": "audio/example/w0183.mp3"
+  },
+  {
+   "id": "w0184",
+   "word": "beside",
+   "old": "Look at the beside!",
+   "new": "Sit beside me, please.",
+   "audioExample": "audio/example/w0184.mp3"
+  },
+  {
+   "id": "w0185",
+   "word": "when",
+   "old": "Look at the when!",
+   "new": "When is your birthday?",
+   "audioExample": "audio/example/w0185.mp3"
+  },
+  {
+   "id": "w0186",
+   "word": "its",
+   "old": "The its is very nice.",
+   "new": "Its has many meanings.",
+   "audioExample": "audio/example/w0186.mp3"
+  },
+  {
+   "id": "w0187",
+   "word": "them",
+   "old": "Look at the them!",
+   "new": "The books are on the desk. Lend them to Sam.",
+   "audioExample": "audio/example/w0187.mp3"
+  },
+  {
+   "id": "w0188",
+   "word": "me",
+   "old": "I like me.",
+   "new": "Please help me tie my shoe.",
+   "audioExample": "audio/example/w0188.mp3"
+  },
+  {
+   "id": "w0189",
+   "word": "your",
+   "old": "The your is very nice.",
+   "new": "Is this your pencil?",
+   "audioExample": "audio/example/w0189.mp3"
+  },
+  {
+   "id": "w0190",
+   "word": "him",
+   "old": "Look at the him!",
+   "new": "Wave at him, please.",
+   "audioExample": "audio/example/w0190.mp3"
+  },
+  {
+   "id": "w0191",
+   "word": "how",
+   "old": "The how is very nice.",
+   "new": "How do you go to school?",
+   "audioExample": "audio/example/w0191.mp3"
+  },
+  {
+   "id": "w0192",
+   "word": "first",
+   "old": "This is a first.",
+   "new": "First birds sit on the wire.",
+   "audioExample": "audio/example/w0192.mp3"
+  },
+  {
+   "id": "w0193",
+   "word": "our",
+   "old": "Do you have a our?",
+   "new": "Our school has a red flag.",
+   "audioExample": "audio/example/w0193.mp3"
+  },
+  {
+   "id": "w0194",
+   "word": "because",
+   "old": "Look at the because!",
+   "new": "I stay home because it's raining.",
+   "audioExample": "audio/example/w0194.mp3"
+  },
+  {
+   "id": "w0195",
+   "word": "here",
+   "old": "Do you have a here?",
+   "new": "Come here, please.",
+   "audioExample": "audio/example/w0195.mp3"
+  },
+  {
+   "id": "w0196",
+   "word": "between",
+   "old": "Look at the between!",
+   "new": "The shop is between the bank and school.",
+   "audioExample": "audio/example/w0196.mp3"
+  },
+  {
+   "id": "w0197",
+   "word": "where",
+   "old": "Do you have a where?",
+   "new": "Where is my book?",
+   "audioExample": "audio/example/w0197.mp3"
+  },
+  {
+   "id": "w0198",
+   "word": "blue",
+   "old": "I like blue.",
+   "new": "The sky is blue today.",
+   "audioExample": "audio/example/w0198.mp3"
+  },
+  {
+   "id": "w0199",
+   "word": "under",
+   "old": "I like under.",
+   "new": "The dog sleeps under the bed.",
+   "audioExample": "audio/example/w0199.mp3"
+  },
+  {
+   "id": "w0200",
+   "word": "why",
+   "old": "This is a why.",
+   "new": "Why are you late?",
+   "audioExample": "audio/example/w0200.mp3"
+  },
+  {
+   "id": "w0201",
+   "word": "behind",
+   "old": "The behind is very nice.",
+   "new": "The garden is behind the house.",
+   "audioExample": "audio/example/w0201.mp3"
+  },
+  {
    "id": "w0202",
    "word": "whose",
-   "old": "Today I learned a new word: whose.",
+   "old": "This is a whose.",
    "new": "Today I learned a new word: whose.",
    "audioExample": "audio/example/w0202.mp3"
   },
   {
+   "id": "w0203",
+   "word": "rabbit",
+   "old": "Look at the rabbit!",
+   "new": "The rabbit eats a carrot.",
+   "audioExample": "audio/example/w0203.mp3"
+  },
+  {
+   "id": "w0204",
+   "word": "lion",
+   "old": "The lion is very nice.",
+   "new": "The lion is called the king of beasts.",
+   "audioExample": "audio/example/w0204.mp3"
+  },
+  {
+   "id": "w0205",
+   "word": "duck",
+   "old": "This is a duck.",
+   "new": "Ducks swim in the small pond.",
+   "audioExample": "audio/example/w0205.mp3"
+  },
+  {
+   "id": "w0206",
+   "word": "elephant",
+   "old": "This is a elephant.",
+   "new": "An elephant has a long trunk.",
+   "audioExample": "audio/example/w0206.mp3"
+  },
+  {
+   "id": "w0207",
+   "word": "monkey",
+   "old": "The monkey is very nice.",
+   "new": "The monkey hangs from a branch.",
+   "audioExample": "audio/example/w0207.mp3"
+  },
+  {
+   "id": "w0208",
+   "word": "banana",
+   "old": "This is a banana.",
+   "new": "A monkey peels a yellow banana.",
+   "audioExample": "audio/example/w0208.mp3"
+  },
+  {
    "id": "w0209",
    "word": "grape",
-   "old": "I have grape for lunch today.",
+   "old": "Do you have a grape?",
    "new": "We eat grape for lunch today.",
    "audioExample": "audio/example/w0209.mp3"
   },
   {
+   "id": "w0210",
+   "word": "tiger",
+   "old": "Do you have a tiger?",
+   "new": "A tiger has orange fur with black stripes.",
+   "audioExample": "audio/example/w0210.mp3"
+  },
+  {
+   "id": "w0211",
+   "word": "pear",
+   "old": "I like pear.",
+   "new": "Mom cooks the pear for us.",
+   "audioExample": "audio/example/w0211.mp3"
+  },
+  {
+   "id": "w0212",
+   "word": "us",
+   "old": "Do you have a us?",
+   "new": "The teacher asked us to sit.",
+   "audioExample": "audio/example/w0212.mp3"
+  },
+  {
+   "id": "w0213",
+   "word": "grandma",
+   "old": "The grandma is very nice.",
+   "new": "I help my grandma at home.",
+   "audioExample": "audio/example/w0213.mp3"
+  },
+  {
+   "id": "w0214",
+   "word": "two",
+   "old": "This is a two.",
+   "new": "I count to two on my fingers.",
+   "audioExample": "audio/example/w0214.mp3"
+  },
+  {
+   "id": "w0215",
+   "word": "bike",
+   "old": "I like bike.",
+   "new": "She rides her bike in the park.",
+   "audioExample": "audio/example/w0215.mp3"
+  },
+  {
+   "id": "w0216",
+   "word": "three",
+   "old": "Look at the three!",
+   "new": "A tricycle has three wheels.",
+   "audioExample": "audio/example/w0216.mp3"
+  },
+  {
+   "id": "w0217",
+   "word": "four",
+   "old": "Do you have a four?",
+   "new": "A table has four legs.",
+   "audioExample": "audio/example/w0217.mp3"
+  },
+  {
+   "id": "w0218",
+   "word": "five",
+   "old": "This is a five.",
+   "new": "I count to five on one hand.",
+   "audioExample": "audio/example/w0218.mp3"
+  },
+  {
+   "id": "w0219",
+   "word": "six",
+   "old": "The six is very nice.",
+   "new": "A bee has six thin legs.",
+   "audioExample": "audio/example/w0219.mp3"
+  },
+  {
+   "id": "w0220",
+   "word": "third",
+   "old": "The third is very nice.",
+   "new": "He came in third place.",
+   "audioExample": "audio/example/w0220.mp3"
+  },
+  {
    "id": "w0221",
    "word": "ten",
-   "old": "I have ten fingers.",
+   "old": "The ten is very nice.",
    "new": "Let's count from one to ten.",
    "audioExample": "audio/example/w0221.mp3"
   },
   {
+   "id": "w0222",
+   "word": "seven",
+   "old": "This is a seven.",
+   "new": "A week has seven days.",
+   "audioExample": "audio/example/w0222.mp3"
+  },
+  {
+   "id": "w0223",
+   "word": "eight",
+   "old": "This is a eight.",
+   "new": "A spider has eight legs.",
+   "audioExample": "audio/example/w0223.mp3"
+  },
+  {
+   "id": "w0224",
+   "word": "nine",
+   "old": "I like nine.",
+   "new": " nine months make a baby.",
+   "audioExample": "audio/example/w0224.mp3"
+  },
+  {
    "id": "w0225",
    "word": "these",
-   "old": "Let's talk about these today.",
+   "old": "I like these.",
    "new": "Let's talk about these today.",
    "audioExample": "audio/example/w0225.mp3"
   },
   {
+   "id": "w0226",
+   "word": "those",
+   "old": "I like those.",
+   "new": "Those is used in many ways.",
+   "audioExample": "audio/example/w0226.mp3"
+  },
+  {
+   "id": "w0227",
+   "word": "grandpa",
+   "old": "Do you have a grandpa?",
+   "new": "I hug my grandpa good night.",
+   "audioExample": "audio/example/w0227.mp3"
+  },
+  {
    "id": "w0228",
    "word": "might",
-   "old": "I practice saying might every day.",
+   "old": "Do you have a might?",
    "new": "I practice saying might every day.",
    "audioExample": "audio/example/w0228.mp3"
   },
   {
+   "id": "w0229",
+   "word": "up",
+   "old": "This is a up.",
+   "new": "Stand up, please.",
+   "audioExample": "audio/example/w0229.mp3"
+  },
+  {
+   "id": "w0230",
+   "word": "just",
+   "old": "I like just.",
+   "new": "I just finished my homework.",
+   "audioExample": "audio/example/w0230.mp3"
+  },
+  {
    "id": "w0231",
    "word": "place",
-   "old": "We use the place in class.",
+   "old": "I like place.",
    "new": "We use the place in class.",
    "audioExample": "audio/example/w0231.mp3"
   },
   {
+   "id": "w0232",
+   "word": "can",
+   "old": "I can every day.",
+   "new": "I can count to ten.",
+   "audioExample": "audio/example/w0232.mp3"
+  },
+  {
+   "id": "w0233",
+   "word": "home",
+   "old": "The home is very nice.",
+   "new": "I do my homework at home.",
+   "audioExample": "audio/example/w0233.mp3"
+  },
+  {
    "id": "w0234",
    "word": "lead",
-   "old": "We use the lead in class.",
+   "old": "I like lead.",
    "new": "We use the lead in class.",
    "audioExample": "audio/example/w0234.mp3"
   },
   {
+   "id": "w0235",
+   "word": "minute",
+   "old": "The minute is very nice.",
+   "new": "Wait one minute, please.",
+   "audioExample": "audio/example/w0235.mp3"
+  },
+  {
+   "id": "w0236",
+   "word": "down",
+   "old": "The down is very nice.",
+   "new": "Sit down, please.",
+   "audioExample": "audio/example/w0236.mp3"
+  },
+  {
    "id": "w0237",
    "word": "even",
-   "old": "Let's talk about even today.",
+   "old": "The even is very nice.",
    "new": "Let's talk about even today.",
    "audioExample": "audio/example/w0237.mp3"
   },
   {
    "id": "w0238",
    "word": "mean",
-   "old": "Can you spell mean?",
+   "old": "Look at the mean!",
    "new": "Can you spell mean?",
    "audioExample": "audio/example/w0238.mp3"
   },
   {
+   "id": "w0239",
+   "word": "bank",
+   "old": "This is a bank.",
+   "new": "Draw a picture with your bank.",
+   "audioExample": "audio/example/w0239.mp3"
+  },
+  {
+   "id": "w0240",
+   "word": "fire",
+   "old": "Do you have a fire?",
+   "new": "A fire shines after the rain.",
+   "audioExample": "audio/example/w0240.mp3"
+  },
+  {
    "id": "w0241",
    "word": "present",
-   "old": "Can you use present in a sentence?",
+   "old": "I like present.",
    "new": "Can you use present in a sentence?",
    "audioExample": "audio/example/w0241.mp3"
   },
   {
    "id": "w0242",
    "word": "sound",
-   "old": "The dictionary explains sound.",
+   "old": "Do you have a sound?",
    "new": "The dictionary explains sound.",
    "audioExample": "audio/example/w0242.mp3"
   },
   {
    "id": "w0243",
    "word": "round",
-   "old": "The teacher wrote round on the board.",
+   "old": "The round is very nice.",
    "new": "The teacher wrote round on the board.",
    "audioExample": "audio/example/w0243.mp3"
   },
   {
+   "id": "w0244",
+   "word": "post",
+   "old": "This is a post.",
+   "new": "The post keeps the room bright.",
+   "audioExample": "audio/example/w0244.mp3"
+  },
+  {
    "id": "w0245",
    "word": "fit",
-   "old": "She likes to fit at the park.",
+   "old": "Look at the fit!",
    "new": "She likes to fit at the park.",
    "audioExample": "audio/example/w0245.mp3"
   },
   {
+   "id": "w0246",
+   "word": "cross",
+   "old": "The cross is very nice.",
+   "new": "We cross on weekends.",
+   "audioExample": "audio/example/w0246.mp3"
+  },
+  {
    "id": "w0247",
    "word": "row",
-   "old": "Today's word of the day is row.",
+   "old": "Look at the row!",
    "new": "Today's word of the day is row.",
    "audioExample": "audio/example/w0247.mp3"
   },
   {
+   "id": "w0248",
+   "word": "common",
+   "old": "Look at the common!",
+   "new": "Common is not an easy word.",
+   "audioExample": "audio/example/w0248.mp3"
+  },
+  {
    "id": "w0249",
    "word": "foreign",
-   "old": "Say foreign slowly, please.",
+   "old": "Do you have a foreign?",
    "new": "Say foreign slowly, please.",
    "audioExample": "audio/example/w0249.mp3"
   },
   {
+   "id": "w0250",
+   "word": "classroom",
+   "old": "The classroom is very nice.",
+   "new": "Our classroom has big windows.",
+   "audioExample": "audio/example/w0250.mp3"
+  },
+  {
+   "id": "w0251",
+   "word": "tomato",
+   "old": "Look at the tomato!",
+   "new": "Tomato is my favorite food.",
+   "audioExample": "audio/example/w0251.mp3"
+  },
+  {
+   "id": "w0252",
+   "word": "vacation",
+   "old": "Look at the vacation!",
+   "new": "Next vacation, we visit grandma.",
+   "audioExample": "audio/example/w0252.mp3"
+  },
+  {
+   "id": "w0253",
+   "word": "ceiling",
+   "old": "The ceiling is very nice.",
+   "new": "I sit near the ceiling.",
+   "audioExample": "audio/example/w0253.mp3"
+  },
+  {
+   "id": "w0254",
+   "word": "stranger",
+   "old": "Do you have a stranger?",
+   "new": "Love your stranger every day.",
+   "audioExample": "audio/example/w0254.mp3"
+  },
+  {
+   "id": "w0255",
+   "word": "salad",
+   "old": "The salad is very nice.",
+   "new": "A warm bowl of salad is nice.",
+   "audioExample": "audio/example/w0255.mp3"
+  },
+  {
+   "id": "w0256",
+   "word": "tongue",
+   "old": "The tongue is very nice.",
+   "new": "The cat cleans itself with its tongue.",
+   "audioExample": "audio/example/w0256.mp3"
+  },
+  {
    "id": "w0257",
    "word": "license",
-   "old": "Say license slowly, please.",
+   "old": "Look at the license!",
    "new": "Say license slowly, please.",
    "audioExample": "audio/example/w0257.mp3"
   },
   {
+   "id": "w0258",
+   "word": "shelf",
+   "old": "The shelf is very nice.",
+   "new": "The shelf holds my books.",
+   "audioExample": "audio/example/w0258.mp3"
+  },
+  {
+   "id": "w0259",
+   "word": "coin",
+   "old": "Look at the coin!",
+   "new": "A shiny coin fell under the bed.",
+   "audioExample": "audio/example/w0259.mp3"
+  },
+  {
+   "id": "w0260",
+   "word": "grammar",
+   "old": "Look at the grammar!",
+   "new": "The class shares one grammar.",
+   "audioExample": "audio/example/w0260.mp3"
+  },
+  {
+   "id": "w0261",
+   "word": "hurry",
+   "old": "I like hurry.",
+   "new": "Every hurry we play outside.",
+   "audioExample": "audio/example/w0261.mp3"
+  },
+  {
+   "id": "w0262",
+   "word": "tent",
+   "old": "Do you have a tent?",
+   "new": "I sit near the tent.",
+   "audioExample": "audio/example/w0262.mp3"
+  },
+  {
    "id": "w0263",
    "word": "menu",
-   "old": "The story mentions menu.",
-   "new": "The story mentions menu.",
+   "old": "Look at the menu!",
+   "new": "The class shares one menu.",
    "audioExample": "audio/example/w0263.mp3"
+  },
+  {
+   "id": "w0264",
+   "word": "glove",
+   "old": "The glove is very nice.",
+   "new": "Wear gloves to keep hands warm.",
+   "audioExample": "audio/example/w0264.mp3"
+  },
+  {
+   "id": "w0265",
+   "word": "silk",
+   "old": "Do you have a silk?",
+   "new": "The silk smells so good.",
+   "audioExample": "audio/example/w0265.mp3"
+  },
+  {
+   "id": "w0266",
+   "word": "shower",
+   "old": "Look at the shower!",
+   "new": "The class shares one shower.",
+   "audioExample": "audio/example/w0266.mp3"
   },
   {
    "id": "w0267",
    "word": "rubbish",
-   "old": "My notebook has the word rubbish.",
+   "old": "I like rubbish.",
    "new": "My notebook has the word rubbish.",
    "audioExample": "audio/example/w0267.mp3"
   },
   {
    "id": "w0268",
    "word": "piano",
-   "old": "I borrow a piano from the library.",
+   "old": "The piano is very nice.",
    "new": "I borrow a piano from the library.",
    "audioExample": "audio/example/w0268.mp3"
   },
   {
+   "id": "w0269",
+   "word": "rope",
+   "old": "Do you have a rope?",
+   "new": "The rope holds my books.",
+   "audioExample": "audio/example/w0269.mp3"
+  },
+  {
+   "id": "w0270",
+   "word": "taxi",
+   "old": "Do you have a taxi?",
+   "new": "We call a taxi at the corner.",
+   "audioExample": "audio/example/w0270.mp3"
+  },
+  {
+   "id": "w0271",
+   "word": "shine",
+   "old": "This is a shine.",
+   "new": "I shine every morning.",
+   "audioExample": "audio/example/w0271.mp3"
+  },
+  {
    "id": "w0272",
    "word": "dictionary",
-   "old": "We use the dictionary in class.",
+   "old": "I like dictionary.",
    "new": "We use the dictionary in class.",
    "audioExample": "audio/example/w0272.mp3"
   },
   {
+   "id": "w0273",
+   "word": "lamp",
+   "old": "This is a lamp.",
+   "new": "Turn on the lamp at night.",
+   "audioExample": "audio/example/w0273.mp3"
+  },
+  {
+   "id": "w0274",
+   "word": "physics",
+   "old": "Look at the physics!",
+   "new": "Our school has a big physics.",
+   "audioExample": "audio/example/w0274.mp3"
+  },
+  {
+   "id": "w0275",
+   "word": "jeans",
+   "old": "The jeans is very nice.",
+   "new": "Blue jeans go with anything.",
+   "audioExample": "audio/example/w0275.mp3"
+  },
+  {
+   "id": "w0276",
+   "word": "snake",
+   "old": "I like snake.",
+   "new": "A snake slides through the grass.",
+   "audioExample": "audio/example/w0276.mp3"
+  },
+  {
+   "id": "w0277",
+   "word": "beef",
+   "old": "The beef is very nice.",
+   "new": "Mom cooks beef with potatoes.",
+   "audioExample": "audio/example/w0277.mp3"
+  },
+  {
+   "id": "w0278",
+   "word": "toilet",
+   "old": "The toilet is very nice.",
+   "new": "Toilet helps me do homework.",
+   "audioExample": "audio/example/w0278.mp3"
+  },
+  {
    "id": "w0279",
    "word": "chemistry",
-   "old": "My favorite subject has chemistry.",
+   "old": "I like chemistry.",
    "new": "My favorite subject has chemistry.",
    "audioExample": "audio/example/w0279.mp3"
   },
   {
+   "id": "w0280",
+   "word": "skirt",
+   "old": "Do you have a skirt?",
+   "new": "She twirls in her skirt.",
+   "audioExample": "audio/example/w0280.mp3"
+  },
+  {
+   "id": "w0281",
+   "word": "towel",
+   "old": "The towel is very nice.",
+   "new": "Put your cup on the towel.",
+   "audioExample": "audio/example/w0281.mp3"
+  },
+  {
    "id": "w0282",
    "word": "fetch",
-   "old": "I borrow a fetch from the library.",
+   "old": "The fetch is very nice.",
    "new": "I borrow a fetch from the library.",
    "audioExample": "audio/example/w0282.mp3"
   },
   {
    "id": "w0283",
    "word": "accent",
-   "old": "We use the accent in class.",
+   "old": "I like accent.",
    "new": "We use the accent in class.",
    "audioExample": "audio/example/w0283.mp3"
   },
   {
+   "id": "w0284",
+   "word": "fork",
+   "old": "Look at the fork!",
+   "new": "Fork is my favorite food.",
+   "audioExample": "audio/example/w0284.mp3"
+  },
+  {
+   "id": "w0285",
+   "word": "pity",
+   "old": "Look at the pity!",
+   "new": "I feel pity when I hear that song.",
+   "audioExample": "audio/example/w0285.mp3"
+  },
+  {
    "id": "w0286",
    "word": "swimming",
-   "old": "This lesson teaches us about swimming.",
+   "old": "I like swimming.",
    "new": "This lesson teaches us about swimming.",
    "audioExample": "audio/example/w0286.mp3"
   },
   {
+   "id": "w0287",
+   "word": "geography",
+   "old": "Look at the geography!",
+   "new": "Geography is about the world.",
+   "audioExample": "audio/example/w0287.mp3"
+  },
+  {
+   "id": "w0288",
+   "word": "ruler",
+   "old": "Do you have a ruler?",
+   "new": "Use a ruler to draw a line.",
+   "audioExample": "audio/example/w0288.mp3"
+  },
+  {
+   "id": "w0289",
+   "word": "drawer",
+   "old": "Look at the drawer!",
+   "new": "Our school has a big drawer.",
+   "audioExample": "audio/example/w0289.mp3"
+  },
+  {
+   "id": "w0290",
+   "word": "biscuit",
+   "old": "Look at the biscuit!",
+   "new": "Grandma gave me a plate of biscuit.",
+   "audioExample": "audio/example/w0290.mp3"
+  },
+  {
+   "id": "w0291",
+   "word": "soap",
+   "old": "Do you have a soap?",
+   "new": "Soap is not an easy word.",
+   "audioExample": "audio/example/w0291.mp3"
+  },
+  {
+   "id": "w0292",
+   "word": "spoon",
+   "old": "The spoon is very nice.",
+   "new": "I eat spoon with a spoon.",
+   "audioExample": "audio/example/w0292.mp3"
+  },
+  {
+   "id": "w0293",
+   "word": "bicycle",
+   "old": "Look at the bicycle!",
+   "new": "A bicycle has two wheels.",
+   "audioExample": "audio/example/w0293.mp3"
+  },
+  {
    "id": "w0294",
    "word": "cheat",
-   "old": "The teacher wrote cheat on the board.",
+   "old": "Look at the cheat!",
    "new": "The teacher wrote cheat on the board.",
    "audioExample": "audio/example/w0294.mp3"
   },
   {
+   "id": "w0295",
+   "word": "fever",
+   "old": "This is a fever.",
+   "new": "A hair on my fever fell out.",
+   "audioExample": "audio/example/w0295.mp3"
+  },
+  {
+   "id": "w0296",
+   "word": "grandchild",
+   "old": "Look at the grandchild!",
+   "new": "Our grandchild cooks the best dinner.",
+   "audioExample": "audio/example/w0296.mp3"
+  },
+  {
    "id": "w0297",
    "word": "thread",
-   "old": "Today we learned about thread.",
+   "old": "Do you have a thread?",
    "new": "Today we learned about thread.",
    "audioExample": "audio/example/w0297.mp3"
   },
   {
+   "id": "w0298",
+   "word": "headache",
+   "old": "Do you have a headache?",
+   "new": "Stretch your headache up high.",
+   "audioExample": "audio/example/w0298.mp3"
+  },
+  {
+   "id": "w0299",
+   "word": "invention",
+   "old": "The invention is very nice.",
+   "new": "I borrow an invention from the library.",
+   "audioExample": "audio/example/w0299.mp3"
+  },
+  {
+   "id": "w0300",
+   "word": "sweater",
+   "old": "Look at the sweater!",
+   "new": "Mom knits me a wool sweater.",
+   "audioExample": "audio/example/w0300.mp3"
+  },
+  {
    "id": "w0301",
    "word": "rubber",
-   "old": "My favorite subject has rubber.",
+   "old": "I like rubber.",
    "new": "My favorite subject has rubber.",
    "audioExample": "audio/example/w0301.mp3"
   },
   {
    "id": "w0302",
    "word": "ink",
-   "old": "We use the ink in class.",
+   "old": "I like ink.",
    "new": "We use the ink in class.",
    "audioExample": "audio/example/w0302.mp3"
   },
   {
    "id": "w0303",
    "word": "passport",
-   "old": "The dictionary explains passport.",
+   "old": "This is a passport.",
    "new": "The dictionary explains passport.",
    "audioExample": "audio/example/w0303.mp3"
   },
   {
+   "id": "w0304",
+   "word": "keyboard",
+   "old": "The keyboard is very nice.",
+   "new": "Keyboard helps me do homework.",
+   "audioExample": "audio/example/w0304.mp3"
+  },
+  {
+   "id": "w0305",
+   "word": "umbrella",
+   "old": "This is a umbrella.",
+   "new": "The umbrella is on my desk.",
+   "audioExample": "audio/example/w0305.mp3"
+  },
+  {
+   "id": "w0306",
+   "word": "flu",
+   "old": "Look at the flu!",
+   "new": "Wash your flu before meals.",
+   "audioExample": "audio/example/w0306.mp3"
+  },
+  {
+   "id": "w0307",
+   "word": "hobby",
+   "old": "This is a hobby.",
+   "new": "The hobby is on my desk.",
+   "audioExample": "audio/example/w0307.mp3"
+  },
+  {
    "id": "w0308",
    "word": "dentist",
-   "old": "Let's talk about dentist today.",
+   "old": "Do you have a dentist?",
    "new": "Let's talk about dentist today.",
    "audioExample": "audio/example/w0308.mp3"
   },
   {
+   "id": "w0309",
+   "word": "motorcycle",
+   "old": "I like motorcycle.",
+   "new": "My dad parked the motorcycle outside.",
+   "audioExample": "audio/example/w0309.mp3"
+  },
+  {
    "id": "w0310",
    "word": "tidy",
-   "old": "I borrow a tidy from the library.",
+   "old": "The tidy is very nice.",
    "new": "I borrow a tidy from the library.",
    "audioExample": "audio/example/w0310.mp3"
   },
   {
+   "id": "w0311",
+   "word": "grandson",
+   "old": "The grandson is very nice.",
+   "new": "My grandson tells me stories.",
+   "audioExample": "audio/example/w0311.mp3"
+  },
+  {
+   "id": "w0312",
+   "word": "clap",
+   "old": "The clap is very nice.",
+   "new": "Clap helps me do homework.",
+   "audioExample": "audio/example/w0312.mp3"
+  },
+  {
+   "id": "w0313",
+   "word": "count",
+   "old": "Let's count together.",
+   "new": "Let's count the stars outside.",
+   "audioExample": "audio/example/w0313.mp3"
+  },
+  {
+   "id": "w0314",
+   "word": "helpful",
+   "old": "This is a helpful.",
+   "new": "Helpful is used in many ways.",
+   "audioExample": "audio/example/w0314.mp3"
+  },
+  {
    "id": "w0315",
    "word": "silly",
-   "old": "This lesson teaches us about silly.",
+   "old": "I like silly.",
    "new": "This lesson teaches us about silly.",
    "audioExample": "audio/example/w0315.mp3"
   },
   {
    "id": "w0316",
    "word": "deaf",
-   "old": "Can you use deaf in a sentence?",
+   "old": "Do you have a deaf?",
    "new": "Can you use deaf in a sentence?",
    "audioExample": "audio/example/w0316.mp3"
   },
   {
+   "id": "w0317",
+   "word": "asleep",
+   "old": "Do you have a asleep?",
+   "new": "Asleep is used in many ways.",
+   "audioExample": "audio/example/w0317.mp3"
+  },
+  {
    "id": "w0318",
    "word": "upstairs",
-   "old": "The teacher wrote upstairs on the board.",
+   "old": "This is a upstairs.",
    "new": "The teacher wrote upstairs on the board.",
    "audioExample": "audio/example/w0318.mp3"
   },
   {
    "id": "w0319",
    "word": "cooker",
-   "old": "My favorite subject has cooker.",
+   "old": "I like cooker.",
    "new": "My favorite subject has cooker.",
    "audioExample": "audio/example/w0319.mp3"
   },
   {
+   "id": "w0320",
+   "word": "connect",
+   "old": "Look at the connect!",
+   "new": "Try to connect slowly.",
+   "audioExample": "audio/example/w0320.mp3"
+  },
+  {
+   "id": "w0321",
+   "word": "ugly",
+   "old": "The ugly is very nice.",
+   "new": "The toad looks ugly but eats pests.",
+   "audioExample": "audio/example/w0321.mp3"
+  },
+  {
    "id": "w0322",
    "word": "boring",
-   "old": "Today I learned a new word: boring.",
+   "old": "Look at the boring!",
    "new": "Today I learned a new word: boring.",
    "audioExample": "audio/example/w0322.mp3"
   },
   {
    "id": "w0323",
    "word": "lively",
-   "old": "I practice saying lively every day.",
+   "old": "Look at the lively!",
    "new": "I practice saying lively every day.",
    "audioExample": "audio/example/w0323.mp3"
   },
   {
    "id": "w0324",
    "word": "absent",
-   "old": "Let's talk about absent today.",
+   "old": "I like absent.",
    "new": "Let's talk about absent today.",
    "audioExample": "audio/example/w0324.mp3"
   },
   {
+   "id": "w0325",
+   "word": "cruel",
+   "old": "I like cruel.",
+   "new": "Cruel is used in many ways.",
+   "audioExample": "audio/example/w0325.mp3"
+  },
+  {
    "id": "w0326",
    "word": "cent",
-   "old": "Today we learned about cent.",
+   "old": "Do you have a cent?",
    "new": "Today we learned about cent.",
    "audioExample": "audio/example/w0326.mp3"
   },
   {
+   "id": "w0327",
+   "word": "translate",
+   "old": "Can you translate?",
+   "new": "Draw a picture with your translate.",
+   "audioExample": "audio/example/w0327.mp3"
+  },
+  {
+   "id": "w0328",
+   "word": "satisfy",
+   "old": "I satisfy every day.",
+   "new": "I satisfy every morning.",
+   "audioExample": "audio/example/w0328.mp3"
+  },
+  {
    "id": "w0329",
    "word": "awake",
-   "old": "Can you spell awake?",
-   "new": "Can you spell awake?",
+   "old": "The awake is very nice.",
+   "new": "I feel awake when I hear that song.",
    "audioExample": "audio/example/w0329.mp3"
   },
   {
    "id": "w0330",
    "word": "polite",
-   "old": "My notebook has the word polite.",
+   "old": "Do you have a polite?",
    "new": "My notebook has the word polite.",
    "audioExample": "audio/example/w0330.mp3"
   },
   {
+   "id": "w0331",
+   "word": "sour",
+   "old": "This is a sour.",
+   "new": "A lemon is sour.",
+   "audioExample": "audio/example/w0331.mp3"
+  },
+  {
    "id": "w0332",
    "word": "lazy",
-   "old": "Can you spell lazy?",
+   "old": "Look at the lazy!",
    "new": "Can you spell lazy?",
    "audioExample": "audio/example/w0332.mp3"
   },
   {
    "id": "w0333",
    "word": "kilogram",
-   "old": "My notebook has the word kilogram.",
+   "old": "I like kilogram.",
    "new": "My notebook has the word kilogram.",
    "audioExample": "audio/example/w0333.mp3"
   },
   {
+   "id": "w0334",
+   "word": "disturb",
+   "old": "I disturb every day.",
+   "new": "Let's disturb after school.",
+   "audioExample": "audio/example/w0334.mp3"
+  },
+  {
+   "id": "w0335",
+   "word": "invent",
+   "old": "Can you invent?",
+   "new": "Let's invent after school.",
+   "audioExample": "audio/example/w0335.mp3"
+  },
+  {
    "id": "w0336",
    "word": "punish",
-   "old": "She likes to punish at the park.",
+   "old": "Can you punish?",
    "new": "She likes to punish at the park.",
    "audioExample": "audio/example/w0336.mp3"
   },
   {
    "id": "w0337",
    "word": "careless",
-   "old": "The story mentions careless.",
+   "old": "Do you have a careless?",
    "new": "The story mentions careless.",
    "audioExample": "audio/example/w0337.mp3"
   },
   {
+   "id": "w0338",
+   "word": "humorous",
+   "old": "Do you have a humorous?",
+   "new": "Humorous is not an easy word.",
+   "audioExample": "audio/example/w0338.mp3"
+  },
+  {
    "id": "w0339",
    "word": "part",
-   "old": "Say part slowly, please.",
+   "old": "Do you have a part?",
    "new": "Say part slowly, please.",
    "audioExample": "audio/example/w0339.mp3"
   },
   {
    "id": "w0340",
    "word": "pronounce",
-   "old": "Today we learned about pronounce.",
+   "old": "Do you have a pronounce?",
    "new": "Today we learned about pronounce.",
    "audioExample": "audio/example/w0340.mp3"
   },
   {
    "id": "w0341",
    "word": "excite",
-   "old": "She likes to excite at the park.",
+   "old": "Let's excite together.",
    "new": "She likes to excite at the park.",
    "audioExample": "audio/example/w0341.mp3"
   },
   {
    "id": "w0342",
    "word": "right",
-   "old": "Today's word of the day is right.",
-   "new": "Today's word of the day is right.",
+   "old": "Do you have a right?",
+   "new": "A hug makes him feel right.",
    "audioExample": "audio/example/w0342.mp3"
+  },
+  {
+   "id": "w0343",
+   "word": "set",
+   "old": "Look at the set!",
+   "new": "Set the table for dinner.",
+   "audioExample": "audio/example/w0343.mp3"
   },
   {
    "id": "w0344",
    "word": "form",
-   "old": "The teacher wrote form on the board.",
+   "old": "Look at the form!",
    "new": "The teacher wrote form on the board.",
    "audioExample": "audio/example/w0344.mp3"
   },
   {
+   "id": "w0345",
+   "word": "know",
+   "old": "The know is very nice.",
+   "new": "Do you know my name?",
+   "audioExample": "audio/example/w0345.mp3"
+  },
+  {
+   "id": "w0346",
+   "word": "watch",
+   "old": "I like watch.",
+   "new": "We watch cartoons on TV.",
+   "audioExample": "audio/example/w0346.mp3"
+  },
+  {
    "id": "w0347",
    "word": "mind",
-   "old": "Today's word of the day is mind.",
+   "old": "Do you have a mind?",
    "new": "Today's word of the day is mind.",
    "audioExample": "audio/example/w0347.mp3"
   },
   {
+   "id": "w0348",
+   "word": "light",
+   "old": "The light is very nice.",
+   "new": "This bag is light and easy to carry.",
+   "audioExample": "audio/example/w0348.mp3"
+  },
+  {
    "id": "w0349",
    "word": "be",
-   "old": "This lesson teaches us about be.",
+   "old": "This is a be.",
    "new": "This lesson teaches us about be.",
    "audioExample": "audio/example/w0349.mp3"
   },
   {
    "id": "w0350",
    "word": "live",
-   "old": "We saw live in a story book.",
+   "old": "Look at the live!",
    "new": "We saw live in a story book.",
    "audioExample": "audio/example/w0350.mp3"
   },
   {
    "id": "w0351",
    "word": "lie",
-   "old": "Say lie slowly, please.",
+   "old": "The lie is very nice.",
    "new": "Say lie slowly, please.",
    "audioExample": "audio/example/w0351.mp3"
   },
   {
    "id": "w0352",
    "word": "pick",
-   "old": "Say pick slowly, please.",
+   "old": "I like pick.",
    "new": "Say pick slowly, please.",
    "audioExample": "audio/example/w0352.mp3"
   },
   {
    "id": "w0353",
    "word": "deal",
-   "old": "Can you use deal in a sentence?",
+   "old": "The deal is very nice.",
    "new": "Can you use deal in a sentence?",
    "audioExample": "audio/example/w0353.mp3"
   },
   {
    "id": "w0354",
    "word": "secretary",
-   "old": "Can you use secretary in a sentence?",
+   "old": "Look at the secretary!",
    "new": "Can you use secretary in a sentence?",
    "audioExample": "audio/example/w0354.mp3"
   },
   {
    "id": "w0355",
    "word": "fine",
-   "old": "The story mentions fine.",
+   "old": "The fine is very nice.",
    "new": "The story mentions fine.",
    "audioExample": "audio/example/w0355.mp3"
   },
   {
    "id": "w0356",
    "word": "march",
-   "old": "Can you use march in a sentence?",
-   "new": "Can you use march in a sentence?",
+   "old": "The march is very nice.",
+   "new": "Next march, we visit grandma.",
    "audioExample": "audio/example/w0356.mp3"
+  },
+  {
+   "id": "w0357",
+   "word": "hall",
+   "old": "I like hall.",
+   "new": "Hall has many meanings.",
+   "audioExample": "audio/example/w0357.mp3"
   },
   {
    "id": "w0358",
    "word": "pupil",
-   "old": "The teacher wrote pupil on the board.",
-   "new": "The teacher wrote pupil on the board.",
+   "old": "The pupil is very nice.",
+   "new": "I can move my pupil.",
    "audioExample": "audio/example/w0358.mp3"
+  },
+  {
+   "id": "w0359",
+   "word": "library",
+   "old": "This is a library.",
+   "new": "I borrow books from the library.",
+   "audioExample": "audio/example/w0359.mp3"
   },
   {
    "id": "w0360",
    "word": "speaker",
-   "old": "Let's talk about speaker today.",
+   "old": "Look at the speaker!",
    "new": "Let's talk about speaker today.",
    "audioExample": "audio/example/w0360.mp3"
   },
   {
+   "id": "w0361",
+   "word": "will",
+   "old": "Do you have a will?",
+   "new": "It will rain tomorrow.",
+   "audioExample": "audio/example/w0361.mp3"
+  },
+  {
+   "id": "w0362",
+   "word": "certain",
+   "old": "This is a certain.",
+   "new": "Certain is not an easy word.",
+   "audioExample": "audio/example/w0362.mp3"
+  },
+  {
    "id": "w0363",
    "word": "text",
-   "old": "Can you use text in a sentence?",
+   "old": "This is a text.",
    "new": "Can you use text in a sentence?",
    "audioExample": "audio/example/w0363.mp3"
   },
   {
+   "id": "w0364",
+   "word": "railway",
+   "old": "The railway is very nice.",
+   "new": "Railway is used in many ways.",
+   "audioExample": "audio/example/w0364.mp3"
+  },
+  {
+   "id": "w0365",
+   "word": "forest",
+   "old": "This is a forest.",
+   "new": "Deer live in the green forest.",
+   "audioExample": "audio/example/w0365.mp3"
+  },
+  {
    "id": "w0366",
    "word": "hill",
-   "old": "Can you spell hill?",
+   "old": "I like hill.",
    "new": "Can you spell hill?",
    "audioExample": "audio/example/w0366.mp3"
   },
   {
    "id": "w0367",
    "word": "primary",
-   "old": "The teacher wrote primary on the board.",
+   "old": "Do you have a primary?",
    "new": "The teacher wrote primary on the board.",
    "audioExample": "audio/example/w0367.mp3"
   },
   {
    "id": "w0368",
    "word": "accident",
-   "old": "Say accident slowly, please.",
+   "old": "The accident is very nice.",
    "new": "Say accident slowly, please.",
    "audioExample": "audio/example/w0368.mp3"
   },
   {
    "id": "w0369",
    "word": "stick",
-   "old": "Today I learned a new word: stick.",
+   "old": "This is a stick.",
    "new": "Today I learned a new word: stick.",
    "audioExample": "audio/example/w0369.mp3"
   },
   {
    "id": "w0370",
    "word": "meaning",
-   "old": "I practice saying meaning every day.",
+   "old": "The meaning is very nice.",
    "new": "I practice saying meaning every day.",
    "audioExample": "audio/example/w0370.mp3"
   },
   {
+   "id": "w0371",
+   "word": "truck",
+   "old": "Look at the truck!",
+   "new": "A big truck carries boxes.",
+   "audioExample": "audio/example/w0371.mp3"
+  },
+  {
+   "id": "w0372",
+   "word": "winter",
+   "old": "I like winter.",
+   "new": "Snow comes in winter.",
+   "audioExample": "audio/example/w0372.mp3"
+  },
+  {
    "id": "w0373",
    "word": "hide",
-   "old": "Can you use hide in a sentence?",
-   "new": "Can you use hide in a sentence?",
+   "old": "The hide is very nice.",
+   "new": "Let's hide after school.",
    "audioExample": "audio/example/w0373.mp3"
+  },
+  {
+   "id": "w0374",
+   "word": "path",
+   "old": "I like path.",
+   "new": "Path is not an easy word.",
+   "audioExample": "audio/example/w0374.mp3"
   },
   {
    "id": "w0375",
    "word": "tool",
-   "old": "We saw tool in a story book.",
+   "old": "The tool is very nice.",
    "new": "We saw tool in a story book.",
    "audioExample": "audio/example/w0375.mp3"
   },
   {
    "id": "w0376",
    "word": "ring",
-   "old": "Can you use ring in a sentence?",
+   "old": "This is a ring.",
    "new": "Can you use ring in a sentence?",
    "audioExample": "audio/example/w0376.mp3"
   },
   {
    "id": "w0377",
    "word": "visitor",
-   "old": "Let's talk about visitor today.",
+   "old": "Do you have a visitor?",
    "new": "Let's talk about visitor today.",
    "audioExample": "audio/example/w0377.mp3"
   },
   {
    "id": "w0378",
    "word": "background",
-   "old": "Today's word of the day is background.",
+   "old": "Look at the background!",
    "new": "Today's word of the day is background.",
    "audioExample": "audio/example/w0378.mp3"
   },
   {
+   "id": "w0379",
+   "word": "gift",
+   "old": "This is a gift.",
+   "new": "This gift is for my mom.",
+   "audioExample": "audio/example/w0379.mp3"
+  },
+  {
+   "id": "w0380",
+   "word": "coffee",
+   "old": "Do you have a coffee?",
+   "new": "Mom has coffee in the morning.",
+   "audioExample": "audio/example/w0380.mp3"
+  },
+  {
    "id": "w0381",
    "word": "blow",
-   "old": "Today's word of the day is blow.",
-   "new": "Today's word of the day is blow.",
+   "old": "Do you have a blow?",
+   "new": "I blow every morning.",
    "audioExample": "audio/example/w0381.mp3"
+  },
+  {
+   "id": "w0382",
+   "word": "meal",
+   "old": "The meal is very nice.",
+   "new": "Breakfast is the most important meal.",
+   "audioExample": "audio/example/w0382.mp3"
+  },
+  {
+   "id": "w0383",
+   "word": "shoe",
+   "old": "I like shoe.",
+   "new": "This shoe fits my left foot.",
+   "audioExample": "audio/example/w0383.mp3"
   },
   {
    "id": "w0384",
    "word": "traffic",
-   "old": "My notebook has the word traffic.",
+   "old": "I like traffic.",
    "new": "My notebook has the word traffic.",
    "audioExample": "audio/example/w0384.mp3"
   },
   {
    "id": "w0385",
    "word": "grade",
-   "old": "Can you use grade in a sentence?",
-   "new": "Can you use grade in a sentence?",
+   "old": "I like grade.",
+   "new": "My favorite subject has grade.",
    "audioExample": "audio/example/w0385.mp3"
   },
   {
    "id": "w0386",
    "word": "gentleman",
-   "old": "Can you use gentleman in a sentence?",
+   "old": "I like gentleman.",
    "new": "Can you use gentleman in a sentence?",
    "audioExample": "audio/example/w0386.mp3"
   },
   {
    "id": "w0387",
    "word": "used",
-   "old": "The dictionary explains used.",
+   "old": "Do you have a used?",
    "new": "The dictionary explains used.",
    "audioExample": "audio/example/w0387.mp3"
   },
   {
    "id": "w0388",
    "word": "medicine",
-   "old": "Today's word of the day is medicine.",
+   "old": "The medicine is very nice.",
    "new": "Today's word of the day is medicine.",
    "audioExample": "audio/example/w0388.mp3"
   },
   {
+   "id": "w0389",
+   "word": "knee",
+   "old": "Look at the knee!",
+   "new": "Bend your knees to jump.",
+   "audioExample": "audio/example/w0389.mp3"
+  },
+  {
+   "id": "w0390",
+   "word": "plate",
+   "old": "This is a plate.",
+   "new": "My dad parked the plate outside.",
+   "audioExample": "audio/example/w0390.mp3"
+  },
+  {
    "id": "w0391",
    "word": "birth",
-   "old": "Say birth slowly, please.",
+   "old": "Do you have a birth?",
    "new": "Say birth slowly, please.",
    "audioExample": "audio/example/w0391.mp3"
   },
   {
+   "id": "w0392",
+   "word": "neck",
+   "old": "The neck is very nice.",
+   "new": "A giraffe has a long neck.",
+   "audioExample": "audio/example/w0392.mp3"
+  },
+  {
    "id": "w0393",
    "word": "intention",
-   "old": "Say intention slowly, please.",
+   "old": "The intention is very nice.",
    "new": "Say intention slowly, please.",
    "audioExample": "audio/example/w0393.mp3"
   },
   {
+   "id": "w0394",
+   "word": "plastic",
+   "old": "Do you have a plastic?",
+   "new": "Plastic has many meanings.",
+   "audioExample": "audio/example/w0394.mp3"
+  },
+  {
+   "id": "w0395",
+   "word": "hate",
+   "old": "The hate is very nice.",
+   "new": "Today I feel hate.",
+   "audioExample": "audio/example/w0395.mp3"
+  },
+  {
    "id": "w0396",
    "word": "shut",
-   "old": "Can you use shut in a sentence?",
+   "old": "I like shut.",
    "new": "Can you use shut in a sentence?",
    "audioExample": "audio/example/w0396.mp3"
   },
   {
+   "id": "w0397",
+   "word": "map",
+   "old": "The map is very nice.",
+   "new": "We use a map to find the museum.",
+   "audioExample": "audio/example/w0397.mp3"
+  },
+  {
+   "id": "w0398",
+   "word": "leaf",
+   "old": "The leaf is very nice.",
+   "new": "A green leaf falls in autumn.",
+   "audioExample": "audio/example/w0398.mp3"
+  },
+  {
    "id": "w0399",
    "word": "pool",
-   "old": "Let's talk about pool today.",
-   "new": "Let's talk about pool today.",
+   "old": "Look at the pool!",
+   "new": "In spring, the pool turns green.",
    "audioExample": "audio/example/w0399.mp3"
+  },
+  {
+   "id": "w0400",
+   "word": "sweet",
+   "old": "I like sweet.",
+   "new": "Honey tastes very sweet.",
+   "audioExample": "audio/example/w0400.mp3"
+  },
+  {
+   "id": "w0401",
+   "word": "bedroom",
+   "old": "The bedroom is very nice.",
+   "new": "My bedroom has a big window.",
+   "audioExample": "audio/example/w0401.mp3"
+  },
+  {
+   "id": "w0402",
+   "word": "salt",
+   "old": "I like salt.",
+   "new": "Add a little salt to the soup.",
+   "audioExample": "audio/example/w0402.mp3"
   },
   {
    "id": "w0403",
    "word": "metal",
-   "old": "Today I learned a new word: metal.",
+   "old": "This is a metal.",
    "new": "Today I learned a new word: metal.",
    "audioExample": "audio/example/w0403.mp3"
   },
   {
    "id": "w0404",
    "word": "shout",
-   "old": "Can you use shout in a sentence?",
+   "old": "The shout is very nice.",
    "new": "Can you use shout in a sentence?",
    "audioExample": "audio/example/w0404.mp3"
   },
   {
+   "id": "w0405",
+   "word": "sugar",
+   "old": "Look at the sugar!",
+   "new": "Tea with sugar tastes sweet.",
+   "audioExample": "audio/example/w0405.mp3"
+  },
+  {
    "id": "w0406",
    "word": "planet",
-   "old": "Can you use planet in a sentence?",
+   "old": "I like planet.",
    "new": "Can you use planet in a sentence?",
    "audioExample": "audio/example/w0406.mp3"
   },
   {
    "id": "w0407",
    "word": "enemy",
-   "old": "Today's word of the day is enemy.",
+   "old": "The enemy is very nice.",
    "new": "Today's word of the day is enemy.",
    "audioExample": "audio/example/w0407.mp3"
   },
   {
    "id": "w0408",
    "word": "pleasure",
-   "old": "The story mentions pleasure.",
+   "old": "This is a pleasure.",
    "new": "The story mentions pleasure.",
    "audioExample": "audio/example/w0408.mp3"
   },
   {
    "id": "w0409",
    "word": "pocket",
-   "old": "Can you use pocket in a sentence?",
+   "old": "Look at the pocket!",
    "new": "Can you use pocket in a sentence?",
    "audioExample": "audio/example/w0409.mp3"
   },
   {
    "id": "w0410",
    "word": "breath",
-   "old": "Can you use breath in a sentence?",
-   "new": "Can you use breath in a sentence?",
+   "old": "The breath is very nice.",
+   "new": "Wash your breath before meals.",
    "audioExample": "audio/example/w0410.mp3"
+  },
+  {
+   "id": "w0411",
+   "word": "nurse",
+   "old": "The nurse is very nice.",
+   "new": "Nurse is used in many ways.",
+   "audioExample": "audio/example/w0411.mp3"
   },
   {
    "id": "w0412",
    "word": "experiment",
-   "old": "The teacher wrote experiment on the board.",
+   "old": "I like experiment.",
    "new": "The teacher wrote experiment on the board.",
    "audioExample": "audio/example/w0412.mp3"
   },
   {
    "id": "w0413",
    "word": "silence",
-   "old": "This lesson teaches us about silence.",
+   "old": "Look at the silence!",
    "new": "This lesson teaches us about silence.",
    "audioExample": "audio/example/w0413.mp3"
   },
   {
    "id": "w0414",
    "word": "storm",
-   "old": "Say storm slowly, please.",
+   "old": "I like storm.",
    "new": "Say storm slowly, please.",
    "audioExample": "audio/example/w0414.mp3"
   },
   {
    "id": "w0415",
    "word": "noise",
-   "old": "Can you use noise in a sentence?",
+   "old": "Do you have a noise?",
    "new": "Can you use noise in a sentence?",
    "audioExample": "audio/example/w0415.mp3"
   },
   {
    "id": "w0416",
    "word": "gate",
-   "old": "We saw gate in a story book.",
+   "old": "This is a gate.",
    "new": "We saw gate in a story book.",
    "audioExample": "audio/example/w0416.mp3"
   },
   {
    "id": "w0417",
    "word": "chest",
-   "old": "Can you use chest in a sentence?",
+   "old": "This is a chest.",
    "new": "Can you use chest in a sentence?",
    "audioExample": "audio/example/w0417.mp3"
   },
   {
+   "id": "w0418",
+   "word": "coal",
+   "old": "This is a coal.",
+   "new": "Coal is not an easy word.",
+   "audioExample": "audio/example/w0418.mp3"
+  },
+  {
+   "id": "w0419",
+   "word": "shirt",
+   "old": "Do you have a shirt?",
+   "new": "Put on a clean shirt.",
+   "audioExample": "audio/example/w0419.mp3"
+  },
+  {
    "id": "w0420",
    "word": "pilot",
-   "old": "The teacher wrote pilot on the board.",
+   "old": "Look at the pilot!",
    "new": "The teacher wrote pilot on the board.",
    "audioExample": "audio/example/w0420.mp3"
   },
   {
    "id": "w0421",
    "word": "suggestion",
-   "old": "Can you use suggestion in a sentence?",
+   "old": "This is a suggestion.",
    "new": "Can you use suggestion in a sentence?",
    "audioExample": "audio/example/w0421.mp3"
   },
   {
    "id": "w0422",
    "word": "passage",
-   "old": "Say passage slowly, please.",
+   "old": "Do you have a passage?",
    "new": "Say passage slowly, please.",
    "audioExample": "audio/example/w0422.mp3"
   },
   {
    "id": "w0423",
    "word": "steal",
-   "old": "The teacher wrote steal on the board.",
+   "old": "I steal every day.",
    "new": "The teacher wrote steal on the board.",
    "audioExample": "audio/example/w0423.mp3"
   },
   {
+   "id": "w0424",
+   "word": "lake",
+   "old": "This is a lake.",
+   "new": "We row a boat on the lake.",
+   "audioExample": "audio/example/w0424.mp3"
+  },
+  {
    "id": "w0425",
    "word": "bowl",
-   "old": "We saw bowl in a story book.",
+   "old": "Do you have a bowl?",
    "new": "We saw bowl in a story book.",
    "audioExample": "audio/example/w0425.mp3"
   },
   {
+   "id": "w0426",
+   "word": "ocean",
+   "old": "Look at the ocean!",
+   "new": "Whales live in the deep ocean.",
+   "audioExample": "audio/example/w0426.mp3"
+  },
+  {
    "id": "w0427",
    "word": "neighbour",
-   "old": "The story mentions neighbour.",
+   "old": "I neighbour every day.",
    "new": "The story mentions neighbour.",
    "audioExample": "audio/example/w0427.mp3"
   },
   {
    "id": "w0428",
    "word": "mirror",
-   "old": "Let's talk about mirror today.",
+   "old": "This is a mirror.",
    "new": "Let's talk about mirror today.",
    "audioExample": "audio/example/w0428.mp3"
   },
   {
+   "id": "w0429",
+   "word": "wash",
+   "old": "I like wash.",
+   "new": "Wash your hands before meals.",
+   "audioExample": "audio/example/w0429.mp3"
+  },
+  {
    "id": "w0430",
    "word": "iron",
-   "old": "Can you use iron in a sentence?",
+   "old": "Look at the iron!",
    "new": "Can you use iron in a sentence?",
    "audioExample": "audio/example/w0430.mp3"
   },
   {
    "id": "w0431",
    "word": "servant",
-   "old": "Say servant slowly, please.",
+   "old": "This is a servant.",
    "new": "Say servant slowly, please.",
    "audioExample": "audio/example/w0431.mp3"
   },
   {
    "id": "w0432",
    "word": "engineer",
-   "old": "We saw engineer in a story book.",
+   "old": "I like engineer.",
    "new": "We saw engineer in a story book.",
    "audioExample": "audio/example/w0432.mp3"
   },
   {
+   "id": "w0433",
+   "word": "beach",
+   "old": "Do you have a beach?",
+   "new": "We build sandcastles on the beach.",
+   "audioExample": "audio/example/w0433.mp3"
+  },
+  {
+   "id": "w0434",
+   "word": "hero",
+   "old": "This is a hero.",
+   "new": "Hero is not an easy word.",
+   "audioExample": "audio/example/w0434.mp3"
+  },
+  {
    "id": "w0435",
    "word": "height",
-   "old": "Can you use height in a sentence?",
+   "old": "Do you have a height?",
    "new": "Can you use height in a sentence?",
    "audioExample": "audio/example/w0435.mp3"
   },
   {
+   "id": "w0436",
+   "word": "vegetable",
+   "old": "The vegetable is very nice.",
+   "new": "Eat your vegetables, please.",
+   "audioExample": "audio/example/w0436.mp3"
+  },
+  {
    "id": "w0437",
    "word": "dish",
-   "old": "Say dish slowly, please.",
+   "old": "The dish is very nice.",
    "new": "Say dish slowly, please.",
    "audioExample": "audio/example/w0437.mp3"
   },
   {
    "id": "w0438",
    "word": "palace",
-   "old": "This lesson teaches us about palace.",
+   "old": "Look at the palace!",
    "new": "This lesson teaches us about palace.",
    "audioExample": "audio/example/w0438.mp3"
   },
   {
    "id": "w0439",
    "word": "rush",
-   "old": "The story mentions rush.",
+   "old": "Do you have a rush?",
    "new": "The story mentions rush.",
    "audioExample": "audio/example/w0439.mp3"
   },
   {
    "id": "w0440",
    "word": "knock",
-   "old": "We saw knock in a story book.",
+   "old": "I like knock.",
    "new": "We saw knock in a story book.",
    "audioExample": "audio/example/w0440.mp3"
   },
   {
    "id": "w0441",
    "word": "plenty",
-   "old": "Let's talk about plenty today.",
+   "old": "This is a plenty.",
    "new": "Let's talk about plenty today.",
    "audioExample": "audio/example/w0441.mp3"
   },
   {
    "id": "w0442",
    "word": "wheel",
-   "old": "Let's talk about wheel today.",
-   "new": "Let's talk about wheel today.",
+   "old": "Look at the wheel!",
+   "new": "The wheel stops at the light.",
    "audioExample": "audio/example/w0442.mp3"
   },
   {
    "id": "w0443",
    "word": "passenger",
-   "old": "Can you use passenger in a sentence?",
+   "old": "Do you have a passenger?",
    "new": "Can you use passenger in a sentence?",
    "audioExample": "audio/example/w0443.mp3"
   },
   {
    "id": "w0444",
    "word": "solid",
-   "old": "My notebook has the word solid.",
+   "old": "This is a solid.",
    "new": "My notebook has the word solid.",
    "audioExample": "audio/example/w0444.mp3"
   },
   {
+   "id": "w0445",
+   "word": "hat",
+   "old": "Look at the hat!",
+   "new": "Put on your hat in the sun.",
+   "audioExample": "audio/example/w0445.mp3"
+  },
+  {
+   "id": "w0446",
+   "word": "breakfast",
+   "old": "This is a breakfast.",
+   "new": "We have eggs and milk for breakfast.",
+   "audioExample": "audio/example/w0446.mp3"
+  },
+  {
    "id": "w0447",
    "word": "metre",
-   "old": "My notebook has the word metre.",
+   "old": "This is a metre.",
    "new": "My notebook has the word metre.",
    "audioExample": "audio/example/w0447.mp3"
   },
   {
+   "id": "w0448",
+   "word": "cheese",
+   "old": "This is a cheese.",
+   "new": "Pizza has melted cheese on top.",
+   "audioExample": "audio/example/w0448.mp3"
+  },
+  {
    "id": "w0449",
    "word": "tower",
-   "old": "Can you spell tower?",
+   "old": "This is a tower.",
    "new": "Can you spell tower?",
    "audioExample": "audio/example/w0449.mp3"
   },
   {
+   "id": "w0450",
+   "word": "coat",
+   "old": "I like coat.",
+   "new": "Put on your coat before going out.",
+   "audioExample": "audio/example/w0450.mp3"
+  },
+  {
    "id": "w0451",
    "word": "steel",
-   "old": "The teacher wrote steel on the board.",
+   "old": "I like steel.",
    "new": "The teacher wrote steel on the board.",
    "audioExample": "audio/example/w0451.mp3"
   },
   {
+   "id": "w0452",
+   "word": "have",
+   "old": "Let's have together.",
+   "new": "I have a red ball.",
+   "audioExample": "audio/example/w0452.mp3"
+  },
+  {
+   "id": "w0453",
+   "word": "time",
+   "old": "This is a time.",
+   "new": "What time is it now?",
+   "audioExample": "audio/example/w0453.mp3"
+  },
+  {
+   "id": "w0454",
+   "word": "people",
+   "old": "This is a people.",
+   "new": "Many people wait for the bus.",
+   "audioExample": "audio/example/w0454.mp3"
+  },
+  {
+   "id": "w0455",
+   "word": "no",
+   "old": "The no is very nice.",
+   "new": "No, thank you.",
+   "audioExample": "audio/example/w0455.mp3"
+  },
+  {
    "id": "w0456",
    "word": "left",
-   "old": "My notebook has the word left.",
+   "old": "I like left.",
    "new": "My notebook has the word left.",
    "audioExample": "audio/example/w0456.mp3"
   },
   {
+   "id": "w0457",
+   "word": "inch",
+   "old": "I like inch.",
+   "new": "Inch has many meanings.",
+   "audioExample": "audio/example/w0457.mp3"
+  },
+  {
    "id": "w0458",
    "word": "dear",
-   "old": "Can you spell dear?",
+   "old": "I like dear.",
    "new": "Can you spell dear?",
    "audioExample": "audio/example/w0458.mp3"
   },
   {
    "id": "w0459",
    "word": "poem",
-   "old": "Today's word of the day is poem.",
-   "new": "Today's word of the day is poem.",
+   "old": "This is a poem.",
+   "new": "The poem is on my desk.",
    "audioExample": "audio/example/w0459.mp3"
+  },
+  {
+   "id": "w0460",
+   "word": "sand",
+   "old": "This is a sand.",
+   "new": "Sand is soft on the beach.",
+   "audioExample": "audio/example/w0460.mp3"
   },
   {
    "id": "w0461",
    "word": "lock",
-   "old": "Let's talk about lock today.",
+   "old": "The lock is very nice.",
    "new": "Let's talk about lock today.",
    "audioExample": "audio/example/w0461.mp3"
   },
   {
    "id": "w0462",
    "word": "discovery",
-   "old": "We saw discovery in a story book.",
+   "old": "The discovery is very nice.",
    "new": "We saw discovery in a story book.",
    "audioExample": "audio/example/w0462.mp3"
   },
   {
    "id": "w0463",
    "word": "stream",
-   "old": "The dictionary explains stream.",
+   "old": "This is a stream.",
    "new": "The dictionary explains stream.",
    "audioExample": "audio/example/w0463.mp3"
   },
   {
    "id": "w0464",
    "word": "habit",
-   "old": "Today I learned a new word: habit.",
+   "old": "Do you have a habit?",
    "new": "Today I learned a new word: habit.",
    "audioExample": "audio/example/w0464.mp3"
   },
   {
    "id": "w0465",
    "word": "knife",
-   "old": "I practice saying knife every day.",
+   "old": "Look at the knife!",
    "new": "I practice saying knife every day.",
    "audioExample": "audio/example/w0465.mp3"
   },
   {
    "id": "w0466",
    "word": "silver",
-   "old": "My notebook has the word silver.",
-   "new": "My notebook has the word silver.",
+   "old": "This is a silver.",
+   "new": "Her dress is silver today.",
    "audioExample": "audio/example/w0466.mp3"
   },
   {
    "id": "w0467",
    "word": "joke",
-   "old": "We saw joke in a story book.",
+   "old": "Look at the joke!",
    "new": "We saw joke in a story book.",
    "audioExample": "audio/example/w0467.mp3"
   },
   {
    "id": "w0468",
    "word": "sudden",
-   "old": "I practice saying sudden every day.",
+   "old": "I like sudden.",
    "new": "I practice saying sudden every day.",
    "audioExample": "audio/example/w0468.mp3"
   },
   {
+   "id": "w0469",
+   "word": "autumn",
+   "old": "This is a autumn.",
+   "new": "Leaves turn yellow in autumn.",
+   "audioExample": "audio/example/w0469.mp3"
+  },
+  {
    "id": "w0470",
    "word": "potato",
-   "old": "I practice saying potato every day.",
+   "old": "Look at the potato!",
    "new": "I practice saying potato every day.",
    "audioExample": "audio/example/w0470.mp3"
   },
   {
+   "id": "w0471",
+   "word": "jacket",
+   "old": "Do you have a jacket?",
+   "new": "He wears a warm jacket in winter.",
+   "audioExample": "audio/example/w0471.mp3"
+  },
+  {
    "id": "w0472",
    "word": "illness",
-   "old": "We saw illness in a story book.",
+   "old": "The illness is very nice.",
    "new": "We saw illness in a story book.",
    "audioExample": "audio/example/w0472.mp3"
   },
   {
+   "id": "w0473",
+   "word": "uncle",
+   "old": "I like uncle.",
+   "new": "Our uncle cooks the best dinner.",
+   "audioExample": "audio/example/w0473.mp3"
+  },
+  {
+   "id": "w0474",
+   "word": "kiss",
+   "old": "Do you have a kiss?",
+   "new": "She likes to kiss at the park.",
+   "audioExample": "audio/example/w0474.mp3"
+  },
+  {
+   "id": "w0475",
+   "word": "cap",
+   "old": "The cap is very nice.",
+   "new": "The baseball cap is red.",
+   "audioExample": "audio/example/w0475.mp3"
+  },
+  {
    "id": "w0476",
    "word": "wealth",
-   "old": "We saw wealth in a story book.",
+   "old": "Do you have a wealth?",
    "new": "We saw wealth in a story book.",
    "audioExample": "audio/example/w0476.mp3"
   },
   {
+   "id": "w0477",
+   "word": "pale",
+   "old": "Do you have a pale?",
+   "new": "Pale is not an easy word.",
+   "audioExample": "audio/example/w0477.mp3"
+  },
+  {
    "id": "w0478",
    "word": "symbol",
-   "old": "My notebook has the word symbol.",
+   "old": "Look at the symbol!",
    "new": "My notebook has the word symbol.",
    "audioExample": "audio/example/w0478.mp3"
   },
   {
    "id": "w0479",
    "word": "wet",
-   "old": "Today's word of the day is wet.",
+   "old": "Look at the wet!",
    "new": "Today's word of the day is wet.",
    "audioExample": "audio/example/w0479.mp3"
   },
   {
    "id": "w0480",
    "word": "monitor",
-   "old": "Today I learned a new word: monitor.",
+   "old": "I like monitor.",
    "new": "Today I learned a new word: monitor.",
    "audioExample": "audio/example/w0480.mp3"
   },
   {
    "id": "w0481",
    "word": "honour",
-   "old": "Today's word of the day is honour.",
+   "old": "This is a honour.",
    "new": "Today's word of the day is honour.",
    "audioExample": "audio/example/w0481.mp3"
   },
   {
    "id": "w0482",
    "word": "luck",
-   "old": "Can you spell luck?",
+   "old": "I like luck.",
    "new": "Can you spell luck?",
    "audioExample": "audio/example/w0482.mp3"
   },
   {
+   "id": "w0483",
+   "word": "smell",
+   "old": "I like smell.",
+   "new": "Flowers smell very nice.",
+   "audioExample": "audio/example/w0483.mp3"
+  },
+  {
    "id": "w0484",
    "word": "tourist",
-   "old": "I practice saying tourist every day.",
+   "old": "The tourist is very nice.",
    "new": "I practice saying tourist every day.",
    "audioExample": "audio/example/w0484.mp3"
   },
   {
    "id": "w0485",
    "word": "butter",
-   "old": "The dictionary explains butter.",
+   "old": "The butter is very nice.",
    "new": "The dictionary explains butter.",
    "audioExample": "audio/example/w0485.mp3"
   },
   {
+   "id": "w0486",
+   "word": "bathroom",
+   "old": "Look at the bathroom!",
+   "new": "Take a shower in the bathroom.",
+   "audioExample": "audio/example/w0486.mp3"
+  },
+  {
+   "id": "w0487",
+   "word": "toy",
+   "old": "The toy is very nice.",
+   "new": "My favorite toy is a robot.",
+   "audioExample": "audio/example/w0487.mp3"
+  },
+  {
    "id": "w0488",
    "word": "furniture",
-   "old": "Today's word of the day is furniture.",
+   "old": "I like furniture.",
    "new": "Today's word of the day is furniture.",
    "audioExample": "audio/example/w0488.mp3"
   },
   {
+   "id": "w0489",
+   "word": "birthday",
+   "old": "I like birthday.",
+   "new": "My birthday is in June.",
+   "audioExample": "audio/example/w0489.mp3"
+  },
+  {
+   "id": "w0490",
+   "word": "flag",
+   "old": "Do you have a flag?",
+   "new": "The flag flies in the wind.",
+   "audioExample": "audio/example/w0490.mp3"
+  },
+  {
    "id": "w0491",
    "word": "swing",
-   "old": "Let's talk about swing today.",
-   "new": "Let's talk about swing today.",
+   "old": "This is a swing.",
+   "new": "Try to swing slowly.",
    "audioExample": "audio/example/w0491.mp3"
   },
   {
    "id": "w0492",
    "word": "mail",
-   "old": "Let's talk about mail today.",
+   "old": "This is a mail.",
    "new": "Let's talk about mail today.",
    "audioExample": "audio/example/w0492.mp3"
   },
   {
+   "id": "w0493",
+   "word": "stomach",
+   "old": "Do you have a stomach?",
+   "new": "A full stomach after dinner.",
+   "audioExample": "audio/example/w0493.mp3"
+  },
+  {
    "id": "w0494",
    "word": "concert",
-   "old": "Today's word of the day is concert.",
+   "old": "The concert is very nice.",
    "new": "Today's word of the day is concert.",
    "audioExample": "audio/example/w0494.mp3"
   },
   {
+   "id": "w0495",
+   "word": "clock",
+   "old": "This is a clock.",
+   "new": "The clock on the wall says three.",
+   "audioExample": "audio/example/w0495.mp3"
+  },
+  {
    "id": "w0496",
    "word": "tail",
-   "old": "Can you use tail in a sentence?",
+   "old": "Look at the tail!",
    "new": "Can you use tail in a sentence?",
    "audioExample": "audio/example/w0496.mp3"
   },
   {
    "id": "w0497",
    "word": "heaven",
-   "old": "This lesson teaches us about heaven.",
+   "old": "This is a heaven.",
    "new": "This lesson teaches us about heaven.",
    "audioExample": "audio/example/w0497.mp3"
   },
   {
+   "id": "w0498",
+   "word": "chocolate",
+   "old": "I like chocolate.",
+   "new": "A small square of chocolate after dinner.",
+   "audioExample": "audio/example/w0498.mp3"
+  },
+  {
    "id": "w0499",
    "word": "sweep",
-   "old": "Today I learned a new word: sweep.",
+   "old": "Look at the sweep!",
    "new": "Today I learned a new word: sweep.",
    "audioExample": "audio/example/w0499.mp3"
   },
   {
    "id": "w0500",
    "word": "bell",
-   "old": "Let's talk about bell today.",
+   "old": "I like bell.",
    "new": "Let's talk about bell today.",
    "audioExample": "audio/example/w0500.mp3"
   },
   {
    "id": "w0501",
    "word": "blind",
-   "old": "The story mentions blind.",
+   "old": "I like blind.",
    "new": "The story mentions blind.",
    "audioExample": "audio/example/w0501.mp3"
   },
   {
    "id": "w0502",
    "word": "plain",
-   "old": "Say plain slowly, please.",
+   "old": "Look at the plain!",
    "new": "Say plain slowly, please.",
    "audioExample": "audio/example/w0502.mp3"
   },
   {
+   "id": "w0503",
+   "word": "pride",
+   "old": "The pride is very nice.",
+   "new": "Pride has many meanings.",
+   "audioExample": "audio/example/w0503.mp3"
+  },
+  {
    "id": "w0504",
    "word": "joy",
-   "old": "Can you use joy in a sentence?",
+   "old": "I like joy.",
    "new": "Can you use joy in a sentence?",
    "audioExample": "audio/example/w0504.mp3"
   },
   {
    "id": "w0505",
    "word": "sail",
-   "old": "Can you spell sail?",
+   "old": "Do you have a sail?",
    "new": "Can you spell sail?",
    "audioExample": "audio/example/w0505.mp3"
   },
   {
    "id": "w0506",
    "word": "diary",
-   "old": "I practice saying diary every day.",
+   "old": "Look at the diary!",
    "new": "I practice saying diary every day.",
    "audioExample": "audio/example/w0506.mp3"
   },
   {
    "id": "w0507",
    "word": "repair",
-   "old": "We saw repair in a story book.",
+   "old": "Look at the repair!",
    "new": "We saw repair in a story book.",
    "audioExample": "audio/example/w0507.mp3"
   },
   {
+   "id": "w0508",
+   "word": "trousers",
+   "old": "Look at the trousers!",
+   "new": "He wears black trousers to work.",
+   "audioExample": "audio/example/w0508.mp3"
+  },
+  {
    "id": "w0509",
    "word": "friendship",
-   "old": "Can you use friendship in a sentence?",
+   "old": "Look at the friendship!",
    "new": "Can you use friendship in a sentence?",
    "audioExample": "audio/example/w0509.mp3"
   },
   {
    "id": "w0510",
    "word": "cotton",
-   "old": "Let's talk about cotton today.",
+   "old": "Look at the cotton!",
    "new": "Let's talk about cotton today.",
    "audioExample": "audio/example/w0510.mp3"
   },
   {
+   "id": "w0511",
+   "word": "look",
+   "old": "Look at the look!",
+   "new": "Look at the beautiful sky.",
+   "audioExample": "audio/example/w0511.mp3"
+  },
+  {
    "id": "w0512",
    "word": "may",
-   "old": "The dictionary explains may.",
-   "new": "The dictionary explains may.",
+   "old": "Look at the may!",
+   "new": "Last may, it rained a lot.",
    "audioExample": "audio/example/w0512.mp3"
+  },
+  {
+   "id": "w0513",
+   "word": "want",
+   "old": "Look at the want!",
+   "new": "I want a glass of milk.",
+   "audioExample": "audio/example/w0513.mp3"
+  },
+  {
+   "id": "w0514",
+   "word": "way",
+   "old": "The way is very nice.",
+   "new": "We wave at the passing way.",
+   "audioExample": "audio/example/w0514.mp3"
   },
   {
    "id": "w0515",
    "word": "use",
-   "old": "The teacher wrote use on the board.",
+   "old": "The use is very nice.",
    "new": "The teacher wrote use on the board.",
    "audioExample": "audio/example/w0515.mp3"
   },
   {
+   "id": "w0516",
+   "word": "man",
+   "old": "The man is very nice.",
+   "new": "The man carries a big box.",
+   "audioExample": "audio/example/w0516.mp3"
+  },
+  {
    "id": "w0517",
    "word": "thing",
-   "old": "This lesson teaches us about thing.",
+   "old": "Do you have a thing?",
    "new": "This lesson teaches us about thing.",
    "audioExample": "audio/example/w0517.mp3"
   },
   {
+   "id": "w0518",
+   "word": "many",
+   "old": "I like many.",
+   "new": "Many children like candy.",
+   "audioExample": "audio/example/w0518.mp3"
+  },
+  {
    "id": "w0519",
    "word": "tiny",
-   "old": "We saw tiny in a story book.",
+   "old": "Look at the tiny!",
    "new": "We saw tiny in a story book.",
    "audioExample": "audio/example/w0519.mp3"
   },
   {
    "id": "w0520",
    "word": "cancel",
-   "old": "The teacher wrote cancel on the board.",
+   "old": "This is a cancel.",
    "new": "The teacher wrote cancel on the board.",
    "audioExample": "audio/example/w0520.mp3"
   },
   {
+   "id": "w0521",
+   "word": "dare",
+   "old": "I like dare.",
+   "new": "Dare is not an easy word.",
+   "audioExample": "audio/example/w0521.mp3"
+  },
+  {
+   "id": "w0522",
+   "word": "brush",
+   "old": "This is a brush.",
+   "new": "We brush on weekends.",
+   "audioExample": "audio/example/w0522.mp3"
+  },
+  {
+   "id": "w0523",
+   "word": "pet",
+   "old": "Look at the pet!",
+   "new": "A dog is a friendly pet.",
+   "audioExample": "audio/example/w0523.mp3"
+  },
+  {
    "id": "w0524",
    "word": "cinema",
-   "old": "Can you spell cinema?",
+   "old": "I like cinema.",
    "new": "Can you spell cinema?",
    "audioExample": "audio/example/w0524.mp3"
   },
   {
    "id": "w0525",
    "word": "courage",
-   "old": "We saw courage in a story book.",
+   "old": "Look at the courage!",
    "new": "We saw courage in a story book.",
    "audioExample": "audio/example/w0525.mp3"
   },
   {
+   "id": "w0526",
+   "word": "spell",
+   "old": "This is a spell.",
+   "new": "Can you spell your name?",
+   "audioExample": "audio/example/w0526.mp3"
+  },
+  {
+   "id": "w0527",
+   "word": "magic",
+   "old": "The magic is very nice.",
+   "new": "Magic is not an easy word.",
+   "audioExample": "audio/example/w0527.mp3"
+  },
+  {
    "id": "w0528",
    "word": "spare",
-   "old": "Today's word of the day is spare.",
+   "old": "The spare is very nice.",
    "new": "Today's word of the day is spare.",
    "audioExample": "audio/example/w0528.mp3"
   },
   {
+   "id": "w0529",
+   "word": "shame",
+   "old": "The shame is very nice.",
+   "new": "Shame is not an easy word.",
+   "audioExample": "audio/example/w0529.mp3"
+  },
+  {
    "id": "w0530",
    "word": "praise",
-   "old": "Today I learned a new word: praise.",
+   "old": "This is a praise.",
    "new": "Today I learned a new word: praise.",
    "audioExample": "audio/example/w0530.mp3"
   },
   {
    "id": "w0531",
    "word": "regret",
-   "old": "My notebook has the word regret.",
+   "old": "The regret is very nice.",
    "new": "My notebook has the word regret.",
    "audioExample": "audio/example/w0531.mp3"
   },
   {
+   "id": "w0532",
+   "word": "stamp",
+   "old": "Do you have a stamp?",
+   "new": "Stamp has many meanings.",
+   "audioExample": "audio/example/w0532.mp3"
+  },
+  {
    "id": "w0533",
    "word": "ton",
-   "old": "Today I learned a new word: ton.",
+   "old": "Look at the ton!",
    "new": "Today I learned a new word: ton.",
    "audioExample": "audio/example/w0533.mp3"
   },
   {
    "id": "w0534",
    "word": "drum",
-   "old": "Today I learned a new word: drum.",
+   "old": "Look at the drum!",
    "new": "Today I learned a new word: drum.",
    "audioExample": "audio/example/w0534.mp3"
   },
   {
+   "id": "w0535",
+   "word": "exam",
+   "old": "Look at the exam!",
+   "new": "The math exam is on Friday.",
+   "audioExample": "audio/example/w0535.mp3"
+  },
+  {
+   "id": "w0536",
+   "word": "penny",
+   "old": "This is a penny.",
+   "new": "Penny has many meanings.",
+   "audioExample": "audio/example/w0536.mp3"
+  },
+  {
+   "id": "w0537",
+   "word": "shy",
+   "old": "This is a shy.",
+   "new": "The good news makes me shy.",
+   "audioExample": "audio/example/w0537.mp3"
+  },
+  {
+   "id": "w0538",
+   "word": "all",
+   "old": "The all is very nice.",
+   "new": "All students stand up.",
+   "audioExample": "audio/example/w0538.mp3"
+  },
+  {
+   "id": "w0539",
+   "word": "woman",
+   "old": "This is a woman.",
+   "new": "That woman is a doctor.",
+   "audioExample": "audio/example/w0539.mp3"
+  },
+  {
+   "id": "w0540",
+   "word": "still",
+   "old": "Do you have a still?",
+   "new": "He is still sleeping.",
+   "audioExample": "audio/example/w0540.mp3"
+  },
+  {
+   "id": "w0541",
+   "word": "child",
+   "old": "The child is very nice.",
+   "new": "Every child loves candy.",
+   "audioExample": "audio/example/w0541.mp3"
+  },
+  {
    "id": "w0542",
    "word": "life",
-   "old": "The story mentions life.",
+   "old": "This is a life.",
    "new": "The story mentions life.",
    "audioExample": "audio/example/w0542.mp3"
   },
   {
+   "id": "w0543",
+   "word": "work",
+   "old": "Do you have a work?",
+   "new": "Work is not an easy word.",
+   "audioExample": "audio/example/w0543.mp3"
+  },
+  {
    "id": "w0544",
    "word": "own",
-   "old": "Can you use own in a sentence?",
+   "old": "I like own.",
    "new": "Can you use own in a sentence?",
    "audioExample": "audio/example/w0544.mp3"
   },
   {
+   "id": "w0545",
+   "word": "call",
+   "old": "This is a call.",
+   "new": "I call my grandma on Sunday.",
+   "audioExample": "audio/example/w0545.mp3"
+  },
+  {
+   "id": "w0546",
+   "word": "world",
+   "old": "This is a world.",
+   "new": "World has many meanings.",
+   "audioExample": "audio/example/w0546.mp3"
+  },
+  {
    "id": "w0547",
    "word": "government",
-   "old": "Today I learned a new word: government.",
+   "old": "The government is very nice.",
    "new": "Today I learned a new word: government.",
    "audioExample": "audio/example/w0547.mp3"
   },
   {
    "id": "w0548",
    "word": "leave",
-   "old": "Let's talk about leave today.",
+   "old": "Do you have a leave?",
    "new": "Let's talk about leave today.",
    "audioExample": "audio/example/w0548.mp3"
   },
   {
+   "id": "w0549",
+   "word": "try",
+   "old": "Look at the try!",
+   "new": "Try again, you can do it.",
+   "audioExample": "audio/example/w0549.mp3"
+  },
+  {
+   "id": "w0550",
+   "word": "need",
+   "old": "The need is very nice.",
+   "new": "Plants need sunlight and water.",
+   "audioExample": "audio/example/w0550.mp3"
+  },
+  {
    "id": "w0551",
    "word": "state",
-   "old": "Say state slowly, please.",
+   "old": "Do you have a state?",
    "new": "Say state slowly, please.",
    "audioExample": "audio/example/w0551.mp3"
   },
   {
+   "id": "w0552",
+   "word": "high",
+   "old": "I like high.",
+   "new": "The plane flies high in the sky.",
+   "audioExample": "audio/example/w0552.mp3"
+  },
+  {
+   "id": "w0553",
+   "word": "group",
+   "old": "I like group.",
+   "new": "Group is not an easy word.",
+   "audioExample": "audio/example/w0553.mp3"
+  },
+  {
    "id": "w0554",
    "word": "number",
-   "old": "The story mentions number.",
+   "old": "This is a number.",
    "new": "The story mentions number.",
    "audioExample": "audio/example/w0554.mp3"
   },
   {
    "id": "w0555",
    "word": "most",
-   "old": "We saw most in a story book.",
+   "old": "I like most.",
    "new": "We saw most in a story book.",
    "audioExample": "audio/example/w0555.mp3"
   },
   {
+   "id": "w0556",
+   "word": "much",
+   "old": "I like much.",
+   "new": "Thank you very much!",
+   "audioExample": "audio/example/w0556.mp3"
+  },
+  {
    "id": "w0557",
    "word": "compare",
-   "old": "Today's word of the day is compare.",
+   "old": "Let's compare together.",
    "new": "Today's word of the day is compare.",
    "audioExample": "audio/example/w0557.mp3"
   },
   {
    "id": "w0558",
    "word": "healthy",
-   "old": "The teacher wrote healthy on the board.",
+   "old": "Look at the healthy!",
    "new": "The teacher wrote healthy on the board.",
    "audioExample": "audio/example/w0558.mp3"
   },
   {
    "id": "w0559",
    "word": "lovely",
-   "old": "Let's talk about lovely today.",
+   "old": "Look at the lovely!",
    "new": "Let's talk about lovely today.",
    "audioExample": "audio/example/w0559.mp3"
   },
   {
+   "id": "w0560",
+   "word": "alive",
+   "old": "I like alive.",
+   "new": "Alive is used in many ways.",
+   "audioExample": "audio/example/w0560.mp3"
+  },
+  {
+   "id": "w0561",
+   "word": "thin",
+   "old": "This is a thin.",
+   "new": "Thin is not an easy word.",
+   "audioExample": "audio/example/w0561.mp3"
+  },
+  {
    "id": "w0562",
    "word": "empty",
-   "old": "This lesson teaches us about empty.",
-   "new": "This lesson teaches us about empty.",
+   "old": "I like empty.",
+   "new": "Today I feel empty.",
    "audioExample": "audio/example/w0562.mp3"
   },
   {
    "id": "w0563",
    "word": "thick",
-   "old": "We saw thick in a story book.",
+   "old": "Look at the thick!",
    "new": "We saw thick in a story book.",
    "audioExample": "audio/example/w0563.mp3"
   },
   {
+   "id": "w0564",
+   "word": "busy",
+   "old": "I like busy.",
+   "new": "The good news makes me busy.",
+   "audioExample": "audio/example/w0564.mp3"
+  },
+  {
    "id": "w0565",
    "word": "funny",
-   "old": "Say funny slowly, please.",
+   "old": "Do you have a funny?",
    "new": "Say funny slowly, please.",
    "audioExample": "audio/example/w0565.mp3"
   },
   {
    "id": "w0566",
    "word": "crazy",
-   "old": "Today's word of the day is crazy.",
+   "old": "I like crazy.",
    "new": "Today's word of the day is crazy.",
    "audioExample": "audio/example/w0566.mp3"
   },
   {
    "id": "w0567",
    "word": "ancient",
-   "old": "The story mentions ancient.",
+   "old": "Do you have a ancient?",
    "new": "The story mentions ancient.",
    "audioExample": "audio/example/w0567.mp3"
   },
   {
+   "id": "w0568",
+   "word": "smart",
+   "old": "Do you have a smart?",
+   "new": "Smart is not an easy word.",
+   "audioExample": "audio/example/w0568.mp3"
+  },
+  {
    "id": "w0569",
    "word": "proud",
-   "old": "Can you spell proud?",
-   "new": "Can you spell proud?",
+   "old": "This is a proud.",
+   "new": "Being proud is normal sometimes.",
    "audioExample": "audio/example/w0569.mp3"
+  },
+  {
+   "id": "w0570",
+   "word": "lucky",
+   "old": "The lucky is very nice.",
+   "new": "Lucky has many meanings.",
+   "audioExample": "audio/example/w0570.mp3"
   },
   {
    "id": "w0571",
    "word": "fridge",
-   "old": "The story mentions fridge.",
+   "old": "Do you have a fridge?",
    "new": "The story mentions fridge.",
    "audioExample": "audio/example/w0571.mp3"
   },
   {
    "id": "w0572",
    "word": "cough",
-   "old": "I practice saying cough every day.",
-   "new": "I practice saying cough every day.",
+   "old": "Look at the cough!",
+   "new": "I cough every morning.",
    "audioExample": "audio/example/w0572.mp3"
+  },
+  {
+   "id": "w0573",
+   "word": "out",
+   "old": "The out is very nice.",
+   "new": "Out is not an easy word.",
+   "audioExample": "audio/example/w0573.mp3"
   },
   {
    "id": "w0574",
    "word": "show",
-   "old": "The teacher wrote show on the board.",
+   "old": "This is a show.",
    "new": "The teacher wrote show on the board.",
    "audioExample": "audio/example/w0574.mp3"
   },
   {
+   "id": "w0575",
+   "word": "house",
+   "old": "The house is very nice.",
+   "new": "Their house has a red roof.",
+   "audioExample": "audio/example/w0575.mp3"
+  },
+  {
    "id": "w0576",
    "word": "area",
-   "old": "Say area slowly, please.",
+   "old": "Do you have a area?",
    "new": "Say area slowly, please.",
    "audioExample": "audio/example/w0576.mp3"
   },
   {
    "id": "w0577",
    "word": "company",
-   "old": "Can you spell company?",
+   "old": "Look at the company!",
    "new": "Can you spell company?",
    "audioExample": "audio/example/w0577.mp3"
   },
   {
    "id": "w0578",
    "word": "while",
-   "old": "Say while slowly, please.",
-   "new": "Say while slowly, please.",
+   "old": "I like while.",
+   "new": "This while was sunny.",
    "audioExample": "audio/example/w0578.mp3"
+  },
+  {
+   "id": "w0579",
+   "word": "problem",
+   "old": "Do you have a problem?",
+   "new": "Today we learned about problem.",
+   "audioExample": "audio/example/w0579.mp3"
   },
   {
    "id": "w0580",
    "word": "keep",
-   "old": "My notebook has the word keep.",
+   "old": "Do you have a keep?",
    "new": "My notebook has the word keep.",
    "audioExample": "audio/example/w0580.mp3"
   },
   {
    "id": "w0581",
    "word": "service",
-   "old": "The teacher wrote service on the board.",
+   "old": "Look at the service!",
    "new": "The teacher wrote service on the board.",
    "audioExample": "audio/example/w0581.mp3"
   },
   {
    "id": "w0582",
    "word": "country",
-   "old": "Today I learned a new word: country.",
+   "old": "Do you have a country?",
    "new": "Today I learned a new word: country.",
    "audioExample": "audio/example/w0582.mp3"
   },
   {
+   "id": "w0583",
+   "word": "party",
+   "old": "Do you have a party?",
+   "new": "We have a birthday party at home.",
+   "audioExample": "audio/example/w0583.mp3"
+  },
+  {
+   "id": "w0584",
+   "word": "help",
+   "old": "Look at the help!",
+   "new": "Please help me find my pen.",
+   "audioExample": "audio/example/w0584.mp3"
+  },
+  {
+   "id": "w0585",
+   "word": "talk",
+   "old": "Look at the talk!",
+   "new": "Let's talk about your holiday.",
+   "audioExample": "audio/example/w0585.mp3"
+  },
+  {
+   "id": "w0586",
+   "word": "turn",
+   "old": "Look at the turn!",
+   "new": "Turn left at the corner.",
+   "audioExample": "audio/example/w0586.mp3"
+  },
+  {
+   "id": "w0587",
+   "word": "start",
+   "old": "Do you have a start?",
+   "new": "The movie starts at six.",
+   "audioExample": "audio/example/w0587.mp3"
+  },
+  {
    "id": "w0588",
    "word": "point",
-   "old": "This lesson teaches us about point.",
-   "new": "This lesson teaches us about point.",
+   "old": "The point is very nice.",
+   "new": "She likes to point at the park.",
    "audioExample": "audio/example/w0588.mp3"
   },
   {
    "id": "w0589",
    "word": "hold",
-   "old": "Let's talk about hold today.",
+   "old": "Do you have a hold?",
    "new": "Let's talk about hold today.",
    "audioExample": "audio/example/w0589.mp3"
   },
   {
    "id": "w0590",
    "word": "member",
-   "old": "We saw member in a story book.",
+   "old": "Look at the member!",
    "new": "We saw member in a story book.",
    "audioExample": "audio/example/w0590.mp3"
   },
   {
+   "id": "w0591",
+   "word": "end",
+   "old": "I like end.",
+   "new": "The class ends at three.",
+   "audioExample": "audio/example/w0591.mp3"
+  },
+  {
    "id": "w0592",
    "word": "word",
-   "old": "Can you spell word?",
+   "old": "I like word.",
    "new": "Can you spell word?",
    "audioExample": "audio/example/w0592.mp3"
   },
   {
    "id": "w0593",
    "word": "question",
-   "old": "This lesson teaches us about question.",
-   "new": "This lesson teaches us about question.",
+   "old": "The question is very nice.",
+   "new": "Question helps me do homework.",
    "audioExample": "audio/example/w0593.mp3"
   },
   {
    "id": "w0594",
    "word": "next",
-   "old": "Today's word of the day is next.",
+   "old": "The next is very nice.",
    "new": "Today's word of the day is next.",
    "audioExample": "audio/example/w0594.mp3"
   },
   {
    "id": "w0595",
    "word": "fact",
-   "old": "We saw fact in a story book.",
+   "old": "This is a fact.",
    "new": "We saw fact in a story book.",
    "audioExample": "audio/example/w0595.mp3"
   },
   {
    "id": "w0596",
    "word": "move",
-   "old": "Say move slowly, please.",
+   "old": "Look at the move!",
    "new": "Say move slowly, please.",
    "audioExample": "audio/example/w0596.mp3"
   },
   {
    "id": "w0597",
    "word": "side",
-   "old": "The teacher wrote side on the board.",
+   "old": "Do you have a side?",
    "new": "The teacher wrote side on the board.",
    "audioExample": "audio/example/w0597.mp3"
   },
   {
    "id": "w0598",
    "word": "business",
-   "old": "This lesson teaches us about business.",
+   "old": "Do you have a business?",
    "new": "This lesson teaches us about business.",
    "audioExample": "audio/example/w0598.mp3"
   },
   {
+   "id": "w0599",
+   "word": "silent",
+   "old": "I like silent.",
+   "new": "Silent is not an easy word.",
+   "audioExample": "audio/example/w0599.mp3"
+  },
+  {
    "id": "w0600",
    "word": "glad",
-   "old": "This lesson teaches us about glad.",
+   "old": "This is a glad.",
    "new": "This lesson teaches us about glad.",
    "audioExample": "audio/example/w0600.mp3"
   },
   {
    "id": "w0601",
    "word": "friendly",
-   "old": "This lesson teaches us about friendly.",
+   "old": "The friendly is very nice.",
    "new": "This lesson teaches us about friendly.",
    "audioExample": "audio/example/w0601.mp3"
   },
   {
+   "id": "w0602",
+   "word": "nervous",
+   "old": "I like nervous.",
+   "new": "Being nervous is normal sometimes.",
+   "audioExample": "audio/example/w0602.mp3"
+  },
+  {
+   "id": "w0603",
+   "word": "smooth",
+   "old": "This is a smooth.",
+   "new": "Smooth has many meanings.",
+   "audioExample": "audio/example/w0603.mp3"
+  },
+  {
    "id": "w0604",
    "word": "electric",
-   "old": "Today's word of the day is electric.",
+   "old": "Do you have a electric?",
    "new": "Today's word of the day is electric.",
    "audioExample": "audio/example/w0604.mp3"
   },
   {
    "id": "w0605",
    "word": "honest",
-   "old": "Can you use honest in a sentence?",
+   "old": "This is a honest.",
    "new": "Can you use honest in a sentence?",
    "audioExample": "audio/example/w0605.mp3"
   },
   {
    "id": "w0606",
    "word": "stupid",
-   "old": "We saw stupid in a story book.",
+   "old": "I like stupid.",
    "new": "We saw stupid in a story book.",
    "audioExample": "audio/example/w0606.mp3"
   },
   {
    "id": "w0607",
    "word": "mad",
-   "old": "My notebook has the word mad.",
+   "old": "This is a mad.",
    "new": "My notebook has the word mad.",
    "audioExample": "audio/example/w0607.mp3"
   },
   {
    "id": "w0608",
    "word": "pleasant",
-   "old": "The dictionary explains pleasant.",
+   "old": "The pleasant is very nice.",
    "new": "The dictionary explains pleasant.",
    "audioExample": "audio/example/w0608.mp3"
   },
   {
    "id": "w0609",
    "word": "clever",
-   "old": "Say clever slowly, please.",
+   "old": "Look at the clever!",
    "new": "Say clever slowly, please.",
    "audioExample": "audio/example/w0609.mp3"
   },
   {
    "id": "w0610",
    "word": "wise",
-   "old": "The teacher wrote wise on the board.",
+   "old": "Do you have a wise?",
    "new": "The teacher wrote wise on the board.",
    "audioExample": "audio/example/w0610.mp3"
   },
   {
    "id": "w0611",
    "word": "strict",
-   "old": "The teacher wrote strict on the board.",
+   "old": "This is a strict.",
    "new": "The teacher wrote strict on the board.",
    "audioExample": "audio/example/w0611.mp3"
   },
   {
    "id": "w0612",
    "word": "bitter",
-   "old": "Can you use bitter in a sentence?",
+   "old": "Look at the bitter!",
    "new": "Can you use bitter in a sentence?",
    "audioExample": "audio/example/w0612.mp3"
   },
   {
    "id": "w0613",
    "word": "get",
-   "old": "The story mentions get.",
+   "old": "I get every day.",
    "new": "The story mentions get.",
    "audioExample": "audio/example/w0613.mp3"
   },
   {
+   "id": "w0614",
+   "word": "other",
+   "old": "The other is very nice.",
+   "new": "Show me the other picture.",
+   "audioExample": "audio/example/w0614.mp3"
+  },
+  {
+   "id": "w0615",
+   "word": "only",
+   "old": "The only is very nice.",
+   "new": "She is my only sister.",
+   "audioExample": "audio/example/w0615.mp3"
+  },
+  {
+   "id": "w0616",
+   "word": "like",
+   "old": "This is a like.",
+   "new": "I like apples and bananas.",
+   "audioExample": "audio/example/w0616.mp3"
+  },
+  {
+   "id": "w0617",
+   "word": "any",
+   "old": "Do you have a any?",
+   "new": "Do you have any pets?",
+   "audioExample": "audio/example/w0617.mp3"
+  },
+  {
+   "id": "w0618",
+   "word": "very",
+   "old": "Look at the very!",
+   "new": "The dog is very friendly.",
+   "audioExample": "audio/example/w0618.mp3"
+  },
+  {
    "id": "w0619",
    "word": "change",
-   "old": "Can you use change in a sentence?",
+   "old": "I like change.",
    "new": "Can you use change in a sentence?",
    "audioExample": "audio/example/w0619.mp3"
   },
   {
+   "id": "w0620",
+   "word": "pay",
+   "old": "This is a pay.",
+   "new": "Pay for the ticket here.",
+   "audioExample": "audio/example/w0620.mp3"
+  },
+  {
+   "id": "w0621",
+   "word": "room",
+   "old": "The room is very nice.",
+   "new": "My room is small but tidy.",
+   "audioExample": "audio/example/w0621.mp3"
+  },
+  {
    "id": "w0622",
    "word": "interest",
-   "old": "I practice saying interest every day.",
+   "old": "Look at the interest!",
    "new": "I practice saying interest every day.",
    "audioExample": "audio/example/w0622.mp3"
   },
   {
+   "id": "w0623",
+   "word": "money",
+   "old": "I like money.",
+   "new": "I save money in my piggy bank.",
+   "audioExample": "audio/example/w0623.mp3"
+  },
+  {
+   "id": "w0624",
+   "word": "story",
+   "old": "Look at the story!",
+   "new": "Grandma tells a bedtime story.",
+   "audioExample": "audio/example/w0624.mp3"
+  },
+  {
+   "id": "w0625",
+   "word": "study",
+   "old": "This is a study.",
+   "new": "I study new words every night.",
+   "audioExample": "audio/example/w0625.mp3"
+  },
+  {
    "id": "w0626",
    "word": "level",
-   "old": "Today's word of the day is level.",
+   "old": "Look at the level!",
    "new": "Today's word of the day is level.",
    "audioExample": "audio/example/w0626.mp3"
   },
   {
    "id": "w0627",
    "word": "job",
-   "old": "The dictionary explains job.",
+   "old": "I like job.",
    "new": "The dictionary explains job.",
    "audioExample": "audio/example/w0627.mp3"
   },
   {
    "id": "w0628",
    "word": "policy",
-   "old": "I practice saying policy every day.",
+   "old": "This is a policy.",
    "new": "I practice saying policy every day.",
    "audioExample": "audio/example/w0628.mp3"
   },
   {
    "id": "w0629",
    "word": "market",
-   "old": "The dictionary explains market.",
+   "old": "I like market.",
    "new": "The dictionary explains market.",
    "audioExample": "audio/example/w0629.mp3"
   },
   {
    "id": "w0630",
    "word": "little",
-   "old": "My notebook has the word little.",
+   "old": "I like little.",
    "new": "My notebook has the word little.",
    "audioExample": "audio/example/w0630.mp3"
   },
   {
    "id": "w0631",
    "word": "nothing",
-   "old": "Today's word of the day is nothing.",
+   "old": "I like nothing.",
    "new": "Today's word of the day is nothing.",
    "audioExample": "audio/example/w0631.mp3"
   },
   {
+   "id": "w0632",
+   "word": "meet",
+   "old": "The meet is very nice.",
+   "new": "Let's meet at the gate.",
+   "audioExample": "audio/example/w0632.mp3"
+  },
+  {
    "id": "w0633",
    "word": "result",
-   "old": "Can you spell result?",
+   "old": "Do you have a result?",
    "new": "Can you spell result?",
    "audioExample": "audio/example/w0633.mp3"
   },
   {
+   "id": "w0634",
+   "word": "friend",
+   "old": "Look at the friend!",
+   "new": "Tom is my best friend.",
+   "audioExample": "audio/example/w0634.mp3"
+  },
+  {
    "id": "w0635",
    "word": "idea",
-   "old": "Let's talk about idea today.",
+   "old": "The idea is very nice.",
    "new": "Let's talk about idea today.",
    "audioExample": "audio/example/w0635.mp3"
   },
   {
+   "id": "w0636",
+   "word": "name",
+   "old": "The name is very nice.",
+   "new": "Name has many meanings.",
+   "audioExample": "audio/example/w0636.mp3"
+  },
+  {
+   "id": "w0637",
+   "word": "hour",
+   "old": "Look at the hour!",
+   "new": "The class lasts one hour.",
+   "audioExample": "audio/example/w0637.mp3"
+  },
+  {
+   "id": "w0638",
+   "word": "game",
+   "old": "The game is very nice.",
+   "new": "Let's play a card game.",
+   "audioExample": "audio/example/w0638.mp3"
+  },
+  {
+   "id": "w0639",
+   "word": "stand",
+   "old": "This is a stand.",
+   "new": "Stand up when you answer.",
+   "audioExample": "audio/example/w0639.mp3"
+  },
+  {
    "id": "w0640",
    "word": "line",
-   "old": "My notebook has the word line.",
+   "old": "I like line.",
    "new": "My notebook has the word line.",
    "audioExample": "audio/example/w0640.mp3"
   },
   {
+   "id": "w0641",
+   "word": "report",
+   "old": "I like report.",
+   "new": "We use the report in class.",
+   "audioExample": "audio/example/w0641.mp3"
+  },
+  {
    "id": "w0642",
    "word": "law",
-   "old": "Let's talk about law today.",
+   "old": "Look at the law!",
    "new": "Let's talk about law today.",
    "audioExample": "audio/example/w0642.mp3"
   },
   {
+   "id": "w0643",
+   "word": "carry",
+   "old": "Do you have a carry?",
+   "new": "I can carry my own bag.",
+   "audioExample": "audio/example/w0643.mp3"
+  },
+  {
    "id": "w0644",
    "word": "city",
-   "old": "Say city slowly, please.",
+   "old": "This is a city.",
    "new": "Say city slowly, please.",
    "audioExample": "audio/example/w0644.mp3"
   },
   {
    "id": "w0645",
    "word": "produce",
-   "old": "The dictionary explains produce.",
+   "old": "This is a produce.",
    "new": "The dictionary explains produce.",
    "audioExample": "audio/example/w0645.mp3"
   },
   {
+   "id": "w0646",
+   "word": "door",
+   "old": "Look at the door!",
+   "new": "Knock on the door before you enter.",
+   "audioExample": "audio/example/w0646.mp3"
+  },
+  {
    "id": "w0647",
    "word": "general",
-   "old": "This lesson teaches us about general.",
+   "old": "I like general.",
    "new": "This lesson teaches us about general.",
    "audioExample": "audio/example/w0647.mp3"
   },
   {
    "id": "w0648",
    "word": "least",
-   "old": "My notebook has the word least.",
+   "old": "Do you have a least?",
    "new": "My notebook has the word least.",
    "audioExample": "audio/example/w0648.mp3"
   },
   {
+   "id": "w0649",
+   "word": "office",
+   "old": "This is a office.",
+   "new": "Office has many meanings.",
+   "audioExample": "audio/example/w0649.mp3"
+  },
+  {
    "id": "w0650",
    "word": "president",
-   "old": "Can you use president in a sentence?",
+   "old": "This is a president.",
    "new": "Can you use president in a sentence?",
    "audioExample": "audio/example/w0650.mp3"
   },
   {
    "id": "w0651",
    "word": "war",
-   "old": "The teacher wrote war on the board.",
+   "old": "Do you have a war?",
    "new": "The teacher wrote war on the board.",
    "audioExample": "audio/example/w0651.mp3"
   },
   {
    "id": "w0652",
    "word": "offer",
-   "old": "Can you use offer in a sentence?",
+   "old": "This is a offer.",
    "new": "Can you use offer in a sentence?",
    "audioExample": "audio/example/w0652.mp3"
   },
   {
    "id": "w0653",
    "word": "team",
-   "old": "The story mentions team.",
+   "old": "The team is very nice.",
    "new": "The story mentions team.",
    "audioExample": "audio/example/w0653.mp3"
   },
   {
    "id": "w0654",
    "word": "person",
-   "old": "Let's talk about person today.",
+   "old": "I like person.",
    "new": "Let's talk about person today.",
    "audioExample": "audio/example/w0654.mp3"
   },
   {
    "id": "w0655",
    "word": "full",
-   "old": "Today I learned a new word: full.",
-   "new": "Today I learned a new word: full.",
+   "old": "The full is very nice.",
+   "new": "The good news makes me full.",
    "audioExample": "audio/example/w0655.mp3"
   },
   {
    "id": "w0656",
    "word": "reason",
-   "old": "We saw reason in a story book.",
+   "old": "I like reason.",
    "new": "We saw reason in a story book.",
    "audioExample": "audio/example/w0656.mp3"
   },
   {
+   "id": "w0657",
+   "word": "kid",
+   "old": "Look at the kid!",
+   "new": "The little kid needs a nap.",
+   "audioExample": "audio/example/w0657.mp3"
+  },
+  {
    "id": "w0658",
    "word": "term",
-   "old": "The teacher wrote term on the board.",
+   "old": "This is a term.",
    "new": "The teacher wrote term on the board.",
    "audioExample": "audio/example/w0658.mp3"
   },
   {
+   "id": "w0659",
+   "word": "climb",
+   "old": "Look at the climb!",
+   "new": "Monkeys climb tall trees.",
+   "audioExample": "audio/example/w0659.mp3"
+  },
+  {
+   "id": "w0660",
+   "word": "afford",
+   "old": "Can you afford?",
+   "new": "Afford is not an easy word.",
+   "audioExample": "audio/example/w0660.mp3"
+  },
+  {
    "id": "w0661",
    "word": "advise",
-   "old": "My notebook has the word advise.",
+   "old": "Let's advise together.",
    "new": "My notebook has the word advise.",
    "audioExample": "audio/example/w0661.mp3"
   },
   {
+   "id": "w0662",
+   "word": "wake",
+   "old": "Can you wake?",
+   "new": "I wake up at six every day.",
+   "audioExample": "audio/example/w0662.mp3"
+  },
+  {
    "id": "w0663",
    "word": "fix",
-   "old": "Can you use fix in a sentence?",
+   "old": "Let's fix together.",
    "new": "Can you use fix in a sentence?",
    "audioExample": "audio/example/w0663.mp3"
   },
   {
    "id": "w0664",
    "word": "celebrate",
-   "old": "Can you use celebrate in a sentence?",
+   "old": "The celebrate is very nice.",
    "new": "Can you use celebrate in a sentence?",
    "audioExample": "audio/example/w0664.mp3"
   },
   {
    "id": "w0665",
    "word": "brave",
-   "old": "The dictionary explains brave.",
+   "old": "The brave is very nice.",
    "new": "The dictionary explains brave.",
    "audioExample": "audio/example/w0665.mp3"
   },
   {
    "id": "w0666",
    "word": "lonely",
-   "old": "The story mentions lonely.",
+   "old": "Look at the lonely!",
    "new": "The story mentions lonely.",
    "audioExample": "audio/example/w0666.mp3"
   },
   {
+   "id": "w0667",
+   "word": "see",
+   "old": "Let's see together.",
+   "new": "I see a bird in the tree.",
+   "audioExample": "audio/example/w0667.mp3"
+  },
+  {
+   "id": "w0668",
+   "word": "think",
+   "old": "Can you think?",
+   "new": "I think today is a good day.",
+   "audioExample": "audio/example/w0668.mp3"
+  },
+  {
+   "id": "w0669",
+   "word": "back",
+   "old": "I like back.",
+   "new": "Carry the bag on your back.",
+   "audioExample": "audio/example/w0669.mp3"
+  },
+  {
    "id": "w0670",
    "word": "such",
-   "old": "The dictionary explains such.",
+   "old": "The such is very nice.",
    "new": "The dictionary explains such.",
    "audioExample": "audio/example/w0670.mp3"
   },
   {
+   "id": "w0671",
+   "word": "great",
+   "old": "The great is very nice.",
+   "new": "What a great movie!",
+   "audioExample": "audio/example/w0671.mp3"
+  },
+  {
+   "id": "w0672",
+   "word": "same",
+   "old": "The same is very nice.",
+   "new": "We are in the same class.",
+   "audioExample": "audio/example/w0672.mp3"
+  },
+  {
+   "id": "w0673",
+   "word": "another",
+   "old": "This is a another.",
+   "new": "Have another cookie, please.",
+   "audioExample": "audio/example/w0673.mp3"
+  },
+  {
+   "id": "w0674",
+   "word": "low",
+   "old": "Look at the low!",
+   "new": "The sheep eat the low grass.",
+   "audioExample": "audio/example/w0674.mp3"
+  },
+  {
    "id": "w0675",
    "word": "public",
-   "old": "Can you use public in a sentence?",
+   "old": "Do you have a public?",
    "new": "Can you use public in a sentence?",
    "audioExample": "audio/example/w0675.mp3"
   },
   {
    "id": "w0676",
    "word": "period",
-   "old": "Can you use period in a sentence?",
+   "old": "This is a period.",
    "new": "Can you use period in a sentence?",
    "audioExample": "audio/example/w0676.mp3"
   },
   {
+   "id": "w0677",
+   "word": "society",
+   "old": "Do you have a society?",
+   "new": "Society is used in many ways.",
+   "audioExample": "audio/example/w0677.mp3"
+  },
+  {
    "id": "w0678",
    "word": "centre",
-   "old": "Let's talk about centre today.",
+   "old": "This is a centre.",
    "new": "Let's talk about centre today.",
    "audioExample": "audio/example/w0678.mp3"
   },
   {
+   "id": "w0679",
+   "word": "parent",
+   "old": "Look at the parent!",
+   "new": "My parents work in the city.",
+   "audioExample": "audio/example/w0679.mp3"
+  },
+  {
    "id": "w0680",
    "word": "police",
-   "old": "My notebook has the word police.",
+   "old": "I like police.",
    "new": "My notebook has the word police.",
    "audioExample": "audio/example/w0680.mp3"
   },
   {
    "id": "w0681",
    "word": "stop",
-   "old": "The dictionary explains stop.",
+   "old": "The stop is very nice.",
    "new": "The dictionary explains stop.",
    "audioExample": "audio/example/w0681.mp3"
   },
   {
+   "id": "w0682",
+   "word": "fall",
+   "old": "The fall is very nice.",
+   "new": "Leaves fall from the tree.",
+   "audioExample": "audio/example/w0682.mp3"
+  },
+  {
    "id": "w0683",
    "word": "price",
-   "old": "My notebook has the word price.",
+   "old": "I like price.",
    "new": "My notebook has the word price.",
    "audioExample": "audio/example/w0683.mp3"
   },
   {
    "id": "w0684",
    "word": "control",
-   "old": "The dictionary explains control.",
+   "old": "I like control.",
    "new": "The dictionary explains control.",
    "audioExample": "audio/example/w0684.mp3"
   },
   {
+   "id": "w0685",
+   "word": "action",
+   "old": "The action is very nice.",
+   "new": "Action is not an easy word.",
+   "audioExample": "audio/example/w0685.mp3"
+  },
+  {
    "id": "w0686",
    "word": "cost",
-   "old": "I practice saying cost every day.",
+   "old": "Look at the cost!",
    "new": "I practice saying cost every day.",
    "audioExample": "audio/example/w0686.mp3"
   },
   {
    "id": "w0687",
    "word": "health",
-   "old": "Let's talk about health today.",
+   "old": "Look at the health!",
    "new": "Let's talk about health today.",
    "audioExample": "audio/example/w0687.mp3"
   },
   {
    "id": "w0688",
    "word": "position",
-   "old": "Say position slowly, please.",
+   "old": "This is a position.",
    "new": "Say position slowly, please.",
    "audioExample": "audio/example/w0688.mp3"
   },
   {
+   "id": "w0689",
+   "word": "art",
+   "old": "The art is very nice.",
+   "new": "We paint in art class.",
+   "audioExample": "audio/example/w0689.mp3"
+  },
+  {
    "id": "w0690",
    "word": "course",
-   "old": "We saw course in a story book.",
+   "old": "Look at the course!",
    "new": "We saw course in a story book.",
    "audioExample": "audio/example/w0690.mp3"
   },
   {
+   "id": "w0691",
+   "word": "history",
+   "old": "Look at the history!",
+   "new": "History tells stories of the past.",
+   "audioExample": "audio/example/w0691.mp3"
+  },
+  {
    "id": "w0692",
    "word": "education",
-   "old": "The dictionary explains education.",
+   "old": "Do you have a education?",
    "new": "The dictionary explains education.",
    "audioExample": "audio/example/w0692.mp3"
   },
   {
    "id": "w0693",
    "word": "research",
-   "old": "We saw research in a story book.",
+   "old": "This is a research.",
    "new": "We saw research in a story book.",
    "audioExample": "audio/example/w0693.mp3"
   },
   {
+   "id": "w0694",
+   "word": "programme",
+   "old": "Do you have a programme?",
+   "new": "Programme has many meanings.",
+   "audioExample": "audio/example/w0694.mp3"
+  },
+  {
    "id": "w0695",
    "word": "moment",
-   "old": "Can you spell moment?",
+   "old": "The moment is very nice.",
    "new": "Can you spell moment?",
    "audioExample": "audio/example/w0695.mp3"
   },
   {
+   "id": "w0696",
+   "word": "girl",
+   "old": "The girl is very nice.",
+   "new": "The girl is drawing a picture.",
+   "audioExample": "audio/example/w0696.mp3"
+  },
+  {
    "id": "w0697",
    "word": "age",
-   "old": "I practice saying age every day.",
+   "old": "Look at the age!",
    "new": "I practice saying age every day.",
    "audioExample": "audio/example/w0697.mp3"
   },
   {
+   "id": "w0698",
+   "word": "food",
+   "old": "The food is very nice.",
+   "new": "Dogs like food very much.",
+   "audioExample": "audio/example/w0698.mp3"
+  },
+  {
    "id": "w0699",
    "word": "value",
-   "old": "My notebook has the word value.",
+   "old": "This is a value.",
    "new": "My notebook has the word value.",
    "audioExample": "audio/example/w0699.mp3"
   },
   {
+   "id": "w0700",
+   "word": "order",
+   "old": "The order is very nice.",
+   "new": "Order has many meanings.",
+   "audioExample": "audio/example/w0700.mp3"
+  },
+  {
    "id": "w0701",
    "word": "force",
-   "old": "Today I learned a new word: force.",
+   "old": "I like force.",
    "new": "Today I learned a new word: force.",
    "audioExample": "audio/example/w0701.mp3"
   },
   {
    "id": "w0702",
    "word": "air",
-   "old": "Say air slowly, please.",
+   "old": "Do you have a air?",
    "new": "Say air slowly, please.",
    "audioExample": "audio/example/w0702.mp3"
   },
   {
    "id": "w0703",
    "word": "act",
-   "old": "This lesson teaches us about act.",
+   "old": "I like act.",
    "new": "This lesson teaches us about act.",
    "audioExample": "audio/example/w0703.mp3"
   },
   {
    "id": "w0704",
    "word": "enough",
-   "old": "Say enough slowly, please.",
+   "old": "The enough is very nice.",
    "new": "Say enough slowly, please.",
    "audioExample": "audio/example/w0704.mp3"
   },
   {
    "id": "w0705",
    "word": "main",
-   "old": "Can you use main in a sentence?",
+   "old": "The main is very nice.",
    "new": "Can you use main in a sentence?",
    "audioExample": "audio/example/w0705.mp3"
   },
   {
    "id": "w0706",
    "word": "decision",
-   "old": "Let's talk about decision today.",
+   "old": "Look at the decision!",
    "new": "Let's talk about decision today.",
    "audioExample": "audio/example/w0706.mp3"
   },
   {
+   "id": "w0707",
+   "word": "boy",
+   "old": "Do you have a boy?",
+   "new": "The boy is flying a kite.",
+   "audioExample": "audio/example/w0707.mp3"
+  },
+  {
    "id": "w0708",
    "word": "industry",
-   "old": "Let's talk about industry today.",
+   "old": "I like industry.",
    "new": "Let's talk about industry today.",
    "audioExample": "audio/example/w0708.mp3"
   },
   {
    "id": "w0709",
    "word": "patient",
-   "old": "Can you spell patient?",
+   "old": "Do you have a patient?",
    "new": "Can you spell patient?",
    "audioExample": "audio/example/w0709.mp3"
   },
   {
+   "id": "w0710",
+   "word": "love",
+   "old": "Do you have a love?",
+   "new": "I love my family very much.",
+   "audioExample": "audio/example/w0710.mp3"
+  },
+  {
+   "id": "w0711",
+   "word": "music",
+   "old": "Do you have a music?",
+   "new": "We sing songs in music class.",
+   "audioExample": "audio/example/w0711.mp3"
+  },
+  {
    "id": "w0712",
    "word": "church",
-   "old": "Say church slowly, please.",
+   "old": "Look at the church!",
    "new": "Say church slowly, please.",
    "audioExample": "audio/example/w0712.mp3"
   },
   {
    "id": "w0713",
    "word": "paper",
-   "old": "We saw paper in a story book.",
-   "new": "We saw paper in a story book.",
+   "old": "This is a paper.",
+   "new": "The paper is on my desk.",
    "audioExample": "audio/example/w0713.mp3"
   },
   {
    "id": "w0714",
    "word": "condition",
-   "old": "I practice saying condition every day.",
+   "old": "This is a condition.",
    "new": "I practice saying condition every day.",
    "audioExample": "audio/example/w0714.mp3"
   },
   {
    "id": "w0715",
    "word": "human",
-   "old": "Today I learned a new word: human.",
+   "old": "This is a human.",
    "new": "Today I learned a new word: human.",
    "audioExample": "audio/example/w0715.mp3"
   },
   {
    "id": "w0716",
    "word": "wait",
-   "old": "The dictionary explains wait.",
+   "old": "Do you have a wait?",
    "new": "The dictionary explains wait.",
    "audioExample": "audio/example/w0716.mp3"
   },
   {
+   "id": "w0717",
+   "word": "reach",
+   "old": "The reach is very nice.",
+   "new": "The kids reach outside today.",
+   "audioExample": "audio/example/w0717.mp3"
+  },
+  {
    "id": "w0718",
    "word": "century",
-   "old": "The teacher wrote century on the board.",
-   "new": "The teacher wrote century on the board.",
+   "old": "I like century.",
+   "new": "This century was sunny.",
    "audioExample": "audio/example/w0718.mp3"
   },
   {
    "id": "w0719",
    "word": "sense",
-   "old": "Say sense slowly, please.",
+   "old": "Look at the sense!",
    "new": "Say sense slowly, please.",
    "audioExample": "audio/example/w0719.mp3"
   },
   {
    "id": "w0720",
    "word": "stay",
-   "old": "The teacher wrote stay on the board.",
+   "old": "The stay is very nice.",
    "new": "The teacher wrote stay on the board.",
    "audioExample": "audio/example/w0720.mp3"
   },
   {
+   "id": "w0721",
+   "word": "table",
+   "old": "The table is very nice.",
+   "new": "Dinner is on the table.",
+   "audioExample": "audio/example/w0721.mp3"
+  },
+  {
+   "id": "w0722",
+   "word": "activity",
+   "old": "This is a activity.",
+   "new": "Activity has many meanings.",
+   "audioExample": "audio/example/w0722.mp3"
+  },
+  {
    "id": "w0723",
    "word": "plan",
-   "old": "The story mentions plan.",
+   "old": "Look at the plan!",
    "new": "The story mentions plan.",
    "audioExample": "audio/example/w0723.mp3"
   },
   {
    "id": "w0724",
    "word": "cut",
-   "old": "This lesson teaches us about cut.",
+   "old": "This is a cut.",
    "new": "This lesson teaches us about cut.",
    "audioExample": "audio/example/w0724.mp3"
   },
   {
    "id": "w0725",
    "word": "death",
-   "old": "Let's talk about death today.",
+   "old": "I like death.",
    "new": "Let's talk about death today.",
    "audioExample": "audio/example/w0725.mp3"
   },
   {
    "id": "w0726",
    "word": "college",
-   "old": "Can you spell college?",
+   "old": "This is a college.",
    "new": "Can you spell college?",
    "audioExample": "audio/example/w0726.mp3"
   },
   {
    "id": "w0727",
    "word": "building",
-   "old": "I practice saying building every day.",
+   "old": "Look at the building!",
    "new": "I practice saying building every day.",
    "audioExample": "audio/example/w0727.mp3"
   },
   {
    "id": "w0728",
    "word": "experience",
-   "old": "Can you use experience in a sentence?",
+   "old": "Do you have a experience?",
    "new": "Can you use experience in a sentence?",
    "audioExample": "audio/example/w0728.mp3"
   },
   {
+   "id": "w0729",
+   "word": "sort",
+   "old": "This is a sort.",
+   "new": "Sort has many meanings.",
+   "audioExample": "audio/example/w0729.mp3"
+  },
+  {
    "id": "w0730",
    "word": "kill",
-   "old": "Let's talk about kill today.",
+   "old": "Look at the kill!",
    "new": "Let's talk about kill today.",
    "audioExample": "audio/example/w0730.mp3"
   },
   {
    "id": "w0731",
    "word": "return",
-   "old": "We saw return in a story book.",
+   "old": "This is a return.",
    "new": "We saw return in a story book.",
    "audioExample": "audio/example/w0731.mp3"
   },
   {
    "id": "w0732",
    "word": "raise",
-   "old": "The dictionary explains raise.",
+   "old": "Look at the raise!",
    "new": "The dictionary explains raise.",
    "audioExample": "audio/example/w0732.mp3"
   },
   {
    "id": "w0733",
    "word": "town",
-   "old": "Say town slowly, please.",
+   "old": "Look at the town!",
    "new": "Say town slowly, please.",
    "audioExample": "audio/example/w0733.mp3"
   },
   {
+   "id": "w0734",
+   "word": "care",
+   "old": "I like care.",
+   "new": "Care has many meanings.",
+   "audioExample": "audio/example/w0734.mp3"
+  },
+  {
    "id": "w0735",
    "word": "language",
-   "old": "We saw language in a story book.",
+   "old": "Look at the language!",
    "new": "We saw language in a story book.",
    "audioExample": "audio/example/w0735.mp3"
   },
   {
    "id": "w0736",
    "word": "special",
-   "old": "Say special slowly, please.",
+   "old": "Do you have a special?",
    "new": "Say special slowly, please.",
    "audioExample": "audio/example/w0736.mp3"
   },
   {
+   "id": "w0737",
+   "word": "field",
+   "old": "This is a field.",
+   "new": "Farmers grow crops in the field.",
+   "audioExample": "audio/example/w0737.mp3"
+  },
+  {
    "id": "w0738",
    "word": "pass",
-   "old": "The teacher wrote pass on the board.",
+   "old": "The pass is very nice.",
    "new": "The teacher wrote pass on the board.",
    "audioExample": "audio/example/w0738.mp3"
   },
   {
    "id": "w0739",
    "word": "hope",
-   "old": "This lesson teaches us about hope.",
+   "old": "Do you have a hope?",
    "new": "This lesson teaches us about hope.",
    "audioExample": "audio/example/w0739.mp3"
   },
   {
    "id": "w0740",
    "word": "role",
-   "old": "Say role slowly, please.",
+   "old": "I like role.",
    "new": "Say role slowly, please.",
    "audioExample": "audio/example/w0740.mp3"
   },
   {
    "id": "w0741",
    "word": "whole",
-   "old": "We saw whole in a story book.",
+   "old": "Look at the whole!",
    "new": "We saw whole in a story book.",
    "audioExample": "audio/example/w0741.mp3"
   },
   {
    "id": "w0742",
    "word": "practice",
-   "old": "Let's talk about practice today.",
+   "old": "The practice is very nice.",
    "new": "Let's talk about practice today.",
    "audioExample": "audio/example/w0742.mp3"
   },
   {
    "id": "w0743",
    "word": "effort",
-   "old": "Today's word of the day is effort.",
+   "old": "The effort is very nice.",
    "new": "Today's word of the day is effort.",
    "audioExample": "audio/example/w0743.mp3"
   },
   {
+   "id": "w0744",
+   "word": "letter",
+   "old": "Look at the letter!",
+   "new": "I write a letter to my uncle.",
+   "audioExample": "audio/example/w0744.mp3"
+  },
+  {
    "id": "w0745",
    "word": "ground",
-   "old": "Today's word of the day is ground.",
+   "old": "Look at the ground!",
    "new": "Today's word of the day is ground.",
    "audioExample": "audio/example/w0745.mp3"
   },
   {
    "id": "w0746",
    "word": "meeting",
-   "old": "The story mentions meeting.",
+   "old": "I like meeting.",
    "new": "The story mentions meeting.",
    "audioExample": "audio/example/w0746.mp3"
   },
   {
+   "id": "w0747",
+   "word": "heart",
+   "old": "Do you have a heart?",
+   "new": "My heart beats fast after running.",
+   "audioExample": "audio/example/w0747.mp3"
+  },
+  {
    "id": "w0748",
    "word": "drug",
-   "old": "Can you spell drug?",
+   "old": "Look at the drug!",
    "new": "Can you spell drug?",
    "audioExample": "audio/example/w0748.mp3"
   },
   {
    "id": "w0749",
    "word": "leader",
-   "old": "Today's word of the day is leader.",
+   "old": "Do you have a leader?",
    "new": "Today's word of the day is leader.",
    "audioExample": "audio/example/w0749.mp3"
   },
   {
    "id": "w0750",
    "word": "breathe",
-   "old": "Say breathe slowly, please.",
-   "new": "Say breathe slowly, please.",
+   "old": "I breathe every day.",
+   "new": "I breathe every morning.",
    "audioExample": "audio/example/w0750.mp3"
   },
   {
    "id": "w0751",
    "word": "dig",
-   "old": "Can you use dig in a sentence?",
+   "old": "Let's dig together.",
    "new": "Can you use dig in a sentence?",
    "audioExample": "audio/example/w0751.mp3"
   },
   {
    "id": "w0752",
    "word": "weigh",
-   "old": "Today I learned a new word: weigh.",
+   "old": "Let's weigh together.",
    "new": "Today I learned a new word: weigh.",
    "audioExample": "audio/example/w0752.mp3"
   },
   {
    "id": "w0753",
    "word": "relax",
-   "old": "We saw relax in a story book.",
+   "old": "Can you relax?",
    "new": "We saw relax in a story book.",
    "audioExample": "audio/example/w0753.mp3"
   },
   {
    "id": "w0754",
    "word": "borrow",
-   "old": "We saw borrow in a story book.",
+   "old": "Can you borrow?",
    "new": "We saw borrow in a story book.",
    "audioExample": "audio/example/w0754.mp3"
   },
   {
    "id": "w0755",
    "word": "lend",
-   "old": "Today's word of the day is lend.",
+   "old": "Can you lend?",
    "new": "Today's word of the day is lend.",
    "audioExample": "audio/example/w0755.mp3"
   },
   {
    "id": "w0756",
    "word": "practise",
-   "old": "The teacher wrote practise on the board.",
+   "old": "Do you have a practise?",
    "new": "The teacher wrote practise on the board.",
    "audioExample": "audio/example/w0756.mp3"
   },
   {
+   "id": "w0757",
+   "word": "freeze",
+   "old": "Let's freeze together.",
+   "new": "Freeze is not an easy word.",
+   "audioExample": "audio/example/w0757.mp3"
+  },
+  {
+   "id": "w0758",
+   "word": "find",
+   "old": "Can you find?",
+   "new": "I can't find my red pen.",
+   "audioExample": "audio/example/w0758.mp3"
+  },
+  {
+   "id": "w0759",
+   "word": "each",
+   "old": "Do you have a each?",
+   "new": "Each child gets a gift.",
+   "audioExample": "audio/example/w0759.mp3"
+  },
+  {
+   "id": "w0760",
+   "word": "every",
+   "old": "This is a every.",
+   "new": "Every dog likes bones.",
+   "audioExample": "audio/example/w0760.mp3"
+  },
+  {
+   "id": "w0761",
+   "word": "off",
+   "old": "Do you have a off?",
+   "new": "Let's talk about off today.",
+   "audioExample": "audio/example/w0761.mp3"
+  },
+  {
    "id": "w0762",
    "word": "different",
-   "old": "Can you spell different?",
-   "new": "Can you spell different?",
+   "old": "This is a different.",
+   "new": "Today I feel different.",
    "audioExample": "audio/example/w0762.mp3"
   },
   {
    "id": "w0763",
    "word": "large",
-   "old": "My notebook has the word large.",
+   "old": "I like large.",
    "new": "My notebook has the word large.",
    "audioExample": "audio/example/w0763.mp3"
   },
   {
+   "id": "w0764",
+   "word": "few",
+   "old": "Look at the few!",
+   "new": "Few is not an easy word.",
+   "audioExample": "audio/example/w0764.mp3"
+  },
+  {
    "id": "w0765",
    "word": "social",
-   "old": "Let's talk about social today.",
+   "old": "The social is very nice.",
    "new": "Let's talk about social today.",
    "audioExample": "audio/example/w0765.mp3"
   },
   {
    "id": "w0766",
    "word": "voice",
-   "old": "Let's talk about voice today.",
+   "old": "The voice is very nice.",
    "new": "Let's talk about voice today.",
    "audioExample": "audio/example/w0766.mp3"
   },
   {
+   "id": "w0767",
+   "word": "wife",
+   "old": "Look at the wife!",
+   "new": "His wife reads a book.",
+   "audioExample": "audio/example/w0767.mp3"
+  },
+  {
+   "id": "w0768",
+   "word": "half",
+   "old": "I like half.",
+   "new": "I ate half of the sandwich.",
+   "audioExample": "audio/example/w0768.mp3"
+  },
+  {
    "id": "w0769",
    "word": "land",
-   "old": "I practice saying land every day.",
+   "old": "This is a land.",
    "new": "I practice saying land every day.",
    "audioExample": "audio/example/w0769.mp3"
   },
   {
    "id": "w0770",
    "word": "cause",
-   "old": "The teacher wrote cause on the board.",
+   "old": "I like cause.",
    "new": "The teacher wrote cause on the board.",
    "audioExample": "audio/example/w0770.mp3"
   },
   {
+   "id": "w0771",
+   "word": "son",
+   "old": "The son is very nice.",
+   "new": "Grandpa tells my son a story.",
+   "audioExample": "audio/example/w0771.mp3"
+  },
+  {
+   "id": "w0772",
+   "word": "trade",
+   "old": "The trade is very nice.",
+   "new": "Trade is used in many ways.",
+   "audioExample": "audio/example/w0772.mp3"
+  },
+  {
+   "id": "w0773",
+   "word": "drive",
+   "old": "I like drive.",
+   "new": "I want to learn to drive.",
+   "audioExample": "audio/example/w0773.mp3"
+  },
+  {
    "id": "w0774",
    "word": "god",
-   "old": "Let's talk about god today.",
+   "old": "The god is very nice.",
    "new": "Let's talk about god today.",
    "audioExample": "audio/example/w0774.mp3"
   },
   {
    "id": "w0775",
    "word": "club",
-   "old": "This lesson teaches us about club.",
+   "old": "This is a club.",
    "new": "This lesson teaches us about club.",
    "audioExample": "audio/example/w0775.mp3"
   },
   {
    "id": "w0776",
    "word": "break",
-   "old": "Can you spell break?",
+   "old": "The break is very nice.",
    "new": "Can you spell break?",
    "audioExample": "audio/example/w0776.mp3"
   },
   {
    "id": "w0777",
    "word": "difference",
-   "old": "Say difference slowly, please.",
+   "old": "I like difference.",
    "new": "Say difference slowly, please.",
    "audioExample": "audio/example/w0777.mp3"
   },
   {
    "id": "w0778",
    "word": "thank",
-   "old": "My notebook has the word thank.",
+   "old": "Look at the thank!",
    "new": "My notebook has the word thank.",
    "audioExample": "audio/example/w0778.mp3"
   },
   {
    "id": "w0779",
    "word": "situation",
-   "old": "The dictionary explains situation.",
+   "old": "The situation is very nice.",
    "new": "The dictionary explains situation.",
    "audioExample": "audio/example/w0779.mp3"
   },
   {
+   "id": "w0780",
+   "word": "model",
+   "old": "I like model.",
+   "new": "Model is used in many ways.",
+   "audioExample": "audio/example/w0780.mp3"
+  },
+  {
    "id": "w0781",
    "word": "season",
-   "old": "Let's talk about season today.",
-   "new": "Let's talk about season today.",
+   "old": "The season is very nice.",
+   "new": "I season every morning.",
    "audioExample": "audio/example/w0781.mp3"
   },
   {
    "id": "w0782",
    "word": "record",
-   "old": "The dictionary explains record.",
+   "old": "I like record.",
    "new": "The dictionary explains record.",
    "audioExample": "audio/example/w0782.mp3"
   },
   {
    "id": "w0783",
    "word": "manager",
-   "old": "Today I learned a new word: manager.",
+   "old": "Look at the manager!",
    "new": "Today I learned a new word: manager.",
    "audioExample": "audio/example/w0783.mp3"
   },
   {
    "id": "w0784",
    "word": "director",
-   "old": "I practice saying director every day.",
+   "old": "The director is very nice.",
    "new": "I practice saying director every day.",
    "audioExample": "audio/example/w0784.mp3"
   },
   {
    "id": "w0785",
    "word": "example",
-   "old": "We saw example in a story book.",
+   "old": "I like example.",
    "new": "We saw example in a story book.",
    "audioExample": "audio/example/w0785.mp3"
   },
   {
    "id": "w0786",
    "word": "training",
-   "old": "My notebook has the word training.",
+   "old": "Do you have a training?",
    "new": "My notebook has the word training.",
    "audioExample": "audio/example/w0786.mp3"
   },
   {
+   "id": "w0787",
+   "word": "window",
+   "old": "The window is very nice.",
+   "new": "She opens the window in the morning.",
+   "audioExample": "audio/example/w0787.mp3"
+  },
+  {
+   "id": "w0788",
+   "word": "wear",
+   "old": "Do you have a wear?",
+   "new": "Wear your hat in the sun.",
+   "audioExample": "audio/example/w0788.mp3"
+  },
+  {
+   "id": "w0789",
+   "word": "space",
+   "old": "Do you have a space?",
+   "new": "The space has four big wheels.",
+   "audioExample": "audio/example/w0789.mp3"
+  },
+  {
    "id": "w0790",
    "word": "increase",
-   "old": "The teacher wrote increase on the board.",
+   "old": "I like increase.",
    "new": "The teacher wrote increase on the board.",
    "audioExample": "audio/example/w0790.mp3"
   },
   {
+   "id": "w0791",
+   "word": "cover",
+   "old": "This is a cover.",
+   "new": "Cover has many meanings.",
+   "audioExample": "audio/example/w0791.mp3"
+  },
+  {
    "id": "w0792",
    "word": "university",
-   "old": "This lesson teaches us about university.",
+   "old": "The university is very nice.",
    "new": "This lesson teaches us about university.",
    "audioExample": "audio/example/w0792.mp3"
   },
   {
+   "id": "w0793",
+   "word": "couple",
+   "old": "Do you have a couple?",
+   "new": "Couple has many meanings.",
+   "audioExample": "audio/example/w0793.mp3"
+  },
+  {
    "id": "w0794",
    "word": "sir",
-   "old": "Can you spell sir?",
+   "old": "The sir is very nice.",
    "new": "Can you spell sir?",
    "audioExample": "audio/example/w0794.mp3"
   },
   {
+   "id": "w0795",
+   "word": "hit",
+   "old": "Look at the hit!",
+   "new": "Hit the ball with a bat.",
+   "audioExample": "audio/example/w0795.mp3"
+  },
+  {
    "id": "w0796",
    "word": "rule",
-   "old": "My notebook has the word rule.",
+   "old": "This is a rule.",
    "new": "My notebook has the word rule.",
    "audioExample": "audio/example/w0796.mp3"
   },
   {
    "id": "w0797",
    "word": "worker",
-   "old": "My notebook has the word worker.",
+   "old": "The worker is very nice.",
    "new": "My notebook has the word worker.",
    "audioExample": "audio/example/w0797.mp3"
   },
   {
    "id": "w0798",
    "word": "oil",
-   "old": "My notebook has the word oil.",
+   "old": "The oil is very nice.",
    "new": "My notebook has the word oil.",
    "audioExample": "audio/example/w0798.mp3"
   },
   {
    "id": "w0799",
    "word": "pound",
-   "old": "My notebook has the word pound.",
+   "old": "The pound is very nice.",
    "new": "My notebook has the word pound.",
    "audioExample": "audio/example/w0799.mp3"
   },
   {
+   "id": "w0800",
+   "word": "nature",
+   "old": "The nature is very nice.",
+   "new": "Nature has many meanings.",
+   "audioExample": "audio/example/w0800.mp3"
+  },
+  {
    "id": "w0801",
    "word": "officer",
-   "old": "The teacher wrote officer on the board.",
+   "old": "I like officer.",
    "new": "The teacher wrote officer on the board.",
    "audioExample": "audio/example/w0801.mp3"
   },
   {
    "id": "w0802",
    "word": "unit",
-   "old": "The teacher wrote unit on the board.",
+   "old": "The unit is very nice.",
    "new": "The teacher wrote unit on the board.",
    "audioExample": "audio/example/w0802.mp3"
   },
   {
    "id": "w0803",
    "word": "method",
-   "old": "Say method slowly, please.",
+   "old": "Look at the method!",
    "new": "Say method slowly, please.",
    "audioExample": "audio/example/w0803.mp3"
   },
   {
    "id": "w0804",
    "word": "hospital",
-   "old": "The dictionary explains hospital.",
+   "old": "Look at the hospital!",
    "new": "The dictionary explains hospital.",
    "audioExample": "audio/example/w0804.mp3"
   },
   {
+   "id": "w0805",
+   "word": "picture",
+   "old": "The picture is very nice.",
+   "new": "He drew a picture of his dog.",
+   "audioExample": "audio/example/w0805.mp3"
+  },
+  {
+   "id": "w0806",
+   "word": "bed",
+   "old": "The bed is very nice.",
+   "new": "I read a book in bed.",
+   "audioExample": "audio/example/w0806.mp3"
+  },
+  {
    "id": "w0807",
    "word": "piece",
-   "old": "Can you use piece in a sentence?",
+   "old": "Look at the piece!",
    "new": "Can you use piece in a sentence?",
    "audioExample": "audio/example/w0807.mp3"
   },
   {
    "id": "w0808",
    "word": "doctor",
-   "old": "The teacher wrote doctor on the board.",
+   "old": "Do you have a doctor?",
    "new": "The teacher wrote doctor on the board.",
    "audioExample": "audio/example/w0808.mp3"
   },
   {
    "id": "w0809",
    "word": "date",
-   "old": "The story mentions date.",
+   "old": "The date is very nice.",
    "new": "The story mentions date.",
    "audioExample": "audio/example/w0809.mp3"
   },
   {
+   "id": "w0810",
+   "word": "wall",
+   "old": "This is a wall.",
+   "new": "A picture hangs on the wall.",
+   "audioExample": "audio/example/w0810.mp3"
+  },
+  {
    "id": "w0811",
    "word": "news",
-   "old": "The teacher wrote news on the board.",
+   "old": "Look at the news!",
    "new": "The teacher wrote news on the board.",
    "audioExample": "audio/example/w0811.mp3"
   },
   {
    "id": "w0812",
    "word": "test",
-   "old": "I practice saying test every day.",
-   "new": "I practice saying test every day.",
+   "old": "The test is very nice.",
+   "new": "I borrow a test from the library.",
    "audioExample": "audio/example/w0812.mp3"
+  },
+  {
+   "id": "w0813",
+   "word": "movie",
+   "old": "I like movie.",
+   "new": "We watch a movie on Friday night.",
+   "audioExample": "audio/example/w0813.mp3"
   },
   {
    "id": "w0814",
    "word": "north",
-   "old": "We saw north in a story book.",
+   "old": "I like north.",
    "new": "We saw north in a story book.",
    "audioExample": "audio/example/w0814.mp3"
   },
   {
+   "id": "w0815",
+   "word": "computer",
+   "old": "This is a computer.",
+   "new": "I use the computer for homework.",
+   "audioExample": "audio/example/w0815.mp3"
+  },
+  {
+   "id": "w0816",
+   "word": "bit",
+   "old": "This is a bit.",
+   "new": "Bit is not an easy word.",
+   "audioExample": "audio/example/w0816.mp3"
+  },
+  {
    "id": "w0817",
    "word": "technology",
-   "old": "Let's talk about technology today.",
+   "old": "This is a technology.",
    "new": "Let's talk about technology today.",
    "audioExample": "audio/example/w0817.mp3"
   },
   {
+   "id": "w0818",
+   "word": "catch",
+   "old": "I like catch.",
+   "new": "Catch the ball, please.",
+   "audioExample": "audio/example/w0818.mp3"
+  },
+  {
    "id": "w0819",
    "word": "wish",
-   "old": "I practice saying wish every day.",
+   "old": "The wish is very nice.",
    "new": "I practice saying wish every day.",
    "audioExample": "audio/example/w0819.mp3"
   },
   {
    "id": "w0820",
    "word": "step",
-   "old": "The dictionary explains step.",
-   "new": "The dictionary explains step.",
+   "old": "The step is very nice.",
+   "new": "Mom wiped the step clean.",
    "audioExample": "audio/example/w0820.mp3"
   },
   {
    "id": "w0821",
    "word": "attention",
-   "old": "We saw attention in a story book.",
+   "old": "Look at the attention!",
    "new": "We saw attention in a story book.",
    "audioExample": "audio/example/w0821.mp3"
   },
   {
    "id": "w0822",
    "word": "film",
-   "old": "Can you spell film?",
+   "old": "Do you have a film?",
    "new": "Can you spell film?",
    "audioExample": "audio/example/w0822.mp3"
   },
   {
    "id": "w0823",
    "word": "south",
-   "old": "My notebook has the word south.",
+   "old": "I like south.",
    "new": "My notebook has the word south.",
    "audioExample": "audio/example/w0823.mp3"
   },
   {
    "id": "w0824",
    "word": "board",
-   "old": "This lesson teaches us about board.",
+   "old": "This is a board.",
    "new": "This lesson teaches us about board.",
    "audioExample": "audio/example/w0824.mp3"
   },
   {
    "id": "w0825",
    "word": "culture",
-   "old": "The dictionary explains culture.",
+   "old": "Do you have a culture?",
    "new": "The dictionary explains culture.",
    "audioExample": "audio/example/w0825.mp3"
   },
   {
    "id": "w0826",
    "word": "king",
-   "old": "The dictionary explains king.",
-   "new": "The dictionary explains king.",
+   "old": "This is a king.",
+   "new": "Our king cooks the best dinner.",
    "audioExample": "audio/example/w0826.mp3"
+  },
+  {
+   "id": "w0827",
+   "word": "chance",
+   "old": "This is a chance.",
+   "new": "Chance has many meanings.",
+   "audioExample": "audio/example/w0827.mp3"
   },
   {
    "id": "w0828",
    "word": "operation",
-   "old": "The dictionary explains operation.",
+   "old": "The operation is very nice.",
    "new": "The dictionary explains operation.",
    "audioExample": "audio/example/w0828.mp3"
   },
   {
+   "id": "w0829",
+   "word": "summer",
+   "old": "This is a summer.",
+   "new": "We swim in summer.",
+   "audioExample": "audio/example/w0829.mp3"
+  },
+  {
    "id": "w0830",
    "word": "share",
-   "old": "Can you spell share?",
+   "old": "Do you have a share?",
    "new": "Can you spell share?",
    "audioExample": "audio/example/w0830.mp3"
   },
   {
    "id": "w0831",
    "word": "agreement",
-   "old": "Say agreement slowly, please.",
+   "old": "Look at the agreement!",
    "new": "Say agreement slowly, please.",
    "audioExample": "audio/example/w0831.mp3"
   },
   {
+   "id": "w0832",
+   "word": "plant",
+   "old": "Do you have a plant?",
+   "new": "Plant is used in many ways.",
+   "audioExample": "audio/example/w0832.mp3"
+  },
+  {
    "id": "w0833",
    "word": "choice",
-   "old": "The teacher wrote choice on the board.",
+   "old": "This is a choice.",
    "new": "The teacher wrote choice on the board.",
    "audioExample": "audio/example/w0833.mp3"
   },
   {
+   "id": "w0834",
+   "word": "daughter",
+   "old": "This is a daughter.",
+   "new": "Their daughter can sing well.",
+   "audioExample": "audio/example/w0834.mp3"
+  },
+  {
+   "id": "w0835",
+   "word": "husband",
+   "old": "Do you have a husband?",
+   "new": "Her husband cooks breakfast.",
+   "audioExample": "audio/example/w0835.mp3"
+  },
+  {
+   "id": "w0836",
+   "word": "floor",
+   "old": "Look at the floor!",
+   "new": "Wipe the floor with a cloth.",
+   "audioExample": "audio/example/w0836.mp3"
+  },
+  {
    "id": "w0837",
    "word": "future",
-   "old": "The teacher wrote future on the board.",
+   "old": "Look at the future!",
    "new": "The teacher wrote future on the board.",
    "audioExample": "audio/example/w0837.mp3"
   },
   {
+   "id": "w0838",
+   "word": "colour",
+   "old": "The colour is very nice.",
+   "new": "Blue is a cool colour.",
+   "audioExample": "audio/example/w0838.mp3"
+  },
+  {
    "id": "w0839",
    "word": "population",
-   "old": "Can you spell population?",
+   "old": "Look at the population!",
    "new": "Can you spell population?",
    "audioExample": "audio/example/w0839.mp3"
   },
   {
    "id": "w0840",
    "word": "rise",
-   "old": "Let's talk about rise today.",
+   "old": "This is a rise.",
    "new": "Let's talk about rise today.",
    "audioExample": "audio/example/w0840.mp3"
   },
   {
    "id": "w0841",
    "word": "medical",
-   "old": "Can you use medical in a sentence?",
+   "old": "Look at the medical!",
    "new": "Can you use medical in a sentence?",
    "audioExample": "audio/example/w0841.mp3"
   },
   {
    "id": "w0842",
    "word": "shop",
-   "old": "Today's word of the day is shop.",
+   "old": "I like shop.",
    "new": "Today's word of the day is shop.",
    "audioExample": "audio/example/w0842.mp3"
   },
   {
+   "id": "w0843",
+   "word": "risk",
+   "old": "This is a risk.",
+   "new": "Risk is used in many ways.",
+   "audioExample": "audio/example/w0843.mp3"
+  },
+  {
+   "id": "w0844",
+   "word": "evening",
+   "old": "This is a evening.",
+   "new": "We watch the sunset in the evening.",
+   "audioExample": "audio/example/w0844.mp3"
+  },
+  {
    "id": "w0845",
    "word": "animal",
-   "old": "Today's word of the day is animal.",
+   "old": "Look at the animal!",
    "new": "Today's word of the day is animal.",
    "audioExample": "audio/example/w0845.mp3"
   },
   {
+   "id": "w0846",
+   "word": "standard",
+   "old": "The standard is very nice.",
+   "new": "Standard is used in many ways.",
+   "audioExample": "audio/example/w0846.mp3"
+  },
+  {
    "id": "w0847",
    "word": "purpose",
-   "old": "Say purpose slowly, please.",
+   "old": "Do you have a purpose?",
    "new": "Say purpose slowly, please.",
    "audioExample": "audio/example/w0847.mp3"
   },
   {
    "id": "w0848",
    "word": "page",
-   "old": "We saw page in a story book.",
-   "new": "We saw page in a story book.",
+   "old": "This is a page.",
+   "new": "The page is on my desk.",
    "audioExample": "audio/example/w0848.mp3"
   },
   {
    "id": "w0849",
    "word": "west",
-   "old": "I practice saying west every day.",
+   "old": "This is a west.",
    "new": "I practice saying west every day.",
    "audioExample": "audio/example/w0849.mp3"
   },
   {
    "id": "w0850",
    "word": "sport",
-   "old": "We saw sport in a story book.",
+   "old": "Look at the sport!",
    "new": "We saw sport in a story book.",
    "audioExample": "audio/example/w0850.mp3"
   },
   {
+   "id": "w0851",
+   "word": "rest",
+   "old": "This is a rest.",
+   "new": "Rest is used in many ways.",
+   "audioExample": "audio/example/w0851.mp3"
+  },
+  {
    "id": "w0852",
    "word": "fight",
-   "old": "The dictionary explains fight.",
+   "old": "The fight is very nice.",
    "new": "The dictionary explains fight.",
    "audioExample": "audio/example/w0852.mp3"
   },
   {
    "id": "w0853",
    "word": "top",
-   "old": "The story mentions top.",
+   "old": "I like top.",
    "new": "The story mentions top.",
    "audioExample": "audio/example/w0853.mp3"
   },
   {
    "id": "w0854",
    "word": "past",
-   "old": "My notebook has the word past.",
+   "old": "I like past.",
    "new": "My notebook has the word past.",
    "audioExample": "audio/example/w0854.mp3"
   },
   {
+   "id": "w0855",
+   "word": "excuse",
+   "old": "Let's excuse together.",
+   "new": "Excuse is not an easy word.",
+   "audioExample": "audio/example/w0855.mp3"
+  },
+  {
    "id": "w0856",
    "word": "become",
-   "old": "Can you spell become?",
+   "old": "Can you become?",
    "new": "Can you spell become?",
    "audioExample": "audio/example/w0856.mp3"
   },
   {
+   "id": "w0857",
+   "word": "feel",
+   "old": "Can you feel?",
+   "new": "I feel happy today.",
+   "audioExample": "audio/example/w0857.mp3"
+  },
+  {
    "id": "w0858",
    "word": "seem",
-   "old": "We saw seem in a story book.",
+   "old": "Can you seem?",
    "new": "We saw seem in a story book.",
    "audioExample": "audio/example/w0858.mp3"
   },
   {
+   "id": "w0859",
+   "word": "case",
+   "old": "This is a case.",
+   "new": "Case has many meanings.",
+   "audioExample": "audio/example/w0859.mp3"
+  },
+  {
    "id": "w0860",
    "word": "important",
-   "old": "Let's talk about important today.",
+   "old": "Look at the important!",
    "new": "Let's talk about important today.",
    "audioExample": "audio/example/w0860.mp3"
   },
   {
    "id": "w0861",
    "word": "both",
-   "old": "The story mentions both.",
+   "old": "Do you have a both?",
    "new": "The story mentions both.",
    "audioExample": "audio/example/w0861.mp3"
   },
   {
    "id": "w0862",
    "word": "national",
-   "old": "We saw national in a story book.",
+   "old": "Look at the national!",
    "new": "We saw national in a story book.",
    "audioExample": "audio/example/w0862.mp3"
   },
   {
+   "id": "w0863",
+   "word": "early",
+   "old": "This is a early.",
+   "new": "Every early we play outside.",
+   "audioExample": "audio/example/w0863.mp3"
+  },
+  {
+   "id": "w0864",
+   "word": "far",
+   "old": "This is a far.",
+   "new": "Far is used in many ways.",
+   "audioExample": "audio/example/w0864.mp3"
+  },
+  {
    "id": "w0865",
    "word": "possible",
-   "old": "My notebook has the word possible.",
+   "old": "Do you have a possible?",
    "new": "My notebook has the word possible.",
    "audioExample": "audio/example/w0865.mp3"
   },
   {
    "id": "w0866",
    "word": "able",
-   "old": "Can you use able in a sentence?",
+   "old": "Look at the able!",
    "new": "Can you use able in a sentence?",
    "audioExample": "audio/example/w0866.mp3"
   },
   {
+   "id": "w0867",
+   "word": "late",
+   "old": "Do you have a late?",
+   "new": "Last late, it rained a lot.",
+   "audioExample": "audio/example/w0867.mp3"
+  },
+  {
    "id": "w0868",
    "word": "real",
-   "old": "The dictionary explains real.",
-   "new": "The dictionary explains real.",
+   "old": "The real is very nice.",
+   "new": "A hug makes him feel real.",
    "audioExample": "audio/example/w0868.mp3"
   },
   {
    "id": "w0869",
    "word": "several",
-   "old": "The teacher wrote several on the board.",
+   "old": "The several is very nice.",
    "new": "The teacher wrote several on the board.",
    "audioExample": "audio/example/w0869.mp3"
   },
   {
+   "id": "w0870",
+   "word": "april",
+   "old": "Do you have a april?",
+   "new": "Last april, it rained a lot.",
+   "audioExample": "audio/example/w0870.mp3"
+  },
+  {
    "id": "w0871",
    "word": "knowledge",
-   "old": "The story mentions knowledge.",
+   "old": "Do you have a knowledge?",
    "new": "The story mentions knowledge.",
    "audioExample": "audio/example/w0871.mp3"
   },
   {
    "id": "w0872",
    "word": "drop",
-   "old": "This lesson teaches us about drop.",
+   "old": "Do you have a drop?",
    "new": "This lesson teaches us about drop.",
    "audioExample": "audio/example/w0872.mp3"
   },
   {
    "id": "w0873",
    "word": "june",
-   "old": "Today's word of the day is june.",
-   "new": "Today's word of the day is june.",
+   "old": "I like june.",
+   "new": "Next june, we visit grandma.",
    "audioExample": "audio/example/w0873.mp3"
+  },
+  {
+   "id": "w0874",
+   "word": "blood",
+   "old": "Look at the blood!",
+   "new": "Blood is red inside us.",
+   "audioExample": "audio/example/w0874.mp3"
+  },
+  {
+   "id": "w0875",
+   "word": "push",
+   "old": "The push is very nice.",
+   "new": "Push the door to open it.",
+   "audioExample": "audio/example/w0875.mp3"
   },
   {
    "id": "w0876",
    "word": "size",
-   "old": "My notebook has the word size.",
+   "old": "The size is very nice.",
    "new": "My notebook has the word size.",
    "audioExample": "audio/example/w0876.mp3"
   },
   {
+   "id": "w0877",
+   "word": "garden",
+   "old": "Do you have a garden?",
+   "new": "Mom grows roses in the garden.",
+   "audioExample": "audio/example/w0877.mp3"
+  },
+  {
+   "id": "w0878",
+   "word": "store",
+   "old": "I like store.",
+   "new": "Store is used in many ways.",
+   "audioExample": "audio/example/w0878.mp3"
+  },
+  {
+   "id": "w0879",
+   "word": "note",
+   "old": "Look at the note!",
+   "new": "The class shares one note.",
+   "audioExample": "audio/example/w0879.mp3"
+  },
+  {
    "id": "w0880",
    "word": "success",
-   "old": "I practice saying success every day.",
+   "old": "This is a success.",
    "new": "I practice saying success every day.",
    "audioExample": "audio/example/w0880.mp3"
   },
   {
    "id": "w0881",
    "word": "natural",
-   "old": "We saw natural in a story book.",
+   "old": "Do you have a natural?",
    "new": "We saw natural in a story book.",
    "audioExample": "audio/example/w0881.mp3"
   },
   {
    "id": "w0882",
    "word": "thought",
-   "old": "The story mentions thought.",
+   "old": "The thought is very nice.",
    "new": "The story mentions thought.",
    "audioExample": "audio/example/w0882.mp3"
   },
   {
    "id": "w0883",
    "word": "list",
-   "old": "Can you use list in a sentence?",
-   "new": "Can you use list in a sentence?",
+   "old": "Do you have a list?",
+   "new": "Put the list in your bag.",
    "audioExample": "audio/example/w0883.mp3"
   },
   {
    "id": "w0884",
    "word": "race",
-   "old": "I practice saying race every day.",
+   "old": "Look at the race!",
    "new": "I practice saying race every day.",
    "audioExample": "audio/example/w0884.mp3"
   },
   {
    "id": "w0885",
    "word": "relation",
-   "old": "This lesson teaches us about relation.",
+   "old": "Do you have a relation?",
    "new": "This lesson teaches us about relation.",
    "audioExample": "audio/example/w0885.mp3"
   },
   {
+   "id": "w0886",
+   "word": "sea",
+   "old": "The sea is very nice.",
+   "new": "The sea is blue and wide.",
+   "audioExample": "audio/example/w0886.mp3"
+  },
+  {
    "id": "w0887",
    "word": "labour",
-   "old": "Can you use labour in a sentence?",
+   "old": "This is a labour.",
    "new": "Can you use labour in a sentence?",
    "audioExample": "audio/example/w0887.mp3"
   },
   {
    "id": "w0888",
    "word": "capital",
-   "old": "This lesson teaches us about capital.",
+   "old": "I like capital.",
    "new": "This lesson teaches us about capital.",
    "audioExample": "audio/example/w0888.mp3"
   },
   {
    "id": "w0889",
    "word": "article",
-   "old": "Today I learned a new word: article.",
+   "old": "This is a article.",
    "new": "Today I learned a new word: article.",
    "audioExample": "audio/example/w0889.mp3"
   },
   {
    "id": "w0890",
    "word": "hotel",
-   "old": "Today I learned a new word: hotel.",
+   "old": "I like hotel.",
    "new": "Today I learned a new word: hotel.",
    "audioExample": "audio/example/w0890.mp3"
   },
   {
    "id": "w0891",
    "word": "east",
-   "old": "The teacher wrote east on the board.",
+   "old": "I like east.",
    "new": "The teacher wrote east on the board.",
    "audioExample": "audio/example/w0891.mp3"
   },
   {
    "id": "w0892",
    "word": "save",
-   "old": "I practice saying save every day.",
+   "old": "The save is very nice.",
    "new": "I practice saying save every day.",
    "audioExample": "audio/example/w0892.mp3"
   },
   {
    "id": "w0893",
    "word": "village",
-   "old": "The dictionary explains village.",
+   "old": "The village is very nice.",
    "new": "The dictionary explains village.",
    "audioExample": "audio/example/w0893.mp3"
   },
   {
+   "id": "w0894",
+   "word": "station",
+   "old": "This is a station.",
+   "new": "My dad parked the station outside.",
+   "audioExample": "audio/example/w0894.mp3"
+  },
+  {
    "id": "w0895",
    "word": "treatment",
-   "old": "Can you use treatment in a sentence?",
+   "old": "Look at the treatment!",
    "new": "Can you use treatment in a sentence?",
    "audioExample": "audio/example/w0895.mp3"
   },
   {
    "id": "w0896",
    "word": "cup",
-   "old": "Say cup slowly, please.",
+   "old": "Do you have a cup?",
    "new": "Say cup slowly, please.",
    "audioExample": "audio/example/w0896.mp3"
   },
   {
+   "id": "w0897",
+   "word": "ready",
+   "old": "Look at the ready!",
+   "new": "Ready has many meanings.",
+   "audioExample": "audio/example/w0897.mp3"
+  },
+  {
    "id": "w0898",
    "word": "difficulty",
-   "old": "My notebook has the word difficulty.",
+   "old": "Do you have a difficulty?",
    "new": "My notebook has the word difficulty.",
    "audioExample": "audio/example/w0898.mp3"
   },
   {
    "id": "w0899",
    "word": "machine",
-   "old": "The teacher wrote machine on the board.",
+   "old": "I like machine.",
    "new": "The teacher wrote machine on the board.",
    "audioExample": "audio/example/w0899.mp3"
   },
   {
+   "id": "w0900",
+   "word": "modern",
+   "old": "I like modern.",
+   "new": "Modern is not an easy word.",
+   "audioExample": "audio/example/w0900.mp3"
+  },
+  {
    "id": "w0901",
    "word": "degree",
-   "old": "My notebook has the word degree.",
+   "old": "Look at the degree!",
    "new": "My notebook has the word degree.",
    "audioExample": "audio/example/w0901.mp3"
   },
   {
    "id": "w0902",
    "word": "mile",
-   "old": "This lesson teaches us about mile.",
+   "old": "I like mile.",
    "new": "This lesson teaches us about mile.",
    "audioExample": "audio/example/w0902.mp3"
   },
   {
    "id": "w0903",
    "word": "lady",
-   "old": "Can you use lady in a sentence?",
-   "new": "Can you use lady in a sentence?",
+   "old": "I like lady.",
+   "new": "I hug my lady good night.",
    "audioExample": "audio/example/w0903.mp3"
   },
   {
    "id": "w0904",
    "word": "disease",
-   "old": "Can you use disease in a sentence?",
+   "old": "This is a disease.",
    "new": "Can you use disease in a sentence?",
    "audioExample": "audio/example/w0904.mp3"
   },
   {
+   "id": "w0905",
+   "word": "final",
+   "old": "I like final.",
+   "new": "Final is not an easy word.",
+   "audioExample": "audio/example/w0905.mp3"
+  },
+  {
    "id": "w0906",
    "word": "task",
-   "old": "The story mentions task.",
+   "old": "I like task.",
    "new": "The story mentions task.",
    "audioExample": "audio/example/w0906.mp3"
   },
   {
+   "id": "w0907",
+   "word": "ability",
+   "old": "I like ability.",
+   "new": "Ability is used in many ways.",
+   "audioExample": "audio/example/w0907.mp3"
+  },
+  {
    "id": "w0908",
    "word": "behaviour",
-   "old": "Today's word of the day is behaviour.",
+   "old": "Look at the behaviour!",
    "new": "Today's word of the day is behaviour.",
    "audioExample": "audio/example/w0908.mp3"
   },
   {
    "id": "w0909",
    "word": "wonder",
-   "old": "This lesson teaches us about wonder.",
+   "old": "I like wonder.",
    "new": "This lesson teaches us about wonder.",
    "audioExample": "audio/example/w0909.mp3"
   },
   {
+   "id": "w0910",
+   "word": "science",
+   "old": "Do you have a science?",
+   "new": "Science is fun with experiments.",
+   "audioExample": "audio/example/w0910.mp3"
+  },
+  {
+   "id": "w0911",
+   "word": "television",
+   "old": "Look at the television!",
+   "new": "We watch the news on television.",
+   "audioExample": "audio/example/w0911.mp3"
+  },
+  {
    "id": "w0912",
    "word": "box",
-   "old": "The teacher wrote box on the board.",
+   "old": "I like box.",
    "new": "The teacher wrote box on the board.",
    "audioExample": "audio/example/w0912.mp3"
   },
   {
    "id": "w0913",
    "word": "feeling",
-   "old": "Let's talk about feeling today.",
+   "old": "I like feeling.",
    "new": "Let's talk about feeling today.",
    "audioExample": "audio/example/w0913.mp3"
   },
   {
    "id": "w0914",
    "word": "skill",
-   "old": "Can you use skill in a sentence?",
+   "old": "This is a skill.",
    "new": "Can you use skill in a sentence?",
    "audioExample": "audio/example/w0914.mp3"
   },
   {
+   "id": "w0915",
+   "word": "message",
+   "old": "This is a message.",
+   "new": "Leave a message on the fridge.",
+   "audioExample": "audio/example/w0915.mp3"
+  },
+  {
    "id": "w0916",
    "word": "outside",
-   "old": "Can you use outside in a sentence?",
+   "old": "Do you have a outside?",
    "new": "Can you use outside in a sentence?",
    "audioExample": "audio/example/w0916.mp3"
   },
   {
+   "id": "w0917",
+   "word": "normal",
+   "old": "This is a normal.",
+   "new": "Normal is not an easy word.",
+   "audioExample": "audio/example/w0917.mp3"
+  },
+  {
    "id": "w0918",
    "word": "army",
-   "old": "The teacher wrote army on the board.",
+   "old": "The army is very nice.",
    "new": "The teacher wrote army on the board.",
    "audioExample": "audio/example/w0918.mp3"
   },
   {
    "id": "w0919",
    "word": "glass",
-   "old": "My notebook has the word glass.",
+   "old": "The glass is very nice.",
    "new": "My notebook has the word glass.",
    "audioExample": "audio/example/w0919.mp3"
   },
   {
    "id": "w0920",
    "word": "miss",
-   "old": "Today I learned a new word: miss.",
+   "old": "Look at the miss!",
    "new": "Today I learned a new word: miss.",
    "audioExample": "audio/example/w0920.mp3"
   },
   {
+   "id": "w0921",
+   "word": "bill",
+   "old": "Do you have a bill?",
+   "new": "Bill is used in many ways.",
+   "audioExample": "audio/example/w0921.mp3"
+  },
+  {
    "id": "w0922",
    "word": "express",
-   "old": "The teacher wrote express on the board.",
+   "old": "This is a express.",
    "new": "The teacher wrote express on the board.",
    "audioExample": "audio/example/w0922.mp3"
   },
   {
    "id": "w0923",
    "word": "gun",
-   "old": "Today I learned a new word: gun.",
+   "old": "The gun is very nice.",
    "new": "Today I learned a new word: gun.",
    "audioExample": "audio/example/w0923.mp3"
   },
   {
+   "id": "w0924",
+   "word": "finish",
+   "old": "The finish is very nice.",
+   "new": "I finished my lunch.",
+   "audioExample": "audio/example/w0924.mp3"
+  },
+  {
+   "id": "w0925",
+   "word": "duty",
+   "old": "The duty is very nice.",
+   "new": "Duty is not an easy word.",
+   "audioExample": "audio/example/w0925.mp3"
+  },
+  {
    "id": "w0926",
    "word": "july",
-   "old": "Today's word of the day is july.",
-   "new": "Today's word of the day is july.",
+   "old": "Do you have a july?",
+   "new": "Next july, we visit grandma.",
    "audioExample": "audio/example/w0926.mp3"
   },
   {
    "id": "w0927",
    "word": "truth",
-   "old": "Can you spell truth?",
+   "old": "The truth is very nice.",
    "new": "Can you spell truth?",
    "audioExample": "audio/example/w0927.mp3"
   },
   {
+   "id": "w0928",
+   "word": "song",
+   "old": "This is a song.",
+   "new": "My favorite song is about animals.",
+   "audioExample": "audio/example/w0928.mp3"
+  },
+  {
    "id": "w0929",
    "word": "park",
-   "old": "Today's word of the day is park.",
+   "old": "Do you have a park?",
    "new": "Today's word of the day is park.",
    "audioExample": "audio/example/w0929.mp3"
   },
   {
+   "id": "w0930",
+   "word": "check",
+   "old": "I like check.",
+   "new": "She likes to check at the park.",
+   "audioExample": "audio/example/w0930.mp3"
+  },
+  {
+   "id": "w0931",
+   "word": "dark",
+   "old": "I like dark.",
+   "new": "The room is dark at night.",
+   "audioExample": "audio/example/w0931.mp3"
+  },
+  {
    "id": "w0932",
    "word": "discussion",
-   "old": "My notebook has the word discussion.",
+   "old": "Do you have a discussion?",
    "new": "My notebook has the word discussion.",
    "audioExample": "audio/example/w0932.mp3"
   },
   {
+   "id": "w0933",
+   "word": "laugh",
+   "old": "I like laugh.",
+   "new": "We laugh at the funny story.",
+   "audioExample": "audio/example/w0933.mp3"
+  },
+  {
    "id": "w0934",
    "word": "guess",
-   "old": "I practice saying guess every day.",
-   "new": "I practice saying guess every day.",
+   "old": "I like guess.",
+   "new": "Can you guess with me?",
    "audioExample": "audio/example/w0934.mp3"
   },
   {
    "id": "w0935",
    "word": "chairman",
-   "old": "Say chairman slowly, please.",
+   "old": "The chairman is very nice.",
    "new": "Say chairman slowly, please.",
    "audioExample": "audio/example/w0935.mp3"
   },
   {
+   "id": "w0936",
+   "word": "hang",
+   "old": "Look at the hang!",
+   "new": "Hang is not an easy word.",
+   "audioExample": "audio/example/w0936.mp3"
+  },
+  {
    "id": "w0937",
    "word": "visit",
-   "old": "Today I learned a new word: visit.",
+   "old": "Look at the visit!",
    "new": "Today I learned a new word: visit.",
    "audioExample": "audio/example/w0937.mp3"
   },
   {
+   "id": "w0938",
+   "word": "rock",
+   "old": "The rock is very nice.",
+   "new": "A big rock sits in the river.",
+   "audioExample": "audio/example/w0938.mp3"
+  },
+  {
+   "id": "w0939",
+   "word": "river",
+   "old": "This is a river.",
+   "new": "Fish swim in the river.",
+   "audioExample": "audio/example/w0939.mp3"
+  },
+  {
+   "id": "w0940",
+   "word": "stone",
+   "old": "Do you have a stone?",
+   "new": "A small stone blocks the path.",
+   "audioExample": "audio/example/w0940.mp3"
+  },
+  {
    "id": "w0941",
    "word": "conference",
-   "old": "The teacher wrote conference on the board.",
+   "old": "Look at the conference!",
    "new": "The teacher wrote conference on the board.",
    "audioExample": "audio/example/w0941.mp3"
   },
   {
    "id": "w0942",
    "word": "memory",
-   "old": "Can you use memory in a sentence?",
+   "old": "This is a memory.",
    "new": "Can you use memory in a sentence?",
    "audioExample": "audio/example/w0942.mp3"
   },
   {
+   "id": "w0943",
+   "word": "card",
+   "old": "Do you have a card?",
+   "new": "Card is not an easy word.",
+   "audioExample": "audio/example/w0943.mp3"
+  },
+  {
+   "id": "w0944",
+   "word": "smile",
+   "old": "I like smile.",
+   "new": "Smile at the camera!",
+   "audioExample": "audio/example/w0944.mp3"
+  },
+  {
+   "id": "w0945",
+   "word": "seat",
+   "old": "This is a seat.",
+   "new": "Seat is not an easy word.",
+   "audioExample": "audio/example/w0945.mp3"
+  },
+  {
+   "id": "w0946",
+   "word": "spring",
+   "old": "Do you have a spring?",
+   "new": "Flowers bloom in spring.",
+   "audioExample": "audio/example/w0946.mp3"
+  },
+  {
    "id": "w0947",
    "word": "mention",
-   "old": "I practice saying mention every day.",
+   "old": "Do you have a mention?",
    "new": "I practice saying mention every day.",
    "audioExample": "audio/example/w0947.mp3"
   },
   {
+   "id": "w0948",
+   "word": "radio",
+   "old": "Do you have a radio?",
+   "new": "Grandpa listens to the radio.",
+   "audioExample": "audio/example/w0948.mp3"
+  },
+  {
    "id": "w0949",
    "word": "direction",
-   "old": "Say direction slowly, please.",
+   "old": "Look at the direction!",
    "new": "Say direction slowly, please.",
    "audioExample": "audio/example/w0949.mp3"
   },
   {
    "id": "w0950",
    "word": "tonight",
-   "old": "The dictionary explains tonight.",
+   "old": "Do you have a tonight?",
    "new": "The dictionary explains tonight.",
    "audioExample": "audio/example/w0950.mp3"
   },
   {
    "id": "w0951",
    "word": "basic",
-   "old": "The teacher wrote basic on the board.",
+   "old": "Look at the basic!",
    "new": "The teacher wrote basic on the board.",
    "audioExample": "audio/example/w0951.mp3"
   },
   {
+   "id": "w0952",
+   "word": "ball",
+   "old": "The ball is very nice.",
+   "new": "Let's throw the ball together.",
+   "audioExample": "audio/example/w0952.mp3"
+  },
+  {
    "id": "w0953",
    "word": "peace",
-   "old": "Can you use peace in a sentence?",
+   "old": "Do you have a peace?",
    "new": "Can you use peace in a sentence?",
    "audioExample": "audio/example/w0953.mp3"
   },
   {
+   "id": "w0954",
+   "word": "october",
+   "old": "This is a october.",
+   "new": "Next october, we visit grandma.",
+   "audioExample": "audio/example/w0954.mp3"
+  },
+  {
    "id": "w0955",
    "word": "shake",
-   "old": "Let's talk about shake today.",
-   "new": "Let's talk about shake today.",
+   "old": "This is a shake.",
+   "new": "Try to shake slowly.",
    "audioExample": "audio/example/w0955.mp3"
+  },
+  {
+   "id": "w0956",
+   "word": "fly",
+   "old": "This is a fly.",
+   "new": "Planes fly high in the sky.",
+   "audioExample": "audio/example/w0956.mp3"
   },
   {
    "id": "w0957",
    "word": "interview",
-   "old": "The story mentions interview.",
+   "old": "This is a interview.",
    "new": "The story mentions interview.",
    "audioExample": "audio/example/w0957.mp3"
   },
   {
    "id": "w0958",
    "word": "regard",
-   "old": "Can you spell regard?",
+   "old": "Look at the regard!",
    "new": "Can you spell regard?",
    "audioExample": "audio/example/w0958.mp3"
   },
   {
    "id": "w0959",
    "word": "holiday",
-   "old": "Can you spell holiday?",
+   "old": "Do you have a holiday?",
    "new": "Can you spell holiday?",
    "audioExample": "audio/example/w0959.mp3"
   },
   {
+   "id": "w0960",
+   "word": "camera",
+   "old": "Do you have a camera?",
+   "new": "Dad takes photos with a camera.",
+   "audioExample": "audio/example/w0960.mp3"
+  },
+  {
    "id": "w0961",
    "word": "weight",
-   "old": "The story mentions weight.",
+   "old": "Do you have a weight?",
    "new": "The story mentions weight.",
    "audioExample": "audio/example/w0961.mp3"
   },
   {
+   "id": "w0962",
+   "word": "advice",
+   "old": "This is a advice.",
+   "new": "Advice has many meanings.",
+   "audioExample": "audio/example/w0962.mp3"
+  },
+  {
+   "id": "w0963",
+   "word": "trip",
+   "old": "This is a trip.",
+   "new": "We take a trip to Beijing.",
+   "audioExample": "audio/example/w0963.mp3"
+  },
+  {
    "id": "w0964",
    "word": "inside",
-   "old": "Can you use inside in a sentence?",
+   "old": "This is a inside.",
    "new": "Can you use inside in a sentence?",
    "audioExample": "audio/example/w0964.mp3"
   },
   {
    "id": "w0965",
    "word": "september",
-   "old": "The dictionary explains september.",
-   "new": "The dictionary explains september.",
+   "old": "Look at the september!",
+   "new": "Last september, it rained a lot.",
    "audioExample": "audio/example/w0965.mp3"
+  },
+  {
+   "id": "w0966",
+   "word": "advantage",
+   "old": "Look at the advantage!",
+   "new": "Advantage has many meanings.",
+   "audioExample": "audio/example/w0966.mp3"
   },
   {
    "id": "w0967",
    "word": "worry",
-   "old": "This lesson teaches us about worry.",
+   "old": "This is a worry.",
    "new": "This lesson teaches us about worry.",
    "audioExample": "audio/example/w0967.mp3"
   },
   {
+   "id": "w0968",
+   "word": "surface",
+   "old": "The surface is very nice.",
+   "new": "Surface is not an easy word.",
+   "audioExample": "audio/example/w0968.mp3"
+  },
+  {
    "id": "w0969",
    "word": "worth",
-   "old": "I practice saying worth every day.",
+   "old": "Look at the worth!",
    "new": "I practice saying worth every day.",
    "audioExample": "audio/example/w0969.mp3"
   },
   {
    "id": "w0970",
    "word": "edge",
-   "old": "Today I learned a new word: edge.",
+   "old": "Do you have a edge?",
    "new": "Today I learned a new word: edge.",
    "audioExample": "audio/example/w0970.mp3"
   },
   {
    "id": "w0971",
    "word": "trouble",
-   "old": "We saw trouble in a story book.",
+   "old": "Do you have a trouble?",
    "new": "We saw trouble in a story book.",
    "audioExample": "audio/example/w0971.mp3"
   },
   {
    "id": "w0972",
    "word": "island",
-   "old": "Let's talk about island today.",
+   "old": "Do you have a island?",
    "new": "Let's talk about island today.",
    "audioExample": "audio/example/w0972.mp3"
   },
   {
+   "id": "w0973",
+   "word": "january",
+   "old": "Do you have a january?",
+   "new": "Last january, it rained a lot.",
+   "audioExample": "audio/example/w0973.mp3"
+  },
+  {
+   "id": "w0974",
+   "word": "fear",
+   "old": "Look at the fear!",
+   "new": "Fear is not an easy word.",
+   "audioExample": "audio/example/w0974.mp3"
+  },
+  {
+   "id": "w0975",
+   "word": "shoulder",
+   "old": "I like shoulder.",
+   "new": "Put your bag on your shoulder.",
+   "audioExample": "audio/example/w0975.mp3"
+  },
+  {
+   "id": "w0976",
+   "word": "middle",
+   "old": "Do you have a middle?",
+   "new": "Middle is used in many ways.",
+   "audioExample": "audio/example/w0976.mp3"
+  },
+  {
    "id": "w0977",
    "word": "sunday",
-   "old": "We saw sunday in a story book.",
-   "new": "We saw sunday in a story book.",
+   "old": "Look at the sunday!",
+   "new": "Last sunday, it rained a lot.",
    "audioExample": "audio/example/w0977.mp3"
+  },
+  {
+   "id": "w0978",
+   "word": "dream",
+   "old": "The dream is very nice.",
+   "new": "Dream is used in many ways.",
+   "audioExample": "audio/example/w0978.mp3"
   },
   {
    "id": "w0979",
    "word": "cd",
-   "old": "Today I learned a new word: cd.",
+   "old": "Look at the cd!",
    "new": "Today I learned a new word: cd.",
    "audioExample": "audio/example/w0979.mp3"
   },
   {
    "id": "w0980",
    "word": "let",
-   "old": "We saw let in a story book.",
+   "old": "Let's let together.",
    "new": "We saw let in a story book.",
    "audioExample": "audio/example/w0980.mp3"
   },
   {
+   "id": "w0981",
+   "word": "begin",
+   "old": "Do you have a begin?",
+   "new": "Let's begin the class.",
+   "audioExample": "audio/example/w0981.mp3"
+  },
+  {
    "id": "w0982",
    "word": "provide",
-   "old": "This lesson teaches us about provide.",
+   "old": "Can you provide?",
    "new": "This lesson teaches us about provide.",
    "audioExample": "audio/example/w0982.mp3"
   },
   {
    "id": "w0983",
    "word": "follow",
-   "old": "I practice saying follow every day.",
+   "old": "I follow every day.",
    "new": "I practice saying follow every day.",
    "audioExample": "audio/example/w0983.mp3"
   },
   {
+   "id": "w0984",
+   "word": "bring",
+   "old": "I bring every day.",
+   "new": "Bring your homework tomorrow.",
+   "audioExample": "audio/example/w0984.mp3"
+  },
+  {
+   "id": "w0985",
+   "word": "hear",
+   "old": "Let's hear together.",
+   "new": "I hear the bell ringing.",
+   "audioExample": "audio/example/w0985.mp3"
+  },
+  {
    "id": "w0986",
    "word": "believe",
-   "old": "The teacher wrote believe on the board.",
+   "old": "Look at the believe!",
    "new": "The teacher wrote believe on the board.",
    "audioExample": "audio/example/w0986.mp3"
   },
   {
    "id": "w0987",
    "word": "available",
-   "old": "The dictionary explains available.",
+   "old": "Do you have a available?",
    "new": "The dictionary explains available.",
    "audioExample": "audio/example/w0987.mp3"
   },
   {
    "id": "w0988",
    "word": "sure",
-   "old": "The dictionary explains sure.",
-   "new": "The dictionary explains sure.",
+   "old": "Do you have a sure?",
+   "new": "The good news makes me sure.",
    "audioExample": "audio/example/w0988.mp3"
   },
   {
    "id": "w0989",
    "word": "clear",
-   "old": "Today I learned a new word: clear.",
-   "new": "Today I learned a new word: clear.",
+   "old": "I like clear.",
+   "new": "Don't be clear.",
    "audioExample": "audio/example/w0989.mp3"
   },
   {
    "id": "w0990",
    "word": "either",
-   "old": "Let's talk about either today.",
+   "old": "I like either.",
    "new": "Let's talk about either today.",
    "audioExample": "audio/example/w0990.mp3"
   },
   {
    "id": "w0991",
    "word": "difficult",
-   "old": "Can you use difficult in a sentence?",
+   "old": "The difficult is very nice.",
    "new": "Can you use difficult in a sentence?",
    "audioExample": "audio/example/w0991.mp3"
   },
   {
    "id": "w0992",
    "word": "else",
-   "old": "Can you spell else?",
+   "old": "Do you have a else?",
    "new": "Can you spell else?",
    "audioExample": "audio/example/w0992.mp3"
   },
   {
    "id": "w0993",
    "word": "strong",
-   "old": "Can you spell strong?",
+   "old": "Look at the strong!",
    "new": "Can you spell strong?",
    "audioExample": "audio/example/w0993.mp3"
   },
   {
    "id": "w0994",
    "word": "somebody",
-   "old": "Can you spell somebody?",
+   "old": "Look at the somebody!",
    "new": "Can you spell somebody?",
    "audioExample": "audio/example/w0994.mp3"
   },
   {
+   "id": "w0995",
+   "word": "magazine",
+   "old": "This is a magazine.",
+   "new": "This magazine has cool pictures.",
+   "audioExample": "audio/example/w0995.mp3"
+  },
+  {
    "id": "w0996",
    "word": "soldier",
-   "old": "This lesson teaches us about soldier.",
+   "old": "This is a soldier.",
    "new": "This lesson teaches us about soldier.",
    "audioExample": "audio/example/w0996.mp3"
   },
   {
+   "id": "w0997",
+   "word": "western",
+   "old": "Look at the western!",
+   "new": "Western has many meanings.",
+   "audioExample": "audio/example/w0997.mp3"
+  },
+  {
    "id": "w0998",
    "word": "heat",
-   "old": "Can you use heat in a sentence?",
+   "old": "Do you have a heat?",
    "new": "Can you use heat in a sentence?",
    "audioExample": "audio/example/w0998.mp3"
   },
   {
    "id": "w0999",
    "word": "marriage",
-   "old": "Can you spell marriage?",
+   "old": "Do you have a marriage?",
    "new": "Can you spell marriage?",
    "audioExample": "audio/example/w0999.mp3"
   },
   {
    "id": "w1000",
    "word": "owner",
-   "old": "Can you spell owner?",
+   "old": "Do you have a owner?",
    "new": "Can you spell owner?",
    "audioExample": "audio/example/w1000.mp3"
   }

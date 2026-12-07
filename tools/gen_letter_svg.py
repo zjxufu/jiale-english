@@ -52,17 +52,22 @@ def main():
         for w in arr:
             wd = w.get('word','')
             if not wd: continue
-            # 生成一份首字色块，覆盖所有词，前端 imageUrl 命中即用；否则用 emoji
             svg = make_svg(wd, w.get('topicCode','other'))
             outp = os.path.join(ROOT, svg_path(wd, w['id']))
             with open(outp, 'w', encoding='utf-8') as g:
                 g.write(svg)
-            w['imageUrl'] = svg_path(wd, w['id'])
-            w['imgLicense'] = 'authored-svg'
-            w['imgSource'] = None
+            # 改名：不再叫 imageUrl 抢主显位；叫 fallbackImageUrl，仅在 emoji 缺失时前端才用
+            w['fallbackImageUrl'] = svg_path(wd, w['id'])
+            w['fallbackLicense'] = 'authored-svg-letter'
+            # 真插画字段留空，未来接图才填
+            w.setdefault('realImageUrl', None)
+            w.setdefault('imgLicense', None)
+            w.setdefault('imgSource', None)
+            # 清掉旧的 imageUrl 假覆盖字段
+            w.pop('imageUrl', None)
             count += 1
         json.dump(arr, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print(f"[svg-letter] generated {count} SVGs and set imageUrl")
+    print(f"[svg-letter] generated {count} SVGs, written as fallbackImageUrl")
 
 if __name__ == "__main__":
     main()

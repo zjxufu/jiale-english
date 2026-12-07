@@ -189,9 +189,19 @@
     return g;
   }
   function wordCard(w) {
-    const visual = w.imageUrl
-      ? h('img', { class: 'img', loading: 'lazy', src: w.imageUrl, alt: w.word, onerror: (e) => { e.target.outerHTML = h('div', { class: 'em' }, w.emoji || '📘').outerHTML; } })
-      : h('div', { class: 'em' }, w.emoji || '📘');
+    // 主显：emoji（安卓真机 Noto Color Emoji 直出彩色图形）
+    // 兜底：仅当 emoji 缺失或渲染失败时才用 fallbackImageUrl（主题色块首字母 SVG）
+    const em = w.emoji || '';
+    const fallback = w.fallbackImageUrl || '';
+    let visual;
+    if (em) {
+      visual = h('div', { class: 'em', 'data-word': w.word }, em);
+    } else if (fallback) {
+      visual = h('img', { class: 'img', loading: 'lazy', src: fallback, alt: w.word,
+        onerror: (e) => { e.target.outerHTML = '<div class="em">📘</div>'; } });
+    } else {
+      visual = h('div', { class: 'em' }, '📘');
+    }
     const tags = h('div', { class: 'tags' });
     if (w.grade) tags.appendChild(h('span', { class: 'tag' }, w.grade + ' 年级'));
     if (w.topicCode && TOPIC_META[w.topicCode]) tags.appendChild(h('span', { class: 'tag' }, TOPIC_META[w.topicCode].label));
@@ -213,11 +223,18 @@
     const back = h('button', { class: 'btn-back', onclick: () => go('words') }, '← 返回单词');
     $app.appendChild(back);
 
+    // 主显优先 emoji；emoji 空或渲染失败时才落回 fallbackImageUrl 首字色块；再空则 📘
+    const em = w.emoji || '';
+    const fallback = w.fallbackImageUrl || '';
+    let heroVisual;
+    if (em) heroVisual = h('div', { class: 'visual', 'data-word': w.word }, em);
+    else if (fallback) heroVisual = h('div', { class: 'visual' },
+      h('img', { src: fallback, alt: w.word, style: 'width:100%;height:100%;object-fit:cover;',
+        onerror: (e) => { e.target.outerHTML = '📘'; } }));
+    else heroVisual = h('div', { class: 'visual' }, '📘');
+
     const hero = h('div', { class: 'detail-hero' },
-      h('div', { class: 'visual' },
-        w.imageUrl ? h('img', { src: w.imageUrl, alt: w.word, onerror: (e) => { e.target.outerHTML = '<div style="font-size:90px;">' + escapeAttr(w.emoji || '📘') + '</div>'; } })
-                   : w.emoji || '📘'
-      ),
+      heroVisual,
       h('div', { class: 'body' },
         h('div', { class: 'word' }, w.word),
         w.phonetic ? h('div', { class: 'phon' }, w.phonetic) : null,
@@ -273,8 +290,19 @@
   }
   function imageBlock(w) {
     const parts = [];
-    if (w.imageUrl) parts.push(h('img', { src: w.imageUrl, style: 'max-width:280px;border-radius:12px;', alt: w.word }));
-    else parts.push(h('div', { style: 'font-size:96px;line-height:1;' }, w.emoji || '📘'));
+    const em = w.emoji || '';
+    const fallback = w.fallbackImageUrl || '';
+    const real = w.realImageUrl || '';  // 未来接真插画用；本轮全空
+    if (real) {
+      parts.push(h('img', { src: real, style: 'max-width:280px;border-radius:12px;', alt: w.word,
+        onerror: (e) => { e.target.outerHTML = '<div style="font-size:96px;">' + (em || '📘') + '</div>'; } }));
+    } else if (em) {
+      parts.push(h('div', { style: 'font-size:96px;line-height:1;', 'data-role': 'primary-visual' }, em));
+    } else if (fallback) {
+      parts.push(h('img', { src: fallback, style: 'width:180px;height:180px;border-radius:12px;', alt: w.word }));
+    } else {
+      parts.push(h('div', { style: 'font-size:96px;' }, '📘'));
+    }
     if (w.imgLicense || w.imgSource) {
       parts.push(h('div', { style: 'color:var(--ink-2);font-size:12px;margin-top:8px;' },
         '图源：', (w.imgSource ? h('a', { href: w.imgSource, target: '_blank', rel: 'noopener' }, '原图') : null),
