@@ -1,5 +1,5 @@
 {
- "sw_version": "jiale-v0.9.0",
+ "sw_version": "jiale-v0.9.5",
  "items": {
   "1_audiocontext_resume_state_samplerate": true,
   "2_analyser_peak_distinguish_zero": true,
