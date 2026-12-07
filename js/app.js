@@ -510,9 +510,24 @@
     }
     drawList();
   }
+  // 语句组合图：s.images 为 [主图, 细节图2, 细节图3]（1-3 张），逐张 onerror 降级，全失败回落 sceneEmoji
+  function sentenceVisual(s) {
+    const imgs = (s.images || []).filter(Boolean);
+    if (!imgs.length) return h('div', { class: 'em' }, s.sceneEmoji || '💬');
+    const wrap = h('div', { class: 'sent-imgs' });
+    imgs.forEach(function (src, i) {
+      const im = h('img', { class: 'sent-img' + (i === 0 ? ' main' : ' detail'), loading: 'lazy', src: src, alt: (s.en || '').slice(0, 40) });
+      im.onerror = function () { im.style.display = 'none'; if (!wrap.querySelector('.sent-img:not([style*="none"])') ) wrap.appendChild(h('div', { class: 'em' }, s.sceneEmoji || '💬')); };
+      wrap.appendChild(im);
+    });
+    return wrap;
+  }
   function sentCard(s) {
+    const thumb = (s.images && s.images.length)
+      ? h('img', { class: 'img', loading: 'lazy', src: s.images[0], alt: '', onerror: (e) => { e.target.replaceWith(h('div', { class: 'em' }, s.sceneEmoji || '💬')); } })
+      : h('div', { class: 'em' }, s.sceneEmoji || '💬');
     return h('button', { class: 'card', onclick: () => go('sentence', { id: s.id }) },
-      h('div', { class: 'em' }, s.sceneEmoji || '💬'),
+      thumb,
       h('div', { class: 'word', style: 'font-size:16px;font-weight:600;line-height:1.4;' }, truncate(s.en, 42)),
       h('div', { class: 'zh' }, truncate(s.zh, 30)),
       s.scene ? h('div', { class: 'tags' }, h('span', { class: 'tag' }, s.scene)) : null,
@@ -526,7 +541,7 @@
     Data.markSeen('sentences', id);
     $app.appendChild(h('button', { class: 'btn-back', onclick: () => go('sentences') }, '← 返回语句'));
     $app.appendChild(h('div', { class: 'detail-hero' },
-      h('div', { class: 'visual' }, s.sceneEmoji || '💬'),
+      h('div', { class: 'visual' }, sentenceVisual(s)),
       h('div', { class: 'body' },
         h('div', { class: 'word', style: 'font-size:32px;' }, s.en),
         h('div', { class: 'zh', style: 'margin-top:8px;' }, s.zh),

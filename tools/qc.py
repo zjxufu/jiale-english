@@ -288,6 +288,10 @@ def main():
         for f in sorted(glob.glob(os.path.join(DATA, "words/shard-*.json"))):
             for w in json.load(open(f, encoding="utf-8")):
                 if w.get("realImageUrl"): ref_imgs.add(w["realImageUrl"])
+        for f in sorted(glob.glob(os.path.join(DATA, "sentences/shard-*.json"))):
+            for sn in json.load(open(f, encoding="utf-8")):
+                for ip in (sn.get("images") or []):
+                    if ip: ref_imgs.add(ip)
         im_orphan = sorted(disk_imgs - ref_imgs)
         im_missing = sorted(ref_imgs - disk_imgs)
         report["image_reconcile"] = {"disk": len(disk_imgs), "refs": len(ref_imgs),

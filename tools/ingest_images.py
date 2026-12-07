@@ -40,6 +40,7 @@ def main():
     os.makedirs(DEST, exist_ok=True)
     os.makedirs(DONE, exist_ok=True)
     os.makedirs(UNM, exist_ok=True)
+    os.makedirs("img/sentence", exist_ok=True)
     wmap = {}
     shard_of = {}
     for f in sorted(glob.glob("data/words/shard-*.json")):
@@ -85,6 +86,41 @@ def main():
             json.dump(arr, open(f, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         if not dry:
             shutil.move(src, os.path.join(DONE, datetime.datetime.now().strftime("%y%m%d-%H%M%S-") + os.path.basename(src)))
+    # 语句组合图：incoming/img-sentence/<sid>[-N].ext → img/sentence/<sid>-N.ext + 追加 sentence.images[]
+    smap = {}
+    for f in sorted(glob.glob("data/sentences/shard-*.json")):
+        for sn in json.load(open(f, encoding="utf-8")):
+            smap[sn["id"]] = f
+    sfiles = [p for p in glob.glob(os.path.join("incoming", "img-sentence", "*")) if os.path.splitext(p)[1].lower() in EXTS]
+    for src in sfiles:
+        mm = re.match(r"(s\d+)(?:-(\d+))?", os.path.basename(src))
+        if not mm or mm.group(1) not in smap:
+            unm += 1
+            if not dry:
+                shutil.move(src, os.path.join(UNM, os.path.basename(src)))
+            continue
+        sid, seq = mm.group(1), int(mm.group(2) or 1)
+        ext = os.path.splitext(src)[1].lower()
+        dest = "img/sentence/%s-%d%s" % (sid, seq, ext)
+        if os.path.exists(dest) and sha(dest) == sha(src):
+            skip += 1
+        elif not dry:
+            shutil.copy2(src, dest); ing += 1
+        else:
+            ing += 1
+        if not dry:
+            f = smap[sid]; arr = json.load(open(f, encoding="utf-8"))
+            for sn in arr:
+                if sn["id"] == sid:
+                    imgs = sn.get("images") or []
+                    if dest not in imgs:
+                        imgs.append(dest)
+                        imgs.sort(key=lambda x: (x.split("-")[-1].split(".")[0], x))
+                    sn["images"] = imgs
+                    sn["imgLicense"] = sn.get("imgLicense") or "handraw FB-003 Busy Anthropomorphic Everyday World"
+            json.dump(arr, open(f, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+            shutil.move(src, os.path.join(DONE, datetime.datetime.now().strftime("%y%m%d-%H%M%S-") + os.path.basename(src)))
+
     print("ingest：入库 %d / 幂等跳过 %d / 未匹配 %d（未匹配移入 %s，已处理移入 %s）%s"
           % (ing, skip, unm, UNM, DONE, "（--dry）" if dry else ""))
     return ing
