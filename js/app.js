@@ -6,7 +6,7 @@
   // 本文件凡是要 new 一个 <audio> 的地方都必须用 NativeAudio，否则抛 TypeError：无声且按钮无反馈。
   const NativeAudio = window.NativeAudio || window.Audio;
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v0.9.6';
+  var APP_VERSION = 'jiale-v1.0.0';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
@@ -37,19 +37,32 @@
 
   let route = { name: 'home' };
 
-  /* 播放按钮四态反馈：按下→播放中→结束/失败（缺陷一 · 播放状态可见） */
+  /* 播放按钮状态反馈（缺陷：按下态曾被 stop 自抹 + start 无分支导致状态真空） */
   let _activeBtn = null;
+  function diagStr(diag) {
+    if (!diag) return '';
+    return ' [r' + diag.readyState + ' n' + diag.networkState + ' t' + diag.currentTime +
+           ' err' + (diag.errcode == null ? '-' : diag.errcode) +
+           ' d' + (diag.duration == null ? '?' : diag.duration) + (diag.paused ? ' paused' : '') + ']';
+  }
   function playBtn(btn, item, opts) {
     _activeBtn = btn || null;
-    if (btn) { btn.classList.remove('is-play', 'is-done', 'is-fail'); btn.classList.add('is-press'); }
-    Audio.play(item, opts);
+    Audio.play(item, opts);                     // 先跑：内部 stop/start 同步发生
+    // 按下态加在 Audio.play 之后，stop 自抹只作用于上一次，绝不抹掉本次点击帧
+    if (btn) { btn.classList.remove('is-play', 'is-done', 'is-fail'); btn.classList.add('is-tap'); }
   }
   Audio.on(function (ev, info) {
     if (!_activeBtn) return;
-    if (ev === 'playing') { _activeBtn.classList.remove('is-press'); _activeBtn.classList.add('is-play'); }
-    else if (ev === 'end') { const b = _activeBtn; b.classList.remove('is-play'); b.classList.add('is-done'); setTimeout(function () { b.classList.remove('is-done'); }, 1200); }
-    else if (ev === 'error' || ev === 'silent') { _activeBtn.classList.remove('is-play', 'is-press'); _activeBtn.classList.add('is-fail'); }
-    else if (ev === 'stop') { _activeBtn.classList.remove('is-play', 'is-press', 'is-done'); }
+    const b = _activeBtn;
+    if (ev === 'start') { /* 保持 is-tap；dock 显示“取音频…” */ }
+    else if (ev === 'playing') { b.classList.remove('is-tap', 'is-press'); b.classList.add('is-play'); }
+    else if (ev === 'end') { b.classList.remove('is-tap', 'is-play'); b.classList.add('is-done'); setTimeout(function () { b.classList.remove('is-done'); }, 1200); }
+    else if (ev === 'error' || ev === 'silent') {
+      b.classList.remove('is-tap', 'is-press', 'is-play'); b.classList.add('is-fail');
+      const payload = info || {};
+      const msg = (payload.msg || payload.reason || '失败') + (payload.diag ? diagStr(payload.diag) : '');
+      toast('✗ ' + msg, 4200);
+    } else if (ev === 'stop') { b.classList.remove('is-play', 'is-press', 'is-done'); }
   });
 
   function setNavActive(name) {
@@ -146,16 +159,23 @@
     const status = h('div', { class: 'probe-status', id: 'probe-status' }, '未测试');
     const btn = h('button', { class: 'btn secondary', id: 'btn-probe' }, '🔊 快速试音');
     btn.onclick = () => {
-      // 纯 HTMLAudio，直接播一个预置 mp3——不经诊断引擎、不会卡住
-      status.textContent = '播放中…'; status.className = 'probe-status run'; btn.disabled = true;
+      // 纯 HTMLAudio 直连（不经 Audio.play/诊断引擎）——与 well 的 ▶ 形成对照，用来看是不是 play 链的问题
+      status.textContent = '取音频…'; status.className = 'probe-status run'; btn.disabled = true;
       const a = new NativeAudio('audio/word/w0001.mp3');
-      a.onended = () => { btn.disabled = false; status.className = 'probe-status ok'; status.textContent = '✓ 有声（预置 mp3 正常）'; };
-      a.onerror = () => { btn.disabled = false; status.className = 'probe-status bad'; status.textContent = '✗ 没播开（404/解码）→ 开判定页查'; };
-      let p; try { p = a.play(); } catch (e) { btn.disabled = false; status.className = 'probe-status bad'; status.textContent = '✗ ' + String(e && e.name || e); return; }
-      if (p && p.then) p.then(() => { /* 等 onended 定论 */ }).catch((e) => {
-        btn.disabled = false; const n = e && e.name;
-        if (n === 'NotAllowedError') { status.className = 'probe-status warn'; status.textContent = '△ 被拦自动播放，请再点一次'; }
-        else { status.className = 'probe-status bad'; status.textContent = '✗ ' + (n || '失败') + ' → 开判定页查'; }
+      let done = false;
+      const diag = () => 'r' + a.readyState + ' n' + a.networkState + ' t' + (+a.currentTime).toFixed(2) +
+                         ' err' + (a.error ? a.error.code : '-') + ' d' + (isFinite(a.duration) ? a.duration.toFixed(2) : a.duration);
+      const finish = (cls, txt) => { if (done) return; done = true; clearTimeout(wd); btn.disabled = false; status.className = 'probe-status ' + cls; status.textContent = txt; };
+      const wd = setTimeout(() => finish('bad', '✗ 8s超时未出声 ' + diag() + ' → 与 well▶ 对比定位'), 8000);
+      a.oncanplay = () => { status.textContent = '可播，播放中…'; };
+      a.onplaying = () => { status.textContent = '播放中（出声）…'; };
+      a.onended = () => finish('ok', '✓ 有声（预置 mp3 正常）');
+      a.onerror = () => finish('bad', '✗ 没播开(404/解码) ' + diag() + ' → 开判定页查');
+      let p; try { p = a.play(); } catch (e) { return finish('bad', '✗ ' + String(e && e.name || e)); }
+      if (p && p.then) p.then(() => {}).catch((e) => {
+        const n = e && e.name;
+        if (n === 'NotAllowedError') finish('warn', '△ 被拦自动播放，请再点一次');
+        else if (n !== 'AbortError') finish('bad', '✗ ' + (n || '失败') + ' ' + diag() + ' → 开判定页查');
       });
     };
     const link = h('button', { class: 'link', onclick: () => go('sound') }, '高级诊断（部分浏览器会卡，仅供排查）→');
@@ -899,9 +919,9 @@
       if (ev === 'start') {
         dock.hidden = false;
         title.textContent = (info && (info.label || info.text)) || '';
-        sub.textContent = info && info.src === 'mp3' ? '使用预生成音频' : '准备播放…';
+        sub.textContent = info && info.src === 'mp3' ? '取音频…（预置 mp3）' : '准备播放…';
       } else if (ev === 'playing') {
-        sub.textContent = (info && info.src === 'tts') ? '浏览器语音合成（TTS）' : '正在播放';
+        sub.textContent = (info && info.src === 'tts') ? '浏览器语音合成（TTS）' : '播放中';
       } else if (ev === 'fallback') {
         const payload = info || {};
         sub.textContent = '音频未就绪，已切浏览器 TTS';
@@ -909,8 +929,9 @@
       } else if (ev === 'error') {
         const payload = info || {};
         dock.hidden = false;
-        sub.textContent = (payload.msg || '播放失败');
-        if (payload.msg) toast(payload.msg, 3200);
+        const d = (payload.msg || '播放失败') + (payload.diag ? diagStr(payload.diag) : '');
+        sub.textContent = d;
+        toast(d, 4600);
       } else if (ev === 'silent') {
         const payload = info || {};
         dock.hidden = false;

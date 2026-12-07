@@ -158,27 +158,44 @@
     var a = new NativeAudio(info.path);  // ← 唯一出声：原生 HTMLAudio 指向预置 mp3 的 URL
     current.el = a;
     notify('start', info);
-    a.onended = function () { if (repeat && current === info) play(item, opts); else notify('end', info); };
-    a.onerror = function () { onAudioFail(info, 'audio-error', '无法播放（网络 404 或解码失败）'); };
+    function settle() { if (info._wd) { clearTimeout(info._wd); info._wd = null; } }
+    // ★ 硬超时：8 秒内没等到 playing/ended/error → 主动判失败，并附原生元素【原始数值】定位卡在哪
+    info._wd = setTimeout(function () {
+      if (current !== info || info._settled) return;
+      info._settled = true; info._wd = null;
+      var diag = {
+        errcode: a.error ? a.error.code : null,
+        readyState: a.readyState, networkState: a.networkState,
+        currentTime: +(a.currentTime || 0).toFixed(2),
+        duration: (a.duration != null && isFinite(a.duration)) ? +a.duration.toFixed(2) : a.duration,
+        paused: a.paused
+      };
+      try { a.pause(); } catch (_) {}
+      notify('error', { info: info, reason: 'timeout', msg: '8 秒超时未出声（可能一直在 loading）', diag: diag });
+    }, 8000);
+    a.onended = function () { settle(); if (repeat && current === info) play(item, opts); else notify('end', info); };
+    a.onerror = function () { settle(); onAudioFail(info, 'audio-error', '无法播放（网络 404 或解码失败）'); };
     var p;
     try { p = a.play(); }                // ← 与 click 同一同步调用栈发出，保住安卓用户手势
-    catch (e) { onAudioFail(info, 'play-throw', '无法播放：' + String(e && e.name || e)); return; }
+    catch (e) { settle(); onAudioFail(info, 'play-throw', '无法播放：' + String(e && e.name || e)); return; }
     if (p && p.then) {
-      p.then(function () { if (current === info) notify('playing', info); })
+      p.then(function () { settle(); if (current === info) notify('playing', info); })
        .catch(function (err) {
+          settle();
           if (current !== info) return;
           var name = (err && err.name) || String(err);
           if (name === 'AbortError') return;                     // 极快点两次的正常打断
           if (name === 'NotAllowedError') { notify('error', { info: info, reason: 'autoplay-blocked', msg: '浏览器拒绝自动播放：请先点一下页面，再点播放' }); return; }
           onAudioFail(info, name, '无法播放：' + name);
        });
-    } else { notify('playing', info); }
+    } else { settle(); notify('playing', info); }
     prefetch(info.path);                 // 起播之后再后台预热 HTTP/缓存，绝不挡在首次 play() 前
   }
 
   // mp3 失败：默认【只可见报错】；仅当实验性 TTS 开关打开才尝试 speechSynthesis
   function onAudioFail(info, reason, msg) {
     if (!info || info._settled) return;
+    if (info._wd) { clearTimeout(info._wd); info._wd = null; }
     if (ttsEnabled()) { ttsFallback(info, reason); return; }
     info._settled = true;
     if (info.el) { try { info.el.pause(); } catch (_) {} }

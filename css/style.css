@@ -456,3 +456,7 @@ main {
 
 /* ---- 页脚版本水印（确认设备命中的构建） ---- */
 .appver { text-align:center; font-size:11px; color:var(--ink-2); opacity:.7; padding:10px 0 calc(10px + var(--safe-bot)); }
+
+/* ---- 按下态 is-tap：加在 Audio.play 之后，不被 play() 首行 stop() 的自抹清掉 ---- */
+.play-btn.is-tap { transform: scale(.95); box-shadow: 0 0 0 3px var(--brand); background: var(--panel-2); }
+.play-btn.is-play { }  /* 播放中：保留下面原有 is-play 描边 */
