@@ -25,6 +25,13 @@ except Exception as e:
     _EMOJI_KEYS = {}
     print(f"[qc] failed to load EMOJI_MAP: {e}")
 
+# 载入 emoji 返工映射（tools/apply_visuals.py 的数据源），据以判定返工后的具象精确命中
+try:
+    _fixp = os.path.join(ROOT, "tools", "emoji_fix_map.json")
+    _EMOJI_FIX = json.load(open(_fixp, encoding='utf-8')) if os.path.exists(_fixp) else {}
+except Exception:
+    _EMOJI_FIX = {}
+
 def read_json(path):
     with open(path, encoding='utf-8') as f: return json.load(f)
 
@@ -73,9 +80,14 @@ def main():
         "with_antonyms": cov(lambda w: w.get('antonyms') and len(w['antonyms']) > 0),
         "with_similar": cov(lambda w: w.get('similar') and len(w['similar']) > 0),
         "with_compare": cov(lambda w: w.get('compare') and w['compare'].get('note')),
-        # —— 图形拆两口径 ——
+        # —— 图形拆口径（缺陷二：主显 / 精确 / 主题插画 / 真图 各算各的，不糊覆盖率）——
         "with_primary_visual": cov(lambda w: bool(w.get('emoji'))),          # emoji 主显，应为 1000
-        "with_emoji_precise": cov(lambda w: w.get('emoji') and w['word'] in _EMOJI_KEYS and _EMOJI_KEYS[w['word']] == w['emoji']),  # 精确命中而非 topic 兜底
+        "with_emoji_precise": cov(lambda w: bool(w.get('emoji')) and w['emoji'] != '🔤' and (
+            (w['word'] in _EMOJI_KEYS and _EMOJI_KEYS[w['word']] == w['emoji'])
+            or (_EMOJI_FIX.get(w['word']) and _EMOJI_FIX[w['word']] == w['emoji'] and w['emoji'] != '🔤')
+        )),  # 具象词精确命中（build EMOJI_MAP 或 emoji 返工映射），非主题兜底
+        "with_emoji_abstract": cov(lambda w: w.get('emoji') == '🔤'),        # 抽象功能词的诚实中性标记
+        "with_topic_illustration": cov(lambda w: bool(w.get('topicIllustration')) and os.path.exists(os.path.join(ROOT, w['topicIllustration']))),  # 自绘主题插画且文件在
         "with_fallback_svg": cov(lambda w: bool(w.get('fallbackImageUrl'))),  # 首字色块 SVG 兜底
         "with_real_illustration": cov(lambda w: bool(w.get('realImageUrl'))), # 真插画，本轮应为 0
         "with_topic": cov(lambda w: w.get('topicCode') and w['topicCode'] != 'other'),
@@ -114,12 +126,21 @@ def main():
     if tid_dup: report['issues'].append(f"stories: duplicate ids {tid_dup[:5]}")
     def line_audio_missing(st):
         return sum(1 for ln in st.get('lines', []) if ln.get('audio') and not os.path.exists(os.path.join(ROOT, ln['audio'])))
+    def _anim_lines(s):  # 有 fx 标记的行数
+        return sum(1 for ln in s.get('lines', []) if ln.get('fx'))
+    def _anim_markers(s):
+        return sum(len(ln.get('fx', [])) for ln in s.get('lines', []))
     report["stories"] = {
         "total": len(all_stories),
         "with_lines": sum(1 for s in all_stories if s.get('lines')),
         "avg_lines": round(sum(len(s.get('lines', [])) for s in all_stories) / max(1, len(all_stories)), 2),
         "with_vocab": sum(1 for s in all_stories if s.get('vocab')),
         "with_quiz": sum(1 for s in all_stories if s.get('quiz')),
+        # —— 缺陷三：动画覆盖 ——
+        "with_animation": sum(1 for s in all_stories if s.get('scene') and _anim_lines(s) > 0),   # 有场景+至少一句有 fx
+        "with_scene": sum(1 for s in all_stories if s.get('scene')),
+        "avg_fx_per_line": round(sum(_anim_markers(s) for s in all_stories) / max(1, sum(len(s.get('lines', [])) for s in all_stories)), 2),
+        "anim_markers_total": sum(_anim_markers(s) for s in all_stories),
         "missing_audio_files": sum(line_audio_missing(s) for s in all_stories),
     }
 
@@ -142,10 +163,14 @@ def main():
     letter_imgs = []
     if os.path.isdir(letter_dir):
         letter_imgs = [f for f in os.listdir(letter_dir) if f.endswith('.svg')]
+    topic_dir = os.path.join(ROOT, "img", "topic")
+    topic_imgs = [f for f in os.listdir(topic_dir) if f.endswith('.svg')] if os.path.isdir(topic_dir) else []
     report["images"] = {
         "real_count": len(real_imgs),
         "real_size_mb": round(sum(os.path.getsize(os.path.join(img_dir, f)) for f in real_imgs) / 1024 / 1024, 2) if real_imgs else 0,
         "letter_svg_count": len(letter_imgs),
+        "topic_svg_count": len(topic_imgs),
+        "topic_svg_size_kb": round(sum(os.path.getsize(os.path.join(topic_dir, f)) for f in topic_imgs) / 1024, 1) if topic_imgs else 0,
         "letter_svg_size_mb": round(sum(os.path.getsize(os.path.join(letter_dir, f)) for f in letter_imgs) / 1024 / 1024, 2) if letter_imgs else 0,
     }
 

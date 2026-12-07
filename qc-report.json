@@ -18,7 +18,9 @@
     "with_similar": 737,
     "with_compare": 253,
     "with_primary_visual": 1000,
-    "with_emoji_precise": 497,
+    "with_emoji_precise": 758,
+    "with_emoji_abstract": 228,
+    "with_topic_illustration": 1000,
     "with_fallback_svg": 1000,
     "with_real_illustration": 0,
     "with_topic": 434,
@@ -37,6 +39,10 @@
     "avg_lines": 6.22,
     "with_vocab": 1000,
     "with_quiz": 1000,
+    "with_animation": 1000,
+    "with_scene": 1000,
+    "avg_fx_per_line": 2.45,
+    "anim_markers_total": 15215,
     "missing_audio_files": 0
   },
   "audio": {
@@ -50,7 +56,7 @@
     },
     "sentence": {
       "count": 1000,
-      "size_mb": 13.53
+      "size_mb": 13.54
     },
     "story": {
       "count": 6575,
@@ -61,6 +67,8 @@
     "real_count": 0,
     "real_size_mb": 0,
     "letter_svg_count": 1000,
+    "topic_svg_count": 47,
+    "topic_svg_size_kb": 34.8,
     "letter_svg_size_mb": 0.29
   },
   "issues": [],

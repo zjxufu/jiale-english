@@ -46,12 +46,20 @@ RUN python3 tools/build.py
 # ── 3. 首字 SVG 兜底回填（fallbackImageUrl / fallbackLicense）──
 RUN python3 tools/gen_letter_svg.py
 
+# ── 3b. 视觉返工回填（缺陷二：emoji 精确化 + 主题插画 topicIllustration）──
+#       build.py 会把 emoji 重置回 EMOJI_MAP/TOPIC 兜底，必须紧跟本步覆盖回来；
+#       只改 emoji/topicIllustration，不碰例句与音频路径，故不影响第 4/5 步。
+RUN python3 tools/apply_visuals.py
+
 # ── 4. 例句终返工（手写覆盖 + 增量重生成改动的 example 音频）───
 #      这一步是排雷核心：漏跑 = 例句退回通用模板且音频文本不一致
 RUN python3 tools/example_fix.py
 
 # ── 5. 音频补全（断点续跑，只补缺失/变化项）────────────────────
 RUN python3 tools/gen_audio.py --concurrency 6 --chunk 20
+
+# ── 5b. 故事动画标记（缺陷三：scene + 每行 fx；幂等、不碰音频）──
+RUN python3 tools/gen_story_anim.py
 
 # ── 6. 质检闸门（qc.py 末尾已接 qc_audio.run(strict=True)）─────
 #      非零退出 = 本次重建判失败，禁止直接交付/推库

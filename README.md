@@ -78,6 +78,7 @@ jiale-english/
 | **`emoji`** | **主显视觉**——Unicode emoji，安卓真机走 Noto Color Emoji 出彩色图形；`js/app.js` 卡片/详情页/维度② 都优先渲染这个字段 |
 | **`fallbackImageUrl`** | **兜底视觉**——仅当 `emoji` 空时前端才加载的首字主题色块 SVG（`img/letter/wNNNN.svg`）；不再是主显 |
 | **`realImageUrl`** | **真插画槽位**——本轮全部 `null`；上真图后填这里，前端 `imageBlock(w)` 优先渲染它，emoji 降到兜底。清单见根目录 `需要插画清单.md` |
+| **`topicIllustration`** | **主题插画**——自绘场景矢量图 `img/topic/<scene>.svg`（47 张，离线零依赖，1000/1000 覆盖）。词详情维度②在 emoji 之下追加此图，让抽象词也有一张表意图形而非首字母。由 `tools/apply_visuals.py` + `tools/topic_map.json` 写入 |
 | `imgLicense` / `imgSource` | 真插画的许可与来源 URL（接图时填） |
 | `exampleSentence` | `{en, zh, src}`；`src ∈ {dict, authored}` 表明来源 |
 | `phrases` | 常见词组短语 |
@@ -158,11 +159,13 @@ python3 tools/gen_audio.py --concurrency 6 --chunk 20  # 断点续跑
 python3 tools/qc.py                # 质检
 ```
 
-## 已知限制与后续批次（2026-12-07 19:30 实测刷新）
+## 已知限制与后续批次（2026-12-07 22:2x 三缺陷修复后刷新）
 
-- **对比辨析**：实覆盖 253/1000（早期简报里的"21 条"作废）。
-- **反义词**：严格白名单宁缺勿假，实测 54 条；短语 `phrases` 仅 104/1000，属后续批次目标。
-- **真图**：`realImageUrl` 全空（0 张），emoji 主显 + 首字 SVG 兜底全 1000；真图/图形方案已整体搁置（用户 12-07 拍板），`需要插画清单.md`（200 词）仅存档。
+- **音频可播性（缺陷一）**：`js/audio.js` 已重写为「点击同步起播 + 失败可见 + blob 预取 + 试音自检」，`js/sw.js` 修 Range 并升版 `jiale-v0.3.0`；Pages mp3 实测 200/正确字节。真机是否出声请按根目录 `真机音频验证清单.md` 逐条自证。
+- **图片（缺陷二）**：emoji 返工 506 条（精确 758、🔤 抽象 228、📘 兜底 0）+ 自绘 47 张主题插画（`img/topic/`，1000/1000）。`realImageUrl` 仍全空（0 真图）——本机访问不到外网素材站，未硬撞；需真图见 `需要插画清单.md` 外网下载回填。诊断见 `图片诊断.md`。
+- **故事动画（缺陷三）**：1000/1000 篇加 `scene`+逐句 `fx`（平均 2.45 标记/句，共 15,215；`data/stories/` +15.5%），CSS 新增 10 个 `@keyframes`。帧率须真机目测（本机无浏览器不可测）。
+- **story 音频↔数据漂移**：已收口，`qc_audio` 四类 9,219/9,219 全一致、缺文件 0（早期"4,296 在修"作废）。
+- **对比辨析**：实覆盖 253/1000。**反义词** 54 条；短语 `phrases` 104/1000，属后续批次目标。
 - **1000 语句**：已达成 s0001–s1000 且全量配音；遗留保留段 4 组重复句、72 条 xxx2 历史伪码归并，见交接台账。
-- **story 音频↔数据漂移**：4,296 条在修（修复会话进行中），收口前 `tools/qc.py` 会非零退出，属已知状态。
-- **重建纪律**：禁止裸跑 `tools/build.py`，一律走 `tools/重跑顺序.sh`。
+- **重建纪律**：禁止裸跑 `tools/build.py`，一律走 `tools/重跑顺序.sh`（已含 `apply_visuals.py`、`gen_story_anim.py` 两步，防返工被冲掉）。
+
