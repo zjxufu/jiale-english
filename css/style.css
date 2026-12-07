@@ -404,3 +404,20 @@ main {
     animation: none !important;
   }
 }
+
+/* ---- 声音诊断面板 ---- */
+.link { background: none; border: none; color: var(--brand); font-size: 14px; padding: 4px 0; cursor: pointer; text-decoration: underline; }
+.diag-guide { background: var(--panel-2); border-radius: 12px; padding: 12px 14px; font-size: 15px; color: var(--ink-2); margin: 10px 0; }
+.diag-actions { margin: 12px 0; }
+.diag-out { margin-top: 8px; }
+.diag-conclusion { font-weight: 700; padding: 12px 14px; border-radius: 12px; margin-bottom: 12px; background: var(--panel-2); }
+.diag-conclusion.ok { background: rgba(33,181,115,.14); color: var(--good); }
+.diag-conclusion.warn { background: rgba(255,143,60,.16); color: var(--accent); }
+.diag-conclusion.bad { background: rgba(224,91,61,.14); color: var(--warn); }
+.diag-row { display: flex; gap: 10px; align-items: flex-start; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+.diag-row.ok .diag-badge { background: var(--good); }
+.diag-row.bad .diag-badge { background: var(--warn); }
+.diag-badge { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; color: #fff; text-align: center; line-height: 24px; font-weight: 800; }
+.diag-txt { font-size: 15px; }
+.diag-detail { color: var(--ink-2); font-size: 13px; margin-top: 3px; line-height: 1.5; }
