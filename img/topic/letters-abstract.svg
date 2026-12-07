@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><rect width="160" height="160" rx="28" fill="#EDEDF4"/><rect x="24" y="60" width="54" height="54" rx="12" fill="#4CC9F0"/>
+<text x="37" y="98" font-family="sans-serif" font-size="34" font-weight="bold" fill="#FFFFFF">A</text>
+<rect x="82" y="92" width="54" height="54" rx="12" fill="#FF9F1C"/>
+<text x="97" y="130" font-family="sans-serif" font-size="34" font-weight="bold" fill="#FFFFFF">B</text>
+<text x="106" y="56" font-family="sans-serif" font-size="52" font-weight="bold" fill="#9B5DE5">?</text>
+<circle cx="24" cy="136" r="8" fill="#FF7BAC"/>
+<circle cx="140" cy="72" r="6" fill="#2BB673"/></svg>
