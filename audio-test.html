@@ -3,90 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>三路对比 · 定位为什么没声</title>
+<title>四路对比 · 先自证再判定</title>
 </head>
 <body style="font-family:sans-serif;padding:16px;line-height:1.6;font-size:16px">
 <div id="env" style="background:#eee;padding:8px;font-size:13px;word-break:break-all"></div>
-<p>点下面 <b>A / B / C 三个按钮各一次</b>，把每格结果发我。<b>哪个有声、哪个没声</b>即可定位：只 A 响=是 blob 或 Web Audio 的问题；A/B 响 C 不响=Web Audio 兜底是哑的；三个都响=问题在 app 别处（非出声本身）；三个都不响=设备/音量。</p>
+<p>点 <b>A/B/C/D 四个按钮各一次</b>。每个按钮<b>先 HEAD 探一次资源</b>（把 HTTP 状态码显示出来；404 就红字写「资源 404，不是播放问题」），再测播放。把每格结果发我即可定位。</p>
 
-<button data-k="A" style="font-size:20px;padding:12px 18px;margin:6px 0">A 直链 HTMLAudio（基准，应有声）</button>
+<button data-k="A" style="font-size:19px;padding:10px 16px;margin:5px 0">A 直链 HTMLAudio（基准）</button>
 <pre id="rA" style="background:#f6f6f6;padding:8px;white-space:pre-wrap;word-break:break-all">未测</pre>
-
-<button data-k="B" style="font-size:20px;padding:12px 18px;margin:6px 0">B blob 路径（fetch→blob→createObjectURL→Audio）</button>
+<button data-k="B" style="font-size:19px;padding:10px 16px;margin:5px 0">B new Audio(path)（app 现用路径，不设 blob）</button>
 <pre id="rB" style="background:#f6f6f6;padding:8px;white-space:pre-wrap;word-break:break-all">未测</pre>
-
-<button data-k="C" style="font-size:20px;padding:12px 18px;margin:6px 0">C Web Audio（fetch→decode→BufferSource→gain→destination）</button>
+<button data-k="C" style="font-size:19px;padding:10px 16px;margin:5px 0">C fetch→blob→createObjectURL→Audio（验 blob）</button>
 <pre id="rC" style="background:#f6f6f6;padding:8px;white-space:pre-wrap;word-break:break-all">未测</pre>
+<button data-k="D" style="font-size:19px;padding:10px 16px;margin:5px 0">D Web Audio（fetch→decode→BufferSource→destination）</button>
+<pre id="rD" style="background:#f6f6f6;padding:8px;white-space:pre-wrap;word-break:break-all">未测</pre>
 
 <script>
+// 主测试资源用 w0001（线上实测 200）；另附 test-tone.mp3（不依赖下划线，同样 200）
 var SRC = 'audio/word/w0001.mp3';
+var ALT = 'audio/test-tone.mp3';
 var AC = window.AudioContext || window.webkitAudioContext;
 document.getElementById('env').textContent =
-  'UA: ' + navigator.userAgent + '  |  ' +
-  "native Audio: " + (typeof window.Audio === 'function') +
-  "  |  AudioContext: " + !!AC +
-  "  |  speechSynthesis: " + ('speechSynthesis' in window);
-
-function L(k){ return document.getElementById('r' + k); }
-function add(k, t){ var e = L(k); e.textContent = (e.textContent === '未测' ? '' : e.textContent + '\n') + t; }
-// 播后 1 秒看 currentTime 是否推进（>0 = 真在放）
-function track(k, a){
-  var t0 = Date.now();
-  var iv = setInterval(function(){
-    var d = Date.now() - t0;
-    if (a.currentTime > 0) { add(k, '✓ currentTime 推进到 ' + a.currentTime.toFixed(2) + 's（在播放）'); clearInterval(iv); }
-    else if (d > 1500) { add(k, '✗ 1.5s 后 currentTime 仍=0（没真正播）'); clearInterval(iv); }
-  }, 200);
+  'UA: ' + navigator.userAgent + ' | native Audio:' + (typeof window.Audio==='function') +
+  ' | AudioContext:' + !!AC + ' | speechSynthesis:' + ('speechSynthesis' in window);
+function R(k){ return document.getElementById('r'+k); }
+function add(k,t){ var e=R(k); e.textContent=(e.textContent==='未测'?'':e.textContent+'\n')+t; if(/404|✗|reject|抛错/.test(t)) e.style.color='#c0392b'; }
+function clearR(k){ R(k).textContent=''; R(k).style.color=''; }
+// 通用：播后看 currentTime 1 秒内是否推进
+function track(k,a){ var t0=Date.now(); var iv=setInterval(function(){
+  if(a.currentTime>0){ add(k,'✓ currentTime='+a.currentTime.toFixed(2)+'s（在播）'); clearInterval(iv); }
+  else if(Date.now()-t0>1500){ add(k,'✗ 1.5s 后 currentTime 仍=0（没真播）'); clearInterval(iv); } },200); }
+function wire(k,a){
+  a.oncanplay=function(){ add(k,'oncanplay readyState='+a.readyState+' duration='+a.duration); };
+  a.onplaying=function(){ add(k,'onplaying（出帧）'); };
+  a.onended=function(){ add(k,'onended=确认有声'); };
+  a.onerror=function(){ add(k,'✗ onerror code='+(a.error?a.error.code:'?')+' msg='+(a.error?a.error.message:'')); };
 }
-function wire(k, a){
-  a.oncanplay = function(){ add(k, 'oncanplay readyState=' + a.readyState + ' duration=' + a.duration); };
-  a.onplaying = function(){ add(k, 'onplaying（开始出帧）'); };
-  a.onended   = function(){ add(k, 'onended 正常结束=确认有声'); };
-  a.onerror   = function(){ add(k, 'onerror code=' + (a.error ? a.error.code : '?') + ' msg=' + (a.error ? a.error.message : '')); };
+// 关键：先 HEAD 自证资源可达，再谈播放（探针先证明自己拿得到）
+function probe(k, url, then){
+  clearR(k); add(k, url);
+  fetch(url,{method:'HEAD'}).then(function(h){
+    add(k,'HEAD → HTTP '+h.status);
+    if(h.status!==200){ add(k,'✗ 资源 ' + h.status + '，不是播放问题'); return; }
+    then(url);
+  }).catch(function(e){ add(k,'HEAD 失败：'+(e&&e.name||e)+'（仍尝试播放）'); then(url); });
 }
+function playSrc(url){ return function(k){ var a=new Audio(url); wire(k,a); var p=a.play();
+  if(p&&p.then)p.then(function(){ add(k,'play() resolve paused='+a.paused+' t='+a.currentTime); track(k,a); })
+    .catch(function(e){ add(k,'✗ reject: '+(e&&(e.name+' '+e.message)||e)); });
+  else add(k,'play() 非 Promise'); }; }
 
-document.querySelector('[data-k=A]').onclick = function(){
-  L('A').textContent = 'A: play() …';
-  var a = new Audio(SRC); wire('A', a);
-  var p = a.play();
-  add('A', 'play() 返回 ' + (p && p.then ? 'Promise' : '非Promise'));
-  if (p && p.then) p.then(function(){ add('A','play() resolve paused=' + a.paused + ' t=' + a.currentTime); track('A', a); })
-    .catch(function(e){ add('A','✗ reject: ' + (e && (e.name+' '+e.message) || e)); });
-};
+document.querySelector('[data-k=A]').onclick=function(){ probe('A',SRC, function(u){
+  add('A','A 直链 HTMLAudio'); playSrc(u)('A'); }); };
 
-document.querySelector('[data-k=B]').onclick = function(){
-  L('B').textContent = 'B: fetch→blob→…';
-  fetch(SRC).then(function(r){ add('B','fetch HTTP ' + r.status); return r.blob(); })
-   .then(function(b){ add('B','blob size=' + b.size); var url = URL.createObjectURL(b); add('B','blobURL=' + url.slice(0,40) + '…');
-     var a = new Audio(url); wire('B', a);
-     a.onended = function(){ add('B','onended 正常结束=确认有声'); URL.revokeObjectURL(url); add('B','已 revoke'); };
-     var p = a.play();
-     if (p && p.then) p.then(function(){ add('B','play() resolve t=' + a.currentTime); track('B', a); })
-       .catch(function(e){ add('B','✗ reject: ' + (e && (e.name+' '+e.message) || e)); });
-   })
-   .catch(function(e){ add('B','✗ 失败: ' + (e && (e.name+' '+e.message) || e)); });
-};
+document.querySelector('[data-k=B]').onclick=function(){ probe('B',SRC, function(u){
+  add('B','B new Audio(path) 不设 blob（=app 现用路径）'); var a=new Audio(u); wire('B',a);
+  var p=a.play(); if(p&&p.then)p.then(function(){ add('B','play() resolve t='+a.currentTime); track('B',a); }).catch(function(e){ add('B','✗ reject: '+(e&&(e.name+' '+e.message)||e)); }); }); };
 
-document.querySelector('[data-k=C]').onclick = function(){
-  L('C').textContent = 'C: Web Audio …';
-  if (!AC) { add('C','✗ 无 AudioContext'); return; }
-  var ctx = new AC(); add('C','ctx.state(初始)=' + ctx.state);
-  var pr = ctx.resume ? ctx.resume() : Promise.resolve();
-  Promise.resolve(pr).then(function(){ add('C','ctx.resume 后 state=' + ctx.state);
-     return fetch(SRC).then(function(r){ return r.arrayBuffer(); }); })
-   .then(function(ab){ var n = ab.byteLength; add('C','arrayBuffer ' + n + 'B');
-     return new Promise(function(res,rej){ var done=false;
-       function ok(buf){ if(done)return; done=true; res(buf); } function err(e){ if(done)return; done=true; rej(e); }
-       try { var x = ctx.decodeAudioData(ab, ok, err); if (x && x.then) x.then(ok, err); } catch(e){ err(e); } });
-   })
-   .then(function(buf){ add('C','decoded dur=' + buf.duration.toFixed(2) + 's');
-     var src = ctx.createBufferSource(); src.buffer = buf;
-     var g = ctx.createGain(); g.gain.value = 1; src.connect(g); g.connect(ctx.destination);
-     src.onended = function(){ add('C','onended 触发（Web Audio 播完）'); };
-     src.start(0); add('C','BufferSource.start() 已调用 ctx.state=' + ctx.state);
-   })
-   .catch(function(e){ add('C','✗ 抛错: ' + (e && (e.name+' '+e.message) || e)); });
-};
+document.querySelector('[data-k=C]').onclick=function(){ probe('C',SRC, function(u){
+  add('C','C blob 路径');
+  fetch(u).then(function(r){ return r.blob(); }).then(function(b){
+    add('C','blob size='+b.size); var bu=URL.createObjectURL(b); add('C','blobURL='+bu.slice(0,34)+'…');
+    var a=new Audio(bu); wire('C',a); a.onended=function(){ add('C','onended=确认有声'); URL.revokeObjectURL(bu); };
+    var p=a.play(); if(p&&p.then)p.then(function(){ add('C','play() resolve t='+a.currentTime); track('C',a); }).catch(function(e){ add('C','✗ reject: '+(e&&(e.name+' '+e.message)||e)); });
+  }).catch(function(e){ add('C','✗ fetch/blob 失败: '+(e&&e.name||e)); }); }); };
+
+document.querySelector('[data-k=D]').onclick=function(){ probe('D',SRC, function(u){
+  add('D','D Web Audio');
+  if(!AC){ add('D','✗ 无 AudioContext'); return; }
+  var ctx=new AC(); add('D','ctx.state='+ctx.state);
+  Promise.resolve(ctx.resume&&ctx.resume()).then(function(){ add('D','resume 后 state='+ctx.state);
+    return fetch(u).then(function(r){ return r.arrayBuffer(); }); })
+   .then(function(ab){ var n=ab.byteLength; add('D','arrayBuffer '+n+'B');
+     return new Promise(function(res,rej){ var d=false; function ok(x){if(d)return;d=true;res(x);} function er(e){if(d)return;d=true;rej(e);}
+       try{ var q=ctx.decodeAudioData(ab,ok,er); if(q&&q.then)q.then(ok,er);}catch(e){er(e);} }); })
+   .then(function(buf){ add('D','decoded dur='+buf.duration.toFixed(2)+'s');
+     var s=ctx.createBufferSource(); s.buffer=buf; var g=ctx.createGain(); g.gain.value=1; s.connect(g); g.connect(ctx.destination);
+     s.onended=function(){ add('D','onended=Web Audio 播完，确认出声'); }; s.start(0); add('D','start() 已调用'); })
+   .catch(function(e){ add('D','✗ 抛错: '+(e&&(e.name+' '+e.message)||e)); }); }); };
 </script>
 </body>
 </html>

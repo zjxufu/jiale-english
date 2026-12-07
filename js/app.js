@@ -6,7 +6,7 @@
   // 本文件凡是要 new 一个 <audio> 的地方都必须用 NativeAudio，否则抛 TypeError：无声且按钮无反馈。
   const NativeAudio = window.NativeAudio || window.Audio;
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v0.9.4';
+  var APP_VERSION = 'jiale-v0.9.5';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
