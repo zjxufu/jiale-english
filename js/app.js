@@ -7,7 +7,7 @@
   var Audio = window.AppAudio;
   var NativeAudio = window.Audio;
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v1.0.2';
+  var APP_VERSION = 'jiale-v1.0.3';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
@@ -336,6 +336,9 @@
         h('div', { class: 'actions' },
           h('button', { class: 'btn play-btn', onclick: (e) => playBtn(e.currentTarget, { kind: 'word', id, text: w.word, path: w.audioWord, label: w.word }, { lang: 'en-US' }) }, '🔊 读音'),
           w.exampleSentence && h('button', { class: 'btn secondary play-btn', onclick: (e) => playBtn(e.currentTarget, { kind: 'example', id, text: w.exampleSentence.en, path: w.audioExample, label: w.word + ' 例句' }, { lang: 'en-US' }) }, '🗣️ 例句'),
+          // 单词跟读：开循环重读本词；慢速：0.7 倍速。首次出声仍在点击同步栈（playBtn→Audio.play 同步 new+play）
+          h('button', { class: 'btn secondary play-btn', onclick: (e) => { Audio.setRepeat(true); playBtn(e.currentTarget, { kind: 'word', id, text: w.word, path: w.audioWord, label: w.word }, { lang: 'en-US' }); toast('已开启跟读（再点🔁关闭）'); } }, '🔁 跟读'),
+          h('button', { class: 'btn secondary play-btn', onclick: (e) => playBtn(e.currentTarget, { kind: 'word', id, text: w.word, path: w.audioWord, label: w.word + ' 慢速' }, { lang: 'en-US', rate: 0.7 }) }, '🐢 慢速'),
           h('button', { class: 'btn accent', onclick: (e) => { const on = Data.toggleFav('words', id); e.currentTarget.setAttribute('aria-pressed', on ? 'true' : 'false'); toast(on ? '已收藏' : '已取消'); } }, Data.isFav('words', id) ? '⭐ 已收藏' : '☆ 收藏'),
           h('button', { class: 'btn secondary', onclick: (e) => { Data.markDone('words', id); toast('已标记学会'); e.currentTarget.textContent = '✓ 已学会'; } }, Data.isDone('words', id) ? '✓ 已学会' : '○ 标记学会'),
         )
@@ -357,7 +360,8 @@
       { title: '⑨ 反义词', body: listBlock(w.antonyms, '暂无（小学词常见，未硬凑）', false) },
       { title: '⑩ 对比辨析', body: compareBlock(w) },
     ];
-    sections.forEach((s, i) => acc.appendChild(accItem(s.title, s.body, i < 4)));
+    // 全部维度默认展开（旧版仅前 4 项 open，词组/词态/近反义/对比被折叠→用户以为“没展开”）
+    sections.forEach((s, i) => acc.appendChild(accItem(s.title, s.body, true)));
     $app.appendChild(acc);
   }
   function accItem(title, body, defaultOpen) {
@@ -596,7 +600,7 @@
     return base;
   }
 
-  let storyPlaylist = null;   // { sid, lines, i, s }
+  let _story = null, _storyEl = null;   // 通听全文：全程复用同一个 HTMLAudio 元素顺序换 src
   async function renderStory(id) {
     let arr = [];
     try { arr = await Data.loadAll('stories'); } catch (_) {}
@@ -661,8 +665,8 @@
   // 播放第 i 句的动画（角色位移/表情、场景转场、逐句高亮、关键词脉冲）
   function applyStageFx(i) {
     const stage = document.getElementById('story-stage');
-    if (!stage || !storyPlaylist) return;
-    const s = storyPlaylist.s, lines = s.lines || [];
+    if (!stage || !_story) return;
+    const s = _story.s, lines = s.lines || [];
     const ln = lines[i] || {};
     const charEl = stage.querySelector('.stage-char');
     const caption = stage.querySelector('.stage-caption');
@@ -694,35 +698,58 @@
     if (row) { const k = row.querySelector('.kw'); if (k) k.classList.add('glow'); }
   }
 
-  // ★ 通听全文：首句必须在 click 的同步栈里起播（保住安卓用户手势链），后续靠 Audio 事件推进
+  // ★ 通听全文（⑤）：全程【同一个 HTMLAudio 元素】顺序换 src，绝不新建元素。
+  //   首句在点击同步栈里 play() 解锁；后续句在 ended 里换 src 再 play（同一元素，多数内核允许续播）。
+  //   任一句失败 → 把 reason / error.code / readyState / networkState / currentTime 原样打在该句行上，不静默。
   function playStory(s) {
     const lines = s.lines || [];
     if (!lines.length) { toast('这篇故事没有可播放的行'); return; }
-    storyPlaylist = { sid: s.id, s: s, lines: lines, i: 0 };
-    applyStageFx(0);
-    Audio.play({ kind: 'story-line', id: s.id + '#0', text: lines[0].en, path: lines[0].audio, label: s.title + ' #1' }, { lang: 'en-US' });
+    stopStoryPlaylist();
+    _story = { s: s, lines: lines, i: 0 };
+    _storyEl = new NativeAudio();
+    _storyEl.preload = 'auto';
+    _storyEl.addEventListener('ended', onStoryEnded);
+    _storyEl.addEventListener('error', onStoryErr);
+    storyPlayCurrent();
   }
-  // 由 Audio 的 end / error 事件驱动的推进器（bindDock 里注册一次）
-  function onAudioEventForStory(ev, info) {
-    if (!storyPlaylist) return;
-    if (ev === 'end') {
-      storyPlaylist.i += 1;
-      if (storyPlaylist.i >= storyPlaylist.lines.length) { stopStoryPlaylist(); return; }
-      applyStageFx(storyPlaylist.i);
-      const ln = storyPlaylist.lines[storyPlaylist.i];
-      // 上一句 end 属于用户已交互过的会话，Chrome 允许继续自动播放
-      Audio.play({ kind: 'story-line', id: storyPlaylist.sid + '#' + storyPlaylist.i, text: ln.en, path: ln.audio, label: storyPlaylist.s.title + ' #' + (storyPlaylist.i + 1) }, { lang: 'en-US' });
-    } else if (ev === 'error') {
-      const payload = info || {};
-      if (payload.reason === 'AbortError') return;
-      stopStoryPlaylist();
-      toast('播放中断：' + (payload.msg || payload.reason || '未知'), 3200);
-    } else if (ev === 'stop') {
-      // 用户手动停止，清高亮即可
+  function storyPlayCurrent() {
+    const p = _story; if (!p || !_storyEl) return;
+    applyStageFx(p.i); highlightStoryLine(p.i);
+    const ln = p.lines[p.i];
+    _storyEl.src = ln.audio; _storyEl.currentTime = 0;
+    var pr; try { pr = _storyEl.play(); } catch (e) { return showStoryLineErr(p.i, e, _storyEl.error); }
+    if (pr && pr.then) pr.catch(function (e) { showStoryLineErr(p.i, e, _storyEl.error); });
+  }
+  function onStoryEnded() {
+    const p = _story; if (!p) return;
+    p.i += 1;
+    if (p.i >= p.lines.length) { toast('通听完毕 🎉'); stopStoryPlaylist(); return; }
+    storyPlayCurrent();
+  }
+  function onStoryErr() { const p = _story; if (!p) return; showStoryLineErr(p.i, null, _storyEl.error); }
+  function highlightStoryLine(i) {
+    document.querySelectorAll('.story-line.playing').forEach((el) => el.classList.remove('playing'));
+    const row = document.querySelector('.story-line[data-idx="' + i + '"]');
+    if (row) { row.classList.add('playing'); try { row.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (_) {} }
+  }
+  function showStoryLineErr(i, e, aerr) {
+    const reason = (e && e.name) || (aerr ? 'audio-error' : 'unknown');
+    const row = document.querySelector('.story-line[data-idx="' + i + '"]');
+    if (row) {
+      row.classList.add('line-fail');
+      let note = row.querySelector('.line-err');
+      if (!note) { note = h('div', { class: 'line-err' }); row.appendChild(note); }
+      note.textContent = '✗ 第' + (i + 1) + '句未出声 reason=' + reason +
+        (aerr ? ' code=' + aerr.code + ' ready=' + aerr.readyState + ' net=' + aerr.networkState : '') +
+        (e && e.message ? ' msg=' + e.message : '') +
+        (_storyEl ? ' t=' + (+_storyEl.currentTime).toFixed(2) : '');
     }
+    toast('第' + (i + 1) + '句播放失败：' + reason, 3600);
+    stopStoryPlaylist();
   }
   function stopStoryPlaylist() {
-    storyPlaylist = null;
+    if (_storyEl) { try { _storyEl.pause(); _storyEl.removeAttribute('src'); } catch (_) {} }
+    _story = null; _storyEl = null;
     document.querySelectorAll('.story-line.playing').forEach((el) => el.classList.remove('playing'));
   }
   function showQuiz(s) {
@@ -911,14 +938,19 @@
 
   /* ---------- Dock 绑定 ---------- */
   function bindDock() {
-    Audio.on(onAudioEventForStory);   // 故事播放推进/失败提示（缺陷一+三联动）
     const dock = document.getElementById('dock');
     const title = document.getElementById('dock-title');
     const sub = document.getElementById('dock-sub');
     document.getElementById('dock-close').onclick = () => Audio.stop();
     const rb = document.getElementById('dock-repeat');
-    rb.setAttribute('aria-pressed', Audio.isRepeat() ? 'true' : 'false');
-    rb.onclick = () => { const v = !Audio.isRepeat(); Audio.setRepeat(v); rb.setAttribute('aria-pressed', v ? 'true' : 'false'); };
+    function paintRepeat() {
+      const on = Audio.isRepeat();
+      rb.setAttribute('aria-pressed', on ? 'true' : 'false');
+      rb.textContent = on ? '🔁开' : '🔁';           // 文字态，不只靠颜色
+      rb.title = on ? '跟读：开（再点关闭）' : '跟读：关';
+    }
+    paintRepeat();
+    rb.onclick = () => { const v = !Audio.isRepeat(); Audio.setRepeat(v); paintRepeat(); toast(v ? '跟读：开' : '跟读：关'); };
     Audio.on((ev, info) => {
       if (ev === 'start') {
         dock.hidden = false;

@@ -157,6 +157,7 @@
 
     var a = new NativeAudio(info.path);  // ← 唯一出声：原生 HTMLAudio 指向预置 mp3 的 URL
     current.el = a;
+    if (opts.rate) { try { a.playbackRate = opts.rate; } catch (_) {} }  // 慢速跟读用；不影响同步起播
     notify('start', info);
     function settle() { if (info._wd) { clearTimeout(info._wd); info._wd = null; } }
     // ★ 硬超时：8 秒内没等到 playing/ended/error → 主动判失败，并附原生元素【原始数值】定位卡在哪

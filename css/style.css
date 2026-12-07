@@ -460,3 +460,18 @@ main {
 /* ---- 按下态 is-tap：加在 Audio.play 之后，不被 play() 首行 stop() 的自抹清掉 ---- */
 .play-btn.is-tap { transform: scale(.95); box-shadow: 0 0 0 3px var(--brand); background: var(--panel-2); }
 .play-btn.is-play { }  /* 播放中：保留下面原有 is-play 描边 */
+
+/* ---- ④ 跟读开关可见态：dock 按钮是 .dock-btn，原 CSS 只有 .btn[aria-pressed] 选不中→按下无视觉反馈 ---- */
+.dock-btn[aria-pressed="true"] { background: var(--accent); color: #fff; box-shadow: 0 0 0 2px #fff inset; }
+.dock-btn[aria-pressed="false"] { background: rgba(255,255,255,.15); color: #fff; opacity: .8; }
+/* 通用 aria-pressed 兜底（任何按钮） */
+.btn[aria-pressed="true"] { outline: 2px solid var(--accent); }
+
+/* ---- ⑤ 动画舞台 sticky 置顶 + 句失败内联 + 高亮，滚动时动画不被挤走 ---- */
+.story-stage { position: sticky; top: 0; z-index: 3; }
+.story-line.playing { background: var(--warm); }
+.line-err { color: var(--warn); font-size: 13px; margin-top: 4px; }
+.story-line.line-fail { box-shadow: 0 0 0 2px var(--warn) inset; border-radius: 10px; }
+@media (prefers-reduced-motion: reduce) {
+  .story-stage, .story-stage .stage-bg { animation: none !important; }
+}
