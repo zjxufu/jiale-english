@@ -720,6 +720,27 @@
             out.appendChild(h('div', { class: 'diag-row' }, h('div', { class: 'diag-txt' }, h('b', null, '输出设备选择'), sel)));
           });
         }
+        // 导出机器可读 JSON（本机无浏览器代跑，把真机面板结果发回给助手定位）
+        const jsonStr = JSON.stringify({ ts: new Date().toISOString(), ua: navigator.userAgent,
+          ctxState: (Audio.ctxState && Audio.ctxState()) || null, s1: R.s1, s2: R.s2, s3: R.s3, s4: R.s4, s5: R.s5,
+          conclusion: R.conclusion }, null, 1);
+        const ta = h('textarea', { class: 'diag-json', readonly: true, rows: 6, style: 'width:100%;font-size:11px;margin-top:8px;' });
+        ta.value = jsonStr;
+        const copyBtn = h('button', { class: 'btn secondary' }, '📋 复制结果 JSON');
+        copyBtn.onclick = () => {
+          ta.hidden = false;
+          try { ta.select(); document.execCommand && document.execCommand('copy'); } catch (_) {}
+          if (navigator.clipboard) navigator.clipboard.writeText(jsonStr).catch(() => {});
+          toast('已复制，可粘贴发给助手');
+        };
+        const dlBtn = h('button', { class: 'btn secondary' }, '⬇ 下载 audio-diagnose.json');
+        dlBtn.onclick = () => {
+          const blob = new Blob([jsonStr], { type: 'application/json' });
+          const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+          a.download = 'audio-diagnose.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        };
+        out.appendChild(h('div', { style: 'margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;' }, copyBtn, dlBtn));
+        out.appendChild(ta); ta.hidden = true;
         out.appendChild(h('div', { style: 'margin-top:12px;color:var(--ink-2);font-size:14px;' },
           '仍没声音？', h('button', { class: 'chip-word', onclick: () => go('words') }, '去单词页点🔊听一个词'),
           '，看播放 dock 是否显示『已解码但在播，输出峰值≈0…』（=音量/设备问题）还是『拒绝自动播放』（=手势问题）。'));

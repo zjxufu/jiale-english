@@ -1,0 +1,20 @@
+{
+ "sw_version": "jiale-v0.4.1",
+ "items": {
+  "1_audiocontext_resume_state_samplerate": true,
+  "2_analyser_peak_distinguish_zero": true,
+  "3_decodeaudiobuffer_engine": true,
+  "4_tts_voices_events_probe": true,
+  "5_output_devices_setsink": true
+ },
+ "diagnose_panel": {
+  "function_diagnose": true,
+  "renderSoundDiag": true,
+  "topbar_entry": true,
+  "export_json": true
+ },
+ "story_advance_event_driven": true,
+ "story_advance_timer_count": 0,
+ "setTimeout_total_appjs": 1,
+ "runtime_values": "本机无浏览器不可代跑；真机在面板点『导出/复制结果 JSON』发回即为运行时五项"
+}

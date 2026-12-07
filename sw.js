@@ -4,7 +4,7 @@
  * 缺陷一相关：<audio> 用直连 URL 播放会发 Range 请求。老逻辑把 206 直接 cache.put 会存坏，
  *   且对 Range 请求返回整包 200 会打断 seek。这里对 Range 单独切 206，并把整包留在缓存供离线复用。
  */
-const VERSION = 'jiale-v0.4.0';   // ← 升版（音频引擎/诊断面板改动），老设备才会甩旧缓存
+const VERSION = 'jiale-v0.4.1';   // ← 升版（TTS事件采集+面板导出JSON），老设备才会甩旧缓存
 const SHELL_CACHE = VERSION + '-shell';
 const DATA_CACHE  = VERSION + '-data';
 const MEDIA_CACHE = VERSION + '-media';

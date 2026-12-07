@@ -74,6 +74,8 @@
   /* ================= TTS 引擎（可诊断） ================= */
   var ttsReady = ('speechSynthesis' in global);
   var voicesChangedFired = false;
+  // utterance 级事件采集（安卓「有列表但 speak 无反应」要靠这个分辨）
+  var ttsLast = { started: false, ended: false, errored: false, errorType: '', at: 0 };
   if (ttsReady) {
     try { global.speechSynthesis.onvoiceschanged = function () { voicesChangedFired = true; }; } catch (_) {}
     try { global.speechSynthesis.getVoices(); } catch (_) {}
@@ -93,6 +95,7 @@
     var ss = global.speechSynthesis;
     return { ready: true, total: vs.length, en: en.length, enUS: enUS.length,
       speaking: !!ss.speaking, pending: !!ss.pending, voicesChanged: voicesChangedFired,
+      lastSpeak: { started: ttsLast.started, ended: ttsLast.ended, errored: ttsLast.errored, errorType: ttsLast.errorType },
       sampleVoice: (pickVoice() || {}).name || null };
   }
   function speakText(text, lang) {
@@ -102,9 +105,31 @@
       var u = new SpeechSynthesisUtterance(text);
       var v = pickVoice(); if (v) u.voice = v;
       u.lang = lang || 'en-US'; u.rate = 0.95; u.pitch = 1.0;
+      u.onstart = function () { ttsLast.started = true; ttsLast.errored = false; ttsLast.at = Date.now(); };
+      u.onend   = function () { ttsLast.ended = true; };
+      u.onerror = function (e) { ttsLast.errored = true; ttsLast.errorType = (e && (e.error || e.name)) || 'error'; };
       global.speechSynthesis.speak(u);
       return true;
     } catch (_) { return false; }
+  }
+  // 真跑一次 TTS：speak 后观察 utterance 事件，返回「是否真出声/报错」——面板第④项用
+  function probeTTS(word) {
+    if (!ttsReady) return global.Promise.resolve({ supported: false, reason: '无 speechSynthesis' });
+    var ti = ttsInfo();
+    if (ti.en === 0) return global.Promise.resolve({ supported: true, hasEn: false, started: false, errored: false, reason: '无英文声音' });
+    ttsLast = { started: false, ended: false, errored: false, errorType: '', at: 0 };
+    speakText(word || 'hello', 'en-US');
+    return new global.Promise(function (resolve) {
+      var t0 = (performance || Date).now();
+      (function poll() {
+        var el = (performance || Date).now() - t0;
+        if (ttsLast.errored) return resolve({ supported: true, hasEn: true, started: ttsLast.started, errored: true, errorType: ttsLast.errorType });
+        if (ttsLast.ended) return resolve({ supported: true, hasEn: true, started: true, ended: true });
+        if (el < 2500) { (global.requestAnimationFrame || setTimeout)(poll, 100); }
+        else resolve({ supported: true, hasEn: true, started: ttsLast.started, noEvent: !ttsLast.started,
+          reason: ttsLast.started ? '已起播（可能还在说）' : 'speak 已调用但 onstart 未触发（常见于无 TTS 引擎或被系统挂起）' });
+      })();
+    });
   }
 
   /* ================= 输出设备 / sinkId ================= */
@@ -273,13 +298,19 @@
           .then(step4);
       };
 
-      // ④ TTS 有无 en 声音
+      // ④ TTS 有无 en 声音 + 真跑一次 speak 采事件
       var step4 = function () {
         var ti = ttsInfo();
-        R.s4 = { name: '④ TTS 语音引擎', ok: ti.en > 0, total: ti.total, en: ti.en, enUS: ti.enUS,
-          detail: '共 ' + ti.total + ' 声音、en ' + ti.en + '、en-US ' + ti.enUS + (ti.sampleVoice ? ('、择用「' + ti.sampleVoice + '」') : '') +
-            (ti.en === 0 ? '（本机无英文语音引擎：降级路径不可用，只用预置音频）' : '') };
-        step5();
+        probeTTS('hello').then(function (pt) {
+          R.s4 = { name: '④ TTS 语音引擎', ok: ti.en > 0, total: ti.total, en: ti.en, enUS: ti.enUS,
+            started: pt.started, errored: pt.errored, errorType: pt.errorType || '',
+            detail: '共 ' + ti.total + ' 声音、en ' + ti.en + '、en-US ' + ti.enUS +
+              (ti.sampleVoice ? ('、择用「' + ti.sampleVoice + '」') : '') +
+              '；实测 speak("hello")：' + (pt.started ? '已起播' : '未起播') +
+              (pt.errored ? ('、报错 ' + pt.errorType) : (pt.noEvent ? '、onstart 未触发' : '')) +
+              (ti.en === 0 ? ' → 本机无英文语音引擎，降级路径不可用，只用预置音频' : '') };
+          step5();
+        });
       };
 
       // ⑤ 输出设备列表
@@ -320,7 +351,7 @@
     play: play, stop: stop, setRepeat: setRepeat, isRepeat: isRepeat, getCurrent: getCurrent,
     on: on, off: off, speakText: speakText,
     prefetch: prefetch, prefetchMany: prefetchMany,
-    probe: probe, diagnose: diagnose, ttsInfo: ttsInfo, devicesInfo: devicesInfo,
+    probe: probe, diagnose: diagnose, ttsInfo: ttsInfo, probeTTS: probeTTS, devicesInfo: devicesInfo,
     ctxState: function () { var c = ensureCtx(); return c ? c.state : (ctxError || 'none'); },
     setSinkId: setSinkId, TEST_PATH: TEST_PATH, BLOB_MAX: BLOB_MAX
   };
