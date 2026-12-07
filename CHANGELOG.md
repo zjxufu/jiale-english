@@ -3,6 +3,14 @@
 > sw.js 的 `VERSION` 每次发布必须取「严格递增且从未用过」的新值，否则平板命中旧缓存看不到改动。
 > 下面记录每个版本号到底改了什么，避免"版本号跳得快却被当成小修"。
 
+## v1.0.3（真机音频已响·结案后修交互七条中的①③④⑤）
+- ① 词卡六区块默认展开（app.js accItem 由 i<4 改 true）
+- ③ 词卡加 🔁跟读 / 🐢慢速(playbackRate0.7)，首次出声仍在点击同步栈
+- ④ 修「跟读关不掉」：根因 index.html dock 按钮是 `.dock-btn`、CSS 只有 `.btn[aria-pressed]` 选不中→状态切了视觉不变；补 `.dock-btn[aria-pressed=true/false]` + 按钮文字态 🔁开/🔁
+- ⑤ 通听全文停第一句：改全程同一个 HTMLAudio 元素顺序换 src（不再每句 new Audio/不在手势外新建），失败把 reason/error.code/readyState/networkState/currentTime 原样打在该句行；`.story-stage` sticky 置顶；prefers-reduced-motion 关动画
+- 自检 §13 新增「aria-pressed 按钮 class 都有对应 CSS」断言（就是④那类坑）
+- ② 建 tools/gen_extra_audio.py（六类去重生成、命名 audio/extra/<sha1[:12]>.mp3、断点续跑、复用已有词音频）+5 条冒烟通过；实测唯一需新生成 **2208**（非 831；其中 synonyms/antonyms/similar 需新=0，可复用 4253 处，forms 占 2097）——全量批待口径确认再跑
+
 ## jiale-v0.9.3（★ 真·根因修复：global.Audio 覆盖了原生构造器）
 - **`js/audio.js` 末尾 `global.Audio = {play,stop,…}` 会覆盖浏览器原生 `window.Audio` 构造器**。此前 `play()` 里 `new Audio(path)` 实际 `new` 的是那个普通对象 → 严格模式 `TypeError: Audio is not a constructor` → 点了没声、按钮也不变。**这很可能才是 app 内一直不出声的真正原因**（直链、audio-test.html 不受影响故有声），单靠"去 await"没治到它。
 - 修复：文件顶部（覆盖前）`var NativeAudio = global.Audio;` 抓住原生构造器并 `global.NativeAudio = NativeAudio` 暴露；`play()` 改 `new NativeAudio(path)`（js/audio.js:21/158/409）；`js/app.js` 快速试音同步改 `new NativeAudio(...)`（app.js:151）。
