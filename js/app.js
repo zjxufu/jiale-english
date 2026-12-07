@@ -580,7 +580,6 @@
         title.textContent = info.label || info.text || '';
         sub.textContent = info.src === 'mp3' ? '使用预生成音频' : '浏览器语音合成（TTS 降级）';
       } else if (ev === 'playing') {
-        sub.textContent = (Data.State.current_src || '正在播放') ;
         sub.textContent = '正在播放';
       } else if (ev === 'fallback') {
         sub.textContent = '音频未生成，已切浏览器 TTS';
