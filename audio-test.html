@@ -3,33 +3,89 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>能否出声 · 判定</title>
+<title>三路对比 · 定位为什么没声</title>
 </head>
-<body style="font-family:sans-serif;padding:20px;line-height:1.7;font-size:17px">
-<div id="env"></div>
-<button id="go" style="font-size:22px;padding:14px 26px">▶ 播放测试音</button>
-<pre id="out" style="white-space:pre-wrap;word-break:break-all;background:#f2f2f2;padding:12px;margin-top:16px">点按钮测试。</pre>
+<body style="font-family:sans-serif;padding:16px;line-height:1.6;font-size:16px">
+<div id="env" style="background:#eee;padding:8px;font-size:13px;word-break:break-all"></div>
+<p>点下面 <b>A / B / C 三个按钮各一次</b>，把每格结果发我。<b>哪个有声、哪个没声</b>即可定位：只 A 响=是 blob 或 Web Audio 的问题；A/B 响 C 不响=Web Audio 兜底是哑的；三个都响=问题在 app 别处（非出声本身）；三个都不响=设备/音量。</p>
+
+<button data-k="A" style="font-size:20px;padding:12px 18px;margin:6px 0">A 直链 HTMLAudio（基准，应有声）</button>
+<pre id="rA" style="background:#f6f6f6;padding:8px;white-space:pre-wrap;word-break:break-all">未测</pre>
+
+<button data-k="B" style="font-size:20px;padding:12px 18px;margin:6px 0">B blob 路径（fetch→blob→createObjectURL→Audio）</button>
+<pre id="rB" style="background:#f6f6f6;padding:8px;white-space:pre-wrap;word-break:break-all">未测</pre>
+
+<button data-k="C" style="font-size:20px;padding:12px 18px;margin:6px 0">C Web Audio（fetch→decode→BufferSource→gain→destination）</button>
+<pre id="rC" style="background:#f6f6f6;padding:8px;white-space:pre-wrap;word-break:break-all">未测</pre>
+
 <script>
-var SRC = 'audio/word/w0001.mp3'; // 用现有 mp3（无下划线，避开 Pages/Jekyll 丢 _ 文件的坑）
-var out = document.getElementById('out');
-function line(t){ out.textContent += '\n' + t; }
+var SRC = 'audio/word/w0001.mp3';
+var AC = window.AudioContext || window.webkitAudioContext;
 document.getElementById('env').textContent =
-  'UA: ' + navigator.userAgent +
-  '\nAudio in window: ' + ('Audio' in window) +
-  ' | speechSynthesis in window: ' + ('speechSynthesis' in window);
-document.getElementById('go').onclick = function(){
-  out.textContent = '点击，调用 play() …';
-  var a = new Audio(SRC);
-  a.oncanplay = function(){ line('oncanplay 触发（可播放）'); };
-  a.onerror   = function(){ line('onerror：' + (a.error ? ('code=' + a.error.code + ' ' + a.error.message) : '无 error 对象')); };
-  a.onended   = function(){ line('onended：播放正常结束（说明真的出声了）'); };
+  'UA: ' + navigator.userAgent + '  |  ' +
+  "native Audio: " + (typeof window.Audio === 'function') +
+  "  |  AudioContext: " + !!AC +
+  "  |  speechSynthesis: " + ('speechSynthesis' in window);
+
+function L(k){ return document.getElementById('r' + k); }
+function add(k, t){ var e = L(k); e.textContent = (e.textContent === '未测' ? '' : e.textContent + '\n') + t; }
+// 播后 1 秒看 currentTime 是否推进（>0 = 真在放）
+function track(k, a){
+  var t0 = Date.now();
+  var iv = setInterval(function(){
+    var d = Date.now() - t0;
+    if (a.currentTime > 0) { add(k, '✓ currentTime 推进到 ' + a.currentTime.toFixed(2) + 's（在播放）'); clearInterval(iv); }
+    else if (d > 1500) { add(k, '✗ 1.5s 后 currentTime 仍=0（没真正播）'); clearInterval(iv); }
+  }, 200);
+}
+function wire(k, a){
+  a.oncanplay = function(){ add(k, 'oncanplay readyState=' + a.readyState + ' duration=' + a.duration); };
+  a.onplaying = function(){ add(k, 'onplaying（开始出帧）'); };
+  a.onended   = function(){ add(k, 'onended 正常结束=确认有声'); };
+  a.onerror   = function(){ add(k, 'onerror code=' + (a.error ? a.error.code : '?') + ' msg=' + (a.error ? a.error.message : '')); };
+}
+
+document.querySelector('[data-k=A]').onclick = function(){
+  L('A').textContent = 'A: play() …';
+  var a = new Audio(SRC); wire('A', a);
   var p = a.play();
-  if (p && p.then) {
-    p.then(function(){ line('play() resolve：duration=' + a.duration + ' currentTime=' + a.currentTime + ' paused=' + a.paused); })
-     .catch(function(e){ line('play() 抛错：' + (e && (e.name + ' — ' + e.message) || e)); });
-  } else {
-    line('play() 无返回值（旧内核），看后续 oncanplay/onended/onerror');
-  }
+  add('A', 'play() 返回 ' + (p && p.then ? 'Promise' : '非Promise'));
+  if (p && p.then) p.then(function(){ add('A','play() resolve paused=' + a.paused + ' t=' + a.currentTime); track('A', a); })
+    .catch(function(e){ add('A','✗ reject: ' + (e && (e.name+' '+e.message) || e)); });
+};
+
+document.querySelector('[data-k=B]').onclick = function(){
+  L('B').textContent = 'B: fetch→blob→…';
+  fetch(SRC).then(function(r){ add('B','fetch HTTP ' + r.status); return r.blob(); })
+   .then(function(b){ add('B','blob size=' + b.size); var url = URL.createObjectURL(b); add('B','blobURL=' + url.slice(0,40) + '…');
+     var a = new Audio(url); wire('B', a);
+     a.onended = function(){ add('B','onended 正常结束=确认有声'); URL.revokeObjectURL(url); add('B','已 revoke'); };
+     var p = a.play();
+     if (p && p.then) p.then(function(){ add('B','play() resolve t=' + a.currentTime); track('B', a); })
+       .catch(function(e){ add('B','✗ reject: ' + (e && (e.name+' '+e.message) || e)); });
+   })
+   .catch(function(e){ add('B','✗ 失败: ' + (e && (e.name+' '+e.message) || e)); });
+};
+
+document.querySelector('[data-k=C]').onclick = function(){
+  L('C').textContent = 'C: Web Audio …';
+  if (!AC) { add('C','✗ 无 AudioContext'); return; }
+  var ctx = new AC(); add('C','ctx.state(初始)=' + ctx.state);
+  var pr = ctx.resume ? ctx.resume() : Promise.resolve();
+  Promise.resolve(pr).then(function(){ add('C','ctx.resume 后 state=' + ctx.state);
+     return fetch(SRC).then(function(r){ return r.arrayBuffer(); }); })
+   .then(function(ab){ var n = ab.byteLength; add('C','arrayBuffer ' + n + 'B');
+     return new Promise(function(res,rej){ var done=false;
+       function ok(buf){ if(done)return; done=true; res(buf); } function err(e){ if(done)return; done=true; rej(e); }
+       try { var x = ctx.decodeAudioData(ab, ok, err); if (x && x.then) x.then(ok, err); } catch(e){ err(e); } });
+   })
+   .then(function(buf){ add('C','decoded dur=' + buf.duration.toFixed(2) + 's');
+     var src = ctx.createBufferSource(); src.buffer = buf;
+     var g = ctx.createGain(); g.gain.value = 1; src.connect(g); g.connect(ctx.destination);
+     src.onended = function(){ add('C','onended 触发（Web Audio 播完）'); };
+     src.start(0); add('C','BufferSource.start() 已调用 ctx.state=' + ctx.state);
+   })
+   .catch(function(e){ add('C','✗ 抛错: ' + (e && (e.name+' '+e.message) || e)); });
 };
 </script>
 </body>
