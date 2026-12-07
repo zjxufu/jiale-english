@@ -1,10 +1,10 @@
 {
   "version": "0.1.0",
-  "builtAt": "2026-12-07 16:45:28",
+  "builtAt": "2026-12-07 16:50:31",
   "counts": {
     "words": 1000,
-    "sentences": 238,
-    "stories": 200
+    "sentences": 423,
+    "stories": 500
   },
   "words": [
     {
@@ -79,7 +79,15 @@
     },
     {
       "path": "data/sentences/shard-003.json",
-      "count": 38
+      "count": 100
+    },
+    {
+      "path": "data/sentences/shard-004.json",
+      "count": 100
+    },
+    {
+      "path": "data/sentences/shard-005.json",
+      "count": 23
     }
   ],
   "stories": [
@@ -90,9 +98,21 @@
     {
       "path": "data/stories/shard-002.json",
       "count": 100
+    },
+    {
+      "path": "data/stories/shard-003.json",
+      "count": 100
+    },
+    {
+      "path": "data/stories/shard-004.json",
+      "count": 100
+    },
+    {
+      "path": "data/stories/shard-005.json",
+      "count": 100
     }
   ],
-  "audioCount": 978,
+  "audioCount": 2200,
   "imgCount": 0,
   "topics": {
     "animals": "动物",
