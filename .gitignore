@@ -21,3 +21,7 @@ sources/
 
 # 自检生成的诊断快照，不入库（避免每次跑自检都脏）
 tools/audio-diagnose-static.json
+
+# ② 扩展音频生成工作区（全量批待口径确认后再正式纳入）
+audio/extra/
+tools/extra-audio-manifest.json
