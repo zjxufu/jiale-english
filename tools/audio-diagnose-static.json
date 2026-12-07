@@ -1,5 +1,5 @@
 {
- "sw_version": "jiale-v0.4.2",
+ "sw_version": "jiale-v0.9.0",
  "items": {
   "1_audiocontext_resume_state_samplerate": true,
   "2_analyser_peak_distinguish_zero": true,
@@ -15,6 +15,6 @@
  },
  "story_advance_event_driven": true,
  "story_advance_timer_count": 0,
- "setTimeout_total_appjs": 2,
+ "setTimeout_total_appjs": 3,
  "runtime_values": "本机无浏览器不可代跑；真机在面板点『导出/复制结果 JSON』发回即为运行时五项"
 }
