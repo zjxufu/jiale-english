@@ -12,7 +12,7 @@
 set -euo pipefail
 
 ROOT="/home/huarun/jiale-english"
-TMPDIR=/home/huarun/onto-sandbox/tmp; export TMPDIR
+TMPDIR=${JLE_TMP:-/tmp}; export TMPDIR
 cd "$ROOT"
 
 if [ "${DRY_RUN:-0}" = "1" ]; then
@@ -29,7 +29,7 @@ fi
 # 0b. git 锁探测
 [ -e .git/index.lock ] && { echo "FATAL: .git/index.lock 存在，等提交方收手"; exit 1; }
 # 0c. 数据源在位（build.py 依赖 ECDICT 等）
-SRC=/home/huarun/onto-sandbox/tmp/sources
+SRC=${JLE_TMP:-/tmp}/sources
 [ -f "$SRC/ecdict.csv" ] || { echo "FATAL: $SRC/ecdict.csv 缺失，build 会产出半空词库"; exit 1; }
 # 0d. 备份 data/ 与 audio-manifest（改坏可整体回退）
 BAK="$TMPDIR/rebuild-backup-$(date +%m%d-%H%M%S)"

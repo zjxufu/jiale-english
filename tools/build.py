@@ -2,13 +2,13 @@
 # -*- coding: utf-8 -*-
 """
 build.py — 家乐英语启蒙数据构建主脚本
-输入：/home/huarun/onto-sandbox/tmp/sources/ecdict.csv + wordset 目录
+输入：$JLE_TMP/sources/ecdict.csv + wordset 目录（数据源目录由环境变量 JLE_TMP 提供）
 输出：/home/huarun/jiale-english/data/*.json + audio-manifest.json + tools/emoji_map.json
 """
 import csv, json, os, re, sys, math, hashlib, unicodedata
 from collections import defaultdict, OrderedDict
 
-SRC = "/home/huarun/onto-sandbox/tmp/sources"
+SRC = os.path.join(os.environ.get("JLE_TMP", "/tmp"), "sources")
 OUT_ROOT = "/home/huarun/jiale-english"
 DATA_DIR = os.path.join(OUT_ROOT, "data")
 TOOLS = os.path.join(OUT_ROOT, "tools")

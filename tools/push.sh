@@ -3,7 +3,7 @@
 # 用法：export GH_TOKEN=YOUR_PAT && bash tools/push.sh
 set -euo pipefail
 : "${GH_TOKEN:?请先 export GH_TOKEN=你的有效 token，然后再 bash tools/push.sh}"
-export GITROOT=/home/huarun/onto-sandbox/tmp/git-local
+export GITROOT=${JLE_TMP:-/tmp}/git-local
 export PATH="$GITROOT/prefix/usr/bin:$PATH"
 export GIT_EXEC_PATH="$GITROOT/prefix/usr/lib/git-core"
 export PERL5LIB="$GITROOT/prefix/usr/share/perl5"

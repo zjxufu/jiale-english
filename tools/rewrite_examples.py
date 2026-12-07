@@ -11,7 +11,7 @@ import json, os, re, csv, hashlib
 
 ROOT = "/home/huarun/jiale-english"
 DATA = os.path.join(ROOT, "data", "words")
-CSV = "/home/huarun/onto-sandbox/tmp/sources/ecdict.csv"
+CSV = os.path.join(os.environ.get("JLE_TMP", "/tmp"), "sources", "ecdict.csv")
 csv.field_size_limit(10*1024*1024)
 
 # ---------- 手写：高频 200 词的自然例句 ----------
