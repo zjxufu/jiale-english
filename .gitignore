@@ -18,3 +18,6 @@ sources/
 
 # 本地数据库临时件，不入库（如 stray data/stories.db）
 *.db
+
+# 自检生成的诊断快照，不入库（避免每次跑自检都脏）
+tools/audio-diagnose-static.json

@@ -109,6 +109,15 @@ async def run_batch(concurrency=6, chunk=20):
             print(f"[gen] progress {i+len(batch)}/{len(targets)} ok={ok} fail={fail} skip={skip}")
     save_manifest(manifest)
     print(f"[gen] done ok={ok} fail={fail} skip={skip}")
+    # ★ 结构性修复：build.py 只在整跑时算 audioCount；gen_audio 增量补音频后不刷，
+    #   导致每加一批音频 index 就旧一次（22:00 批次即造成 audioCount 7998 vs 磁盘 9575）。
+    #   故 gen_audio 收尾强制刷新 index.json（口径=四类目录 mp3 实测合计）。
+    try:
+        import refresh_index
+        refresh_index.main()
+        print("[gen] index.json 已按磁盘实测刷新 audioCount")
+    except Exception as e:
+        print(f"[gen] 警告:刷新 index.json 失败:{e}(请手动 python3 tools/refresh_index.py)")
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
