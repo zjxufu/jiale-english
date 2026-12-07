@@ -78,30 +78,37 @@
     "index_imgCount": 0,
     "disk_realimg": 0
   },
+  "notes": [
+    "story 反向对账：磁盘 6575 个 mp3，数据仅引用 6219 个，遗留 356 个孤儿（故事行数缩减所致，非缺音；清单见 qc-orphan-audio.txt）"
+  ],
   "qc_audio_gate": {
     "word": {
       "total": 1000,
       "consistent": 1000,
       "mismatch": 0,
-      "missing_files": 0
+      "missing_files": 0,
+      "unreferenced_files": 0
     },
     "example": {
       "total": 1000,
       "consistent": 1000,
       "mismatch": 0,
-      "missing_files": 0
+      "missing_files": 0,
+      "unreferenced_files": 0
     },
     "sentence": {
       "total": 1000,
       "consistent": 1000,
       "mismatch": 0,
-      "missing_files": 0
+      "missing_files": 0,
+      "unreferenced_files": 0
     },
     "story": {
       "total": 6219,
       "consistent": 6219,
       "mismatch": 0,
-      "missing_files": 0
+      "missing_files": 0,
+      "unreferenced_files": 356
     }
   },
   "qc_audio_exit": 0

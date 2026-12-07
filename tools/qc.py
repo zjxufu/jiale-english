@@ -233,6 +233,41 @@ def main():
             gate[cat] = {"total": total, "consistent": cons, "mismatch": mism, "missing_files": missing}
             if mism or missing:
                 hard_fail.append(f"{cat}: 不一致{mism}/缺文件{missing}")
+        # ===== 反向对账（12-08 主控补）：磁盘有、但没有任何数据行引用 =====
+        # 原闸门只查「数据引用而磁盘缺失」，漏了反方向：故事行数缩减后会遗留 t####-07/08 一类
+        # 孤儿 mp3（12-08 实测 story 356 个 / 5.4MB，全部只在 tools/audio-manifest.json 里留名）。
+        # 单向对账会让 gate.total(6219) 与磁盘(6575) 差 356 却报 missing_files=0，看似全绿。
+        try:
+            dirs = {"word": "audio/word", "example": "audio/example",
+                    "sentence": "audio/sentence", "story": "audio/story"}
+            ref = {"word": set(), "example": set(), "sentence": set(), "story": set()}
+            for w in all_words:
+                if w.get("audioWord"): ref["word"].add(os.path.basename(w["audioWord"]))
+                if w.get("audioExample"): ref["example"].add(os.path.basename(w["audioExample"]))
+            for s in all_sents:
+                if s.get("audio"): ref["sentence"].add(os.path.basename(s["audio"]))
+            for st in all_stories:
+                for ln in st.get("lines") or []:
+                    if ln.get("audio"): ref["story"].add(os.path.basename(ln["audio"]))
+                if st.get("audioIntro"): ref["story"].add(os.path.basename(st["audioIntro"]))
+            orphans = {}
+            for cat, rel in dirs.items():
+                p = os.path.join(ROOT, rel)
+                if not os.path.isdir(p):
+                    continue
+                disk = {f for f in os.listdir(p) if f.lower().endswith(".mp3")}
+                orphans[cat] = sorted(disk - ref[cat])
+                gate[cat]["unreferenced_files"] = len(orphans[cat])
+                if cat == "story" and orphans[cat]:
+                    report.setdefault("notes", []).append(
+                        f"story 反向对账：磁盘 {len(disk)} 个 mp3，数据仅引用 {len(ref['story'])} 个，"
+                        f"遗留 {len(orphans[cat])} 个孤儿（故事行数缩减所致，非缺音；清单见 qc-orphan-audio.txt）")
+            with open(os.path.join(ROOT, "qc-orphan-audio.txt"), 'w', encoding="utf-8") as fo:
+                for cat, lst in orphans.items():
+                    for f in lst:
+                        fo.write(f"{cat}\t{dirs[cat]}/{f}\n")
+        except Exception as e:
+            print(f"[qc] 反向对账异常（不影响主闸门）: {e}")
         report["qc_audio_gate"] = gate
         rc = 1 if hard_fail else 0
         report["qc_audio_exit"] = rc
