@@ -3,6 +3,11 @@
 > sw.js 的 `VERSION` 每次发布必须取「严格递增且从未用过」的新值，否则平板命中旧缓存看不到改动。
 > 下面记录每个版本号到底改了什么，避免"版本号跳得快却被当成小修"。
 
+## jiale-v0.9.3（★ 真·根因修复：global.Audio 覆盖了原生构造器）
+- **`js/audio.js` 末尾 `global.Audio = {play,stop,…}` 会覆盖浏览器原生 `window.Audio` 构造器**。此前 `play()` 里 `new Audio(path)` 实际 `new` 的是那个普通对象 → 严格模式 `TypeError: Audio is not a constructor` → 点了没声、按钮也不变。**这很可能才是 app 内一直不出声的真正原因**（直链、audio-test.html 不受影响故有声），单靠"去 await"没治到它。
+- 修复：文件顶部（覆盖前）`var NativeAudio = global.Audio;` 抓住原生构造器并 `global.NativeAudio = NativeAudio` 暴露；`play()` 改 `new NativeAudio(path)`（js/audio.js:21/158/409）；`js/app.js` 快速试音同步改 `new NativeAudio(...)`（app.js:151）。
+- 说明：这一版把之前误提交在别处的 `NativeAudio` 修复正式落到 HEAD，并 `sw.js`/`APP_VERSION` 升 v0.9.2→**v0.9.3** 让设备重拉。
+
 ## jiale-v0.9.2（音频诊断报告纠错 + 不支持时不渲染）
 - `js/audio.js` 诊断 **s3.bytes 恒为 0 修复**：`decodeAudioData(ab,…)` 会 detach 传入的 ArrayBuffer，回调里再读 `ab.byteLength`=0；改为调用前 `var n = ab.byteLength;`、上报用 `n`。修复前实测 `bytes:0`，修复后=w0001 真实 **8,928**。
 - `js/app.js`：**TTS 开关/文案仅在 `'speechSynthesis' in window` 为真时渲染**（进度页 + 首页）；本无 enumerateDevices 的浏览器不渲染输出设备下拉。
