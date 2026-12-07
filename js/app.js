@@ -128,9 +128,16 @@
       });
     };
     const link = h('button', { class: 'link', onclick: () => go('sound') }, '打开完整声音诊断面板 →');
+    // 兼容模式提示：若上次诊断显示本机 Web Audio/TTS 受限，明确告诉用户已用 HTMLAudio 播 mp3
+    let L = null; try { L = Audio.getLastDiag && Audio.getLastDiag(); } catch (_) {}
+    const engineLimited = L && L.s1 && (L.s1.ok === false || (L.s1.state && L.s1.state !== 'running') || L.s1.timeout);
+    const ttsNone = L && L.s4 && L.s4.en === 0;
+    const compat = (engineLimited && ttsNone) ? h('div', { class: 'probe-compat' },
+      '⚠ 本机音频引擎受限（Web Audio' + (engineLimited && L.s1.state !== 'running' && L.s1.state !== 'none' ? ' 未解锁' : ' 不可用') + '、无英文 TTS）——已用兼容模式直接播放内置 mp3（HTMLAudio）。绝大多数词有声；个别缺 mp3 的词将无法朗读。') : null;
     return h('section', { class: 'probe' },
       h('div', { class: 'probe-title' }, '设备能不能出声？先自检（引擎/音量/设备/TTS 一眼定位）'),
       h('div', { class: 'probe-row' }, btn, status),
+      compat,
       h('div', { style: 'margin-top:8px;' }, link),
     );
   }
@@ -686,65 +693,103 @@
   function renderSoundDiag() {
     $app.appendChild(h('button', { class: 'btn-back', onclick: () => go('home') }, '← 返回首页'));
     $app.appendChild(h('h2', null, '🔊 声音诊断'));
+
+    // 顶部：当前内核判定（防护点④）
+    let env = null; try { env = Audio.kernelInfo ? Audio.kernelInfo() : null; } catch (_) {}
+    if (env) $app.appendChild(h('div', { class: 'diag-env' },
+      h('b', null, '内核：' + env.brand + (env.isWebview ? '（WebView）' : '')),
+      h('span', null, ' · AudioContext ' + (env.hasAudioContext ? '有' : '无')),
+      h('span', null, ' · webkitAudioContext ' + (env.hasWebkitAudio ? '有' : '无')),
+      h('span', null, ' · speechSynthesis ' + (env.hasTTS ? '有' : '无')),
+      env.note ? h('div', { class: 'diag-env-note' }, '⚠ ' + env.note) : null,
+      h('div', { class: 'diag-ua' }, env.ua)));
+
     $app.appendChild(h('div', { class: 'diag-guide' },
-      h('b', null, '先做这一步：'), '把系统『媒体音量』拉起来（不是铃声音量）——安卓上「有动画但没声音」最常见就是媒体音量为 0。JS 读不到系统音量，所以面板只判断『引擎/信号/解码/TTS/设备』，音量这一步靠你确认。'));
+      h('b', null, '先做这一步：'), '把系统『媒体音量』拉起来（不是铃声音量）。安卓自带浏览器/WebView 的 Web Audio 与 TTS 支持差异很大，下面每项都带硬超时，任一项卡住也不会拖累其余项显示。'));
+
+    // 上次结果（内存缓存，不用 localStorage）——防护点：可只看结果不重跑
+    const lastWrap = h('div', { class: 'diag-last' });
+    function showLast() {
+      const L = Audio.getLastDiag && Audio.getLastDiag();
+      clear(lastWrap);
+      if (!L) { lastWrap.appendChild(h('div', { class: 'diag-detail' }, '（本会话还没有诊断结果，点「开始诊断」）')); return; }
+      lastWrap.appendChild(h('div', { class: 'diag-conclusion ' + (L.conclusion ? L.conclusion.cls : '') },
+        '上次结论：' + (L.conclusion ? L.conclusion.text : '（无）') + '　' + (L.ts || '')));
+    }
+    showLast();
+    $app.appendChild(lastWrap);
 
     const runBtn = h('button', { class: 'btn', id: 'btn-diag' }, '▶ 开始诊断（会播 0.5s 测试音）');
-    const out = h('div', { class: 'diag-out', id: 'diag-out' }, '尚未诊断。');
-    $app.appendChild(h('div', { class: 'diag-actions' }, runBtn));
+    const onlyBtn = h('button', { class: 'btn secondary' }, '👁 只看上次结果');
+    onlyBtn.onclick = () => { const L = Audio.getLastDiag && Audio.getLastDiag(); if (!L) { toast('还没有结果'); return; } renderFromCache(L); };
+    $app.appendChild(h('div', { class: 'diag-actions' }, runBtn, onlyBtn));
+
+    const out = h('div', { class: 'diag-out', id: 'diag-out' });
     $app.appendChild(out);
 
-    function row(s) {
-      const badge = s.ok ? '✓' : '✕';
-      const cls = s.ok ? 'ok' : 'bad';
-      return h('div', { class: 'diag-row ' + cls },
-        h('span', { class: 'diag-badge' }, badge),
-        h('div', { class: 'diag-txt' }, h('b', null, s.name), h('div', { class: 'diag-detail' }, s.detail || '')));
+    const KEYS = ['s1', 's2', 's3', 's4', 's5'];
+    const NAMES = { s1: '① 音频引擎 AudioContext', s2: '② 输出信号峰值', s3: '③ 预置音频(mp3)', s4: '④ TTS 语音引擎', s5: '⑤ 输出设备' };
+    function badge(s) { if (s.timeout) return ['⏱', 'warn']; if (s.error) return ['⚠', 'bad']; return s.ok ? ['✓', 'ok'] : ['✕', 'bad']; }
+    function buildSlots() {
+      clear(out);
+      const concl = h('div', { class: 'diag-conclusion', id: 'diag-concl', hidden: true });
+      out.appendChild(concl);
+      KEYS.forEach(function (k) {
+        out.appendChild(h('div', { class: 'diag-row run', id: 'row-' + k },
+          h('span', { class: 'diag-badge' }, '…'),
+          h('div', { class: 'diag-txt' }, h('b', null, NAMES[k]), h('div', { class: 'diag-detail', id: 'det-' + k }, '进行中…'))));
+      });
+      return concl;
+    }
+    function paint(key, res) {
+      const row = document.getElementById('row-' + key); if (!row) return;
+      const b = badge(res);
+      row.className = 'diag-row ' + b[1];
+      row.querySelector('.diag-badge').textContent = b[0];
+      const det = document.getElementById('det-' + key);
+      if (det) det.textContent = (res.detail || '') + (res.name && key === 's1' ? '' : '');
     }
     function run() {
-      out.className = 'diag-out';
-      out.textContent = '诊断中…（AudioContext 唤醒 → 测试音 → 拉取解码 mp3 → 查 TTS → 枚举设备）';
+      const concl = buildSlots();
       runBtn.disabled = true;
-      Audio.diagnose().then(function (R) {
+      let settled = false;
+      const finish = function (R) {
+        if (settled) return; settled = true;
         runBtn.disabled = false;
-        clear(out);
-        out.appendChild(h('div', { class: 'diag-conclusion ' + (R.conclusion ? R.conclusion.cls : '') },
-          R.conclusion ? R.conclusion.text : '诊断完成'));
-        ['s1', 's2', 's3', 's4', 's5'].forEach(function (k) { if (R[k]) out.appendChild(row(R[k])); });
-        // 输出设备选择（若支持 setSinkId）
-        if (R.s5 && R.s5.setSink) {
-          Audio.devicesInfo().then(function (dv) {
-            const sel = h('select', { 'aria-label': '输出设备', onchange: (e) => { Audio.setSinkId(e.target.value || null); toast('已切换输出'); } },
-              h('option', { value: '' }, '默认输出'));
-            (dv.outputs || []).forEach((d, i) => sel.appendChild(h('option', { value: d.id }, d.label || ('输出 ' + (i + 1)))));
-            out.appendChild(h('div', { class: 'diag-row' }, h('div', { class: 'diag-txt' }, h('b', null, '输出设备选择'), sel)));
-          });
-        }
-        // 导出机器可读 JSON（本机无浏览器代跑，把真机面板结果发回给助手定位）
-        const jsonStr = JSON.stringify({ ts: new Date().toISOString(), ua: navigator.userAgent,
-          ctxState: (Audio.ctxState && Audio.ctxState()) || null, s1: R.s1, s2: R.s2, s3: R.s3, s4: R.s4, s5: R.s5,
-          conclusion: R.conclusion }, null, 1);
-        const ta = h('textarea', { class: 'diag-json', readonly: true, rows: 6, style: 'width:100%;font-size:11px;margin-top:8px;' });
-        ta.value = jsonStr;
-        const copyBtn = h('button', { class: 'btn secondary' }, '📋 复制结果 JSON');
-        copyBtn.onclick = () => {
-          ta.hidden = false;
-          try { ta.select(); document.execCommand && document.execCommand('copy'); } catch (_) {}
-          if (navigator.clipboard) navigator.clipboard.writeText(jsonStr).catch(() => {});
-          toast('已复制，可粘贴发给助手');
-        };
-        const dlBtn = h('button', { class: 'btn secondary' }, '⬇ 下载 audio-diagnose.json');
-        dlBtn.onclick = () => {
-          const blob = new Blob([jsonStr], { type: 'application/json' });
-          const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-          a.download = 'audio-diagnose.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-        };
-        out.appendChild(h('div', { style: 'margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;' }, copyBtn, dlBtn));
-        out.appendChild(ta); ta.hidden = true;
-        out.appendChild(h('div', { style: 'margin-top:12px;color:var(--ink-2);font-size:14px;' },
-          '仍没声音？', h('button', { class: 'chip-word', onclick: () => go('words') }, '去单词页点🔊听一个词'),
-          '，看播放 dock 是否显示『已解码但在播，输出峰值≈0…』（=音量/设备问题）还是『拒绝自动播放』（=手势问题）。'));
+        KEYS.forEach(function (k) { if (R[k]) paint(k, R[k]); });   // 兜底补画（防漏回调）
+        concl.hidden = false; concl.className = 'diag-conclusion ' + (R.conclusion ? R.conclusion.cls : '');
+        concl.textContent = R.conclusion ? R.conclusion.text : '诊断完成';
+        exportRow(R);
+      };
+      // 每项完成即时渲染；即便某项永不返回，diagnose 内部每项都有硬超时，Promise.all 仍会落定
+      const pr = Audio.diagnose({ onStep: function (k, res) { paint(k, res); } });
+      if (pr && pr.then) pr.then(finish, function (e) {
+        runBtn.disabled = false;
+        concl.hidden = false; concl.className = 'diag-conclusion bad';
+        concl.textContent = '诊断链异常（已尽量显示各项）：' + String(e && e.message || e);
       });
+      setTimeout(function () { const R = Audio.getLastDiag && Audio.getLastDiag(); if (R && R.steps && Object.keys(R.steps).length >= 4) finish(R); }, 8000);
+    }
+    function renderFromCache(R) {
+      const concl = buildSlots();
+      KEYS.forEach(function (k) { if (R[k]) paint(k, R[k]); });
+      concl.hidden = false; concl.className = 'diag-conclusion ' + (R.conclusion ? R.conclusion.cls : '');
+      concl.textContent = R.conclusion ? R.conclusion.text : '（上次结果）';
+      exportRow(R);
+    }
+    function exportRow(R) {
+      const jsonStr = JSON.stringify({ ts: R.ts || new Date().toISOString(), env: R.env || (Audio.kernelInfo && Audio.kernelInfo()),
+        s1: R.s1, s2: R.s2, s3: R.s3, s4: R.s4, s5: R.s5, conclusion: R.conclusion }, null, 1);
+      const ta = h('textarea', { class: 'diag-json', readonly: true, rows: 6, style: 'width:100%;font-size:11px;margin-top:8px;' }); ta.value = jsonStr; ta.hidden = true;
+      const copyBtn = h('button', { class: 'btn secondary' }, '📋 复制结果 JSON');
+      copyBtn.onclick = () => { ta.hidden = false; try { ta.select(); document.execCommand && document.execCommand('copy'); } catch (_) {} if (navigator.clipboard) navigator.clipboard.writeText(jsonStr).catch(() => {}); toast('已复制，粘贴发给助手'); };
+      const dlBtn = h('button', { class: 'btn secondary' }, '⬇ 下载 audio-diagnose.json');
+      dlBtn.onclick = () => { const blob = new Blob([jsonStr], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'audio-diagnose.json'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000); };
+      out.appendChild(h('div', { style: 'margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;' }, copyBtn, dlBtn));
+      out.appendChild(ta);
+      out.appendChild(h('div', { style: 'margin-top:12px;color:var(--ink-2);font-size:14px;' },
+        '仍没声音？', h('button', { class: 'chip-word', onclick: () => go('words') }, '去单词页点🔊听一个词'),
+        '，看 dock 文案：『输出峰值≈0』＝音量/设备，『拒绝自动播放』＝手势，『引擎不可用/已改兼容模式』＝内核限制。'));
     }
     runBtn.onclick = run;
   }

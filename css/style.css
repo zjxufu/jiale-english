@@ -421,3 +421,12 @@ main {
 .diag-badge { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; color: #fff; text-align: center; line-height: 24px; font-weight: 800; }
 .diag-txt { font-size: 15px; }
 .diag-detail { color: var(--ink-2); font-size: 13px; margin-top: 3px; line-height: 1.5; }
+
+/* ---- 诊断面板防卡死新增：内核横幅 + 兼容模式提示 ---- */
+.diag-env { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 8px 0; font-size: 13px; color: var(--ink-2); }
+.diag-env b { color: var(--ink); }
+.diag-env-note { color: var(--warn); margin-top: 4px; }
+.diag-ua { margin-top: 4px; font-size: 11px; color: var(--ink-2); word-break: break-all; opacity: .8; }
+.diag-row.run { opacity: .7; }
+.diag-row.warn .diag-badge { background: var(--accent); }
+.probe-compat { margin-top: 8px; font-size: 13px; color: var(--warn); background: rgba(224,91,61,.10); border-radius: 10px; padding: 8px 10px; }

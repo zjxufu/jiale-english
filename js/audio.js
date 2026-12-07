@@ -45,7 +45,7 @@
           for (var i = 0; i < arr.length; i++) { var v = Math.abs(arr[i] - 128); if (v > peak) peak = v; }
         } catch (_) {}
         var now = (performance || Date).now();
-        if (now - t0 < (ms || 500)) { (global.requestAnimationFrame || setTimeout)(loop, 16); }
+        if (now - t0 < (ms || 500)) { setTimeout(loop, 30); }
         else resolve(peak);
       })();
     });
@@ -125,7 +125,7 @@
         var el = (performance || Date).now() - t0;
         if (ttsLast.errored) return resolve({ supported: true, hasEn: true, started: ttsLast.started, errored: true, errorType: ttsLast.errorType });
         if (ttsLast.ended) return resolve({ supported: true, hasEn: true, started: true, ended: true });
-        if (el < 2500) { (global.requestAnimationFrame || setTimeout)(poll, 100); }
+        if (el < 2500) { setTimeout(poll, 100); }
         else resolve({ supported: true, hasEn: true, started: ttsLast.started, noEvent: !ttsLast.started,
           reason: ttsLast.started ? '已起播（可能还在说）' : 'speak 已调用但 onstart 未触发（常见于无 TTS 引擎或被系统挂起）' });
       })();
@@ -251,92 +251,156 @@
 
   /* ================= 声音诊断五项（面板用） ================= */
   // 返回 {s1..s5, conclusion, verdictClass}，全部可显示、可截图
-  function diagnose(o) {
-    o = o || {};
-    var R = {};
+  function estr(e) { return String((e && (e.name || e.message)) || e); }
+
+  // 单项硬超时包装：挂起的 promise 到点判超时并继续；抛错也转成可见结果（防护点①）
+  function timed(name, fn, ms) {
     return new global.Promise(function (resolve) {
-      // ① AudioContext 起没起来
-      var c = resumeCtx();
-      R.s1 = { name: '① 音频引擎 AudioContext',
-        ok: !!c,
-        state: c ? c.state : 'none',
-        running: c ? (c.state === 'running') : false,
-        sampleRate: c ? c.sampleRate : null,
-        detail: c ? ('state=' + c.state + ' / ' + c.sampleRate + 'Hz（suspended 表示未被用户手势解锁）') : ('不支持或创建失败：' + (ctxError || 'unknown')) };
-
-      var next = function () {
-        // ② 播放 0.5s 测试音并读 Analyser 峰值
-        if (!c) { R.s2 = { name: '② 输出信号峰值', ok: false, detail: '无 AudioContext，跳过' }; return step3(); }
-        try {
-          var osc = c.createOscillator(), an = c.createAnalyser(); an.fftSize = 2048;
-          osc.type = 'sine'; osc.frequency.value = 440; osc.connect(an); an.connect(c.destination);
-          osc.start();
-          meterPeak(an, 500).then(function (peak) {
-            try { osc.stop(); } catch (_) {}
-            var audible = peak > 2;
-            R.s2 = { name: '② 输出信号峰值', ok: audible, peak: peak,
-              detail: '峰值偏差 ' + peak + '／128' + (audible ? '（有信号→引擎&输出通）'
-                  : '（≈0：若你其实没听到＝媒体音量为0或输出设备静音；若听到了＝采集点未挂上，属自检局限）') };
-            step3();
-          });
-        } catch (e) { R.s2 = { name: '② 输出信号峰值', ok: false, detail: '测试音失败：' + String(e && e.name || e) }; step3(); }
-      };
-
-      // ③ mp3 能否 fetch + 解码
-      var step3 = function () {
-        var p = (o.quick ? 'audio/word/w0001.mp3' : TEST_PATH);
-        var chain = fetch(p, { cache: 'no-store' }).then(function (r) {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          return r.arrayBuffer();
-        });
-        if (!c) { chain.then(function (ab) { R.s3 = { name: '③ 预置音频(mp3)', ok: true, bytes: ab.byteLength, detail: 'fetch 成功 ' + ab.byteLength + 'B（无 ctx 未做解码）' }).then(step4); })
-          .catch(function (e) { R.s3 = { name: '③ 预置音频(mp3)', ok: false, detail: '拉取失败：' + String(e && e.name || e) }; step4(); }); return; }
-        chain.then(function (ab) { return c.decodeAudioData(ab).then(function (buf) {
-          R.s3 = { name: '③ 预置音频(mp3)', ok: true, bytes: ab.byteLength, dur: Math.round(buf.duration * 100) / 100,
-            detail: 'fetch ' + ab.byteLength + 'B、解码 ' + buf.duration.toFixed(2) + 's ✓' };
-        }); }).catch(function (e) { R.s3 = { name: '③ 预置音频(mp3)', ok: false, detail: 'fetch/解码失败：' + String(e && e.name || e) }; })
-          .then(step4);
-      };
-
-      // ④ TTS 有无 en 声音 + 真跑一次 speak 采事件
-      var step4 = function () {
-        var ti = ttsInfo();
-        probeTTS('hello').then(function (pt) {
-          R.s4 = { name: '④ TTS 语音引擎', ok: ti.en > 0, total: ti.total, en: ti.en, enUS: ti.enUS,
-            started: pt.started, errored: pt.errored, errorType: pt.errorType || '',
-            detail: '共 ' + ti.total + ' 声音、en ' + ti.en + '、en-US ' + ti.enUS +
-              (ti.sampleVoice ? ('、择用「' + ti.sampleVoice + '」') : '') +
-              '；实测 speak("hello")：' + (pt.started ? '已起播' : '未起播') +
-              (pt.errored ? ('、报错 ' + pt.errorType) : (pt.noEvent ? '、onstart 未触发' : '')) +
-              (ti.en === 0 ? ' → 本机无英文语音引擎，降级路径不可用，只用预置音频' : '') };
-          step5();
-        });
-      };
-
-      // ⑤ 输出设备列表
-      var step5 = function () {
-        devicesInfo().then(function (dv) {
-          R.s5 = { name: '⑤ 输出设备', ok: dv.supported && dv.outputs.length > 0, count: dv.outputs.length,
-            setSink: dv.setSinkSupported,
-            detail: (dv.supported ? ('audiooutput 设备 ' + dv.outputs.length + ' 个' + (dv.setSinkSupported ? '、支持 setSinkId 选输出' : '、不支持 setSinkId（多数安卓如此）'))
-                : ('不可枚举：' + (dv.error || dv.note || '无 API'))) };
-          R.conclusion = verdict(R);
-          resolve(R);
-        });
-      };
-
-      next();
+      var settled = false;
+      function done(r) { if (settled) return; settled = true; r = r || {}; r.name = name; resolve(r); }
+      var to = setTimeout(function () { done({ ok: false, timeout: true, detail: '超时(' + ms + 'ms)：该内核不支持或未授权，已跳过' }); }, ms);
+      try {
+        var pr = fn();
+        if (pr && pr.then) pr.then(function (r) { clearTimeout(to); done(r); },
+          function (e) { clearTimeout(to); done({ ok: false, error: true, detail: '抛错：' + estr(e) }); });
+        else { clearTimeout(to); done(pr || { ok: true, detail: '' }); }
+      } catch (e) { clearTimeout(to); done({ ok: false, error: true, detail: '抛错：' + estr(e) }); }
     });
   }
 
-  // 把五项收敛成一句人话结论 + 一个颜色档（ok/warn/bad）
+  // 内核判定横幅（防护点④：先把环境说清楚，再谈结论）
+  function kernelInfo() {
+    var ua = (global.navigator && global.navigator.userAgent) || '';
+    var isChrome = /Chrome\/\d/.test(ua) && !/Chromium\/|Edg\/|OPR\//.test(ua);
+    var isWebview = /; wv\)/i.test(ua) || /\bWebView\b/i.test(ua);
+    var brand = (isWebview ? '系统 WebView' : isChrome ? 'Chrome' :
+      (/Firefox/i.test(ua) ? 'Firefox' : /HuaweiBrowser|VivoBrowser|HeyTapBrowser|MiuiBrowser|SamsungBrowser|XiaoMi|MZBrowser|QQBrowser|UCBrowser/i.test(ua) ? '自带/三方浏览器' : '未知内核'));
+    return { ua: ua, brand: brand, isChrome: isChrome, isWebview: isWebview,
+      hasAudioContext: !!(global.AudioContext || global.webkitAudioContext),
+      hasWebkitAudio: !!global.webkitAudioContext, hasTTS: ('speechSynthesis' in global),
+      note: (isChrome && !isWebview) ? '' : '非标准 Chrome，Web Audio/TTS 支持差异大' };
+  }
+
+  // getVoices 首次可能空数组：有界等待 onvoiceschanged + 超时（防护点②：别死等）
+  function collectVoices(maxWait) {
+    var ss = global.speechSynthesis;
+    function build() {
+      var vs = (ss && ss.getVoices()) || [];
+      return { total: vs.length,
+        en: vs.filter(function (v) { return /^en/i.test(v.lang || ''); }).length,
+        enUS: vs.filter(function (v) { return /^en[-_]US/i.test(v.lang || ''); }).length,
+        sampleVoice: (pickVoice() || {}).name || null };
+    }
+    if (!ss) return global.Promise.resolve({ no: true, total: 0, en: 0, enUS: 0 });
+    var g = build();
+    if (g.total > 0) return global.Promise.resolve(g);
+    return new global.Promise(function (resolve) {
+      var done = false;
+      function fin() { if (done) return; done = true; resolve(build()); }
+      try { ss.onvoiceschanged = function () { voicesChangedFired = true; if (build().total > 0) fin(); }; } catch (_) {}
+      setTimeout(fin, maxWait || 1200);
+    });
+  }
+
+  var lastDiag = null;
+  function setCompat(flag) { try { global.__JLE_COMPAT = !!flag; } catch (_) {} }
+
+  // 五项【并行 + 各自渐进渲染 + 硬超时 + 异常可见】；onStep(key,res) 每项完成即回调（防护点①②③）
+  function diagnose(o) {
+    o = o || {};
+    var onStep = o.onStep || function () {};
+    var R = { env: kernelInfo(), ts: new Date().toISOString(), steps: {} };
+    try { global.__JLE_DIAG__ = R; } catch (_) {}
+    function emit(key, res) { R.steps[key] = res; R[key] = res; try { global.__JLE_DIAG__ = R; } catch (_) {} onStep(key, res); }
+    var c = null; try { c = ensureCtx(); } catch (_) { c = null; }
+
+    // ① AudioContext（resume 可能不 resolve → 整步超时 3500）
+    var p1 = timed('① 音频引擎 AudioContext', function () {
+      if (!c) return { ok: false, state: 'none', detail: '无 AudioContext → 引擎受限，播放只用 HTMLAudio 兼容模式' };
+      return global.Promise.resolve(c.resume && c.resume()).then(function () {
+        return { ok: c.state === 'running', state: c.state, sampleRate: c.sampleRate,
+          detail: 'state=' + c.state + ' / ' + c.sampleRate + 'Hz' + (c.state !== 'running' ? '（suspended：未被手势解锁）' : '') };
+      });
+    }, 3500);
+
+    // ② 测试音 + Analyser 峰值（meterPeak 用 setTimeout 不靠 rAF → 4000）
+    var p2 = timed('② 输出信号峰值', function () {
+      if (!c) return { ok: false, detail: '无 ctx，跳过峰值' };
+      return global.Promise.resolve(c.resume && c.resume()).then(function () {
+        var osc = c.createOscillator(), an = c.createAnalyser(); an.fftSize = 2048;
+        osc.type = 'sine'; osc.frequency.value = 440; osc.connect(an); an.connect(c.destination); osc.start();
+        return meterPeak(an, 600).then(function (peak) {
+          try { osc.stop(); } catch (_) {}
+          return { ok: peak > 2, peak: peak,
+            detail: '峰值 ' + peak + '/128' + (peak > 2 ? '（有信号→输出通）' : '（≈0：没听到＝媒体音量/设备静音；听到＝采集点局限）') };
+        });
+      });
+    }, 4000);
+
+    // ③ mp3 fetch + 解码（decodeAudioData 回调式双保险 → 4000）
+    var p3 = timed('③ 预置音频(mp3)', function () {
+      return fetch(TEST_PATH, { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer();
+      }).then(function (ab) {
+        if (!c) return { ok: true, bytes: ab.byteLength, detail: 'fetch ' + ab.byteLength + 'B（无 ctx，未解码）' };
+        return new global.Promise(function (res) {
+          var d = false;
+          function ok(buf) { if (d) return; d = true; res({ ok: true, bytes: ab.byteLength, dur: Math.round(buf.duration * 100) / 100, detail: 'fetch ' + ab.byteLength + 'B、解码 ' + buf.duration.toFixed(2) + 's ✓' }); }
+          function err(e) { if (d) return; d = true; res({ ok: false, detail: 'decodeAudioData 失败：' + estr(e) }); }
+          try { var ret = c.decodeAudioData(ab, ok, err); if (ret && ret.then) ret.then(ok, err); } catch (e) { err(e); }
+        });
+      });
+    }, 4000);
+
+    // ④ TTS（voices 有界等待 + 真跑 speak 探针 → 6000）
+    var p4 = timed('④ TTS 语音引擎', function () {
+      if (!('speechSynthesis' in global)) return { ok: false, en: 0, detail: '无 speechSynthesis → TTS 不可用，只用预置音频' };
+      return collectVoices(1200).then(function (ti) {
+        if (ti.no) return { ok: false, en: 0, detail: 'speechSynthesis 不可用' };
+        if (ti.en === 0) return { ok: false, en: 0, total: ti.total, detail: '共 ' + ti.total + ' 声音、en 0 → 本机无英文语音引擎，只用预置音频' };
+        return probeTTS('hello').then(function (pt) {
+          return { ok: !!pt.started, total: ti.total, en: ti.en, enUS: ti.enUS, started: pt.started, errored: pt.errored,
+            detail: 'en ' + ti.en + '、en-US ' + ti.enUS + (ti.sampleVoice ? ('、择「' + ti.sampleVoice + '」') : '') +
+              '；实测 speak("hello")：' + (pt.started ? '已起播' : 'onstart 未触发') + (pt.errored ? ('、报错 ' + pt.errorType) : '') };
+        });
+      });
+    }, 6000);
+
+    // ⑤ 输出设备（enumerateDevices 可能长时间 pending → 硬超时 3500）
+    var p5 = timed('⑤ 输出设备', function () {
+      if (!(global.navigator && global.mediaDevices && global.mediaDevices.enumerateDevices)) return { ok: false, detail: '无 enumerateDevices' };
+      return global.mediaDevices.enumerateDevices().then(function (ds) {
+        var outs = (ds || []).filter(function (d) { return d.kind === 'audiooutput'; });
+        return { ok: outs.length > 0, count: outs.length, setSink: ('setSinkId' in global.HTMLMediaElement.prototype),
+          detail: 'audiooutput ' + outs.length + ' 个' + (('setSinkId' in global.HTMLMediaElement.prototype) ? '、支持 setSinkId 选输出' : '、不支持 setSinkId（多数安卓如此）') };
+      });
+    }, 3500);
+
+    p1.then(function (r) { emit('s1', r); }); p2.then(function (r) { emit('s2', r); });
+    p3.then(function (r) { emit('s3', r); }); p4.then(function (r) { emit('s4', r); });
+    p5.then(function (r) { emit('s5', r); });
+
+    return global.Promise.all([p1, p2, p3, p4, p5]).then(function (rs) {
+      R.conclusion = verdict(R);
+      var engineLimited = !R.s1 || R.s1.ok === false || (R.s1.state && R.s1.state !== 'running');
+      setCompat(engineLimited && (!R.s4 || R.s4.en === 0));
+      try { global.__JLE_DIAG__ = R; } catch (_) {}
+      lastDiag = R;
+      return R;
+    });
+  }
+  function getLastDiag() { return lastDiag; }
+
+  // 五项收敛成人话结论（每项可能 timeout/error，都要兜住）
   function verdict(R) {
-    if (!R.s1.ok) return { cls: 'bad', text: '音频引擎不可用：本浏览器/WebView 无 AudioContext 或被禁用。建议换最新版 Chrome。' };
-    if (R.s1.state === 'suspended') return { cls: 'warn', text: 'AudioContext 仍 suspended：需在真实点击里解锁（本面板已尝试唤醒；若仍停此项，说明你的浏览器手势策略很严，请再点一次「重新诊断」）。' };
-    if (R.s3 && R.s3.ok === false) return { cls: 'bad', text: '预置 mp3 拉取/解码失败（网络或格式）——请检查网络或在能上网处再试。' };
-    if (R.s2 && R.s2.ok === false) return { cls: 'warn', text: '引擎正常、mp3 可解码，但输出峰值≈0：最可能是【媒体音量为 0】或输出设备静音/蓝牙被占。请把系统「媒体」音量拉起来（不是铃声音量），或用外放再测一次。' };
-    if (R.s4 && R.s4.en === 0) return { cls: 'warn', text: '预置音频通路正常，但本机没有英文 TTS 声音：一旦某词 mp3 缺失将无法降级朗读。建议只用预置音频，或安装 Google TTS。' };
-    return { cls: 'ok', text: '五项全绿：音频引擎、输出信号、mp3 解码、TTS、输出设备均正常。若仍听不到，基本可断定是系统媒体音量/静音键。' };
+    var e1 = R.s1, e2 = R.s2, e3 = R.s3, e4 = R.s4;
+    if (e1 && (e1.timeout || e1.error)) return { cls: 'bad', text: '音频引擎检测' + (e1.timeout ? '超时' : '抛错') + '：该内核 Web Audio 可能不可用，已退回 HTMLAudio 兼容模式。' };
+    if (e1 && !e1.ok) return { cls: 'bad', text: '音频引擎不可用（' + (e1.detail || '无 AudioContext') + '）。已用 HTMLAudio 兼容播放；仍无声多为媒体音量。建议换最新版 Chrome。' };
+    if (e1 && e1.state === 'suspended') return { cls: 'warn', text: 'AudioContext 仍 suspended（未被手势解锁）。请再点一次「重新诊断」（此按钮即手势）。仍停此项＝该内核手势策略很严，换 Chrome。' };
+    if (e3 && e3.ok === false) return { cls: 'bad', text: '预置 mp3 拉取/解码失败（' + (e3.detail || '') + '）：检查网络，或该内核不支持 mp3。' };
+    if (e2 && e2.ok === false) return { cls: 'warn', text: '引擎正常、mp3 可解码，但输出峰值≈0：最可能【媒体音量为 0】或设备静音/蓝牙被占。请把系统「媒体」音量拉起（不是铃声）再测。' };
+    if (e4 && e4.en === 0) return { cls: 'warn', text: '预置音频通路正常，但本机无英文 TTS：某词 mp3 缺失时无法朗读。建议只用预置音频或装 Google TTS。' };
+    return { cls: 'ok', text: '五项全绿：音频引擎/输出信号/解码/TTS/设备均正常。若仍听不到，基本是系统媒体音量或静音键。' };
   }
 
   function setSinkId(id) { global.__jleSinkId = id || null; }
@@ -352,6 +416,7 @@
     on: on, off: off, speakText: speakText,
     prefetch: prefetch, prefetchMany: prefetchMany,
     probe: probe, diagnose: diagnose, ttsInfo: ttsInfo, probeTTS: probeTTS, devicesInfo: devicesInfo,
+    kernelInfo: kernelInfo, getLastDiag: getLastDiag,
     ctxState: function () { var c = ensureCtx(); return c ? c.state : (ctxError || 'none'); },
     setSinkId: setSinkId, TEST_PATH: TEST_PATH, BLOB_MAX: BLOB_MAX
   };
