@@ -5,6 +5,8 @@
 面向 6–12 岁儿童的英语启蒙 Web App，覆盖 **小学 1000 词 / 1000 句 / 1000 故事** 三大部分。
 纯静态站点、无后端、可 PWA 离线，安卓平板 Chrome 打开即用。
 
+> **环境路径占位**：文中 `GITBIN`＝本机 git 2.x 可执行文件、`GITEXEC`＝其 `GIT_EXEC_PATH`、`JLE_TMP`/`$JLE_TMP`＝本地临时盘（TMPDIR）。系统无自带 git/gh/node，具体路径由值守环境 `export JLE_GIT / JLE_GIT_EXEC / JLE_TMP` 提供，仓库不写死某台机器的绝对路径。
+
 ## 在线访问
 
 **https://zjxufu.github.io/jiale-english/** （GitHub Pages，main 分支根目录，2026-12-07 已验证可用）
@@ -150,7 +152,7 @@ jiale-english/
 ## 数据/音频重建
 
 ```bash
-# 数据源在 /home/huarun/onto-sandbox/tmp/sources/
+# 数据源在 JLETMP/sources/
 python3 tools/build.py            # 生成 1000 词分片
 python3 tools/build_sentences.py  # 生成语句分片
 python3 tools/build_stories.py    # 生成故事分片
