@@ -2,8 +2,11 @@
 (function () {
   const { h, clear, toast, debounce, escapeAttr } = UI;
   const $app = document.getElementById('app');
+  // audio.js 末尾把 window.Audio 换成了播放命名空间对象，原生构造器由它挂在 window.NativeAudio。
+  // 本文件凡是要 new 一个 <audio> 的地方都必须用 NativeAudio，否则抛 TypeError：无声且按钮无反馈。
+  const NativeAudio = window.NativeAudio || window.Audio;
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v0.9.2';
+  var APP_VERSION = 'jiale-v0.9.3';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
@@ -145,7 +148,7 @@
     btn.onclick = () => {
       // 纯 HTMLAudio，直接播一个预置 mp3——不经诊断引擎、不会卡住
       status.textContent = '播放中…'; status.className = 'probe-status run'; btn.disabled = true;
-      const a = new Audio('audio/word/w0001.mp3');
+      const a = new NativeAudio('audio/word/w0001.mp3');
       a.onended = () => { btn.disabled = false; status.className = 'probe-status ok'; status.textContent = '✓ 有声（预置 mp3 正常）'; };
       a.onerror = () => { btn.disabled = false; status.className = 'probe-status bad'; status.textContent = '✗ 没播开（404/解码）→ 开判定页查'; };
       let p; try { p = a.play(); } catch (e) { btn.disabled = false; status.className = 'probe-status bad'; status.textContent = '✗ ' + String(e && e.name || e); return; }

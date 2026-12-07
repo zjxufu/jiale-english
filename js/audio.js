@@ -14,6 +14,12 @@
 (function (global) {
   'use strict';
 
+  // 【关键】本文件末尾用 global.Audio 挂了播放命名空间，会覆盖浏览器原生的
+  // window.Audio 构造器；必须在覆盖之前把原生构造器抓住，否则下面 new Audio() 
+  // 命中的是普通对象，严格模式下抛 TypeError: Audio is not a constructor，
+  // 表现为「点了没声音、按钮也没变化」。
+  var NativeAudio = global.Audio;
+
   var current = null;
   var repeat = false;
   var listeners = [];
@@ -149,7 +155,7 @@
 
     if (!info.path) { onAudioFail(info, 'no-path', '该条没有预置音频文件'); return; }
 
-    var a = new Audio(info.path);        // ← 唯一出声：直接指向预置 mp3 的 URL
+    var a = new NativeAudio(info.path);  // ← 唯一出声：原生 HTMLAudio 指向预置 mp3 的 URL
     current.el = a;
     notify('start', info);
     a.onended = function () { if (repeat && current === info) play(item, opts); else notify('end', info); };
@@ -397,6 +403,10 @@
   function on(fn) { listeners.push(fn); }
   function off(fn) { var i = listeners.indexOf(fn); if (i >= 0) listeners.splice(i, 1); }
   function notify(ev, data) { for (var i = 0; i < listeners.length; i++) { try { listeners[i](ev, data); } catch (_) {} } }
+
+  // 把原生构造器挂出去：app.js 等后续脚本里若还要 new Audio()，请用 NativeAudio，
+  // 因为下一行的 global.Audio 已被本文件的命名空间对象覆盖。
+  global.NativeAudio = NativeAudio;
 
   global.Audio = {
     play: play, stop: stop, setRepeat: setRepeat, isRepeat: isRepeat, getCurrent: getCurrent,
