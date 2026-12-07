@@ -448,3 +448,8 @@ main {
 .diag-adv > summary::before { content: "▸ "; color: var(--brand); }
 .diag-adv[open] > summary::before { content: "▾ "; }
 .diag-adv[open] > summary { border-radius: 12px 12px 0 0; }
+
+/* ---- 音频设置（TTS 实验开关） ---- */
+.settings-block { margin-top: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.set-title { font-weight: 700; margin-bottom: 8px; }
+.settings-block input[type=checkbox] { width: 20px; height: 20px; }

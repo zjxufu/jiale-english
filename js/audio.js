@@ -51,25 +51,15 @@
     });
   }
 
-  /* ================= blob 预取缓存（LRU，勿囤 9579 件） ================= */
-  var BLOB_MAX = 48;
-  var blobMap = new Map();
+  /* ================= 后台预热（仅热身 HTTP/SW 缓存，绝不进 play 路径、不建 blob） ================= */
   var inflight = new Set();
-  function useBlobUrl(path) {
-    if (blobMap.has(path)) { var u = blobMap.get(path); blobMap.delete(path); blobMap.set(path, u); return u; }
-    return null;
-  }
-  function evict() { while (blobMap.size > BLOB_MAX) { var k = blobMap.keys().next().value; var u = blobMap.get(k); blobMap.delete(k); try { URL.revokeObjectURL(u); } catch (_) {} } }
   function prefetch(path) {
-    if (!path || blobMap.has(path) || inflight.has(path)) return;
+    if (!path || inflight.has(path)) return;
     inflight.add(path);
-    try {
-      fetch(path, { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.blob(); })
-        .then(function (b) { if (b && b.size > 0) { blobMap.set(path, URL.createObjectURL(b)); evict(); } })
-        .catch(function () {}).then(function () { inflight.delete(path); });
-    } catch (_) { inflight.delete(path); }
+    try { fetch(path, { cache: 'force-cache' }).then(function () {}).catch(function () {}).then(function () { inflight.delete(path); }); }
+    catch (_) { inflight.delete(path); }
   }
-  function prefetchMany(paths) { (paths || []).forEach(prefetch); }
+  function prefetchMany(paths) { (paths || []).slice(0, 24).forEach(prefetch); }
 
   /* ================= TTS 引擎（可诊断） ================= */
   var ttsReady = ('speechSynthesis' in global);
@@ -147,42 +137,56 @@
       .catch(function (e) { return { supported: false, outputs: [], error: String(e && e.name || e) }; });
   }
 
-  /* ================= 播放：唯一主路径 = HTMLAudio（P0 主线） ================= */
-  // 首次出声路径【无 await、不建 AudioContext、不 decodeAudioData、不查 TTS】。
-  // Web Audio 仅在后台 prefetch 里做可选加速，绝不挡在这条路径上。TTS 是 mp3 失败后的最后兜底。
+  /* ================= 播放：最原始 HTMLAudio 直连（用户终裁·预置 mp3） ================= */
+  // 首次 play() 前【无任何 await／异步依赖】：不 fetch、不 blob、不 createObjectURL、不 AudioContext、
+  // 不 decodeAudioData、不 getVoices/speechSynthesis。与已验证有声的 audio-test.html 完全同构。
   function play(item, opts) {
     stop();
     opts = opts || {};
     var info = { kind: item.kind, id: item.id, text: item.text || item.word || '',
-      path: item.path || null, label: item.label || '', lang: opts.lang, src: null, _settled: false };
+      path: item.path || null, label: item.label || '', lang: opts.lang, src: 'mp3', _settled: false };
     current = info;
 
-    if (!info.path) { ttsFallback(info, 'no-audio-path'); return; }  // 没有 mp3 才考虑 TTS
+    if (!info.path) { onAudioFail(info, 'no-path', '该条没有预置音频文件'); return; }
 
-    var a = new Audio();                 // ← 唯一出声对象：HTMLAudio
-    a.preload = 'auto';
-    a.src = useBlobUrl(info.path) || info.path;  // blob 命中仅加速；否则直连路径，均同步
-    current.el = a; current.src = 'mp3';
-    if (global.__jleSinkId && a.setSinkId) { try { a.setSinkId(global.__jleSinkId); } catch (_) {} }
+    var a = new Audio(info.path);        // ← 唯一出声：直接指向预置 mp3 的 URL
+    current.el = a;
     notify('start', info);
     a.onended = function () { if (repeat && current === info) play(item, opts); else notify('end', info); };
-    a.onerror = function () { ttsFallback(info, 'audio-error(404/解码失败)'); };  // mp3 请求/解码失败 → 最后才 TTS
+    a.onerror = function () { onAudioFail(info, 'audio-error', '无法播放（网络 404 或解码失败）'); };
     var p;
-    try { p = a.play(); }                // ← 与 click 同一同步栈，保住安卓用户手势
-    catch (e) { ttsFallback(info, 'play-throw:' + String(e && e.name || e)); return; }
+    try { p = a.play(); }                // ← 与 click 同一同步调用栈发出，保住安卓用户手势
+    catch (e) { onAudioFail(info, 'play-throw', '无法播放：' + String(e && e.name || e)); return; }
     if (p && p.then) {
-      p.then(function () {
-        if (current !== info) return;
-        notify('playing', info);
-        prefetch(info.path);             // 后台预取 blob（可选，不挡出声）
-      }).catch(function (err) {
-        if (current !== info) return;
-        var name = (err && err.name) || String(err);
-        if (name === 'AbortError') return;                     // 极快点两次的正常打断
-        if (name === 'NotAllowedError') { notify('error', { info: info, reason: 'autoplay-blocked', msg: '浏览器拒绝自动播放：请先点一下页面任意处，再点播放' }); return; }
-        ttsFallback(info, 'play:' + name);                      // 其它失败 → TTS 兜底，TTS 也无则可见失败
-      });
-    } else { notify('playing', info); prefetch(info.path); }
+      p.then(function () { if (current === info) notify('playing', info); })
+       .catch(function (err) {
+          if (current !== info) return;
+          var name = (err && err.name) || String(err);
+          if (name === 'AbortError') return;                     // 极快点两次的正常打断
+          if (name === 'NotAllowedError') { notify('error', { info: info, reason: 'autoplay-blocked', msg: '浏览器拒绝自动播放：请先点一下页面，再点播放' }); return; }
+          onAudioFail(info, name, '无法播放：' + name);
+       });
+    } else { notify('playing', info); }
+    prefetch(info.path);                 // 起播之后再后台预热 HTTP/缓存，绝不挡在首次 play() 前
+  }
+
+  // mp3 失败：默认【只可见报错】；仅当实验性 TTS 开关打开才尝试 speechSynthesis
+  function onAudioFail(info, reason, msg) {
+    if (!info || info._settled) return;
+    if (ttsEnabled()) { ttsFallback(info, reason); return; }
+    info._settled = true;
+    if (info.el) { try { info.el.pause(); } catch (_) {} }
+    notify('error', { info: info, reason: reason, msg: (msg || ('无法播放：' + reason)) + '（预置音频未播开；如需实验性本机语音，请在进度页开启）' });
+  }
+
+  // 实验性 TTS：默认关闭。开启后仅用于 mp3 失败时兜底、以及无 mp3 的词组/同义词点读。
+  function ttsEnabled() { return !!global.__JLE_TTS; }
+  function setTtsEnabled(v) { try { global.__JLE_TTS = !!v; } catch (_) {} notify('tts', !!v); }
+  // 供按钮用：若 TTS 关闭或无英文声音，给可见结论，不静默
+  function speakReport(text, lang) {
+    if (!text) return;
+    if (!ttsEnabled()) { notify('error', { reason: 'tts-off', msg: '该条无预置音频，且实验性本机语音未开启（进度页可开）' }); return; }
+    if (!speakText(text, lang)) notify('error', { reason: 'no-tts', msg: '本机无可用语音引擎，无法朗读' });
   }
 
   // 最后兜底：TTS；TTS 也没英文声音 → 明确可见失败
@@ -399,7 +403,8 @@
     prefetch: prefetch, prefetchMany: prefetchMany,
     probe: probe, diagnose: diagnose, ttsInfo: ttsInfo, probeTTS: probeTTS, devicesInfo: devicesInfo,
     kernelInfo: kernelInfo, getLastDiag: getLastDiag,
+    ttsEnabled: ttsEnabled, setTtsEnabled: setTtsEnabled, speakReport: speakReport,
     ctxState: function () { var c = ensureCtx(); return c ? c.state : (ctxError || 'none'); },
-    setSinkId: setSinkId, TEST_PATH: TEST_PATH, BLOB_MAX: BLOB_MAX
+    setSinkId: setSinkId, TEST_PATH: TEST_PATH
   };
 })(window);

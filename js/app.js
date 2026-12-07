@@ -398,7 +398,7 @@
   function phraseBlock(w) {
     if (!w.phrases || !w.phrases.length) return empty();
     return w.phrases.map((p) => h('div', { class: 'row' },
-      h('button', { class: 'mini-play', onclick: () => Audio.speakText(p.en) }, '▶'),
+      h('button', { class: 'mini-play', onclick: () => Audio.speakReport(p.en) }, '▶'),
       h('div', null, h('div', { class: 'en' }, p.en), h('div', { class: 'zh' }, p.zh || ''))
     ));
   }
@@ -411,14 +411,14 @@
   function listBlock(items, emptyMsg, withSpeak) {
     if (!items || !items.length) return empty(emptyMsg || '暂无');
     const box = h('div', { class: 'chip-list' });
-    items.forEach((x) => box.appendChild(h('button', { class: 'chip-word', onclick: () => withSpeak !== false && Audio.speakText(typeof x === 'string' ? x : x.en) }, typeof x === 'string' ? x : (x.en || ''))));
+    items.forEach((x) => box.appendChild(h('button', { class: 'chip-word', onclick: () => withSpeak !== false && Audio.speakReport(typeof x === 'string' ? x : x.en) }, typeof x === 'string' ? x : (x.en || ''))));
     return box;
   }
   function similarBlock(items) {
     if (!items || !items.length) return empty();
     const box = h('div', { class: 'chip-list' });
     items.forEach((s) => box.appendChild(h('button', { class: 'chip-word', onclick: () => {
-      if (s.id) go('word', { id: s.id }); else Audio.speakText(s.word);
+      if (s.id) go('word', { id: s.id }); else Audio.speakReport(s.word);
     } },
       s.word, s.note ? h('span', { style: 'color:var(--ink-2);font-size:12px;margin-left:6px;' }, s.note) : null,
     )));
@@ -493,7 +493,7 @@
     ));
     const box = h('div', { class: 'accordion' });
     if (s.keywords && s.keywords.length) {
-      box.appendChild(accItem('关键词', h('div', { class: 'chip-list' }, s.keywords.map((k) => h('button', { class: 'chip-word', onclick: () => Audio.speakText(k) }, k)))));
+      box.appendChild(accItem('关键词', h('div', { class: 'chip-list' }, s.keywords.map((k) => h('button', { class: 'chip-word', onclick: () => Audio.speakReport(k) }, k)))));
     }
     if (s.scene) box.appendChild(accItem('场景', h('div', null, s.scene + (s.sceneNote ? ' · ' + s.sceneNote : ''))));
     if (s.grade) box.appendChild(accItem('年级', h('div', null, s.grade)));
@@ -617,7 +617,7 @@
       const box = h('div', { class: 'accordion' });
       box.appendChild(accItem('生词表', h('div', { class: 'chip-list' }, s.vocab.map((v) => h('button', {
         class: 'chip-word',
-        onclick: () => { if (v.id) go('word', { id: v.id }); else Audio.speakText(v.word); },
+        onclick: () => { if (v.id) go('word', { id: v.id }); else Audio.speakReport(v.word); },
       }, (v.emoji || '') + ' ' + v.word + (v.zh ? ' · ' + v.zh : ''))))));
       $app.appendChild(box);
     }
@@ -861,6 +861,14 @@
       h('div', { class: 'stat-tile' }, h('div', { class: 'num' }, seenT + '/' + (counts.stories || 0)), h('div', { class: 'lbl' }, '故事浏览')),
       h('div', { class: 'stat-tile' }, h('div', { class: 'num' }, doneT + '/' + (counts.stories || 0)), h('div', { class: 'lbl' }, '故事读完')),
     ));
+    // 实验性 TTS 开关（默认关）：正常播放只走预置 mp3；此开关仅用于无 mp3 的词组/同义词点读、及 mp3 失败兜底
+    const ttsChk = h('input', { type: 'checkbox', onchange: (e) => { Audio.setTtsEnabled(e.target.checked); toast(e.target.checked ? '已开启实验性本机语音' : '已关闭，仅用预置 mp3'); } });
+    ttsChk.checked = !!(Audio.ttsEnabled && Audio.ttsEnabled());
+    $app.appendChild(h('div', { class: 'settings-block' },
+      h('div', { class: 'set-title' }, '音频设置'),
+      h('label', { class: 'chip-label', style: 'display:flex;align-items:center;gap:8px;' }, ttsChk,
+        h('span', null, '实验性：本机语音引擎（TTS）'), h('span', { style: 'color:var(--ink-2);font-size:13px' }, '多数安卓自带浏览器不可用，默认关闭；播放只走预置 mp3')),
+      h('a', { href: 'audio-test.html', class: 'link' }, '打不开声？用「能否出声」判定页 →')));
     $app.appendChild(h('div', { style: 'margin-top:20px;color:var(--ink-2);font-size:14px;' }, '数据保存在设备本地，卸载浏览器会清空。'));
   }
 
