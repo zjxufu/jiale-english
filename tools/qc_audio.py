@@ -43,12 +43,8 @@ def build_expected():
                 add("story", st.get("audioIntro"), st.get("titleZh") or st.get("title"))
     return exp
 
-def run(strict=True, verbose=True, only=None):
-    manifest = json.load(open(MANIFEST, encoding="utf-8"))
-    exp = build_expected()
-    cats = only if only else CATS
+def _check(manifest, exp, cats):
     rows = []
-    any_bad = False
     for cat in cats:
         total = cons = mism = missing = 0
         for rel, text in exp[cat].items():
@@ -63,9 +59,19 @@ def run(strict=True, verbose=True, only=None):
                 cons += 1
             elif not text_ok:
                 mism += 1
-        if mism or missing:
-            any_bad = True
         rows.append((cat, total, cons, mism, missing))
+    return rows
+
+def report(only=None, verbose=False):
+    """返回各类别四列计数 (cat,total,consistent,mismatch,missing)。不做退出。"""
+    manifest = json.load(open(MANIFEST, encoding="utf-8"))
+    exp = build_expected()
+    return _check(manifest, exp, only if only else CATS)
+
+def run(strict=True, verbose=True, only=None):
+    rows = report(only=only)
+    cats = only if only else CATS
+    any_bad = any((m > 0 or s > 0) for _, _, _, m, s in rows)
     if verbose:
         print("audio↔data 文本等值校验 (qc_audio.py)")
         print(f"{'类别':<10}{'总数':>7}{'一致':>7}{'不一致':>7}{'文件缺失':>9}")
@@ -73,10 +79,7 @@ def run(strict=True, verbose=True, only=None):
             print(f"{cat:<10}{total:>7}{cons:>7}{mism:>7}{missing:>9}")
         grand = [sum(r[i] for r in rows) for i in range(1, 5)]
         print(f"{'合计':<10}{grand[0]:>7}{grand[1]:>7}{grand[2]:>7}{grand[3]:>9}")
-        if any_bad:
-            print("=> 结果：存在不一致/缺文件，QC 未通过")
-        else:
-            print("=> 结果：全部一致，QC 通过")
+        print("=> 结果：" + ("存在不一致/缺文件，QC 未通过" if any_bad else "全部一致，QC 通过"))
     if strict and any_bad:
         return 1
     return 0

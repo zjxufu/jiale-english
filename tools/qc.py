@@ -154,17 +154,31 @@ def main():
         json.dump(report, f, ensure_ascii=False, indent=2)
 
     # ===== 音频↔数据 文本等值固化闸门（qc_audio.py）=====
+    # 四类（word/example/sentence/story）任一「不一致>0 或 缺文件>0」即硬失败，story 同权。
     print("\n" + "=" * 60)
-    print("[qc] 运行 audio↔data 文本等值校验 (qc_audio)")
+    print("[qc] 运行 audio↔data 文本等值校验 (qc_audio) — 四类全硬失败门（含 story）")
     try:
         import qc_audio
-        rc = qc_audio.run(strict=True)
+        rows = qc_audio.report()          # [(cat,total,cons,mism,missing), ...]
+        gate = {}
+        hard_fail = []
+        for cat, total, cons, mism, missing in rows:
+            gate[cat] = {"total": total, "consistent": cons, "mismatch": mism, "missing_files": missing}
+            if mism or missing:
+                hard_fail.append(f"{cat}: 不一致{mism}/缺文件{missing}")
+        report["qc_audio_gate"] = gate
+        rc = 1 if hard_fail else 0
         report["qc_audio_exit"] = rc
         with open(os.path.join(ROOT, "qc-report.json"), 'w', encoding='utf-8') as f:
             json.dump(report, f, ensure_ascii=False, indent=2)
-        if rc != 0:
-            print("[qc] 音频闸门未通过，qc.py 以非零码退出")
+        # 复打一遍四列表（带表头）供留痕
+        qc_audio.run(strict=False)
+        if hard_fail:
+            print("[qc] 音频闸门硬失败类别：" + "; ".join(hard_fail))
+            print("[qc] story 与其余三类同权卡住，qc.py 以非零码退出")
             sys.exit(rc)
+        else:
+            print("[qc] 四类音频↔数据全部一致，闸门通过")
     except SystemExit:
         raise
     except Exception as e:

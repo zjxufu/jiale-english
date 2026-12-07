@@ -54,7 +54,7 @@
     },
     "story": {
       "count": 6575,
-      "size_mb": 93.39
+      "size_mb": 95.51
     }
   },
   "images": {
@@ -64,5 +64,31 @@
     "letter_svg_size_mb": 0.29
   },
   "issues": [],
-  "qc_audio_exit": 1
+  "qc_audio_gate": {
+    "word": {
+      "total": 1000,
+      "consistent": 1000,
+      "mismatch": 0,
+      "missing_files": 0
+    },
+    "example": {
+      "total": 1000,
+      "consistent": 1000,
+      "mismatch": 0,
+      "missing_files": 0
+    },
+    "sentence": {
+      "total": 1000,
+      "consistent": 1000,
+      "mismatch": 0,
+      "missing_files": 0
+    },
+    "story": {
+      "total": 6219,
+      "consistent": 6219,
+      "mismatch": 0,
+      "missing_files": 0
+    }
+  },
+  "qc_audio_exit": 0
 }
