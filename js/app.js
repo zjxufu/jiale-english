@@ -207,6 +207,11 @@
       m.count ? h('div', { class: 'count' }, m.count) : null,
     )));
     $app.appendChild(grid);
+
+    // 首页可见的安卓 App 下载入口（指向 GitHub Release）
+    $app.appendChild(h('div', { class: 'home-apk' },
+      h('a', { href: 'https://github.com/zjxufu/jiale-english/releases/tag/v1.1.0-apk', target: '_blank', rel: 'noopener', class: 'link' }, '📱 想离线用？下载安卓 App（约 27MB）→')
+    ));
   }
 
   /* ---------- 试音自检组件（首页一次性，复用诊断引擎） ---------- */

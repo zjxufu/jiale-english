@@ -15,6 +15,15 @@
 
 **https://zjxufu.github.io/jiale-english/** （GitHub Pages，main 分支根目录，2026-12-07 已验证可用）
 
+## 安卓安装包（APK）
+
+除网页版外，提供打包好的安卓 App（WebView 外壳 + 随包本地资源，无网也能看词/句/故事/字母文本与图）：
+
+- **下载**：https://github.com/zjxufu/jiale-english/releases/tag/v1.1.0-apk （资产 `jiale-v1.1.0.apk`，约 27MB，sha256 `a486c2254b12c625…`）
+- **安装步骤**：① 平板「设置 → 安全/隐私 → 允许未知来源安装」（HeyTap/ColorOS 一般在安装时弹窗允许）；② 打开 apk 安装；③ 首次打开即进首页。
+- **离线音频**：App 内「我的/进度」页点「⬇ 下载离线音频」，顺序拉 `offline-audio/` 的 7 个分类 zip（fastly jsDelivr 优先、Pages 兜底，逐包 sha256 校验、解压入本地缓存），完成后全部发音离线可播；进度与失败在页面可见。
+- **版本纪律**：每次 `sw.js`/`APP_VERSION` bump 后须重传对应 release 资产，避免线上包落后于 Pages。
+
 ## 本地打开
 
 方式一（推荐）：本地起一个 HTTP 服务

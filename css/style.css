@@ -581,3 +581,4 @@ main {
 .off-status.bad { color: var(--warn); }
 .apk-block { margin-top: 16px; }
 .apk-block .btn { display: inline-block; text-decoration: none; }
+.home-apk { text-align: center; margin: 14px 0 4px; }
