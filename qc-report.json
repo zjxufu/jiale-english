@@ -22,7 +22,7 @@
     "with_emoji_abstract": 228,
     "with_topic_illustration": 1000,
     "with_fallback_svg": 1000,
-    "with_real_illustration": 224,
+    "with_real_illustration": 260,
     "with_topic": 434,
     "missing_audio_files": 0
   },
@@ -75,8 +75,8 @@
   "index_gate": {
     "index_audioCount": 11427,
     "disk_audio": 11427,
-    "index_imgCount": 224,
-    "disk_realimg": 224
+    "index_imgCount": 260,
+    "disk_realimg": 260
   },
   "index_gate_ok": true,
   "audio_reconcile": {
@@ -148,8 +148,8 @@
   },
   "gate_vs_disk_ok": true,
   "image_reconcile": {
-    "disk": 224,
-    "refs": 224,
+    "disk": 260,
+    "refs": 260,
     "orphan": 0,
     "missing": 0
   },
