@@ -495,3 +495,13 @@ main {
 .sent-img.main { width: 70%; height: 100%; }
 .sent-img.detail { width: 28%; height: 82%; }
 .sent-card-main { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+
+
+/* ---- 每句一图（通听全文随播放换图）---- */
+.stage-art { position: absolute; left: 50%; top: 46%; transform: translate(-50%,-50%);
+  width: 74%; max-height: 74%; object-fit: contain; border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.10); background: var(--panel); z-index: 1;
+  opacity: 0; transition: opacity .28s ease; }
+.stage-art[style*="display: none"], .stage-art[style*="display:none"] { display: none !important; }
+.story-stage.has-art .stage-char { opacity: .22; }
+.story-stage.has-art .stage-props { opacity: .55; }

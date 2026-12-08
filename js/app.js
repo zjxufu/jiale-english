@@ -7,7 +7,7 @@
   var Audio = window.AppAudio;
   var NativeAudio = window.Audio;
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v1.0.7';
+  var APP_VERSION = 'jiale-v1.0.8';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
@@ -634,6 +634,8 @@
     Data.markSeen('stories', id);
     stopStoryPlaylist();                       // 离开/重进时清掉上一串的播放
     if (Audio.prefetchMany) Audio.prefetchMany((s.lines || []).map((l) => l.audio).filter(Boolean).slice(0, 12));
+    // 预取每句插图，通听时换图不空等（图片走 SW 媒体缓存）
+    try { (s.lines || []).forEach(function (l, idx) { if (l.image) { var im = new Image(); im.src = l.image; } }); } catch (_) {}
     $app.appendChild(h('button', { class: 'btn-back', onclick: () => go('stories') }, '← 返回故事'));
 
     $app.appendChild(h('div', { class: 'detail-hero' },
@@ -653,10 +655,14 @@
     // ===== 动画舞台 =====
     const stage = h('div', { class: 'story-stage ' + sceneOf(s), id: 'story-stage' });
     const sky = h('div', { class: 'stage-bg' });
+    // 每句一图：通听全文时随播放进度换图（lines[i].image）；无图/加载失败则退回 emoji 舞台，不留黑块
+    const art = h('img', { class: 'stage-art', id: 'stage-art', alt: '', loading: 'eager' });
+    art.style.display = 'none';
+    art.onerror = function () { art.style.display = 'none'; stage.classList.remove('has-art'); };
     const props = h('div', { class: 'stage-props' });
     const character = h('div', { class: 'stage-char' }, s.emoji || '📖');
     const caption = h('div', { class: 'stage-caption' });
-    stage.appendChild(sky); stage.appendChild(props); stage.appendChild(character); stage.appendChild(caption);
+    stage.appendChild(sky); stage.appendChild(art); stage.appendChild(props); stage.appendChild(character); stage.appendChild(caption);
     $app.appendChild(stage);
 
     // 逐句列表（可点单句，也是动画同步的行）
@@ -716,6 +722,21 @@
     const charEl = stage.querySelector('.stage-char');
     const caption = stage.querySelector('.stage-caption');
     const fx = lineFx(s, i);
+    // 每句一图：随播放进度换图；本句没图或图没加载成就退回 emoji 舞台，绝不出现空白块
+    const art = stage.querySelector('.stage-art');
+    if (art) {
+      if (ln.image) {
+        if (art.getAttribute('data-src') !== ln.image) {
+          art.setAttribute('data-src', ln.image);
+          art.style.display = 'none';
+          art.src = ln.image;
+          art.onload = function () { art.style.display = ''; stage.classList.add('has-art'); };
+          art.onerror = function () { art.style.display = 'none'; stage.classList.remove('has-art'); };
+        } else if (art.complete && art.naturalWidth > 0) {
+          art.style.display = ''; stage.classList.add('has-art');
+        }
+      } else { art.style.display = 'none'; stage.classList.remove('has-art'); }
+    }
     // 场景转场：重放 bg 动画
     stage.classList.remove('is-switching'); void stage.offsetWidth; stage.classList.add('is-switching');
     // 角色动作：先清空动画类再挂新类，保证重复播放能重触发
