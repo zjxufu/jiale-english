@@ -72,7 +72,7 @@
     if (_pickedBase) return _pickedBase;
     var cdnOk = await probe('CDN', rel);
     _pickedBase = cdnOk ? 'CDN' : 'PAGES';
-    note && note('源探测：' + (cdnOk ? 'jsDelivr 可用' : 'jsDelivr 不可用，默认 Pages'));
+    note && note('源探测：' + (cdnOk ? '快源(jsDelivr)可用' : '快源无响应，已切 Pages'));
     return _pickedBase;
   }
 
