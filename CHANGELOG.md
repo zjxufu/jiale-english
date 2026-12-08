@@ -3,6 +3,16 @@
 > sw.js 的 `VERSION` 每次发布必须取「严格递增且从未用过」的新值，否则平板命中旧缓存看不到改动。
 > 下面记录每个版本号到底改了什么，避免"版本号跳得快却被当成小修"。
 
+## v1.0.10（新增「字母」模块：认字母 + 笔顺动态图 + 大小写对照 + 例词图 + 发音）
+- **数据层** `data/letters.json`（26 条）：letter/lower/nameText/nameAudio/word/wordId/wordAudio/wordImage/zh/pendingImage/strokes{upper,lower}/strokeOrderNote；例词优先复用已有真图+音频（`tools/pick_letter_words.py` 按首字母匹配，命中率 25/26=96.2%，仅 X 无首字母插画→box 标 pendingImage 诚实待补，**不拿别的字母词凑数**）；双跑 payload sha 一致（幂等）。
+- **书写动态图**：`tools/letter_strokes.py` 逐字母定义大写+小写 SVG path（印刷手写体，一笔一条，数组序=笔顺）；前端 stroke-dasharray/dashoffset 逐笔动画，「▶ 看笔顺/⏸ 暂停/↺ 重来」，无网络无第三方库；`prefers-reduced-motion` 降级为静态字形；笔顺重点字母（B3/D2/K3/M4/N3/W4/Z3）逐笔校验。`tools/glyph_ascii.py` 纯 python 点阵渲染逐字核对形状可读（本机无浏览器替代自证）。核对表 `tools/字母笔顺核对表.md` 与 letters.json 同批生成、笔画数不漂移。
+- **发音**：例词直接复用 `audio/word/<id>.mp3`（零成本）；26 条字母名音频 `audio/letter/<x>.mp3`（edge-tts，服务已恢复全部生成成功）；缺音频/缺图前端均有可见提示分支（「字母名音频待生成」「这张图还在路上」），绝不静默。
+- **UI/导航**：首页模块在「分级故事」后插入 letters（🅰️ 看笔顺·听发音·认字母），顶部新增「字母」tab；字母页含 26 宫格总览 + 单字母详情（大小写对照/笔顺动画/例词图/发音组/跟读/收藏/学会，复用 Data.markSeen/markDone/isFav 与 AppAudio）。
+- **口径接入**：refresh_index AUDIO_DIRS 扩到 6 目录（含 letter）→ audioCount 11427→**11453**；新增 `letterCount=26`；reconcile_audio 加 letter 第六类（disk26/refs26/orphan0/missing0，数据源=data/letters.json nameAudio）；qc 新增字母模块对账闸门 + imgCount 口径修正 742→**790**（48 条语句插画早入库但 index 之前未刷，现补正，note 同步）。
+- **环境纠账**：交接说「生图/TTS 服务故障」，实测 edge-tts 此刻可用（已据此生成字母音频）；自检 §11 旧口径(4 目录 9219)与 refresh(5/6 目录)不符长期红，已修 §11 为六目录口径。
+- 自检新增 §18 字母数据完整 / §19 aria-pressed 按钮 class↔CSS / §20 缺图缺音可见降级分支 / §21 字母进导航，全 ✓。
+- sw/APP v1.0.9→**v1.0.10**；SHELL_ASSETS 加 js/letters.js+data/letters.json，26 条字母音频走非阻塞 precache。
+
 ## v1.0.7（⑥⑦ 图片/动画：接入管线 + 故事 fx 内容绑定，画风待用户点编号）
 - img/word/、img/sentence/ 目录建（.gitkeep）；tools/backfill_word_images.py：img/word/<id>.png 存在即回填 realImageUrl（现命中0，待用户图）
 - app.js：新增 wordVisual()——真图→兜底SVG→emoji 可见降级链（真图 onerror 换兜底、无真图仍 emoji 为主不回归字母块）；wordCard/详情hero接入

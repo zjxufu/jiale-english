@@ -1,0 +1,981 @@
+{
+  "items": [
+    {
+      "id": "letter-a",
+      "letter": "A",
+      "lower": "a",
+      "nameAudio": "audio/letter/a.mp3",
+      "nameText": "ay",
+      "pendingAudioWord": false,
+      "pendingImage": false,
+      "strokeOrderNote": "大写 3 笔（先左斜、再右斜、后横杠）；小写 2 笔（先圆圈、再右竖）",
+      "strokes": {
+        "lower": [
+          {
+            "d": "M 48 58 C 38.1 58 30 70.5 30 86 C 30 101.5 38.1 114 48 114 C 57.9 114 66 101.5 66 86 C 66 70.5 57.9 58 48 58 Z",
+            "dir": "圆圈：顶起逆时针 ↺"
+          },
+          {
+            "d": "M 66 58 L 66 116",
+            "dir": "右竖：上到下 ↓"
+          }
+        ],
+        "upper": [
+          {
+            "d": "M 20 112 L 50 18",
+            "dir": "左斜：由下往上 ↗"
+          },
+          {
+            "d": "M 50 18 L 80 112",
+            "dir": "右斜：由上往下 ↘"
+          },
+          {
+            "d": "M 33 82 L 67 82",
+            "dir": "横杠：左到右 →"
+          }
+        ]
+      },
+      "word": "apple",
+      "wordAudio": "audio/word/w0042.mp3",
+      "wordId": "w0042",
+      "wordImage": "img/word/w0042.jpg",
+      "zh": "苹果"
+    },
+    {
+      "id": "letter-b",
+      "letter": "B",
+      "lower": "b",
+      "nameAudio": "audio/letter/b.mp3",
+      "nameText": "bee",
+      "pendingAudioWord": false,
+      "pendingImage": false,
+      "strokeOrderNote": "大写 3 笔（竖＋上肚＋下肚）；小写 2 笔（长竖＋右碗）",
+      "strokes": {
+        "lower": [
+          {
+            "d": "M 34 18 L 34 116",
+            "dir": "竖：上到下 ↓"
+          },
+          {
+            "d": "M 34 58 Q 72 58 72 87 M 72 87 Q 72 116 34 116",
+            "dir": "右半圆：凸向右 ↷"
+          }
+        ],
+        "upper": [
+          {
+            "d": "M 25 18 L 25 112",
+            "dir": "竖：上到下 ↓"
+          },
+          {
+            "d": "M 25 18 Q 80 18 80 40 M 80 40 Q 80 63 25 63",
+            "dir": "上肚：向右凸回左 ↷"
+          },
+          {
+            "d": "M 25 63 Q 84 63 84 87 M 84 87 Q 84 112 25 112",
+            "dir": "下肚：略大向右凸回左 ↷"
+          }
+        ]
+      },
+      "word": "ball",
+      "wordAudio": "audio/word/w0952.mp3",
+      "wordId": "w0952",
+      "wordImage": "img/word/w0952.jpg",
+      "zh": "球"
+    },
+    {
+      "id": "letter-c",
+      "letter": "C",
+      "lower": "c",
+      "nameAudio": "audio/letter/c.mp3",
+      "nameText": "see",
+      "pendingAudioWord": false,
+      "pendingImage": false,
+      "strokeOrderNote": "大写 1 笔；小写 1 笔（都是开口向右的弧）",
+      "strokes": {
+        "lower": [
+          {
+            "d": "M 66 66 Q 64 56 48 56 M 48 56 Q 28 56 28 86 M 28 86 Q 28 116 48 116 M 48 116 Q 64 116 66 106",
+            "dir": "小弧：右上起逆时针 ↺"
+          }
+        ],
+        "upper": [
+          {
+            "d": "M 74 40 Q 74 18 50 18 M 50 18 Q 20 18 20 65 M 20 65 Q 20 112 50 112 M 50 112 Q 74 112 74 90",
+            "dir": "开口向右的弧：右上起逆时针 ↺"
+          }
+        ]
+      },
+      "word": "cat",
+      "wordAudio": "audio/word/w0029.mp3",
+      "wordId": "w0029",
+      "wordImage": "img/word/w0029.jpg",
+      "zh": "猫"
+    },
+    {
+      "id": "letter-d",
+      "letter": "D",
+      "lower": "d",
+      "nameAudio": "audio/letter/d.mp3",
+      "nameText": "dee",
+      "pendingAudioWord": false,
+      "pendingImage": false,
+      "strokeOrderNote": "大写 2 笔（竖＋大肚）；小写 2 笔（先左碗、再右长竖）",
+      "strokes": {
+        "lower": [
+          {
+            "d": "M 64 58 Q 28 58 28 87 M 28 87 Q 28 116 64 116",
+            "dir": "左半圆：凸向左 ↶"
+          },
+          {
+            "d": "M 64 18 L 64 116",
+            "dir": "右长竖：上到下 ↓"
+          }
+        ],
+        "upper": [
+          {
+            "d": "M 25 18 L 25 112",
+            "dir": "竖：上到下 ↓"
+          },
+          {
+            "d": "M 25 18 Q 84 18 84 65 M 84 65 Q 84 112 25 112",
+            "dir": "大肚：凸向右 ↷"
+          }
+        ]
+      },
+      "word": "dog",
+      "wordAudio": "audio/word/w0108.mp3",
+      "wordId": "w0108",
+      "wordImage": "img/word/w0108.jpg",
+      "zh": "狗"
+    },
+    {
+      "id": "letter-e",
+      "letter": "E",
+      "lower": "e",
+      "nameAudio": "audio/letter/e.mp3",
+      "nameText": "ee",
+      "pendingAudioWord": false,
+      "pendingImage": false,
+      "strokeOrderNote": "大写 4 笔（竖＋上横＋中横＋下横）；小写 1 笔",
+      "strokes": {
+        "lower": [
+          {
+            "d": "M 30 86 L 64 86 M 64 86 Q 66 56 48 56 M 48 56 Q 28 56 28 86 M 28 86 Q 28 116 48 116 M 48 116 Q 60 116 65 105",
+            "dir": "一笔画e：中横起、翻上去、绕回下"
+          }
+        ],
+        "upper": [
+          {
+            "d": "M 25 18 L 25 112",
+            "dir": "竖：上到下 ↓"
+          },
+          {
+            "d": "M 25 18 L 78 18",
+            "dir": "上横：→"
+          },
+          {
+            "d": "M 25 65 L 70 65",
+            "dir": "中横：→"
+          },
+          {
+            "d": "M 25 112 L 78 112",
+            "dir": "下横：→"
+          }
+        ]
+      },
+      "word": "egg",
+      "wordAudio": "audio/word/w0132.mp3",
+      "wordId": "w0132",
+      "wordImage": "img/word/w0132.jpg",
+      "zh": "蛋"
+    },
+    {
+      "id": "letter-f",
+      "letter": "F",
+      "lower": "f",
+      "nameAudio": "audio/letter/f.mp3",
+      "nameText": "eff",
+      "pendingAudioWord": false,
+      "pendingImage": false,
+      "strokeOrderNote": "大写 3 笔（竖＋上横＋中横，无下横）；小写 2 笔（先 f 身、再横杠）",
+      "strokes": {
+        "lower": [
+          {
+            "d": "M 66 56 Q 48 54 48 70 M 48 70 L 48 116",
+            "dir": "上钩＋竖：一笔画 f（顶部向左钩后直下到基线）"
+          },
+          {
+            "d": "M 32 58 L 64 58",
+            "dir": "横杠：→"
+          }
+        ],
+        "upper": [
+          {
+            "d": "M 25 18 L 25 112",
+            "dir": "竖：上到下 ↓"
+          },
+          {
+            "d": "M 25 18 L 78 18",
+            "dir": "上横：→"
+          },
+          {
+            "d": "M 25 65 L 70 65",
+            "dir": "中横：→"
+          }
+        ]
+      },
+      "word": "fish",
+      "wordAudio": "audio/word/w0116.mp3",
+      "wordId": "w0116",
+      "wordImage": "img/word/w0116.jpg",
+      "zh": "鱼"
+    },
+    {
+      "id": "letter-g",
+      "letter": "G",
+      "lower": "g",
+      "nameAudio": "audio/letter/g.mp3",
+      "nameText": "jee",
+      "pendingAudioWord": false,
+      "pendingImage": false,
+      "strokeOrderNote": "大写 2 笔（C 弧＋内折横）；小写 2 笔（先上碗、再下延钩）",
+      "strokes": {
+        "lower": [
+          {
+            "d": "M 48 58 C 38.1 58 30 69.6 30 84 C 30 98.4 38.1 110 48 110 C 57.9 110 66 98.4 66 84 C 66 69.6 57.9 58 48 58 Z",
+            "dir": "上碗：圆圈 ↺"
+          },
+          {
+            "d": "M 66 58 L 66 118 M 66 118 Q 66 138 44 138 M 44 138 Q 28 138 28 126",
+            "dir": "下延钩：竖到底再向左下弯 ↘↰"
+          }
+        ],
+        "upper": [
+          {
+            "d": "M 74 40 Q 74 18 50 18 M 50 18 Q 20 18 20 65 M 20 65 Q 20 112 50 112 M 50 112 Q 74 112 74 92",
+            "dir": "C 弧：右上起逆时针 ↺"
+          },
+          {
+            "d": "M 74 92 L 74 74 M 74 74 L 54 74",
+            "dir": "内折：下竖再向左 →（G 的短横）"
+          }
+        ]
+      },
+      "word": "gift",
+      "wordAudio": "audio/word/w0379.mp3",
+      "wordId": "w0379",
+      "wordImage": "img/word/w0379.jpg",
+      "zh": "礼物"
+    },
+    {
+      "id": "letter-h",
+      "letter": "H",
+      "lower": "h",
+      "nameAudio": "audio/letter/h.mp3",
+      "nameText": "aitch",
+      "pendingAudioWord": false,
+      "pendingImage": false,
+      "strokeOrderNote": "大写 3 笔（左竖＋右竖＋中横）；小写 2 笔（先左竖、再拱竖）",
+      "strokes": {
+        "lower": [
+          {
+            "d": "M 34 58 L 34 116",
+            "dir": "左竖：↓"
+          },
+          {
+            "d": "M 34 66 Q 34 56 50 56 M 50 56 Q 66 56 66 66 M 66 66 L 66 116",
+            "dir": "拱＋竖：一笔画（先小拱后直下）"
+          }
+        ],
+        "upper": [
+          {
+            "d": "M 25 18 L 25 112",
+            "dir": "左竖：↓"
+          },
+          {
+            "d": "M 75 18 L 75 112",
+            "dir": "右竖：↓"
+          },
+          {
+            "d": "M 25 65 L 75 65",
+            "dir": "中横：→"
+          }
+        ]
+      },
+      "word": "hat",
+      "wordAudio": "audio/word/w0445.mp3",
+      "wordId": "w0445",
+      "wordImage": "img/word/w0445.jpg",
+      "zh": "帽子"
+    },
+    {
+      "id": "letter-i",
+      "letter": "I",
+      "lower": "i",
+      "nameAudio": "audio/letter/i.mp3",
+      "nameText": "eye",
+      "pendingAudioWord": false,
+      "pendingImage": false,
+      "strokeOrderNote": "大写 3 笔（上横＋竖＋下横）；小写 2 笔（先竖、再点）",
+      "strokes": {
+        "lower": [
+          {
+            "d": "M 46 58 L 46 116",
+            "dir": "竖：↓"
+          },
+          {
+            "d": "M 46 34 L 46 35",
+            "dir": "点：头顶一点 ·"
+          }
+        ],
+        "upper": [
+          {
+            "d": "M 35 18 L 65 18",
+            "dir": "上横：→"
+          },
+          {
+            "d": "M 50 18 L 50 112",
+            "dir": "中竖：↓"
+          },
+          {
+            "d": "M 35 112 L 65 112",
+            "dir": "下横：→"
+          }
+        ]
+      },
+      "word": "ink",
+      "wordAudio": "audio/word/w0302.mp3",
+      "wordId": "w0302",
+      "wordImage": "img/word/w0302.jpg",
+      "zh": "墨水"
+    },
+    {
+      "id": "letter-j",
+      "letter": "J",
+      "lower": "j",
+      "nameAudio": "audio/letter/j.mp3",
+      "nameText": "jay",
+      "pendingAudioWord": false,
+      "pendingImage": false,
+      "strokeOrderNote": "大写 2 笔（上横＋竖弯钩）；小写 2 笔（先下延钩、再点）",
+      "strokes": {
+        "lower": [
+          {
+            "d": "M 46 58 L 46 132 M 46 132 Q 46 145 30 143 M 30 143 Q 22 141 22 132",
+            "dir": "长竖下延左钩 ↷↰"
+          },
+          {
+            "d": "M 46 34 L 46 35",
+            "dir": "点：头顶一点 ·"
+          }
+        ],
+        "upper": [
+          {
+            "d": "M 50 18 L 72 18",
+            "dir": "上横：→（衬线顶）"
+          },
+          {
+            "d": "M 70 18 Q 70 90 70 92 M 70 92 Q 70 112 48 112 M 48 112 Q 30 112 28 96",
+            "dir": "竖下到底向左弯钩 ↷↰"
+          }
+        ]
+      },
+      "word": "juice",
+      "wordAudio": "audio/word/w0041.mp3",
+      "wordId": "w0041",
+      "wordImage": "img/word/w0041.jpg",
+      "zh": "汁"
+    },
+    {
+      "id": "letter-k",
+      "letter": "K",
+      "lower": "k",
+      "nameAudio": "audio/letter/k.mp3",
+      "nameText": "kay",
+      "pendingAudioWord": false,
+      "pendingImage": false,
+      "strokeOrderNote": "大写 3 笔（竖＋上臂＋下腿）；小写 2 笔（长竖＋<）",
+      "strokes": {
+        "lower": [
+          {
+            "d": "M 34 18 L 34 116",
+            "dir": "长竖：上到下 ↓"
+          },
+          {
+            "d": "M 60 58 L 34 92 M 34 92 L 60 116",
+            "dir": "小于号：一笔画（先左上到左下、再右下）<"
+          }
+        ],
+        "upper": [
+          {
+            "d": "M 25 18 L 25 112",
+            "dir": "竖：上到下 ↓"
+          },
+          {
+            "d": "M 75 18 L 25 66",
+            "dir": "上斜臂：右上到左中 ↙"
+          },
+          {
+            "d": "M 42 52 L 78 112",
+            "dir": "下斜腿：中左到右下 ↘"
+          }
+        ]
+      },
+      "word": "king",
+      "wordAudio": "audio/word/w0826.mp3",
+      "wordId": "w0826",
+      "wordImage": "img/word/w0826.jpg",
+      "zh": "国王"
+    },
+    {
+      "id": "letter-l",
+      "letter": "L",
+      "lower": "l",
+      "nameAudio": "audio/letter/l.mp3",
+      "nameText": "el",
+      "pendingAudioWord": false,
+      "pendingImage": false,
+      "strokeOrderNote": "大写 2 笔（竖＋底横）；小写 1 笔（长竖带脚）",
+      "strokes": {
+        "lower": [
+          {
+            "d": "M 46 18 L 46 112 M 46 112 Q 46 116 56 116",
+            "dir": "竖带小弯脚：上到下 ↓↘"
+          }
+        ],
+        "upper": [
+          {
+            "d": "M 28 18 L 28 112",
+            "dir": "竖：上到下 ↓"
+          },
+          {
+            "d": "M 28 112 L 78 112",
+            "dir": "底横：→"
+          }
+        ]
+      },
+      "word": "lion",
+      "wordAudio": "audio/word/w0204.mp3",
+      "wordId": "w0204",
+      "wordImage": "img/word/w0204.jpg",
+      "zh": "狮子"
+    },
+    {
+      "id": "letter-m",
+      "letter": "M",
+      "lower": "m",
+      "nameAudio": "audio/letter/m.mp3",
+      "nameText": "em",
+      "pendingAudioWord": false,
+      "pendingImage": false,
+      "strokeOrderNote": "大写 4 笔（左竖＋下斜＋上斜＋右竖）；小写 3 笔（竖＋两拱）",
+      "strokes": {
+        "lower": [
+          {
+            "d": "M 32 58 L 32 116",
+            "dir": "左竖：↓"
+          },
+          {
+            "d": "M 32 66 Q 32 56 44 56 M 44 56 Q 56 56 56 66 M 56 66 L 56 116",
+            "dir": "第一拱＋竖"
+          },
+          {
+            "d": "M 56 66 Q 56 56 68 56 M 68 56 Q 80 56 80 66 M 80 66 L 80 116",
+            "dir": "第二拱＋竖"
+          }
+        ],
+        "upper": [
+          {
+            "d": "M 22 18 L 22 112",
+            "dir": "左竖：↓"
+          },
+          {
+            "d": "M 22 18 L 50 92",
+            "dir": "左斜：顶到下中 ↘"
+          },
+          {
+            "d": "M 50 92 L 78 18",
+            "dir": "右斜：下中到顶 ↗"
+          },
+          {
+            "d": "M 78 18 L 78 112",
+            "dir": "右竖：↓"
+          }
+        ]
+      },
+      "word": "moon",
+      "wordAudio": "audio/word/w0043.mp3",
+      "wordId": "w0043",
+      "wordImage": "img/word/w0043.jpg",
+      "zh": "月亮"
+    },
+    {
+      "id": "letter-n",
+      "letter": "N",
+      "lower": "n",
+      "nameAudio": "audio/letter/n.mp3",
+      "nameText": "en",
+      "pendingAudioWord": false,
+      "pendingImage": false,
+      "strokeOrderNote": "大写 3 笔（左竖＋斜＋右竖）；小写 2 笔（竖＋拱）",
+      "strokes": {
+        "lower": [
+          {
+            "d": "M 34 58 L 34 116",
+            "dir": "左竖：↓"
+          },
+          {
+            "d": "M 34 66 Q 34 56 50 56 M 50 56 Q 66 56 66 66 M 66 66 L 66 116",
+            "dir": "拱＋竖：一笔画"
+          }
+        ],
+        "upper": [
+          {
+            "d": "M 25 18 L 25 112",
+            "dir": "左竖：↓"
+          },
+          {
+            "d": "M 25 18 L 75 112",
+            "dir": "斜：左上到右下 ↘"
+          },
+          {
+            "d": "M 75 112 L 75 18",
+            "dir": "右竖：下到上 ↑"
+          }
+        ]
+      },
+      "word": "nose",
+      "wordAudio": "audio/word/w0030.mp3",
+      "wordId": "w0030",
+      "wordImage": "img/word/w0030.jpg",
+      "zh": "鼻子"
+    },
+    {
+      "id": "letter-o",
+      "letter": "O",
+      "lower": "o",
+      "nameAudio": "audio/letter/o.mp3",
+      "nameText": "oh",
+      "pendingAudioWord": false,
+      "pendingImage": false,
+      "strokeOrderNote": "大写 1 笔；小写 1 笔（闭合圆圈）",
+      "strokes": {
+        "lower": [
+          {
+            "d": "M 48 58 C 38.1 58 30 70.5 30 86 C 30 101.5 38.1 114 48 114 C 57.9 114 66 101.5 66 86 C 66 70.5 57.9 58 48 58 Z",
+            "dir": "圆：顶起逆时针闭合一笔 ↺"
+          }
+        ],
+        "upper": [
+          {
+            "d": "M 50 18 C 33.4 18 20 39 20 65 C 20 91 33.4 112 50 112 C 66.6 112 80 91 80 65 C 80 39 66.6 18 50 18 Z",
+            "dir": "椭圆：顶起逆时针闭合一笔 ↺"
+          }
+        ]
+      },
+      "word": "orange",
+      "wordAudio": "audio/word/w0048.mp3",
+      "wordId": "w0048",
+      "wordImage": "img/word/w0048.jpg",
+      "zh": "柑橘"
+    },
+    {
+      "id": "letter-p",
+      "letter": "P",
+      "lower": "p",
+      "nameAudio": "audio/letter/p.mp3",
+      "nameText": "pee",
+      "pendingAudioWord": false,
+      "pendingImage": false,
+      "strokeOrderNote": "大写 2 笔（竖＋上肚）；小写 2 笔（下延竖＋右碗）",
+      "strokes": {
+        "lower": [
+          {
+            "d": "M 34 56 L 34 138",
+            "dir": "竖下延：↓"
+          },
+          {
+            "d": "M 34 58 Q 72 58 72 87 M 72 87 Q 72 116 34 116",
+            "dir": "右碗：凸向右 ↷"
+          }
+        ],
+        "upper": [
+          {
+            "d": "M 25 18 L 25 112",
+            "dir": "竖：上到下 ↓"
+          },
+          {
+            "d": "M 25 18 Q 82 18 82 44 M 82 44 Q 82 70 25 70",
+            "dir": "上肚：凸向右回左 ↷"
+          }
+        ]
+      },
+      "word": "pig",
+      "wordAudio": "audio/word/w0010.mp3",
+      "wordId": "w0010",
+      "wordImage": "img/word/w0010.jpg",
+      "zh": "猪"
+    },
+    {
+      "id": "letter-q",
+      "letter": "Q",
+      "lower": "q",
+      "nameAudio": "audio/letter/q.mp3",
+      "nameText": "cue",
+      "pendingAudioWord": false,
+      "pendingImage": false,
+      "strokeOrderNote": "大写 2 笔（椭圆＋尾巴）；小写 2 笔（上碗＋下延竖）",
+      "strokes": {
+        "lower": [
+          {
+            "d": "M 48 58 C 38.1 58 30 69.6 30 84 C 30 98.4 38.1 110 48 110 C 57.9 110 66 98.4 66 84 C 66 69.6 57.9 58 48 58 Z",
+            "dir": "上碗：圆圈 ↺"
+          },
+          {
+            "d": "M 66 58 L 66 138",
+            "dir": "右长竖直下延：↓"
+          }
+        ],
+        "upper": [
+          {
+            "d": "M 50 18 C 33.4 18 20 39 20 65 C 20 91 33.4 112 50 112 C 66.6 112 80 91 80 65 C 80 39 66.6 18 50 18 Z",
+            "dir": "椭圆：顶起逆时针 ↺"
+          },
+          {
+            "d": "M 58 92 L 82 118",
+            "dir": "尾巴：中下向右下斜 ↘"
+          }
+        ]
+      },
+      "word": "quiet",
+      "wordAudio": "audio/word/w0133.mp3",
+      "wordId": "w0133",
+      "wordImage": "img/word/w0133.jpg",
+      "zh": "安静"
+    },
+    {
+      "id": "letter-r",
+      "letter": "R",
+      "lower": "r",
+      "nameAudio": "audio/letter/r.mp3",
+      "nameText": "ar",
+      "pendingAudioWord": false,
+      "pendingImage": false,
+      "strokeOrderNote": "大写 3 笔（竖＋上肚＋腿）；小写 2 笔（竖＋右上肩钩，右腿不落地）",
+      "strokes": {
+        "lower": [
+          {
+            "d": "M 34 58 L 34 116",
+            "dir": "竖：上到下 ↓"
+          },
+          {
+            "d": "M 34 62 Q 34 56 48 56 M 48 56 Q 62 56 62 64",
+            "dir": "肩钩：向右上挑起、不落地 ↗"
+          }
+        ],
+        "upper": [
+          {
+            "d": "M 25 18 L 25 112",
+            "dir": "竖：上到下 ↓"
+          },
+          {
+            "d": "M 25 18 Q 82 18 82 44 M 82 44 Q 82 70 25 70",
+            "dir": "上肚：凸向右回左 ↷"
+          },
+          {
+            "d": "M 50 70 L 80 112",
+            "dir": "腿：中到下右 ↘"
+          }
+        ]
+      },
+      "word": "run",
+      "wordAudio": "audio/word/w0065.mp3",
+      "wordId": "w0065",
+      "wordImage": "img/word/w0065.jpg",
+      "zh": "跑"
+    },
+    {
+      "id": "letter-s",
+      "letter": "S",
+      "lower": "s",
+      "nameAudio": "audio/letter/s.mp3",
+      "nameText": "ess",
+      "pendingAudioWord": false,
+      "pendingImage": false,
+      "strokeOrderNote": "大写 1 笔；小写 1 笔（连续 S 弯）",
+      "strokes": {
+        "lower": [
+          {
+            "d": "M 64 62 Q 64 56 48 56 M 48 56 Q 32 56 32 74 M 32 74 Q 32 86 48 86 M 48 86 Q 64 86 64 104 M 64 104 Q 64 116 32 116",
+            "dir": "蛇形一笔：右上起 ↯"
+          }
+        ],
+        "upper": [
+          {
+            "d": "M 74 34 Q 74 18 50 18 M 50 18 Q 26 18 26 42 M 26 42 Q 26 65 50 65 M 50 65 Q 74 65 74 88 M 74 88 Q 74 112 50 112 M 50 112 Q 26 112 26 96",
+            "dir": "蛇形一笔：上向右凸、下向左凸 ↯"
+          }
+        ]
+      },
+      "word": "sun",
+      "wordAudio": "audio/word/w0005.mp3",
+      "wordId": "w0005",
+      "wordImage": "img/word/w0005.jpg",
+      "zh": "太阳"
+    },
+    {
+      "id": "letter-t",
+      "letter": "T",
+      "lower": "t",
+      "nameAudio": "audio/letter/t.mp3",
+      "nameText": "tee",
+      "pendingAudioWord": false,
+      "pendingImage": false,
+      "strokeOrderNote": "大写 2 笔（顶横＋中竖）；小写 2 笔（竖带脚＋横杠）",
+      "strokes": {
+        "lower": [
+          {
+            "d": "M 48 20 L 48 112 M 48 112 Q 48 116 60 116",
+            "dir": "竖带脚：上到下 ↓↘"
+          },
+          {
+            "d": "M 32 56 L 64 56",
+            "dir": "横杠：→"
+          }
+        ],
+        "upper": [
+          {
+            "d": "M 22 18 L 78 18",
+            "dir": "顶横：→"
+          },
+          {
+            "d": "M 50 18 L 50 112",
+            "dir": "中竖：↓"
+          }
+        ]
+      },
+      "word": "tree",
+      "wordAudio": "audio/word/w0100.mp3",
+      "wordId": "w0100",
+      "wordImage": "img/word/w0100.jpg",
+      "zh": "树"
+    },
+    {
+      "id": "letter-u",
+      "letter": "U",
+      "lower": "u",
+      "nameAudio": "audio/letter/u.mp3",
+      "nameText": "you",
+      "pendingAudioWord": false,
+      "pendingImage": false,
+      "strokeOrderNote": "大写 1 笔（凹形连续）；小写 2 笔（先凹、再右竖）",
+      "strokes": {
+        "lower": [
+          {
+            "d": "M 32 58 L 32 100 M 32 100 Q 32 116 49 116 M 49 116 Q 66 116 66 100",
+            "dir": "凹形：左竖下＋底弧 ↰"
+          },
+          {
+            "d": "M 66 58 L 66 116",
+            "dir": "右竖：↓"
+          }
+        ],
+        "upper": [
+          {
+            "d": "M 25 18 L 25 88 M 25 88 Q 25 112 50 112 M 50 112 Q 75 112 75 88 M 75 88 L 75 18",
+            "dir": "凹形一笔：左竖下、底弧、右竖上 ↰↱"
+          }
+        ]
+      },
+      "word": "umbrella",
+      "wordAudio": "audio/word/w0305.mp3",
+      "wordId": "w0305",
+      "wordImage": "img/word/w0305.jpg",
+      "zh": "伞"
+    },
+    {
+      "id": "letter-v",
+      "letter": "V",
+      "lower": "v",
+      "nameAudio": "audio/letter/v.mp3",
+      "nameText": "vee",
+      "pendingAudioWord": false,
+      "pendingImage": false,
+      "strokeOrderNote": "大写 1 笔；小写 1 笔（V 形连续）",
+      "strokes": {
+        "lower": [
+          {
+            "d": "M 32 58 L 49 116 M 49 116 L 66 58",
+            "dir": "尖底一笔：左斜下、右斜上 ↘↗"
+          }
+        ],
+        "upper": [
+          {
+            "d": "M 22 18 L 50 112 M 50 112 L 78 18",
+            "dir": "尖底一笔：左斜下、右斜上 ↘↗"
+          }
+        ]
+      },
+      "word": "voice",
+      "wordAudio": "audio/word/w0766.mp3",
+      "wordId": "w0766",
+      "wordImage": "img/word/w0766.jpg",
+      "zh": "声音"
+    },
+    {
+      "id": "letter-w",
+      "letter": "W",
+      "lower": "w",
+      "nameAudio": "audio/letter/w.mp3",
+      "nameText": "double-u",
+      "pendingAudioWord": false,
+      "pendingImage": false,
+      "strokeOrderNote": "大写 4 笔（下右上＋下右上）；小写 1 笔（连续双 v）",
+      "strokes": {
+        "lower": [
+          {
+            "d": "M 30 58 L 42 116 M 42 116 L 50 72 M 50 72 L 58 116 M 58 116 L 70 58",
+            "dir": "双尖底一笔 ↘↗↘↗"
+          }
+        ],
+        "upper": [
+          {
+            "d": "M 20 18 L 34 112",
+            "dir": "第1斜：右下 ↘"
+          },
+          {
+            "d": "M 34 112 L 50 40",
+            "dir": "第2斜：右上 ↗"
+          },
+          {
+            "d": "M 50 40 L 66 112",
+            "dir": "第3斜：右下 ↘"
+          },
+          {
+            "d": "M 66 112 L 80 18",
+            "dir": "第4斜：右上 ↗"
+          }
+        ]
+      },
+      "word": "water",
+      "wordAudio": "audio/word/w0076.mp3",
+      "wordId": "w0076",
+      "wordImage": "img/word/w0076.jpg",
+      "zh": "水"
+    },
+    {
+      "id": "letter-x",
+      "letter": "X",
+      "lower": "x",
+      "nameAudio": "audio/letter/x.mp3",
+      "nameText": "ex",
+      "pendingAudioWord": false,
+      "pendingImage": true,
+      "strokeOrderNote": "大写 2 笔（两斜交叉）；小写 2 笔",
+      "strokes": {
+        "lower": [
+          {
+            "d": "M 32 58 L 66 116",
+            "dir": "斜一：↘"
+          },
+          {
+            "d": "M 66 58 L 32 116",
+            "dir": "斜二：↙"
+          }
+        ],
+        "upper": [
+          {
+            "d": "M 25 18 L 75 112",
+            "dir": "斜一：左上到右下 ↘"
+          },
+          {
+            "d": "M 75 18 L 25 112",
+            "dir": "斜二：右上到左下 ↙"
+          }
+        ]
+      },
+      "word": "box",
+      "wordAudio": "audio/word/w0912.mp3",
+      "wordId": "w0912",
+      "wordImage": null,
+      "zh": "盒子"
+    },
+    {
+      "id": "letter-y",
+      "letter": "Y",
+      "lower": "y",
+      "nameAudio": "audio/letter/y.mp3",
+      "nameText": "why",
+      "pendingAudioWord": false,
+      "pendingImage": false,
+      "strokeOrderNote": "大写 2 笔（左斜＋右斜接竖）；小写 2 笔（左斜＋右斜下延钩）",
+      "strokes": {
+        "lower": [
+          {
+            "d": "M 32 58 L 49 112",
+            "dir": "左斜：右下 ↘"
+          },
+          {
+            "d": "M 66 58 L 44 138 M 44 138 Q 42 145 30 143",
+            "dir": "右斜下延左钩：↙↰"
+          }
+        ],
+        "upper": [
+          {
+            "d": "M 25 18 L 50 66",
+            "dir": "左斜：右下 ↘"
+          },
+          {
+            "d": "M 75 18 L 50 66 M 50 66 L 50 112",
+            "dir": "右斜接竖：先左下到中心、再直下 ↙↓"
+          }
+        ]
+      },
+      "word": "yellow",
+      "wordAudio": "audio/word/w0028.mp3",
+      "wordId": "w0028",
+      "wordImage": "img/word/w0028.jpg",
+      "zh": "黄色"
+    },
+    {
+      "id": "letter-z",
+      "letter": "Z",
+      "lower": "z",
+      "nameAudio": "audio/letter/z.mp3",
+      "nameText": "zee",
+      "pendingAudioWord": false,
+      "pendingImage": false,
+      "strokeOrderNote": "大写 3 笔（顶横＋斜＋底横）；小写 1 笔",
+      "strokes": {
+        "lower": [
+          {
+            "d": "M 32 58 L 64 58 M 64 58 L 32 116 M 32 116 L 64 116",
+            "dir": "一笔 z：顶横→斜↙→底横"
+          }
+        ],
+        "upper": [
+          {
+            "d": "M 25 18 L 75 18",
+            "dir": "顶横：→"
+          },
+          {
+            "d": "M 75 18 L 25 112",
+            "dir": "斜：右上到左下 ↙"
+          },
+          {
+            "d": "M 25 112 L 75 112",
+            "dir": "底横：→"
+          }
+        ]
+      },
+      "word": "zero",
+      "wordAudio": "audio/word/w0013.mp3",
+      "wordId": "w0013",
+      "wordImage": "img/word/w0013.jpg",
+      "zh": "零"
+    }
+  ],
+  "lowerViewBox": "0 0 100 145",
+  "upperViewBox": "0 0 100 130",
+  "version": "1.0"
+}

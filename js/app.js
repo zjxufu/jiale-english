@@ -7,7 +7,7 @@
   var Audio = window.AppAudio;
   var NativeAudio = window.Audio;
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v1.0.9';
+  var APP_VERSION = 'jiale-v1.0.10';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
@@ -87,13 +87,14 @@
 
   function go(name, params) {
     route = { name, params: params || {} };
-    setNavActive(name === 'word' ? 'words' : name === 'sentence' ? 'sentences' : name === 'story' ? 'stories' : name);
+    setNavActive(name === 'word' ? 'words' : name === 'sentence' ? 'sentences' : name === 'story' ? 'stories' : name === 'letter' ? 'letters' : name);
     render();
     window.scrollTo(0, 0);
   }
 
   async function render() {
     clear($app);
+    if (window.Letters && Letters.clearTimers) { try { Letters.clearTimers(); } catch (_) {} }
     // file:// 兜底横幅
     if (Data.State.isFile) {
       $app.appendChild(h('div', { class: 'banner' },
@@ -111,6 +112,8 @@
         case 'sentence': return renderSentence(route.params.id);
         case 'stories': return renderStories();
         case 'story': return renderStory(route.params.id);
+        case 'letters': return Letters.renderList($app, go);
+        case 'letter': return Letters.renderDetail($app, route.params.id, go);
         case 'favorites': return renderFavorites();
         case 'progress': return renderProgress();
         case 'sound': return renderSoundDiag();
@@ -141,6 +144,7 @@
         h('div', { class: 'stat' }, h('b', null, counts.words), '单词已就绪'),
         h('div', { class: 'stat' }, h('b', null, counts.sentences), '语句已就绪'),
         h('div', { class: 'stat' }, h('b', null, counts.stories), '故事已就绪'),
+        h('div', { class: 'stat' }, h('b', null, (index && index.letterCount) || 26), '字母'),
         h('div', { class: 'stat' }, h('b', null, audioN), '音频'),
         h('div', { class: 'stat' }, h('b', null, imgN), '真图'),
       )
@@ -153,6 +157,7 @@
       { nav: 'words', em: '🔤', title: '单词卡', sub: '看图、听音、跟读、自测', count: counts.words + ' 词' },
       { nav: 'sentences', em: '💬', title: '日常语句', sub: '场景句 + 关键词', count: counts.sentences + ' 句' },
       { nav: 'stories', em: '📖', title: '分级故事', sub: '听 · 读 · 回答问题', count: counts.stories + ' 篇' },
+      { nav: 'letters', em: '🅰️', title: '字母', sub: '看笔顺 · 听发音 · 认字母', count: (index && index.letterCount ? index.letterCount + ' 个' : '26 个') },
       { nav: 'favorites', em: '⭐', title: '我的收藏', sub: '随时回看', count: (Data.State.favorites.words || []).length + ' 词' },
       { nav: 'progress', em: '📈', title: '我的进度', sub: '看过 / 学会', count: '' },
     ];

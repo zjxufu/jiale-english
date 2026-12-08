@@ -1,0 +1,132 @@
+{
+ "audio/letter/a.mp3": {
+  "status": "ok",
+  "size": 8640,
+  "text": "ay"
+ },
+ "audio/letter/b.mp3": {
+  "status": "ok",
+  "size": 8784,
+  "text": "bee"
+ },
+ "audio/letter/c.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "see"
+ },
+ "audio/letter/d.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "dee"
+ },
+ "audio/letter/f.mp3": {
+  "status": "ok",
+  "size": 10944,
+  "text": "eff"
+ },
+ "audio/letter/g.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "jee"
+ },
+ "audio/letter/e.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "ee"
+ },
+ "audio/letter/h.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "aitch"
+ },
+ "audio/letter/i.mp3": {
+  "status": "ok",
+  "size": 8640,
+  "text": "eye"
+ },
+ "audio/letter/k.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "kay"
+ },
+ "audio/letter/j.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "jay"
+ },
+ "audio/letter/l.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "el"
+ },
+ "audio/letter/n.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "en"
+ },
+ "audio/letter/m.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "em"
+ },
+ "audio/letter/p.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "pee"
+ },
+ "audio/letter/o.mp3": {
+  "status": "ok",
+  "size": 8208,
+  "text": "oh"
+ },
+ "audio/letter/q.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "cue"
+ },
+ "audio/letter/r.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "ar"
+ },
+ "audio/letter/s.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "ess"
+ },
+ "audio/letter/t.mp3": {
+  "status": "ok",
+  "size": 9072,
+  "text": "tee"
+ },
+ "audio/letter/u.mp3": {
+  "status": "ok",
+  "size": 8928,
+  "text": "you"
+ },
+ "audio/letter/w.mp3": {
+  "status": "ok",
+  "size": 9936,
+  "text": "double-u"
+ },
+ "audio/letter/x.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "ex"
+ },
+ "audio/letter/v.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "vee"
+ },
+ "audio/letter/y.mp3": {
+  "status": "ok",
+  "size": 9504,
+  "text": "why"
+ },
+ "audio/letter/z.mp3": {
+  "status": "ok",
+  "size": 9216,
+  "text": "zee"
+ }
+}

@@ -12,7 +12,7 @@ missing（数据有、磁盘无）；把 orphan 名单写到 tools/orphan-audio.
 import json, glob, os, sys, time, shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CATS = ("word", "example", "sentence", "story", "phrase")
+CATS = ("word", "example", "sentence", "story", "phrase", "letter")
 
 
 def data_refs():
@@ -36,6 +36,11 @@ def data_refs():
             for ln in st.get("lines", []) or []:
                 if ln.get("audio"): refs["story"].add(ln["audio"])
             if st.get("audioIntro"): refs["story"].add(st["audioIntro"])
+    # 字母名音频引用 = data/letters.json 每条 nameAudio（字母模块单一数据源）
+    lp = os.path.join(ROOT, "data", "letters.json")
+    if os.path.exists(lp):
+        for it in json.load(open(lp, encoding="utf-8")).get("items", []):
+            if it.get("nameAudio"): refs["letter"].add(it["nameAudio"])
     return refs
 
 

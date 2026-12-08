@@ -187,7 +187,7 @@ def main():
         idxp = os.path.join(DATA, "index.json")
         idx = json.load(open(idxp, encoding='utf-8'))
         disk_audio = 0
-        for d in ("audio/word", "audio/example", "audio/sentence", "audio/story", "audio/phrase"):
+        for d in ("audio/word", "audio/example", "audio/sentence", "audio/story", "audio/phrase", "audio/letter"):
             dp = os.path.join(ROOT, d)
             if os.path.isdir(dp):
                 disk_audio += len([f for f in os.listdir(dp) if f.endswith('.mp3')])
@@ -391,6 +391,63 @@ def main():
     except Exception as e:
         print(f"[qc] qc_audio 调用异常: {e}")
         sys.exit(2)
+
+    # ===== 字母模块对账闸门（data/letters.json）=====
+    # 不变量：26 条；每条大写+小写 path 非空；nameAudio 指向文件在盘；
+    #   非 pending 项的 wordAudio/wordImage 指向文件必须在盘（引用了却缺=坏）；
+    #   pendingImage/pendingAudioWord 属诚实待补，仅出名单不算坏。缺失即非零退出。
+    print("\n" + "=" * 60)
+    print("[qc] 字母模块对账（letters.json：条数/笔顺/图/音引用）")
+    try:
+        lpath = os.path.join(DATA, "letters.json")
+        if os.path.exists(lpath):
+            ld = json.load(open(lpath, encoding="utf-8"))
+            items = ld.get("items", [])
+            bad_strokes, bad_name_audio, bad_word_audio, bad_word_image = [], [], [], []
+            pend_img, pend_word = [], []
+            for it in items:
+                L_ = it.get("letter", "?")
+                st = it.get("strokes", {})
+                if not (st.get("upper") and st.get("lower")):
+                    bad_strokes.append(L_)
+                na = it.get("nameAudio")
+                if not (na and os.path.isfile(os.path.join(ROOT, na))):
+                    bad_name_audio.append(L_)
+                wa = it.get("wordAudio")
+                if wa and not os.path.isfile(os.path.join(ROOT, wa)):
+                    bad_word_audio.append("%s(%s)" % (L_, wa))
+                wi = it.get("wordImage")
+                if it.get("pendingImage"):
+                    pend_img.append(L_)
+                elif wi and not os.path.isfile(os.path.join(ROOT, wi)):
+                    bad_word_image.append("%s(%s)" % (L_, wi))
+                if it.get("pendingAudioWord"):
+                    pend_word.append(L_)
+            report["letters"] = {
+                "total": len(items), "expect": 26,
+                "bad_strokes": bad_strokes, "bad_name_audio": bad_name_audio,
+                "bad_word_audio": bad_word_audio, "bad_word_image": bad_word_image,
+                "pending_image": pend_img, "pending_word": pend_word,
+                "name_audio_ok": len(items) - len(bad_name_audio),
+                "word_image_ok": len(items) - len(bad_word_image) - len(pend_img),
+            }
+            report["letters_ok"] = (len(items) == 26 and not (bad_strokes or bad_name_audio or bad_word_audio or bad_word_image))
+            with open(os.path.join(ROOT, "qc-report.json"), "w", encoding="utf-8") as f:
+                json.dump(report, f, ensure_ascii=False, indent=2)
+            lbad = []
+            if len(items) != 26: lbad.append("条数=%d(应26)" % len(items))
+            if bad_strokes: lbad.append("缺笔顺%s" % bad_strokes)
+            if bad_name_audio: lbad.append("字母名音频缺%s" % bad_name_audio)
+            if bad_word_audio: lbad.append("例词音频坏%s" % bad_word_audio[:10])
+            if bad_word_image: lbad.append("例词图坏%s" % bad_word_image[:10])
+            if lbad:
+                print("[qc] ✗ 字母模块：" + "；".join(lbad)); globals()['_reconcile_bad'] = True
+            else:
+                print("[qc] ✓ 字母模块：26 条齐、笔顺全非空、字母名音频 26/26 在盘；待补图 %s（诚实标记，不算坏）" % (pend_img or "无"))
+        else:
+            print("[qc] 字母模块：data/letters.json 不存在（先跑 tools/pick_letter_words.py）")
+    except Exception as e:
+        print(f"[qc] 字母对账异常: {e}")
 
     # 统一退出点：此时 gate.*.uncovered 与 uncovered_audio 已写入 qc-report.json
     if globals().get('_reconcile_bad'):

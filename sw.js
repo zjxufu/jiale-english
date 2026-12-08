@@ -3,7 +3,7 @@
  *       音频/图片按需缓存(StaleWhileRevalidate + 正确处理 Range)——绝不整包预缓存 9,579 个 mp3。
  *       但额外【预缓存最高频 200 词 mp3】(约 1.8MB)，保证无网时核心词能出声（预制 mp3 主线）。
  */
-const VERSION = 'jiale-v1.0.9';   // ← 升版（修根因：audio.js 末尾覆盖 window.Audio 导致 new Audio() 抛 TypeError，改为在覆盖前抓原生构造器 NativeAudio；v0.9.3 为历史未用新值，确保设备甩旧缓存）
+const VERSION = 'jiale-v1.0.10';   // ← 升版（新增字母模块：js/letters.js + data/letters.json + 26 条字母名音频 precache，离线可学；v1.0.10 为历史未用新值，确保设备甩旧缓存重拉）
 const SHELL_CACHE = VERSION + '-shell';
 const DATA_CACHE  = VERSION + '-data';
 const MEDIA_CACHE = VERSION + '-media';
@@ -17,11 +17,17 @@ const SHELL_ASSETS = [
   './css/style.css',
   './js/data.js',
   './js/audio.js',
+  './js/letters.js',
   './js/app.js',
   './img/icon-192.svg',
   './img/icon-512.svg',
-  './data/index.json'
+  './data/index.json',
+  './data/letters.json'
 ];
+
+// 字母名音频（26 条，约 240KB）：走后台非阻塞 precache（单条失败忽略），不进原子 addAll
+const LETTER_AUDIO = ['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z']
+  .map((x) => 'audio/letter/' + x + '.mp3');
 
 
 // 高频 200 词 mp3（离线核心可播）；由 tools/gen_precache.py 生成，勿手改
@@ -230,7 +236,7 @@ const AUDIO_PRECACHE = [
 
 function precacheAudio() {
   return caches.open(MEDIA_CACHE).then(function (cache) {
-    return Promise.all(AUDIO_PRECACHE.map(function (u) {
+    return Promise.all([].concat(AUDIO_PRECACHE, LETTER_AUDIO).map(function (u) {
       return cache.match(u).then(function (hit) {
         if (hit) return hit;
         return fetch(u).then(function (r) { if (r && r.status === 200) return cache.put(u, r.clone()); }).catch(function(){});

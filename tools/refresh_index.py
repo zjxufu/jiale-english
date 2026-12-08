@@ -10,9 +10,9 @@ import json, glob, os, sys, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IDX = os.path.join(ROOT, "data", "index.json")
-# audioCount 口径 = word+example+sentence+story+phrase 五目录内 .mp3 实测合计；
+# audioCount 口径 = word+example+sentence+story+phrase+letter 六目录内 .mp3 实测合计；
 # 不含测试工具音 audio/test-tone.mp3（audio/ 根、非内容目录）
-AUDIO_DIRS = ("audio/word", "audio/example", "audio/sentence", "audio/story", "audio/phrase")
+AUDIO_DIRS = ("audio/word", "audio/example", "audio/sentence", "audio/story", "audio/phrase", "audio/letter")
 
 
 def count_audio():
@@ -46,21 +46,32 @@ def shard_records(kind):
     return total, counts
 
 
+def count_letters():
+    """letterCount = data/letters.json items 条数（字母模块条目，应恒为 26）。"""
+    p = os.path.join(ROOT, "data", "letters.json")
+    if not os.path.exists(p):
+        return 0
+    d = json.load(open(p, encoding='utf-8'))
+    return len(d.get('items', [])) if isinstance(d, dict) else len(d)
+
+
 def main():
     dry = '--dry' in sys.argv
     index = json.load(open(IDX, encoding='utf-8'))
     before = dict(audioCount=index.get('audioCount'), imgCount=index.get('imgCount'),
-                  counts=index.get('counts'))
+                  letterCount=index.get('letterCount'), counts=index.get('counts'))
 
     w, wcounts = shard_records('words')
     s, scounts = shard_records('sentences')
     t, tcounts = shard_records('stories')
     audio_n, _ = count_audio()
     img_n = count_real_images()
+    letter_n = count_letters()
 
     index.setdefault('counts', {}).update({'words': w, 'sentences': s, 'stories': t})
     index['audioCount'] = audio_n
     index['imgCount'] = img_n
+    index['letterCount'] = letter_n
     index['builtAt'] = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     # 刷新每个分片项的 count（保持 path 不变）
     for kind, ccounts in (('words', wcounts), ('sentences', scounts), ('stories', tcounts)):
@@ -69,7 +80,7 @@ def main():
                 entry['count'] = c
 
     print("刷新前:", before)
-    print("刷新后: audioCount=%d imgCount=%d counts=%s" % (audio_n, img_n, index['counts']))
+    print("刷新后: audioCount=%d imgCount=%d letterCount=%d counts=%s" % (audio_n, img_n, letter_n, index['counts']))
     if dry:
         print("(--dry 未落盘)")
         return

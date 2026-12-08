@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "builtAt": "2026-12-08 09:56:00",
+  "builtAt": "2026-12-08 11:50:04",
   "counts": {
     "words": 1000,
     "sentences": 1000,
@@ -152,8 +152,8 @@
       "count": 100
     }
   ],
-  "audioCount": 11427,
-  "imgCount": 742,
+  "audioCount": 11453,
+  "imgCount": 790,
   "topics": {
     "animals": "动物",
     "food": "食物",
@@ -177,5 +177,7 @@
     "emoji": "Unicode Emoji (公共字符集)",
     "wikimedia": "Wikimedia Commons 按每图 CC/PD 记录"
   },
-  "imgCountNote": "真插画数（img/word/*.jpg），不含 letter/topic 兜底 SVG"
+  "imgCountNote": "真插画数（img/word/*.jpg + img/sentence/*.jpg 实测合计），不含 letter/topic 兜底 SVG；口径同 refresh_index.count_real_images",
+  "letterCount": 26,
+  "letterCountNote": "字母模块条目数（data/letters.json items，恒为 26）；26 条字母名音频计入 audioCount 的 audio/letter 目录"
 }

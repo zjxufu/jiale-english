@@ -9,7 +9,8 @@
     words: { shards: new Map(), byId: new Map(), allLoaded: false },
     sentences: { shards: new Map(), byId: new Map(), allLoaded: false },
     stories: { shards: new Map(), byId: new Map(), allLoaded: false },
-    favorites: loadLocal('bse-fav', { words: [], sentences: [], stories: [] }),
+    letters: { items: null, raw: null },
+    favorites: loadLocal('bse-fav', { words: [], sentences: [], stories: [], letters: [] }),
     progress: loadLocal('bse-prog', { seen: {}, completed: {} }),
   };
 
@@ -63,8 +64,7 @@
   }
 
   async function getWord(id) {
-    if (State.words.byId.has(id)) return State.words.byId.get(id);
-    await ensureIndex();
+    if (State.words.byId.has(id)) return State.words.byId.get(id);    await ensureIndex();
     const meta = (State.index.wordById || {})[id];
     if (meta && meta.shard) {
       await loadShard('words', meta.shard);
@@ -101,8 +101,22 @@
   function seenCount(kind) { return Object.keys(State.progress.seen[kind] || {}).length; }
   function doneCount(kind) { return Object.keys(State.progress.completed[kind] || {}).length; }
 
+  // 字母模块：单文件 data/letters.json（26 条，不分片），一次载入缓存
+  async function loadLetters() {
+    if (State.letters.items) return State.letters.items;
+    const d = await fetchJson('data/letters.json');
+    State.letters.raw = d;
+    State.letters.items = (d && d.items) || [];
+    return State.letters.items;
+  }
+  async function getLetter(id) {
+    const arr = await loadLetters();
+    return arr.find((x) => x.id === id) || null;
+  }
+
   global.Data = {
     State, ensureIndex, loadShard, loadAll, getWord,
+    loadLetters, getLetter,
     toggleFav, isFav, markSeen, markDone, isDone, seenCount, doneCount,
     saveLocal,
   };

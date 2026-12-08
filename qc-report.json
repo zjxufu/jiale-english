@@ -73,10 +73,10 @@
   },
   "issues": [],
   "index_gate": {
-    "index_audioCount": 11427,
-    "disk_audio": 11427,
-    "index_imgCount": 742,
-    "disk_realimg": 742
+    "index_audioCount": 11453,
+    "disk_audio": 11453,
+    "index_imgCount": 790,
+    "disk_realimg": 790
   },
   "index_gate_ok": true,
   "audio_reconcile": {
@@ -107,6 +107,12 @@
     "phrase": {
       "disk": 2208,
       "refs": 2208,
+      "orphan": 0,
+      "missing": 0
+    },
+    "letter": {
+      "disk": 26,
+      "refs": 26,
       "orphan": 0,
       "missing": 0
     }
@@ -144,12 +150,17 @@
       "count": 0,
       "samples": [],
       "cause": "无"
+    },
+    "letter": {
+      "count": 0,
+      "samples": [],
+      "cause": "无"
     }
   },
   "gate_vs_disk_ok": true,
   "image_reconcile": {
-    "disk": 742,
-    "refs": 742,
+    "disk": 790,
+    "refs": 790,
     "orphan": 0,
     "missing": 0
   },
@@ -203,5 +214,20 @@
       }
     }
   },
-  "qc_audio_exit": 0
+  "qc_audio_exit": 0,
+  "letters": {
+    "total": 26,
+    "expect": 26,
+    "bad_strokes": [],
+    "bad_name_audio": [],
+    "bad_word_audio": [],
+    "bad_word_image": [],
+    "pending_image": [
+      "X"
+    ],
+    "pending_word": [],
+    "name_audio_ok": 26,
+    "word_image_ok": 25
+  },
+  "letters_ok": true
 }
