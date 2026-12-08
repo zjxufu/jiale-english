@@ -227,5 +227,24 @@
     "name_audio_ok": 26,
     "word_image_ok": 26
   },
-  "letters_ok": true
+  "letters_ok": true,
+  "image_status": {
+    "sentences": {
+      "done": 219,
+      "retry": 9,
+      "untouched": 772,
+      "retry_ids": [
+        "s0202",
+        "s0203",
+        "s0204",
+        "s0205",
+        "s0206",
+        "s0207",
+        "s0208",
+        "s0209",
+        "s0210"
+      ]
+    }
+  },
+  "image_status_ok": true
 }

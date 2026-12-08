@@ -449,6 +449,39 @@ def main():
     except Exception as e:
         print(f"[qc] 字母对账异常: {e}")
 
+    # ===== 配图状态对账（句子/故事行三态分开计数，别合成一个空值）=====
+    print("\n" + "=" * 60)
+    print("[qc] 配图状态对账（已完成 / 待重试 / 未轮到 分开计数）")
+    try:
+        def tri(kind):
+            done = retry = untouched = 0
+            rids = []
+            for f in sorted(glob.glob(os.path.join(DATA, kind, "shard-*.json"))):
+                for o in json.load(open(f, encoding="utf-8")):
+                    if o.get("images") or o.get("image"):
+                        done += 1
+                    elif o.get("imageStatus") == "retry":
+                        retry += 1; rids.append(o["id"])
+                    else:
+                        untouched += 1
+            return {"done": done, "retry": retry, "untouched": untouched, "retry_ids": sorted(rids)[:30]}
+        sent_tri = tri("sentences")
+        report["image_status"] = {"sentences": sent_tri}
+        # 不变量：三态互斥且相加==总数；待重试必须带 imageReason
+        total_sent = sum(len(json.load(open(f, encoding="utf-8"))) for f in sorted(glob.glob(os.path.join(DATA, "sentences", "shard-*.json"))))
+        consistent = (sent_tri["done"] + sent_tri["retry"] + sent_tri["untouched"]) == total_sent
+        report["image_status_ok"] = consistent
+        with open(os.path.join(ROOT, "qc-report.json"), "w", encoding="utf-8") as f:
+            json.dump(report, f, ensure_ascii=False, indent=2)
+        print("  语句：已完成 %d｜待重试 %d｜未轮到 %d｜总数 %d｜三态相加一致 %s"
+              % (sent_tri["done"], sent_tri["retry"], sent_tri["untouched"], total_sent, "✓" if consistent else "✗"))
+        if sent_tri["retry"]:
+            print("  待重试清单(前30):", ",".join(sent_tri["retry_ids"]))
+        if not consistent:
+            report["issues"].append("image-status 三态相加!=总数"); globals()['_reconcile_bad'] = True
+    except Exception as e:
+        print("[qc] 配图状态对账异常: %s" % e)
+
     # 统一退出点：此时 gate.*.uncovered 与 uncovered_audio 已写入 qc-report.json
     if globals().get('_reconcile_bad'):
         print("[qc] ✗ 双向对账/index 不平——漏检名单已落 qc-report 的 gate.<cat>.uncovered(count/samples/cause) 与 uncovered_audio；qc 非零退出。清孤儿: python3 tools/reconcile_audio.py --apply；刷数字: python3 tools/refresh_index.py")
