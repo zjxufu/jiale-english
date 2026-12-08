@@ -870,7 +870,7 @@
       "nameAudio": "audio/letter/x.mp3",
       "nameText": "ex",
       "pendingAudioWord": false,
-      "pendingImage": true,
+      "pendingImage": false,
       "strokeOrderNote": "大写 2 笔（两斜交叉）；小写 2 笔",
       "strokes": {
         "lower": [
@@ -897,7 +897,7 @@
       "word": "box",
       "wordAudio": "audio/word/w0912.mp3",
       "wordId": "w0912",
-      "wordImage": null,
+      "wordImage": "img/word/w0912.jpg",
       "zh": "盒子"
     },
     {

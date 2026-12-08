@@ -222,12 +222,10 @@
     "bad_name_audio": [],
     "bad_word_audio": [],
     "bad_word_image": [],
-    "pending_image": [
-      "X"
-    ],
+    "pending_image": [],
     "pending_word": [],
     "name_audio_ok": 26,
-    "word_image_ok": 25
+    "word_image_ok": 26
   },
   "letters_ok": true
 }

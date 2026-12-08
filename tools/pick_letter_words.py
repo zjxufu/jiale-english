@@ -123,26 +123,24 @@ def pick():
         letter = ch
         lower = ch.lower()
         rec = best(img_pool.get(letter, []), PREFERRED.get(letter, []))
-        pending_image = False
         pending_audio_word = False
         word_note = None
         if rec is None:
-            # 首字母无「有图」词：退到「只有音频」的词，标 pendingImage
+            # 首字母无「有图有音」词：先试「含该字母且图音俱在」的兜底(X 类)，再退「仅有音」词，再退彻底无
             if letter in CONTAINS_FALLBACK:
-                cand = [w for w in words
+                cand = [dict(w, _img_ok=True, _aud_ok=True) for w in words
                         if letter.lower() in (w.get("word") or "").lower()
                         and has_asset(w, "audioWord", "audio/word", ".mp3")
                         and has_asset(w, "realImageUrl", "img/word", ".jpg")]
-                rec = best([dict(c, _img_ok=True, _aud_ok=True) for c in cand], PREFERRED.get(letter, []))
+                rec = best(cand, PREFERRED.get(letter, []))
             if rec is None:
                 rec = best(audio_pool.get(letter, []), PREFERRED.get(letter, []))
-            if rec is not None:
-                pending_image = True
-            else:
+            if rec is None:
                 # 彻底凑不到：占位（字母名仍可用），前端 pending
-                pending_image = True
                 pending_audio_word = True
                 word_note = "该字母暂无带插画例词，图/词音频在途"
+        # pending_image 由「最终选中词是否真有图」决定——兜底词其实有图时不算 pending（修 X=box 误标洞）
+        pending_image = (rec is None) or (not rec.get("_img_ok"))
         item = {
             "id": "letter-%s" % lower,
             "letter": letter,
@@ -166,10 +164,8 @@ def pick():
             item["word"] = rec["word"]
             item["wordId"] = rec["id"]
             item["wordAudio"] = rec.get("audioWord")
-            item["wordImage"] = rec.get("realImageUrl") if rec["_img_ok"] else None
+            item["wordImage"] = rec.get("realImageUrl") if rec.get("_img_ok") else None
             item["zh"] = clean_zh(rec.get("translation") or rec.get("zh") or "")
-            if pending_image:
-                item["wordImage"] = None
         if word_note:
             item["note"] = word_note
         out.append(item)
