@@ -3,6 +3,14 @@
 > sw.js 的 `VERSION` 每次发布必须取「严格递增且从未用过」的新值，否则平板命中旧缓存看不到改动。
 > 下面记录每个版本号到底改了什么，避免"版本号跳得快却被当成小修"。
 
+## v1.1.1（出图工单首批：storyline batch0 chunk1 九宫格 9 张故事分行插画）
+- 生图服务恢复后跑通端到端闭环：open-image-2 生成 3×3 网格（1024²）→ `tools/grid_slice.py` 按实际像素切 9 格（341²，empty/seam 判据 0）→ 逐格读 contact 核对内容与顺序（全对、儿童适宜）→ `tools/backfill_batch_images.py` 回填 t0003-01..07 + t0004-01..02 到 `img/story/*.jpg` + story.lines[].image
+- 采用 3×3 分片（非 4×4）：实测 4×4 大请求易触发后端 fetch failed，3×3 序全对更稳（batch0 剩 7 行 + 后续批次按此推进）
+- 修 `backfill_batch_images.py`：只重写「真正改到」的分片并保留其原分隔符/换行——此前 flush 把没动分片整体重排（紧凑→带空格）造成 17 文件伪 diff，已 revert 并修好（重跑 touched 0）
+- 已知小瑕疵：cell_08 右下角带模型「AI生成」合规水印（仅 1 格，接受不重出）；put() 比较 dest-JPEG vs cell-PNG sha 故每次重编码（确定性字节、git 无变化，待优化为 dest 存在即跳）
+- 口径：story 图不入 imgCount（现口径 img/word+img/sentence），qc 全绿 exit 0；story 有图行数 14→23
+- sw/APP v1.1.0→v1.1.1
+
 ## v1.0.10（新增「字母」模块：认字母 + 笔顺动态图 + 大小写对照 + 例词图 + 发音）
 - **数据层** `data/letters.json`（26 条）：letter/lower/nameText/nameAudio/word/wordId/wordAudio/wordImage/zh/pendingImage/strokes{upper,lower}/strokeOrderNote；例词优先复用已有真图+音频（`tools/pick_letter_words.py` 按首字母匹配，命中率 25/26=96.2%，仅 X 无首字母插画→box 标 pendingImage 诚实待补，**不拿别的字母词凑数**）；双跑 payload sha 一致（幂等）。
 - **书写动态图**：`tools/letter_strokes.py` 逐字母定义大写+小写 SVG path（印刷手写体，一笔一条，数组序=笔顺）；前端 stroke-dasharray/dashoffset 逐笔动画，「▶ 看笔顺/⏸ 暂停/↺ 重来」，无网络无第三方库；`prefers-reduced-motion` 降级为静态字形；笔顺重点字母（B3/D2/K3/M4/N3/W4/Z3）逐笔校验。`tools/glyph_ascii.py` 纯 python 点阵渲染逐字核对形状可读（本机无浏览器替代自证）。核对表 `tools/字母笔顺核对表.md` 与 letters.json 同批生成、笔画数不漂移。

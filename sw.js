@@ -3,7 +3,7 @@
  *       音频/图片按需缓存(StaleWhileRevalidate + 正确处理 Range)——绝不整包预缓存 9,579 个 mp3。
  *       但额外【预缓存最高频 200 词 mp3】(约 1.8MB)，保证无网时核心词能出声（预制 mp3 主线）。
  */
-const VERSION = 'jiale-v1.1.0';   // ← 升版（A 组 UX：切tab归位修 main 滚动容器、故事生词表默认展开、四类收藏+可取消已会、收藏态色区分 .btn-fav/.btn-done、单词去分页全量渲染含计时；v1.1.0 历史未用新值确保设备甩旧缓存）
+const VERSION = 'jiale-v1.1.1';   // ← 升版（出图工单首批：storyline batch0 chunk1 九宫格 9 张故事分行插画入库 t0003-01..07+t0004-01..02）
 const SHELL_CACHE = VERSION + '-shell';
 const DATA_CACHE  = VERSION + '-data';
 const MEDIA_CACHE = VERSION + '-media';
