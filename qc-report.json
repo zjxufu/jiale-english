@@ -75,8 +75,8 @@
   "index_gate": {
     "index_audioCount": 11453,
     "disk_audio": 11453,
-    "index_imgCount": 1051,
-    "disk_realimg": 1051
+    "index_imgCount": 1078,
+    "disk_realimg": 1078
   },
   "index_gate_ok": true,
   "audio_reconcile": {
@@ -159,8 +159,8 @@
   },
   "gate_vs_disk_ok": true,
   "image_reconcile": {
-    "disk": 1051,
-    "refs": 1051,
+    "disk": 1078,
+    "refs": 1078,
     "orphan": 0,
     "missing": 0
   },
@@ -230,9 +230,9 @@
   "letters_ok": true,
   "image_status": {
     "sentences": {
-      "done": 309,
+      "done": 336,
       "retry": 0,
-      "untouched": 691,
+      "untouched": 664,
       "retry_ids": []
     }
   },
