@@ -75,8 +75,8 @@
   "index_gate": {
     "index_audioCount": 11453,
     "disk_audio": 11453,
-    "index_imgCount": 943,
-    "disk_realimg": 943
+    "index_imgCount": 961,
+    "disk_realimg": 961
   },
   "index_gate_ok": true,
   "audio_reconcile": {
@@ -159,8 +159,8 @@
   },
   "gate_vs_disk_ok": true,
   "image_reconcile": {
-    "disk": 943,
-    "refs": 943,
+    "disk": 961,
+    "refs": 961,
     "orphan": 0,
     "missing": 0
   },

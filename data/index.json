@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "builtAt": "2026-12-08 14:51:45",
+  "builtAt": "2026-12-08 15:00:34",
   "counts": {
     "words": 1000,
     "sentences": 1000,
@@ -153,7 +153,7 @@
     }
   ],
   "audioCount": 11453,
-  "imgCount": 943,
+  "imgCount": 961,
   "topics": {
     "animals": "动物",
     "food": "食物",
@@ -181,5 +181,5 @@
   "letterCount": 26,
   "letterCountNote": "字母模块条目数（data/letters.json items，恒为 26）；26 条字母名音频计入 audioCount 的 audio/letter 目录",
   "storyVisualCount": 32,
-  "sentenceVisualCount": 201
+  "sentenceVisualCount": 219
 }
