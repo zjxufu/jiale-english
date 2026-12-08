@@ -3,11 +3,14 @@
  *       音频/图片按需缓存(StaleWhileRevalidate + 正确处理 Range)——绝不整包预缓存 9,579 个 mp3。
  *       但额外【预缓存最高频 200 词 mp3】(约 1.8MB)，保证无网时核心词能出声（预制 mp3 主线）。
  */
-const VERSION = 'jiale-v1.1.1';   // ← 升版（出图工单首批：storyline batch0 chunk1 九宫格 9 张故事分行插画入库 t0003-01..07+t0004-01..02）
+const VERSION = 'jiale-v1.1.2';   // ← 升版（离线提速：SW 媒体 jsDelivr 优先+Pages 兜底；进度页「下载离线音频」批量拉 7 zip 校验 sha256 解压入缓存；APK 下载入口）
 const SHELL_CACHE = VERSION + '-shell';
 const DATA_CACHE  = VERSION + '-data';
 const MEDIA_CACHE = VERSION + '-media';
 const MEDIA_MAX   = 800;           // 媒体缓存条目上限（≈12MB 量级），超出按近似先进先出裁剪
+// jsDelivr 快源（主控实测 fastly 0.667s vs Pages 3.66s）：媒体未缓存时优先走它，失败回落 Pages。
+// 仓库在 Pages 是子路径 /jiale-english/，映射到 jsDelivr 仓库根需去掉该前缀。
+const CDN = 'https://fastly.jsdelivr.net/gh/zjxufu/jiale-english@main';
 
 const SHELL_ASSETS = [
   './',
@@ -294,6 +297,15 @@ async function trimMediaCache(cache) {
   } catch (_) {}
 }
 
+function guessType(p) {
+  if (/\.mp3$/i.test(p)) return 'audio/mpeg';
+  if (/\.jpg|\.jpeg$/i.test(p)) return 'image/jpeg';
+  if (/\.png$/i.test(p)) return 'image/png';
+  if (/\.webp$/i.test(p)) return 'image/webp';
+  if (/\.svg$/i.test(p)) return 'image/svg+xml';
+  return 'application/octet-stream';
+}
+
 async function handleMedia(req, url) {
   const base = new Request(url.href, { method: 'GET' });  // 去掉 Range，作为缓存键（存整包）
   const cache = await caches.open(MEDIA_CACHE);
@@ -303,6 +315,19 @@ async function handleMedia(req, url) {
   if (cached) {
     return range ? await sliceTo206(cached.clone(), range) : cached;   // 命中整包 → 按需切 206
   }
+
+  // 未缓存：优先 jsDelivr 快源（去掉 Pages 子路径前缀），成功则用同源 Response 入缓存；失败静默回落 Pages
+  try {
+    const rel = url.pathname.replace(/^\/jiale-english(?=\/|$)/, '');
+    const cr = await fetch(CDN + rel, { mode: 'cors' });
+    if (cr && cr.status === 200) {
+      const blob = await cr.blob();
+      const resp = new Response(blob, { headers: { 'Content-Type': cr.headers.get('content-type') || guessType(url.pathname) } });
+      await trimMediaCache(cache);
+      try { await cache.put(base, resp.clone()); } catch (_) {}
+      return range ? await sliceTo206(resp, range) : resp;
+    }
+  } catch (_) { /* jsDelivr 不可用，走下面 Pages 兜底 */ }
 
   if (range) {
     // 未缓存且是分段请求：本次透传给网络保证可播，同时后台拉整包入缓存供离线/seek

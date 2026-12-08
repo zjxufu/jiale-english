@@ -1,0 +1,57 @@
+{
+  "generated_note": "sha256 为 zip 字节校验；App 内下载后必比对",
+  "max_mb": 55.0,
+  "total_files": 11453,
+  "total_bytes": 157329216,
+  "zips": [
+    {
+      "name": "word.zip",
+      "bytes": 5322688,
+      "sha256": "da8be35956e52aa02a676da9f99b9722f1b376608a4e8afe757061aeeb15d710",
+      "count": 1000,
+      "contains": "word"
+    },
+    {
+      "name": "example.zip",
+      "bytes": 11542597,
+      "sha256": "b453a3183d86d64348829dddbd422c26207c78f813f30c3f47c5e1a96a52a2e2",
+      "count": 1000,
+      "contains": "example"
+    },
+    {
+      "name": "sentence.zip",
+      "bytes": 9780097,
+      "sha256": "e1ddf8e4164367df0bf536546a8b12da66876bddf4827d773d63496e1af34234",
+      "count": 1000,
+      "contains": "sentence"
+    },
+    {
+      "name": "story-1.zip",
+      "bytes": 40895201,
+      "sha256": "b3e86f34ee50433b925c98f654603fa6a4ab3baf516b58929ac533ae4ab36d24",
+      "count": 3766,
+      "contains": "story"
+    },
+    {
+      "name": "story-2.zip",
+      "bytes": 26601353,
+      "sha256": "bac000a3a298242d261205d84612856a95e0e6d1bdbb5308cf3cf0c391ba855f",
+      "count": 2453,
+      "contains": "story"
+    },
+    {
+      "name": "phrase.zip",
+      "bytes": 12515453,
+      "sha256": "3b5bc140694cd1d29504ee163f0ff0efea47c07fa1333e9326cf884a3c9c26ea",
+      "count": 2208,
+      "contains": "phrase"
+    },
+    {
+      "name": "letter.zip",
+      "bytes": 127984,
+      "sha256": "9184fe6712c89ea775599b2fcdbd7fc870ad521cc0108583be3131c6ed9c7a7a",
+      "count": 26,
+      "contains": "letter"
+    }
+  ]
+}

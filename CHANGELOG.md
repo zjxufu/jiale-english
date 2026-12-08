@@ -3,6 +3,14 @@
 > sw.js 的 `VERSION` 每次发布必须取「严格递增且从未用过」的新值，否则平板命中旧缓存看不到改动。
 > 下面记录每个版本号到底改了什么，避免"版本号跳得快却被当成小修"。
 
+## v1.1.2（离线提速：jsDelivr 快源 + 离线音频下载器 + APK 下载入口）
+- **sw.js handleMedia 改「jsDelivr 优先、Pages 兜底」**：媒体未缓存时先取 `fastly.jsdelivr.net/gh/zjxufu/jiale-english@main/<path>`（实测 0.667s vs Pages 3.66s），成功用同源 Response 入缓存，失败静默回落 Pages——直接治「打开慢」（逐请求付费）
+- **js/offline.js 离线音频下载器**：进度页「下载离线音频」按钮顺序拉 `offline-audio/manifest.json` 的 7 个 zip（jsDelivr 优先/Pages 兜底）→ 每包 `crypto.subtle` sha256 校验 → 原生 `DecompressionStream('deflate-raw')` 解 deflate 条目 → 逐 mp3 `cache.put` 进 SW 媒体缓存（同源键）→ 之后离线可播；进度条 + 任一步失败几秒内可读（不静默）
+- **APK 分发入口**：进度页加「📱 下载安卓 App（约 27MB）」指向 GitHub Release `v1.1.0-apk`（主控代发，直链实测 200/206 可下）；README/简报补安装步骤（允许未知来源）
+- **离线包入仓**：`offline-audio/` 7 个 zip（合计 102MB，单包 ≤40MB<100MB 线）+ manifest.json 提交进仓供 jsDelivr/Pages 拉取（代价：公开仓 +102MB git 历史，已透明标注）
+- 自检新增 §28 离线接线断言；qc exit 0；sw/APP v1.1.1→v1.1.2
+- **待真机**：DecompressionStream 解压 + Cache Storage 写入 + jsDelivr CORS 读取均本机无浏览器不可测，须平板验证（失败路径已可见）
+
 ## v1.1.1（出图工单首批：storyline batch0 chunk1 九宫格 9 张故事分行插画）
 - 生图服务恢复后跑通端到端闭环：open-image-2 生成 3×3 网格（1024²）→ `tools/grid_slice.py` 按实际像素切 9 格（341²，empty/seam 判据 0）→ 逐格读 contact 核对内容与顺序（全对、儿童适宜）→ `tools/backfill_batch_images.py` 回填 t0003-01..07 + t0004-01..02 到 `img/story/*.jpg` + story.lines[].image
 - 采用 3×3 分片（非 4×4）：实测 4×4 大请求易触发后端 fetch failed，3×3 序全对更稳（batch0 剩 7 行 + 后续批次按此推进）

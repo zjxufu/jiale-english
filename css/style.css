@@ -570,3 +570,14 @@ main {
 .btn-done { background: var(--panel-2); color: var(--brand); border: 1.5px solid var(--line); }
 .btn-done[aria-pressed="true"] { background: var(--good); color: #fff; border-color: var(--good); outline: none; }
 .btn-done:active { transform: scale(.96); }
+
+/* ===== 离线音频下载 + APK 入口（进度页） ===== */
+.offline-block { background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px; margin-top: 16px; }
+.offline-block .set-title { margin-bottom: 6px; }
+.off-bar { height: 10px; background: var(--panel-2); border-radius: 6px; overflow: hidden; margin: 10px 0 6px; }
+.off-bar-fill { height: 100%; width: 0; background: var(--brand-2); transition: width .2s ease; }
+.off-status { font-size: 14px; color: var(--ink-2); min-height: 20px; }
+.off-status.ok { color: var(--good); }
+.off-status.bad { color: var(--warn); }
+.apk-block { margin-top: 16px; }
+.apk-block .btn { display: inline-block; text-decoration: none; }

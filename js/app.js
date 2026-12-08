@@ -7,7 +7,7 @@
   var Audio = window.AppAudio;
   var NativeAudio = window.Audio;
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v1.1.1';
+  var APP_VERSION = 'jiale-v1.1.2';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
@@ -1080,6 +1080,15 @@
     }
     settingsKids.push(h('a', { href: 'audio-test.html', class: 'link' }, '打不开声？用「能否出声」判定页 →'));
     $app.appendChild(h('div', { class: 'settings-block' }, settingsKids));
+    // 离线音频一键下载（jsDelivr 快源 + Pages 兜底 + sha256 校验 + 解压入 SW 缓存）
+    if (window.OfflineAudio && OfflineAudio.renderSection) {
+      try { $app.appendChild(OfflineAudio.renderSection($app)); } catch (_) {}
+    }
+    // 安卓 App 下载入口（GitHub Release，27MB）
+    $app.appendChild(h('div', { class: 'apk-block' },
+      h('a', { class: 'btn secondary', href: 'https://github.com/zjxufu/jiale-english/releases/tag/v1.1.0-apk', target: '_blank', rel: 'noopener' }, '📱 下载安卓 App（约 27MB）'),
+      h('div', { class: 'diag-detail', style: 'margin-top:6px;' }, '安装前在系统设置允许「未知来源」；离线音频请在 App 内点「下载离线音频」。')
+    ));
     $app.appendChild(h('div', { style: 'margin-top:20px;color:var(--ink-2);font-size:14px;' }, '数据保存在设备本地，卸载浏览器会清空。'));
   }
 
