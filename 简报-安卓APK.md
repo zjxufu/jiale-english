@@ -11,6 +11,26 @@
 - 内含：`classes.dex` + `assets/www/{index.html, css/, js/(5), data/(33), img/(1855), manifest.webmanifest, sw.js, audio-test.html}`，共 1905 个条目；**不含 audio/**（183M/11,453 件走离线包，见下）
 - keystore/口令：运行时随机生成，仅落 `/home/huarun/tools/jle-apk/out/release.{jks,pass}`（600），**绝不进仓/对话/日志**
 
+### APK 顶层清单（`unzip -l` 实测）
+```
+AndroidManifest.xml
+classes.dex
+resources.arsc
+res/mipmap/ic_launcher.png
+assets/www/{index.html, sw.js, manifest.webmanifest, audio-test.html, css/, js/, data/, img/}
+META-INF/MANIFEST.MF  META-INF/JIALE.SF  META-INF/JIALE.RSA   # v1 JAR 签名三件套
+```
+
+### 四件工具可用性证据（须带 `PATH=$JAVA_HOME/bin`，d8/apksigner 是裸调 java 的 shell 包装）
+```
+$ export JAVA_HOME=/home/huarun/tools/jdk17/zulu17.54.21-ca-jdk17.0.13-linux_aarch64; export PATH=$JAVA_HOME/bin:$PATH
+d8 --version        → D8 8.2.2-dev (build facedf41bbd28b563d1e9e09c5f72d7c5ca598d5)
+aapt2 version       → Android Asset Packaging Tool (aapt) 2.19-10229193
+zipalign            → Zip alignment utility
+apksigner version   → 0.9
+```
+（不 export PATH 时 `build-tools/34.0.0/d8` 报 `exec: java：未找到`——正是此因；build_apk.sh 已 export，故打包成功。）
+
 ## 二、离线音频包（已生成）
 `tools/build_offline_audio_zips.py` → `/home/huarun/tools/jle-apk/offline-audio/`，7 个 zip（合计 150.0MB→压缩约 143MB），每个 ≤39MB（远低于 GitHub 100MB 单文件线），`manifest.json` 记 sha256/bytes/count：
 ```
