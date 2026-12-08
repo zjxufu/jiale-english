@@ -223,9 +223,10 @@
     var repeatBtn = UI.h('button', { class: 'btn secondary lt-play', 'aria-pressed': 'false',
       onclick: function (e) { if (!L.wordAudio || L.pendingAudioWord) { UI.toast('例词音频待生成', 3000); e.currentTarget.classList.add('is-fail'); return; } Audio.setRepeat(true); lplay(e.currentTarget, { kind: 'letter-word', id: L.id, text: L.word, path: L.wordAudio, label: (L.word || '') + ' 跟读' }); UI.toast('已开启跟读（点 dock 🔁 关闭）'); } }, '🔁 跟读');
 
-    var favBtn = UI.h('button', { class: 'btn accent lt-fav', 'aria-pressed': Data.isFav('letters', id) ? 'true' : 'false',
-      onclick: function (e) { var on = Data.toggleFav('letters', id); e.currentTarget.setAttribute('aria-pressed', on ? 'true' : 'false'); e.currentTarget.textContent = on ? '⭐ 已收藏' : '☆ 收藏'; UI.toast(on ? '已收藏' : '已取消'); } }, Data.isFav('letters', id) ? '⭐ 已收藏' : '☆ 收藏');
-    var doneBtn = UI.h('button', { class: 'btn secondary lt-done', onclick: function (e) { Data.markDone('letters', id); UI.toast('已学会 ' + L.letter + ' 🎉'); e.currentTarget.textContent = '✓ 已学会'; } }, Data.isDone('letters', id) ? '✓ 已学会' : '○ 标记学会');
+    var favBtn = UI.h('button', { class: 'btn btn-fav', 'aria-pressed': Data.isFav('letters', id) ? 'true' : 'false' }, Data.isFav('letters', id) ? '⭐ 已收藏' : '☆ 收藏');
+    favBtn.onclick = function (e) { var v = Data.toggleFav('letters', id); e.currentTarget.setAttribute('aria-pressed', v ? 'true' : 'false'); e.currentTarget.textContent = v ? '⭐ 已收藏' : '☆ 收藏'; UI.toast(v ? '已收藏' : '已取消收藏'); };
+    var doneBtn = UI.h('button', { class: 'btn secondary btn-done', 'aria-pressed': Data.isDone('letters', id) ? 'true' : 'false' }, Data.isDone('letters', id) ? '✓ 已学会' : '○ 标记学会');
+    doneBtn.onclick = function (e) { var v = Data.toggleDone('letters', id); e.currentTarget.setAttribute('aria-pressed', v ? 'true' : 'false'); e.currentTarget.textContent = v ? '✓ 已学会' : '○ 标记学会'; UI.toast(v ? ('已学会 ' + L.letter + ' 🎉') : ('已取消学会 ' + L.letter)); };
 
     app.appendChild(UI.h('div', { class: 'lt-wordcard' },
       UI.h('div', { class: 'lt-word-visual' }, wordImg),

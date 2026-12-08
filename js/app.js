@@ -7,7 +7,7 @@
   var Audio = window.AppAudio;
   var NativeAudio = window.Audio;
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v1.0.10';
+  var APP_VERSION = 'jiale-v1.1.0';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
@@ -79,21 +79,57 @@
     else Audio.speakReport(text);
   }
 
+  /* 收藏 / 已学会 通用按钮（四类行为与视觉完全一致，点后立即改文案，不靠 aria-pressed 单独驱动） */
+  function mkFavBtn(kind, id) {
+    var on = Data.isFav(kind, id);
+    var b = h('button', { class: 'btn btn-fav', 'aria-pressed': on ? 'true' : 'false' },
+      on ? '⭐ 已收藏' : '☆ 收藏');
+    b.onclick = function (e) {
+      var v = Data.toggleFav(kind, id);
+      e.currentTarget.setAttribute('aria-pressed', v ? 'true' : 'false');
+      e.currentTarget.textContent = v ? '⭐ 已收藏' : '☆ 收藏';
+      toast(v ? '已收藏' : '已取消收藏');
+    };
+    return b;
+  }
+  function mkDoneBtn(kind, id, doneText, todoText, noun) {
+    var done = Data.isDone(kind, id);
+    var b = h('button', { class: 'btn secondary btn-done', 'aria-pressed': done ? 'true' : 'false' },
+      done ? doneText : todoText);
+    b.onclick = function (e) {
+      var v = Data.toggleDone(kind, id);
+      e.currentTarget.setAttribute('aria-pressed', v ? 'true' : 'false');
+      e.currentTarget.textContent = v ? doneText : todoText;
+      toast(v ? ('已' + (noun || '学会') + ' 🎉') : ('已取消' + (noun || '学会')));
+    };
+    return b;
+  }
+
   function setNavActive(name) {
     document.querySelectorAll('.tabs .tab').forEach((b) => {
       b.classList.toggle('active', b.dataset.nav === name);
     });
   }
 
-  function go(name, params) {
+  // 滚动归位：真正的滚动容器是 <main id="app">（CSS main{overflow:auto}），window.scrollTo 对它无效，
+  // 必须 $app.scrollTop=0；两者都置一遍更稳（file://、不同内核 overflow 归属可能变）。
+  function scrollTop() {
+    try { $app.scrollTop = 0; } catch (_) {}
+    try { if (document.scrollingElement) document.scrollingElement.scrollTop = 0; } catch (_) {}
+    try { window.scrollTo(0, 0); } catch (_) {}
+  }
+
+  async function go(name, params) {
     route = { name, params: params || {} };
     setNavActive(name === 'word' ? 'words' : name === 'sentence' ? 'sentences' : name === 'story' ? 'stories' : name === 'letter' ? 'letters' : name);
-    render();
-    window.scrollTo(0, 0);
+    scrollTop();                       // 先归位，内容再流式填充
+    await render();                    // 等分片/数据加载、DOM 建完
+    scrollTop();                       // 高度长出来后再归位一次（切 tab/返回上级都生效）
   }
 
   async function render() {
     clear($app);
+    scrollTop();
     if (window.Letters && Letters.clearTimers) { try { Letters.clearTimers(); } catch (_) {} }
     // file:// 兜底横幅
     if (Data.State.isFile) {
@@ -268,27 +304,33 @@
       return true;
     });
   }
-  let shownCount = 0, PAGE = 60;
   function renderWordsList(words) {
     const wrap = document.getElementById('word-list');
     if (!wrap) return;
     const filtered = filterWords(words);
-    shownCount = Math.min(PAGE, filtered.length);
     clear(wrap);
-    wrap.appendChild(renderWordGrid(filtered, shownCount));
-    const pager = h('div', { class: 'pager' });
-    const info = h('div', { class: 'info' }, `已显示 ${Math.min(shownCount, filtered.length)} / ${filtered.length}`);
-    const more = h('button', null, '加载更多');
-    more.onclick = () => {
-      shownCount = Math.min(shownCount + PAGE, filtered.length);
-      clear(wrap);
-      wrap.appendChild(renderWordGrid(filtered, shownCount));
-      info.textContent = `已显示 ${shownCount} / ${filtered.length}`;
-      more.disabled = shownCount >= filtered.length;
-    };
-    more.disabled = shownCount >= filtered.length;
-    pager.appendChild(more); pager.appendChild(info);
-    wrap.appendChild(pager);
+    const grid = h('div', { class: 'grid' });
+    const info = h('div', { class: 'info', style: 'text-align:center;color:var(--ink-2);margin-top:12px;' }, '');
+    wrap.appendChild(grid); wrap.appendChild(info);
+    const total = filtered.length;
+    if (!total) { info.textContent = '没有符合条件的词'; return; }
+    // 全量渲染（已去掉分页按钮），分帧 append 防卡顿；图片走 loading=lazy
+    const t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    let i = 0; const CHUNK = 120;
+    function step() {
+      const frag = document.createDocumentFragment();
+      const n = Math.min(i + CHUNK, total);
+      for (; i < n; i++) frag.appendChild(wordCard(filtered[i]));
+      grid.appendChild(frag);
+      if (i < total) { info.textContent = '加载中… ' + i + '/' + total; requestAnimationFrame(step); }
+      else {
+        const t1 = (window.performance && performance.now) ? performance.now() : Date.now();
+        const ms = Math.round(t1 - t0);
+        info.textContent = '共 ' + total + ' 词 · 渲染 ' + ms + 'ms';
+        try { window.__jleRenderMs = ms; window.__jleRenderCount = total; } catch (_) {}
+      }
+    }
+    requestAnimationFrame(step);
   }
   function renderWordGrid(words, limit) {
     const g = h('div', { class: 'grid' });
@@ -354,8 +396,8 @@
           // 单词跟读：开循环重读本词；慢速：0.7 倍速。首次出声仍在点击同步栈（playBtn→Audio.play 同步 new+play）
           h('button', { class: 'btn secondary play-btn', onclick: (e) => { Audio.setRepeat(true); playBtn(e.currentTarget, { kind: 'word', id, text: w.word, path: w.audioWord, label: w.word }, { lang: 'en-US' }); toast('已开启跟读（再点🔁关闭）'); } }, '🔁 跟读'),
           h('button', { class: 'btn secondary play-btn', onclick: (e) => playBtn(e.currentTarget, { kind: 'word', id, text: w.word, path: w.audioWord, label: w.word + ' 慢速' }, { lang: 'en-US', rate: 0.7 }) }, '🐢 慢速'),
-          h('button', { class: 'btn accent', onclick: (e) => { const on = Data.toggleFav('words', id); e.currentTarget.setAttribute('aria-pressed', on ? 'true' : 'false'); toast(on ? '已收藏' : '已取消'); } }, Data.isFav('words', id) ? '⭐ 已收藏' : '☆ 收藏'),
-          h('button', { class: 'btn secondary', onclick: (e) => { Data.markDone('words', id); toast('已标记学会'); e.currentTarget.textContent = '✓ 已学会'; } }, Data.isDone('words', id) ? '✓ 已学会' : '○ 标记学会'),
+          mkFavBtn('words', id),
+          mkDoneBtn('words', id, '✓ 已学会', '○ 标记学会', '学会'),
         )
       )
     );
@@ -509,9 +551,17 @@
       });
       clear(wrap);
       const g = h('div', { class: 'grid' });
-      f.slice(0, 200).forEach((s) => g.appendChild(sentCard(s)));
       wrap.appendChild(g);
-      if (f.length > 200) wrap.appendChild(h('div', { class: 'info', style: 'text-align:center;color:var(--ink-2);margin-top:12px;' }, `共 ${f.length} 句，仅显示前 200 条`));
+      // 全量渲染（去掉 200 上限），分帧 append 防卡顿
+      const total = f.length; let i = 0; const CH = 150;
+      (function step() {
+        const frag = document.createDocumentFragment();
+        const n = Math.min(i + CH, total);
+        for (; i < n; i++) frag.appendChild(sentCard(f[i]));
+        g.appendChild(frag);
+        if (i < total) requestAnimationFrame(step);
+        else wrap.appendChild(h('div', { class: 'info', style: 'text-align:center;color:var(--ink-2);margin-top:12px;' }, '共 ' + total + ' 句'));
+      })();
     }
     drawList();
   }
@@ -553,7 +603,8 @@
         h('div', { class: 'actions' },
           h('button', { class: 'btn play-btn', onclick: (e) => playBtn(e.currentTarget, { kind: 'sentence', id, text: s.en, path: s.audio, label: s.en }) }, '🔊 朗读'),
           h('button', { class: 'btn secondary', onclick: (e) => { Audio.setRepeat(true); playBtn(e.currentTarget, { kind: 'sentence', id, text: s.en, path: s.audio, label: s.en }); toast('已开启重复'); } }, '🔁 跟读'),
-          h('button', { class: 'btn accent', onclick: (e) => { const on = Data.toggleFav('sentences', id); e.currentTarget.textContent = on ? '⭐ 已收藏' : '☆ 收藏'; } }, Data.isFav('sentences', id) ? '⭐ 已收藏' : '☆ 收藏'),
+          mkFavBtn('sentences', id),
+          mkDoneBtn('sentences', id, '✓ 已会', '○ 标记已会', '会'),
         )
       )
     ));
@@ -651,7 +702,7 @@
         h('div', { class: 'actions' },
           h('button', { class: 'btn', onclick: () => playStory(s) }, '▶ 通听全文（动画）'),
           h('button', { class: 'btn secondary', onclick: () => { stopStoryPlaylist(); Audio.stop(); toast('已停止'); } }, '⏹ 停止'),
-          h('button', { class: 'btn accent', onclick: (e) => { const on = Data.toggleFav('stories', id); e.currentTarget.textContent = on ? '⭐ 已收藏' : '☆ 收藏'; } }, Data.isFav('stories', id) ? '⭐ 已收藏' : '☆ 收藏'),
+          mkFavBtn('stories', id),
           h('button', { class: 'btn warn', onclick: () => showQuiz(s) }, '✏️ 小测'),
         )
       )
@@ -697,7 +748,7 @@
       $app.appendChild(box);
     }
     $app.appendChild(h('div', { style: 'text-align:center;margin-top:16px;' },
-      h('button', { class: 'btn secondary', onclick: () => { Data.markDone('stories', id); toast('已标记读完 🎉'); } }, Data.isDone('stories', id) ? '✓ 已读完' : '○ 标记读完')
+      mkDoneBtn('stories', id, '✓ 已读完', '○ 标记读完', '读完')
     ));
   }
 
@@ -967,8 +1018,8 @@
   async function renderFavorites() {
     $app.appendChild(h('h2', null, '⭐ 我的收藏'));
     const favs = Data.State.favorites;
-    const words = (favs.words || []).length, sentences = (favs.sentences || []).length, stories = (favs.stories || []).length;
-    if (!words && !sentences && !stories) {
+    const words = (favs.words || []).length, sentences = (favs.sentences || []).length, stories = (favs.stories || []).length, letters = (favs.letters || []).length;
+    if (!words && !sentences && !stories && !letters) {
       $app.appendChild(h('div', { class: 'empty-state' }, h('div', { class: 'em' }, '🌟'), h('div', null, '还没有收藏，先去卡片页点☆')));
       return;
     }
@@ -976,12 +1027,23 @@
       h('div', { class: 'stat-tile' }, h('div', { class: 'num' }, words), h('div', { class: 'lbl' }, '收藏单词')),
       h('div', { class: 'stat-tile' }, h('div', { class: 'num' }, sentences), h('div', { class: 'lbl' }, '收藏语句')),
       h('div', { class: 'stat-tile' }, h('div', { class: 'num' }, stories), h('div', { class: 'lbl' }, '收藏故事')),
+      h('div', { class: 'stat-tile' }, h('div', { class: 'num' }, letters), h('div', { class: 'lbl' }, '收藏字母')),
     ));
     if (words) {
       const all = await Data.loadAll('words');
       const list = favs.words.map((id) => all.find((w) => w.id === id)).filter(Boolean);
       $app.appendChild(h('h3', null, '单词'));
       $app.appendChild(renderWordGrid(list, list.length));
+    }
+    if (letters) {
+      let larr = []; try { larr = await Data.loadLetters(); } catch (_) {}
+      const list = favs.letters.map((id) => larr.find((x) => x.id === id)).filter(Boolean);
+      $app.appendChild(h('h3', null, '字母'));
+      const g = h('div', { class: 'lt-grid' });
+      list.forEach((L) => g.appendChild(h('button', { class: 'lt-tile', onclick: () => go('letter', { id: L.id }) },
+        h('div', { class: 'lt-tile-letter' }, L.letter + h('span', { class: 'lt-tile-lower' }, L.lower)),
+        h('div', { class: 'lt-tile-word' }, L.word || '—'))));
+      $app.appendChild(g);
     }
   }
 
@@ -993,6 +1055,8 @@
     const seenW = Data.seenCount('words'), doneW = Data.doneCount('words');
     const seenS = Data.seenCount('sentences'), doneS = Data.doneCount('sentences');
     const seenT = Data.seenCount('stories'), doneT = Data.doneCount('stories');
+    const seenL = Data.seenCount('letters'), doneL = Data.doneCount('letters');
+    const letterTotal = (index && index.letterCount) || 26;
     $app.appendChild(h('div', { class: 'stat-grid' },
       h('div', { class: 'stat-tile' }, h('div', { class: 'num' }, seenW + '/' + (counts.words || 0)), h('div', { class: 'lbl' }, '单词浏览')),
       h('div', { class: 'stat-tile' }, h('div', { class: 'num' }, doneW + '/' + (counts.words || 0)), h('div', { class: 'lbl' }, '单词学会')),
@@ -1000,6 +1064,8 @@
       h('div', { class: 'stat-tile' }, h('div', { class: 'num' }, doneS + '/' + (counts.sentences || 0)), h('div', { class: 'lbl' }, '语句学会')),
       h('div', { class: 'stat-tile' }, h('div', { class: 'num' }, seenT + '/' + (counts.stories || 0)), h('div', { class: 'lbl' }, '故事浏览')),
       h('div', { class: 'stat-tile' }, h('div', { class: 'num' }, doneT + '/' + (counts.stories || 0)), h('div', { class: 'lbl' }, '故事读完')),
+      h('div', { class: 'stat-tile' }, h('div', { class: 'num' }, seenL + '/' + letterTotal), h('div', { class: 'lbl' }, '字母浏览')),
+      h('div', { class: 'stat-tile' }, h('div', { class: 'num' }, doneL + '/' + letterTotal), h('div', { class: 'lbl' }, '字母学会')),
     ));
     // 音频设置：TTS 开关仅在本浏览器确有 speechSynthesis 时才出现（HeyTap 等自带浏览器没有，别摆个用不了的开关）
     const hasTTS = ('speechSynthesis' in window);

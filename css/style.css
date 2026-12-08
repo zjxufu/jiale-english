@@ -562,3 +562,11 @@ main {
 .lt-word-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .lt-word-actions .btn { min-height: 44px; }
 @media (prefers-reduced-motion: reduce) { .lt-ink-path { transition: none !important; } }
+
+/* ===== 收藏 / 已学会 通用态（四类一致；放文件末尾以覆盖通用 .btn[aria-pressed]，修 accent 撞色） ===== */
+.btn-fav { background: var(--panel-2); color: var(--brand); border: 1.5px solid var(--line); }
+.btn-fav[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); outline: none; }
+.btn-fav:active { transform: scale(.96); }
+.btn-done { background: var(--panel-2); color: var(--brand); border: 1.5px solid var(--line); }
+.btn-done[aria-pressed="true"] { background: var(--good); color: #fff; border-color: var(--good); outline: none; }
+.btn-done:active { transform: scale(.96); }

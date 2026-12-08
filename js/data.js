@@ -94,6 +94,16 @@
     State.progress.completed[kind] = State.progress.completed[kind] || {};
     State.progress.completed[kind][id] = Date.now();
     saveLocal('bse-prog', State.progress);
+    return true;
+  }
+  // 可取消：翻转会话内「已学会」态，返回新态；计数随之增减（不再出现取消后虚高）
+  function toggleDone(kind, id) {
+    State.progress.completed[kind] = State.progress.completed[kind] || {};
+    const has = !!State.progress.completed[kind][id];
+    if (has) delete State.progress.completed[kind][id];
+    else State.progress.completed[kind][id] = Date.now();
+    saveLocal('bse-prog', State.progress);
+    return !has;
   }
   function isDone(kind, id) {
     return !!((State.progress.completed[kind] || {})[id]);
@@ -117,7 +127,7 @@
   global.Data = {
     State, ensureIndex, loadShard, loadAll, getWord,
     loadLetters, getLetter,
-    toggleFav, isFav, markSeen, markDone, isDone, seenCount, doneCount,
+    toggleFav, isFav, markSeen, markDone, toggleDone, isDone, seenCount, doneCount,
     saveLocal,
   };
 })(window);
