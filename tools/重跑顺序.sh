@@ -73,6 +73,11 @@ RUN python3 tools/gen_extra_audio.py --backfill
 # ── 5b3. 收编值守投递的图片 incoming/img-word → img/word + 回填 realImageUrl ──
 RUN python3 tools/ingest_images.py
 
+# ── 5b4. 字母名音频（audio/letter/<x>.mp3，26 条；字母模块数据源 data/letters.json）──
+#        增量续跑；必须在 5c 刷 index 前，否则 audioCount 不含 audio/letter、qc letter 类对账会缺。
+RUN python3 tools/pick_letter_words.py
+RUN python3 tools/gen_letter_audio.py
+
 # ── 5c. 刷新 index.json 展示数字（audioCount/imgCount/counts）────────
 #      漏了这步 = 首页「音频 N」等数字停在旧构建快照（曾 audioCount 报 7998、实际 9575）。
 #      只重算 index.json，绝不跑 build.py（那会重写 word 分片、冲掉例句返工）。
@@ -81,6 +86,10 @@ RUN python3 tools/refresh_index.py
 # ── 6. 质检闸门（qc.py 末尾已接 qc_audio.run(strict=True)）─────
 #      非零退出 = 本次重建判失败，禁止直接交付/推库
 RUN python3 tools/qc.py
+
+# ── 7. 离线音频分片包（APK「一键下载离线音频」用；每包 ≤55MB，manifest 记 sha）──
+#      数据变了必须重生成，否则离线包陈旧；产物落 /home/huarun/tools/jle-apk/offline-audio（不入库，避免公开仓翻倍）。
+RUN python3 tools/build_offline_audio_zips.py --out /home/huarun/tools/jle-apk/offline-audio
 
 echo "OK: 重跑链完成。若第 6 步非零退出，用 $BAK 整体回退 data/ 与 manifest。"
 echo "注意：本脚本刻意【不跑】build_sentences.py / build_stories.py——"
