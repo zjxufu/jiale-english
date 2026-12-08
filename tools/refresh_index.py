@@ -55,6 +55,21 @@ def count_letters():
     return len(d.get('items', [])) if isinstance(d, dict) else len(d)
 
 
+def count_visuals():
+    """故事/语句分镜插画计数（独立字段，不并入 imgCount 口径——imgCount 只数 img/word+img/sentence 真插画）。
+    storyVisualCount = 有 image 的故事行数；sentenceVisualCount = 有 images 的语句数。"""
+    story = 0
+    for f in glob.glob(os.path.join(ROOT, "data", "stories", "shard-*.json")):
+        for st in json.load(open(f, encoding='utf-8')):
+            story += sum(1 for ln in st.get('lines', []) if ln.get('image'))
+    sent = 0
+    for f in glob.glob(os.path.join(ROOT, "data", "sentences", "shard-*.json")):
+        for s in json.load(open(f, encoding='utf-8')):
+            if s.get('images'):
+                sent += 1
+    return story, sent
+
+
 def main():
     dry = '--dry' in sys.argv
     index = json.load(open(IDX, encoding='utf-8'))
@@ -67,11 +82,14 @@ def main():
     audio_n, _ = count_audio()
     img_n = count_real_images()
     letter_n = count_letters()
+    story_vis, sent_vis = count_visuals()
 
     index.setdefault('counts', {}).update({'words': w, 'sentences': s, 'stories': t})
     index['audioCount'] = audio_n
     index['imgCount'] = img_n
     index['letterCount'] = letter_n
+    index['storyVisualCount'] = story_vis
+    index['sentenceVisualCount'] = sent_vis
     index['builtAt'] = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     # 刷新每个分片项的 count（保持 path 不变）
     for kind, ccounts in (('words', wcounts), ('sentences', scounts), ('stories', tcounts)):

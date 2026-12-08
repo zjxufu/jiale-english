@@ -3,6 +3,13 @@
 > sw.js 的 `VERSION` 每次发布必须取「严格递增且从未用过」的新值，否则平板命中旧缓存看不到改动。
 > 下面记录每个版本号到底改了什么，避免"版本号跳得快却被当成小修"。
 
+## v1.1.3（离线下载器健壮化：jsDelivr 大文件会卡死 → 探测选源+超时+ETA）
+- **纠 jsDelivr 前提**（主控 13:1x 实测）：jsDelivr 只在小请求省 RTT，大文件会 0 字节卡死（story-2.zip 26.6MB 在 fastly 45s 拿 0 字节，Pages 同窗口 0.13MB/s）→ 之前"快源优先"对整包批量拉是错的
+- `js/offline.js` 重写：① 先 3 秒小 Range 探测选可用源，探测失败默认 Pages（不写死快源优先）；② 每源首字节/相邻块超时 6s + 整体超时，卡住即弃并**切另一源**；③ 进度显示 已下/总 MB、KB/s、**预计剩余 ETA**、换源原因（不空转、不静默）；④ 默认只下「常用」分类（word/example/sentence/phrase/letter≈47MB），story 两只包 66MB 单独按钮按需（故事占 65% 不强制）
+- `refresh_index.py` 加 `storyVisualCount`（有图故事行数=32）/`sentenceVisualCount`（有图语句数=48）字段，**不并入 imgCount 口径**（imgCount 仍=img/word+img/sentence 真插画=790），让分镜插画在对外数字可见；定义写进脚本 docstring
+- SHELL_ASSETS 加 `js/offline.js`；自检 §29 断言健壮化标记 + storyVisualCount==实际；qc exit 0；sw/APP v1.1.2→v1.1.3
+- **待真机**：探测/超时/解压/Cache 写入浏览器执行本机无浏览器不可测（失败路径已可见）
+
 ## v1.1.2（离线提速：jsDelivr 快源 + 离线音频下载器 + APK 下载入口）
 - **sw.js handleMedia 改「jsDelivr 优先、Pages 兜底」**：媒体未缓存时先取 `fastly.jsdelivr.net/gh/zjxufu/jiale-english@main/<path>`（实测 0.667s vs Pages 3.66s），成功用同源 Response 入缓存，失败静默回落 Pages——直接治「打开慢」（逐请求付费）
 - **js/offline.js 离线音频下载器**：进度页「下载离线音频」按钮顺序拉 `offline-audio/manifest.json` 的 7 个 zip（jsDelivr 优先/Pages 兜底）→ 每包 `crypto.subtle` sha256 校验 → 原生 `DecompressionStream('deflate-raw')` 解 deflate 条目 → 逐 mp3 `cache.put` 进 SW 媒体缓存（同源键）→ 之后离线可播；进度条 + 任一步失败几秒内可读（不静默）

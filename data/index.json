@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "builtAt": "2026-12-08 13:21:57",
+  "builtAt": "2026-12-08 13:29:49",
   "counts": {
     "words": 1000,
     "sentences": 1000,
@@ -179,5 +179,7 @@
   },
   "imgCountNote": "真插画数（img/word/*.jpg + img/sentence/*.jpg 实测合计），不含 letter/topic 兜底 SVG；口径同 refresh_index.count_real_images",
   "letterCount": 26,
-  "letterCountNote": "字母模块条目数（data/letters.json items，恒为 26）；26 条字母名音频计入 audioCount 的 audio/letter 目录"
+  "letterCountNote": "字母模块条目数（data/letters.json items，恒为 26）；26 条字母名音频计入 audioCount 的 audio/letter 目录",
+  "storyVisualCount": 32,
+  "sentenceVisualCount": 48
 }
