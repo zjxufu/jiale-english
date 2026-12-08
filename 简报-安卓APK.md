@@ -44,6 +44,12 @@ letter.zip      127,984 B  9184fe6712c8    26 件
 ```
 zip 内保留 `audio/<cat>/<file>` 相对路径，解压即就位；生成确定性（固定序 + 时间戳归零）→ 同输入同 sha。已纳入 `重跑顺序.sh` 第 7 步（数据变了自动重生成，包不陈旧）。
 
+### 关于 `audio/extra`（746 件）——现跑判定：不参与离线，非缺口
+- 实测：`find audio/extra -type f | wc -l` = 746；`grep -rl audio/extra data/ js/` = **0 引用**；`git check-ignore audio/extra` 命中（.gitignore 已排除，内容寻址去重暂存，`tools/extra-audio-manifest.json` 740 条 `<sha>.mp3`，status ok）。
+- 口径一致：`audioCount=11,453` = word1000+example1000+sentence1000+story6219+phrase2208+letter26，**不含 extra**；refresh_index/reconcile_audio/qc 六类口径均不含 extra。离线包 CATS 与之完全对齐（11,453 条目 == manifest）。
+- `js/app.js:78` 的 `kind:'extra'` 只是播放类别名，其 `path` 取自 `x.audio`（指向 audio/word 或 audio/phrase，**均在离线包内**），故 App 装完 + 离线包下完后，六类发音全离线可播；audio/extra 目录本身是无数据引用的历史暂存，正确排除。
+- 结论：选 **②不参与离线**（并已在脚本注释与本简报写明）；extra 目录若日后要启用需先补数据引用再入 CATS。
+
 ## 三、构建链（可复现，脚本 `tools/build_apk.sh`）
 1. JDK：Zulu 17.0.13 aarch64（Adoptium 仅 ~56KB/s 弃用，Zulu ~26MB/s）→ `/home/huarun/tools/jdk17/`
 2. Android：cmdline-tools + `sdkmanager` 装 `platforms;android-34` + `build-tools;34.0.0` → `/home/huarun/tools/android/`
