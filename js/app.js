@@ -7,7 +7,7 @@
   var Audio = window.AppAudio;
   var NativeAudio = window.Audio;
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v1.1.8';
+  var APP_VERSION = 'jiale-v1.1.9';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
@@ -775,7 +775,7 @@
     ), 'sentences', id));
     const box = h('div', { class: 'accordion' });
     if (s.keywords && s.keywords.length) {
-      box.appendChild(accItem('关键词', h('div', { class: 'chip-list' }, s.keywords.map((k) => h('button', { class: 'chip-word play-btn', onclick: () => Audio.speakReport(k) }, k)))), true);
+      box.appendChild(accItem('关键词', h('div', { class: 'chip-list' }, s.keywords.map((k) => h('button', { class: 'chip-word play-btn', onclick: () => Audio.speakReport(k) }, k))), true));
     }
     if (s.scene) box.appendChild(accItem('场景', h('div', null, s.scene + (s.sceneNote ? ' · ' + s.sceneNote : '')), true));
     if (s.grade) box.appendChild(accItem('年级', h('div', null, s.grade), true));
@@ -914,7 +914,7 @@
         onclick: () => playEntry(v),
       }, (v.emoji || '') + ' ' + v.word + (v.zh ? ' · ' + v.zh : ''),
         v.id ? h('span', { class: 'chip-goto', title: '查看该词', onclick: (e) => { e.stopPropagation(); go('word', { id: v.id }); } }, '↗') : null
-      )))), true);
+      ))), true));
       $app.appendChild(box);
     }
     $app.appendChild(h('div', { style: 'text-align:center;margin-top:16px;' },

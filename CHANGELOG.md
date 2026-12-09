@@ -3,6 +3,17 @@
 > sw.js 的 `VERSION` 每次发布必须取「严格递增且从未用过」的新值，否则平板命中旧缓存看不到改动。
 > 下面记录每个版本号到底改了什么，避免"版本号跳得快却被当成小修"。
 
+## v1.1.9（热修：故事「生词表」/语句「关键词」的默认展开从未生效——参数括号放错位置）
+- **用户诉求**：12-08 就提过「故事生词表默认展开」，04:25 平板实拍仍是收起（箭头 ▾ 未翻转、词条不露），至今没真正生效
+- **根因（不是 CSS、不是状态没写）**：`box.appendChild(accItem(…), true)` —— 按括号深度逐字符核过，`accItem(...)` 在深度回到 1 时已闭合，那个 `true` 落给了 DOM 的 `appendChild`（它忽略第二个参数），于是 `accItem(title, body, defaultOpen)` 收到的 `defaultOpen` 是 `undefined`，`.acc-item` 不带 `open` 类；线上 CSS 是 `.acc-body{display:none}` + `.acc-item.open .acc-body{display:block}`，必然收起。命中两处：故事「生词表」（app.js:912-917 跨行写法）、语句「关键词」（app.js:778）。其余四处（场景/年级/讲解/单词十维度）写法本来就对，未动
+- **pre-fix 真跑复现**（`verify-accopen.mjs`，读 DOM 不读代码）：生词表 `openClass=false / .acc-body display:none / height=0`，而 **chip 已在 DOM 里（2 个）**——内容在、只是被藏；对照单词十个维度 `10/10 open、blockedBodies=0`（证明是这两处调用点的问题，不是 CSS）
+- **post-fix**：生词表 `openClass=true / display=block / height=56 / chips=3`，箭头 computed transform `matrix(-1,0,0,-1,0,0)`（＝rotate(180°)，用户说的「箭头没翻转」同步好了）
+- **语句「关键词」诚实标注，不报绿**：括号已修对，但现网 `keywords` 项是对象 `{word,id}`，`renderSentence` 在渲染折叠区**之前**就抛 `appendChild` TypeError（897/1000 条命中，另 103 条压根没 keywords，全库**没有一条**是全字符串），所以这条断言在现网观察不到。隔离副本（在制树拷贝 + 只打 `k.word || k` 一行）实测：关键词 `open=true / display=block / height=56 / chips=2`、`pageerrors=0` ⇒ 那一行是使本需求可见的充分条件。**未把它并入本次热修**（用户两次未拍板、且明确说别顺手重构这段拼装），工装 verdict 记 `BLOCKED-BY-KNOWN-DEFECT` 而非 PASS
+- **顺带回答「配图卡片上下空白横条」**：不是数据缺字段。全库 1000 篇 6219 行，`en` 或 `zh` 为空的行 **0 条**；实拍那篇（The Bread Picnic）8 行每行 88px 且 en/zh 都有文本。真正看到的是 `.stage-caption`——高 16、底色 `rgba(255,255,255,.55)`、静止时无文本（通听全文时才放当前句），所以在图卡下沿呈一条白色空条；图卡上沿那条未复现出第二个独立空元素，舞台静止时 `.stage-art` 是 `display:none`（逐句插画随播放才出现），若实拍里确有第二条，请给故事 id 我再定位
+- **常驻断言**：`verify-accopen.mjs` 并入每轮回归——断言 `.acc-item` 含 `open`、`.acc-body` computed `display==='block'`、chip 数 > 0（报实际数量），故事侧硬失败、语句侧区分 PASS / BLOCKED-BY-KNOWN-DEFECT / FAIL
+- 版本 v1.1.8→**v1.1.9**（app.js 与 sw.js 同步；按要求本应与字母 P0 合成一个 commit 用 v1.1.6，但 v1.1.6 已被跟读那刀占用发布、v1.1.7 已被字母 P0 占用发布、v1.1.8 已被前后翻占用发布，历史已推远端不可复用，故另取新号）
+
+
 ## v1.1.8（详情页加「上一个 / 下一个」+ 返回列表恢复滚动位置）
 - **用户诉求**：详情页只有左上角返回，没有前后切换；返回后列表又跳回最顶部，得重新翻找。以单词为例，句子/故事/字母同样办
 - **pre-fix 真跑复现**（`verify-nav.mjs` 八项断言）：四类详情页 `[data-role=nav-prev/nav-next]` 全部不存在（prev/next=None）；单词列表滚到 `scrollTop=3200` 点进详情再点返回 → **回到 0**（差 -3200）；筛选剩 5 条时「下一条」无从谈起；切 tab 前=0 后=0（基线）
