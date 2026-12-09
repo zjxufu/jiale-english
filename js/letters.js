@@ -94,7 +94,7 @@
       var done = Data.isDone('letters', L.id);
       var seen = !!(Data.State.progress.seen.letters || {})[L.id];
       var tile = UI.h('button', { class: 'lt-tile' + (done ? ' is-done' : seen ? ' is-seen' : ''), onclick: function () { go('letter', { id: L.id }); } },
-        UI.h('div', { class: 'lt-tile-letter' }, L.letter + UI.h('span', { class: 'lt-tile-lower' }, L.lower)),
+        UI.h('div', { class: 'lt-tile-letter' }, L.letter, UI.h('span', { class: 'lt-tile-lower' }, L.lower)),
         UI.h('div', { class: 'lt-tile-word' }, L.word ? (L.word) : (L.pendingImage ? '🔜' : '—')),
         done ? UI.h('div', { class: 'lt-tile-flag' }, '✓') : null
       );

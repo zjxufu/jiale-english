@@ -7,7 +7,7 @@
   var Audio = window.AppAudio;
   var NativeAudio = window.Audio;
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v1.1.6';
+  var APP_VERSION = 'jiale-v1.1.7';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
@@ -1127,7 +1127,7 @@
       $app.appendChild(h('h3', null, '字母'));
       const g = h('div', { class: 'lt-grid' });
       list.forEach((L) => g.appendChild(h('button', { class: 'lt-tile', onclick: () => go('letter', { id: L.id }) },
-        h('div', { class: 'lt-tile-letter' }, L.letter + h('span', { class: 'lt-tile-lower' }, L.lower)),
+        h('div', { class: 'lt-tile-letter' }, L.letter, h('span', { class: 'lt-tile-lower' }, L.lower)),
         h('div', { class: 'lt-tile-word' }, L.word || '—'))));
       $app.appendChild(g);
     }

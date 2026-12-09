@@ -3,6 +3,16 @@
 > sw.js 的 `VERSION` 每次发布必须取「严格递增且从未用过」的新值，否则平板命中旧缓存看不到改动。
 > 下面记录每个版本号到底改了什么，避免"版本号跳得快却被当成小修"。
 
+## v1.1.7（P0 热修：字母卡大小写标签整屏显示成 `[object HTMLSpanElement]`）
+- **用户可见形态**（04:18 平板实拍）：字母页 26 张卡整屏是 `G[object ...` 这种巨型乱码，小写字母根本不显示、字压字把卡片撑爆；例词 gift/hat/ink 仍可见
+- **根因**：`L.letter + UI.h('span', …)` —— 字符串加 DOM 元素触发强制转字符串，得到 `"G[object HTMLSpanElement]"`，那个小写 span 也永远进不了 DOM。两处同写法：`js/letters.js:97`（字母列表页）、`js/app.js:1130`（收藏页的字母宫格）。修法＝两个子节点分开传，不相加
+- **归属（不甩错）**：`1c664da` 字母模块 v1.0.10 引入，`3c83614` A组UX v1.1.0 又复制了一份进 app.js；**与本轮 v1.1.5 底色、v1.1.6 跟读无关**，线上 v1.1.5/v1.1.6 均已带病发布（线上 grep 到该相加写法实证）
+- **pre-fix 真跑复现**（常驻工装 `verify-object-concat.mjs`，遍历 12 个页面）：字母列表页 `document.body.innerText` 命中 26 处 `[object `、26 张 tile 的 `.lt-tile-letter` 文本全为 `A[object HTMLSpanElement]`；收藏页（预置 2 个收藏字母）命中 2 处。字母详情页 0 命中（`lt-hero-lower` 本就是分离子节点，写法正确）
+- **post-fix**：12 页命中总数 0；26 张 tile 文本全部匹配 `/^([A-Z][a-z])$/`（`Aa`…`Zz`），收藏页 2 张同样干净；截图排版恢复正常（大写主字＋小写次字＋例词一行）
+- **同类写法全仓扫过**：`grep -rnE "\b[A-Za-z_.]+ *\+ *(UI\.)?h\(" js/*.js` 仅这两处，无第三处
+- **常驻断言**：`verify-object-concat.mjs` 从此每轮回归必跑——断言「渲染文本里不得出现 `[object `」＋「字母 tile 必须形如大小写两字符」，防同类拼接再上线
+- 版本 `jiale-v1.1.6`→**v1.1.7**（app.js 与 sw.js 同步；原定热修用 v1.1.6，但 v1.1.6 已被跟读那刀占用并发布，按「版本号严格递增且从未用过」规矩另取新值，否则平板不弃缓存）
+
 ## v1.1.6（跟读按钮改真 toggle + 换内容即停，循环不再跨页存活）
 - **根因（用户实测定位，本轮复核一致）**：`js/app.js` 单词/句子两处跟读 onclick 只有 `Audio.setRepeat(true)`——只有开没有关；全仓唯一关闭入口是播放坞 `#dock-repeat`，用户够不着。`js/audio.js` 的 `repeat` 是模块级全局且不随路由复位，切页/切下一个词后仍为 true → 上一条无限重播。字母 `js/letters.js:224` 走**同一条 AppAudio repeat 通道**（实测 `getCurrent().kind='letter-word'`），同病，不是"没事"。
 - **pre-fix 真跑复现**（本机 chromium 141 可解码 mp3，w0001 dur=1.488s，循环次数=真实 `HTMLMediaElement.play` 调用计数，非合成事件）：
