@@ -7,7 +7,7 @@
   var Audio = window.AppAudio;
   var NativeAudio = window.Audio;
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v1.1.4';
+  var APP_VERSION = 'jiale-v1.1.5';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
@@ -80,6 +80,31 @@
   }
 
   /* 收藏 / 已学会 通用按钮（四类行为与视觉完全一致，点后立即改文案，不靠 aria-pressed 单独驱动） */
+  /* ---------- 卡片学习态底色 ----------
+   * 挂在卡片根元素（.card / .detail-hero）上的 is-learned / is-fav，由 Data.isDone / Data.isFav
+   * （localStorage 持久化）驱动，跟 playBtn 那一闪而过的 .is-done（1.2s 后摘掉）是两回事。
+   * 绑定表随 render() 重置，避免旧 DOM 的钩子堆积；点按钮后 refreshStateClasses() 让当前屏
+   * 上所有已绑元素即时改底色——含「取消学会」的即时回退，不依赖重新进页。
+   */
+  var _stateHooks = [];
+  function syncStateClass(el, kind, id) {
+    if (!el) return;
+    el.classList.toggle('is-learned', !!Data.isDone(kind, id));
+    el.classList.toggle('is-fav', !!Data.isFav(kind, id));
+  }
+  function bindStateClass(el, kind, id) {
+    if (!el || !id) return el;
+    el.setAttribute('data-s-kind', kind);
+    el.setAttribute('data-s-id', id);
+    _stateHooks.push([el, kind, id]);
+    syncStateClass(el, kind, id);
+    return el;
+  }
+  function refreshStateClasses() {
+    for (var i = 0; i < _stateHooks.length; i++) {
+      try { syncStateClass(_stateHooks[i][0], _stateHooks[i][1], _stateHooks[i][2]); } catch (_) {}
+    }
+  }
   function mkFavBtn(kind, id) {
     var on = Data.isFav(kind, id);
     var b = h('button', { class: 'btn btn-fav', 'aria-pressed': on ? 'true' : 'false' },
@@ -88,6 +113,7 @@
       var v = Data.toggleFav(kind, id);
       e.currentTarget.setAttribute('aria-pressed', v ? 'true' : 'false');
       e.currentTarget.textContent = v ? '⭐ 已收藏' : '☆ 收藏';
+      refreshStateClasses();
       toast(v ? '已收藏' : '已取消收藏');
     };
     return b;
@@ -100,6 +126,7 @@
       var v = Data.toggleDone(kind, id);
       e.currentTarget.setAttribute('aria-pressed', v ? 'true' : 'false');
       e.currentTarget.textContent = v ? doneText : todoText;
+      refreshStateClasses();
       toast(v ? ('已' + (noun || '学会') + ' 🎉') : ('已取消' + (noun || '学会')));
     };
     return b;
@@ -129,6 +156,7 @@
 
   async function render() {
     clear($app);
+    _stateHooks = [];                    // 换屏即丢弃旧卡片的状态钩子
     scrollTop();
     if (window.Letters && Letters.clearTimers) { try { Letters.clearTimers(); } catch (_) {} }
     // file:// 兜底横幅
@@ -366,13 +394,13 @@
     const tags = h('div', { class: 'tags' });
     if (w.grade) tags.appendChild(h('span', { class: 'tag' }, w.grade + ' 年级'));
     if (w.topicCode && TOPIC_META[w.topicCode]) tags.appendChild(h('span', { class: 'tag' }, TOPIC_META[w.topicCode].label));
-    return h('button', { class: 'card', onclick: () => go('word', { id: w.id }) },
+    return bindStateClass(h('button', { class: 'card', onclick: () => go('word', { id: w.id }) },
       visual,
       h('div', { class: 'word' }, w.word),
       w.phonetic ? h('div', { class: 'phon' }, w.phonetic) : null,
       h('div', { class: 'zh' }, truncate(w.translation || w.zh || '', 26)),
       tags,
-    );
+    ), 'words', w.id);
   }
   function truncate(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
 
@@ -389,7 +417,7 @@
     // 主显：真图→兜底SVG→emoji（无真图时仍 emoji 为主，见 wordVisual）
     const heroVisual = h('div', { class: 'visual' }, wordVisual(w, 'visual-img'));
 
-    const hero = h('div', { class: 'detail-hero' },
+    const hero = bindStateClass(h('div', { class: 'detail-hero' },
       heroVisual,
       h('div', { class: 'body' },
         h('div', { class: 'word' }, w.word),
@@ -405,7 +433,7 @@
           mkDoneBtn('words', id, '✓ 已学会', '○ 标记学会', '学会'),
         )
       )
-    );
+    ), 'words', id);
     $app.appendChild(hero);
 
     // 十项维度
@@ -586,12 +614,12 @@
     const thumb = (s.images && s.images.length)
       ? h('img', { class: 'img', loading: 'lazy', src: s.images[0], alt: '', onerror: (e) => { e.target.replaceWith(h('div', { class: 'em' }, s.sceneEmoji || '💬')); } })
       : h('div', { class: 'em' }, s.sceneEmoji || '💬');
-    return h('button', { class: 'card', onclick: () => go('sentence', { id: s.id }) },
+    return bindStateClass(h('button', { class: 'card', onclick: () => go('sentence', { id: s.id }) },
       thumb,
       h('div', { class: 'word', style: 'font-size:16px;font-weight:600;line-height:1.4;' }, truncate(s.en, 42)),
       h('div', { class: 'zh' }, truncate(s.zh, 30)),
       s.scene ? h('div', { class: 'tags' }, h('span', { class: 'tag' }, s.scene)) : null,
-    );
+    ), 'sentences', s.id);
   }
   async function renderSentence(id) {
     let arr = [];
@@ -600,7 +628,7 @@
     if (!s) { $app.appendChild(h('div', { class: 'empty-state' }, '未找到')); return; }
     Data.markSeen('sentences', id);
     $app.appendChild(h('button', { class: 'btn-back', onclick: () => go('sentences') }, '← 返回语句'));
-    $app.appendChild(h('div', { class: 'detail-hero' },
+    $app.appendChild(bindStateClass(h('div', { class: 'detail-hero' },
       h('div', { class: 'visual' }, sentenceVisual(s)),
       h('div', { class: 'body' },
         h('div', { class: 'word', style: 'font-size:32px;' }, s.en),
@@ -612,7 +640,7 @@
           mkDoneBtn('sentences', id, '✓ 已会', '○ 标记已会', '会'),
         )
       )
-    ));
+    ), 'sentences', id));
     const box = h('div', { class: 'accordion' });
     if (s.keywords && s.keywords.length) {
       box.appendChild(accItem('关键词', h('div', { class: 'chip-list' }, s.keywords.map((k) => h('button', { class: 'chip-word play-btn', onclick: () => Audio.speakReport(k) }, k)))), true);
@@ -637,18 +665,21 @@
       const f = lv && lv !== 'all' ? arr.filter((s) => s.level === lv) : arr;
       clear(wrap);
       const g = h('div', { class: 'grid' });
-      f.forEach((s) => g.appendChild(h('button', { class: 'card', onclick: () => go('story', { id: s.id }) },
-        h('div', { class: 'em' }, s.emoji || '📖'),
-        h('div', { class: 'word', style: 'font-size:18px;' }, truncate(s.title, 20)),
-        h('div', { class: 'zh' }, truncate(s.titleZh || '', 26)),
-        h('div', { class: 'tags' },
-          s.level ? h('span', { class: 'tag' }, 'L' + s.level) : null,
-          (s.lines ? s.lines.length + ' 句' : null),
-        )
-      )));
+      f.forEach((s) => g.appendChild(storyCard(s)));
       wrap.appendChild(g);
     }
     draw('all');
+  }
+  function storyCard(s) {
+    return bindStateClass(h('button', { class: 'card', onclick: () => go('story', { id: s.id }) },
+      h('div', { class: 'em' }, s.emoji || '📖'),
+      h('div', { class: 'word', style: 'font-size:18px;' }, truncate(s.title, 20)),
+      h('div', { class: 'zh' }, truncate(s.titleZh || '', 26)),
+      h('div', { class: 'tags' },
+        s.level ? h('span', { class: 'tag' }, 'L' + s.level) : null,
+        (s.lines ? s.lines.length + ' 句' : null),
+      )
+    ), 'stories', s.id);
   }
   /* ---------- 故事（带动画舞台，缺陷三修复） ---------- */
   // 场景背景 key（CSS 里有对应渐变/装饰）：优先用数据里的 s.scene（批量脚本写入），回落到 emoji 推导
@@ -699,7 +730,7 @@
     try { (s.lines || []).forEach(function (l, idx) { if (l.image) { var im = new Image(); im.src = l.image; } }); } catch (_) {}
     $app.appendChild(h('button', { class: 'btn-back', onclick: () => go('stories') }, '← 返回故事'));
 
-    $app.appendChild(h('div', { class: 'detail-hero' },
+    $app.appendChild(bindStateClass(h('div', { class: 'detail-hero' },
       h('div', { class: 'visual' }, s.emoji || '📖'),
       h('div', { class: 'body' },
         h('div', { class: 'word', style: 'font-size:32px;' }, s.title),
@@ -711,7 +742,7 @@
           h('button', { class: 'btn warn', onclick: () => showQuiz(s) }, '✏️ 小测'),
         )
       )
-    ));
+    ), 'stories', id));
 
     // ===== 动画舞台 =====
     const stage = h('div', { class: 'story-stage ' + sceneOf(s), id: 'story-stage' });

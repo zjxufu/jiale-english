@@ -27,6 +27,17 @@
   --fs-big: 56px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bot: env(safe-area-inset-bottom, 0px);
+  /* 卡片学习态底色：由既有主色派生，绝不新造色值。
+   * 首选 color-mix（把 --good / --accent 按比例混进卡片底色 --panel，深浅色方案都自动跟随）；
+   * 内核不支持 color-mix 时退到同色的低透明度叠加（下面 @supports 里才覆盖，旧内核看不到 color-mix 字样）。 */
+  --tint-learned: rgba(33, 181, 115, .22);   /* == --good #21b573 的浅底叠加 */
+  --tint-fav: rgba(255, 143, 60, .22);       /* == --accent #ff8f3c 的浅底叠加 */
+}
+@supports (background-color: color-mix(in srgb, red 10%, white)) {
+  :root {
+    --tint-learned: color-mix(in srgb, var(--good) 20%, var(--panel));
+    --tint-fav: color-mix(in srgb, var(--accent) 20%, var(--panel));
+  }
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body {
@@ -125,11 +136,13 @@ main {
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
 }
 .card {
+  position: relative;            /* 状态角标定位父级（is-learned / is-fav chip） */
+  color: var(--ink);             /* .card 是 <button>，浏览器不继承 color：深色方案下标题会掉成纯黑压深底（实测 rgb(0,0,0) vs #162428 ≈1.1:1），必须显式给墨色 */
   background: var(--panel); border-radius: var(--radius);
   padding: 14px; box-shadow: var(--shadow); border: 0; cursor: pointer;
   min-height: 140px; text-align: left;
   display: flex; flex-direction: column; gap: 6px;
-  transition: transform .12s ease;
+  transition: transform .12s ease, background-color .18s ease;
 }
 .card:active { transform: scale(0.97); }
 .card .em { font-size: 42px; line-height: 1; }
@@ -142,6 +155,29 @@ main {
   background: var(--panel-2); color: var(--ink-2); font-size: 12px;
   padding: 2px 8px; border-radius: 8px;
 }
+
+/* ---- 学习态底色（is-learned / is-fav 由 Data.isDone / Data.isFav 持久化驱动，见 app.js bindStateClass）
+ * 三种态整块浅底，一眼可辨：绿底＝已学会｜橙底＝只收藏没学｜白底＝都没标。
+ * 不是 playBtn 那一闪的 .is-done，也不只靠边框/对勾变色。列表卡与详情 hero 用同一组规则。 */
+.card.is-learned, .detail-hero.is-learned { background-color: var(--tint-learned); }
+.card.is-fav:not(.is-learned), .detail-hero.is-fav:not(.is-learned) { background-color: var(--tint-fav); }
+/* 角标：颜色之外再给一个字面说明，避免家长记不住「绿=学会」，也照顾辨色力弱的孩子。
+ * 底用 --panel、字用 --ink（浅深两套都 ≥13:1，且随 prefers-color-scheme 自动翻转），
+ * 只用描边表达状态色——比白字压 --good（仅 2.65:1）可读得多。 */
+.card.is-learned::after, .detail-hero.is-learned::after,
+.card.is-fav:not(.is-learned)::after, .detail-hero.is-fav:not(.is-learned)::after {
+  position: absolute; top: 8px; right: 8px; z-index: 1;
+  font-size: 13px; font-weight: 800; line-height: 1; white-space: nowrap;
+  padding: 6px 10px; border-radius: 999px;
+  background: var(--panel); color: var(--ink);
+  box-shadow: var(--shadow);
+}
+.card.is-learned::after, .detail-hero.is-learned::after { content: '✓ 已学会'; box-shadow: var(--shadow), inset 0 0 0 2px var(--good); }
+.card.is-learned.is-fav::after, .detail-hero.is-learned.is-fav::after { content: '✓ 已学会 ⭐'; }
+.card.is-fav:not(.is-learned)::after, .detail-hero.is-fav:not(.is-learned)::after { content: '⭐ 收藏'; box-shadow: var(--shadow), inset 0 0 0 2px var(--accent); }
+/* 详情 hero 的标题行要给角标让位，长句（32px）否则会钻到角标底下 */
+.detail-hero.is-learned .word, .detail-hero.is-fav .word { padding-right: 120px; }
+@media (prefers-reduced-motion: reduce) { .card { transition: transform .12s ease; } }
 
 /* 分页 / 加载更多 */
 .pager { display: flex; gap: 10px; align-items: center; justify-content: center; margin-top: 20px; }
@@ -158,8 +194,10 @@ main {
   display: flex; flex-direction: column; gap: 16px;
 }
 .detail-hero {
+  position: relative;            /* 状态角标定位父级（与 .card 同规则） */
   background: var(--panel); border-radius: var(--radius); padding: 20px;
   box-shadow: var(--shadow); display: flex; gap: 20px; align-items: center;
+  transition: background-color .18s ease;
 }
 .detail-hero .visual {
   width: 140px; height: 140px; border-radius: var(--radius);
@@ -517,7 +555,7 @@ main {
 .lt-tile-lower { font-size: 24px; margin-left: 4px; color: var(--brand-2); }
 .lt-tile-word { font-size: 13px; color: var(--ink-2); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lt-tile-flag { position: absolute; margin-left: 56px; color: var(--good); font-weight: 700; }
-.lt-tile.is-done { border-color: var(--good); }
+.lt-tile.is-done { border-color: var(--good); background-color: var(--tint-learned); }
 .lt-tile.is-seen .lt-tile-letter { color: var(--brand-2); }
 
 .lt-nav { display: flex; align-items: center; justify-content: space-between; margin: 6px 0 12px; }

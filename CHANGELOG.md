@@ -3,6 +3,17 @@
 > sw.js 的 `VERSION` 每次发布必须取「严格递增且从未用过」的新值，否则平板命中旧缓存看不到改动。
 > 下面记录每个版本号到底改了什么，避免"版本号跳得快却被当成小修"。
 
+## v1.1.5（卡片按「已学会 / 已收藏」持久态整块换底色，一眼可辨）
+- **缺口**：此前只有按钮上色（`.btn-done[aria-pressed=true]` / `.btn-fav[aria-pressed=true]`），卡片容器没有任何学过/未学的底色区分；字母的 `.lt-tile.is-done` 只改 border-color。pre-fix 真跑复现：三模块「已学会+收藏 / 只收藏 / 没标」三张卡 `getComputedStyle().backgroundColor` 全为 `rgb(255,255,255)`，态间亮度对比 1.0（=无区分）
+- **状态类**（`js/app.js`）：新增 `bindStateClass/syncStateClass/refreshStateClasses`，在卡片根元素挂 `is-learned` / `is-fav`，取值走 `Data.isDone` / `Data.isFav`（localStorage 持久化），**不是** playBtn 那一闪 1.2s 即摘的 `.is-done`；绑定表随 `render()` 重置防泄漏。接入 6 个点：`wordCard`/`sentCard`/新抽出的 `storyCard`（列表页）+ 单词/语句/故事三处 `.detail-hero`（详情页）。`mkDoneBtn`/`mkFavBtn` 点击后调 `refreshStateClasses()`，取消学会即时回退（实测 `is-learned is-fav`→`is-fav`→无态类，底色 绿→橙→白）
+- **底色**（`css/style.css`）：`--tint-learned` / `--tint-fav` 只用既有变量派生（`color-mix(in srgb, var(--good) 20%, var(--panel))`，橙同理用 `--accent`），不新造色值；`@supports` 外先给 `rgba(--good/--accent, .22)` 兜底给不支持 color-mix 的旧内核。实测浅色：已学 `rgb(211,240,227)`｜只收藏 `rgb(255,233,216)`｜没标 `rgb(255,255,255)`；深色：`rgb(24,65,55)`｜`rgb(69,57,44)`｜`rgb(22,36,40)`
+- **角标**：整块底色之外再加 `::after` 字面胶囊「✓ 已学会 / ✓ 已学会 ⭐ / ⭐ 收藏」，家长不用记「绿=学会」，辨色力弱也读得出；胶囊底 `--panel`＋字 `--ink`（浅深两套实测 14.89:1，比白字压 `--good` 的 2.65:1 好得多）。`.card`/`.detail-hero` 补 `position:relative`（否则 `::after` 挂到文档坐标，详情页角标曾跑到屏外——本轮实测踩到并修）；`.detail-hero .word` 让位 120px，37 字符最长句实测文字右缘距角标左缘余 39px 不压字
+- **顺带纠一处旧缺陷**：`.card` 是 `<button>`，浏览器不继承 `color`，实测两套方案标题都是 `rgb(0,0,0)`——深色方案下黑压深底约 1.1:1 几乎不可读（改动前就存在，但会拖垮新底色可读性），补 `color: var(--ink)`；卡内 `.word` 于三态底 12.31/12.66/14.89，`.zh` 4.56/4.69/5.52（均过 AA）
+- **字母**：`letters.js` 是独立组件（`.lt-tile`），本轮**只加 CSS 一条**（`.lt-tile.is-done` 补 `background-color: var(--tint-learned)`，原 border 保留），不动其 JS；实测已学 `rgb(211,240,227)` vs 未学 `rgb(255,255,255)`。收藏页里的字母宫格仍未带态类（旧行为，未扩范围）
+- **回归**：切模块 `$app.scrollTop=0` 归位仍生效（实测切 tab 后 scrollTop 0）；单词全量 1000 卡不分页（`#word-list .card`=1000、无 pager 按钮、渲染 329–566ms）；`python3 tools/qc.py` exit 0 全闸门绿，`qc-report.json` 与改前逐字段 diff=0
+- 版本 `jiale-v1.1.4`→**v1.1.5**（`js/app.js` APP_VERSION 与 `sw.js` VERSION 同步，强制手机弃旧 CSS 缓存）
+- **待真机**：本机用 chromium 141 headless 取证（含深色方案、跨进程 localStorage 重现、无 color-mix 降级副本三轮）；OPPO 平板 HeyTapBrowser（Chrome 115 内核，支持 color-mix）真机目测仍待用户回话确认
+
 ## v1.1.3（离线下载器健壮化：jsDelivr 大文件会卡死 → 探测选源+超时+ETA）
 - **纠 jsDelivr 前提**（主控 13:1x 实测）：jsDelivr 只在小请求省 RTT，大文件会 0 字节卡死（story-2.zip 26.6MB 在 fastly 45s 拿 0 字节，Pages 同窗口 0.13MB/s）→ 之前"快源优先"对整包批量拉是错的
 - `js/offline.js` 重写：① 先 3 秒小 Range 探测选可用源，探测失败默认 Pages（不写死快源优先）；② 每源首字节/相邻块超时 6s + 整体超时，卡住即弃并**切另一源**；③ 进度显示 已下/总 MB、KB/s、**预计剩余 ETA**、换源原因（不空转、不静默）；④ 默认只下「常用」分类（word/example/sentence/phrase/letter≈47MB），story 两只包 66MB 单独按钮按需（故事占 65% 不强制）
