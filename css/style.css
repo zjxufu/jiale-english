@@ -232,6 +232,14 @@ main {
   display: inline-flex; align-items: center; gap: 6px;
 }
 
+/* 详情页「上一个 / 下一个」行：单词·语句·故事·字母四类共用同一组件 */
+.nav-row { display: flex; align-items: center; gap: 10px; margin: 6px 0 12px; flex-wrap: wrap; }
+.nav-row .nav-step { min-width: 120px; }
+.nav-row .nav-pos { font-size: 15px; font-weight: 700; color: var(--ink-2); margin: 0 auto; }
+.nav-row .nav-note { width: 100%; font-size: 13px; color: var(--ink-2); }
+.nav-step[disabled] { background: var(--panel-2); color: var(--ink-2); opacity: .5; cursor: not-allowed; }
+.nav-step[disabled]:active { transform: none; }
+
 /* 折叠面板（十项维度） */
 .accordion { background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
 .acc-item + .acc-item { border-top: 1px solid var(--line); }

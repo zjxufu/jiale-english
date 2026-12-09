@@ -7,7 +7,7 @@
   var Audio = window.AppAudio;
   var NativeAudio = window.Audio;
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v1.1.7';
+  var APP_VERSION = 'jiale-v1.1.8';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
@@ -85,6 +85,77 @@
     try { if (Audio.isRepeat()) Audio.setRepeat(false); } catch (_) {}
     try { if (typeof stopStoryPlaylist === 'function') stopStoryPlaylist(); } catch (_) {}
     try { Audio.stop(); } catch (_) {}
+  }
+
+  /* ---------- 列表现场：实际渲染顺序 + 滚动位置 ----------
+   * 取序只认「离开列表那一刻 DOM 里真正渲染出来的卡片顺序」（含筛选/搜索结果），
+   * 绝不退回 Data 的全量序——筛选态下全量序会让前后跳错条目。
+   * 顺序按 kind 分桶（收藏页同时含单词与字母，故按卡片自带的 data-s-kind 归类）；
+   * 滚动位置按列表路由名分桶。拿不到序时按钮禁用并写明原因，不静默瞎跳。
+   */
+  var listOrders = {};
+  var listScroll = {};
+  var LIST_ROUTES = { words: 1, sentences: 1, stories: 1, letters: 1, favorites: 1 };
+  var KIND_OF_ROUTE = { word: 'words', sentence: 'sentences', story: 'stories', letter: 'letters' };
+  var ROUTE_OF_KIND = { words: 'word', sentences: 'sentence', stories: 'story', letters: 'letter' };
+  var pendingScroll = null;
+
+  function captureListContext() {
+    var nodes = $app.querySelectorAll('[data-s-id]');
+    if (!nodes.length) return;                     // 详情页没有列表卡片：保留上一次抓到的序
+    var byKind = {};
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute('data-s-kind'), id = nodes[i].getAttribute('data-s-id');
+      if (!k || !id) continue;
+      (byKind[k] = byKind[k] || []).push(id);
+    }
+    Object.keys(byKind).forEach(function (k) { listOrders[k] = byKind[k]; });
+  }
+  function applyScroll(y) {
+    try { $app.scrollTop = y; } catch (_) {}       // 真实滚动容器是 main#app（window.scrollTo 对本页无效）
+    try { if (document.scrollingElement) document.scrollingElement.scrollTop = y; } catch (_) {}
+  }
+  function applyPendingScroll() { if (pendingScroll != null) applyScroll(pendingScroll); }
+  function neighbour(kind, id, dir) {
+    var ord = listOrders[kind];
+    if (!ord || !ord.length) return { err: 'no-order' };
+    var i = ord.indexOf(id);
+    if (i < 0) return { err: 'not-in-order', total: ord.length };
+    var j = i + dir;
+    if (j < 0 || j >= ord.length) return { edge: true, index: i, total: ord.length };
+    return { id: ord[j], index: j, total: ord.length };
+  }
+  /* 详情页「上一个 / 下一个」：与点卡片走同一条 go(详情,{id})，
+   * 于是收藏/已学会刷态、跟读停播、底色态类都自动跟着对。 */
+  function mkNavRow(kind, id, o) {
+    o = o || {};
+    var row = h('div', { class: 'nav-row' + (o.cls ? ' ' + o.cls : '') });
+    var prev = neighbour(kind, id, -1), next = neighbour(kind, id, 1);
+    function mkStep(dir, res, label) {
+      var b = h('button', { class: 'btn secondary nav-step', 'data-role': dir < 0 ? 'nav-prev' : 'nav-next', 'aria-label': label },
+        (dir < 0 ? '← 上一个' : '下一个 →'));
+      if (o.labelOf && res.id) b.textContent = dir < 0 ? '← ' + o.labelOf(res.id) : o.labelOf(res.id) + ' →';
+      if (res.err || res.edge) {
+        b.disabled = true;
+        b.setAttribute('aria-disabled', 'true');
+        b.title = res.err === 'no-order' ? '没拿到当前列表的显示顺序，暂时无法定位' + label
+          : res.err === 'not-in-order' ? '这条不是从列表点进来的，暂时无法定位' + label
+            : (dir < 0 ? '已经是第一个' : '已经是最后一个');
+      } else {
+        b.title = label;
+        b.onclick = function () { go(ROUTE_OF_KIND[kind], { id: res.id }); };
+      }
+      return b;
+    }
+    var ord = listOrders[kind] || [];
+    var idx = ord.indexOf(id);
+    var pos = (idx >= 0 && ord.length) ? ((idx + 1) + ' / ' + ord.length) : '— / —';
+    row.appendChild(mkStep(-1, prev, '上一个'));
+    row.appendChild(h('span', { class: 'nav-pos', 'data-role': 'nav-pos' }, pos));
+    row.appendChild(mkStep(1, next, '下一个'));
+    if (prev.err || next.err) row.appendChild(h('span', { class: 'nav-note' },
+      (prev.err === 'no-order' || next.err === 'no-order') ? '（没拿到列表显示顺序，前后暂不可用）' : '（这条不是从列表点进来的，前后暂不可用）'));
+    return row;
   }
 
   /* 播放按钮状态反馈（缺陷：按下态曾被 stop 自抹 + start 无分支导致状态真空） */
@@ -195,12 +266,20 @@
     try { window.scrollTo(0, 0); } catch (_) {}
   }
 
-  async function go(name, params) {
+  async function go(name, params, o) {
+    o = o || {};
+    var from = route.name;
+    if (LIST_ROUTES[from]) listScroll[from] = $app.scrollTop;   // 离开列表：先记下看到哪儿了
+    if (from !== name) captureListContext();                    // 趁旧列表还在 DOM 里抓真实渲染序
     route = { name, params: params || {} };
     setNavActive(name === 'word' ? 'words' : name === 'sentence' ? 'sentences' : name === 'story' ? 'stories' : name === 'letter' ? 'letters' : name);
+    pendingScroll = null;
+    // 两条规则分开：切模块 tab 一律归位（用户明确要过）；只有「返回列表」才恢复上次位置
+    if (!o.resetScroll && LIST_ROUTES[name] && typeof listScroll[name] === 'number') pendingScroll = listScroll[name];
     scrollTop();                       // 先归位，内容再流式填充
     await render();                    // 等分片/数据加载、DOM 建完
-    scrollTop();                       // 高度长出来后再归位一次（切 tab/返回上级都生效）
+    if (pendingScroll != null) applyPendingScroll();   // 同步列表在这里落位；分帧列表由 onDone 再落一次
+    else scrollTop();                  // 高度长出来后再归位一次（切 tab/进详情都生效）
   }
 
   async function render() {
@@ -368,7 +447,7 @@
     $app.appendChild(bar);
     const listWrap = h('div', { id: 'word-list' });
     $app.appendChild(listWrap);
-    renderWordsList(words);
+    renderWordsList(words, applyPendingScroll);
   }
   function mkSelect(label, options, value, onChange, fmt) {
     const sel = h('select', { 'aria-label': label, onchange: (e) => onChange(e.target.value) });
@@ -387,7 +466,7 @@
       return true;
     });
   }
-  function renderWordsList(words) {
+  function renderWordsList(words, onDone) {
     const wrap = document.getElementById('word-list');
     if (!wrap) return;
     const filtered = filterWords(words);
@@ -396,7 +475,7 @@
     const info = h('div', { class: 'info', style: 'text-align:center;color:var(--ink-2);margin-top:12px;' }, '');
     wrap.appendChild(grid); wrap.appendChild(info);
     const total = filtered.length;
-    if (!total) { info.textContent = '没有符合条件的词'; return; }
+    if (!total) { info.textContent = '没有符合条件的词'; if (onDone) onDone(); return; }
     // 全量渲染（已去掉分页按钮），分帧 append 防卡顿；图片走 loading=lazy
     const t0 = (window.performance && performance.now) ? performance.now() : Date.now();
     let i = 0; const CHUNK = 120;
@@ -411,6 +490,7 @@
         const ms = Math.round(t1 - t0);
         info.textContent = '共 ' + total + ' 词 · 渲染 ' + ms + 'ms';
         try { window.__jleRenderMs = ms; window.__jleRenderCount = total; } catch (_) {}
+        if (onDone) onDone();          // 分帧建完才落滚动位（早落会被没长够的高度夹住）
       }
     }
     requestAnimationFrame(step);
@@ -463,6 +543,7 @@
     if (Audio.prefetchMany) Audio.prefetchMany([w.audioWord, w.audioExample].filter(Boolean));
     const back = h('button', { class: 'btn-back', onclick: () => go('words') }, '← 返回单词');
     $app.appendChild(back);
+    $app.appendChild(mkNavRow('words', id));      // 上一个/下一个：走与点卡片同一条 go('word',{id})
 
     // 主显：真图→兜底SVG→emoji（无真图时仍 emoji 为主，见 wordVisual）
     const heroVisual = h('div', { class: 'visual' }, wordVisual(w, 'visual-img'));
@@ -623,7 +704,7 @@
     );
     $app.appendChild(bar);
     const wrap = h('div', { id: 'sent-list' }); $app.appendChild(wrap);
-    function drawList() {
+    function drawList(onDone) {
       const f = arr.filter((s) => {
         if (sentFilter.scene !== 'all' && s.scene !== sentFilter.scene) return false;
         if (sentFilter.q) {
@@ -643,10 +724,10 @@
         for (; i < n; i++) frag.appendChild(sentCard(f[i]));
         g.appendChild(frag);
         if (i < total) requestAnimationFrame(step);
-        else wrap.appendChild(h('div', { class: 'info', style: 'text-align:center;color:var(--ink-2);margin-top:12px;' }, '共 ' + total + ' 句'));
+        else { wrap.appendChild(h('div', { class: 'info', style: 'text-align:center;color:var(--ink-2);margin-top:12px;' }, '共 ' + total + ' 句')); if (onDone) onDone(); }
       })();
     }
-    drawList();
+    drawList(applyPendingScroll);
   }
   // 语句组合图：s.images 为 [主图, 细节图2, 细节图3]（1-3 张），逐张 onerror 降级，全失败回落 sceneEmoji
   function sentenceVisual(s) {
@@ -678,6 +759,7 @@
     if (!s) { $app.appendChild(h('div', { class: 'empty-state' }, '未找到')); return; }
     Data.markSeen('sentences', id);
     $app.appendChild(h('button', { class: 'btn-back', onclick: () => go('sentences') }, '← 返回语句'));
+    $app.appendChild(mkNavRow('sentences', id));
     $app.appendChild(bindStateClass(h('div', { class: 'detail-hero' },
       h('div', { class: 'visual' }, sentenceVisual(s)),
       h('div', { class: 'body' },
@@ -711,14 +793,15 @@
     const box = h('div', { class: 'filters' }, mkSelect('难度', levels, 'all', (v) => { draw(v); }));
     $app.appendChild(box);
     const wrap = h('div', { id: 'story-list' }); $app.appendChild(wrap);
-    function draw(lv) {
+    function draw(lv, onDone) {
       const f = lv && lv !== 'all' ? arr.filter((s) => s.level === lv) : arr;
       clear(wrap);
       const g = h('div', { class: 'grid' });
       f.forEach((s) => g.appendChild(storyCard(s)));
       wrap.appendChild(g);
+      if (onDone) onDone();                 // 故事列表同步建完，可直接落位
     }
-    draw('all');
+    draw('all', applyPendingScroll);
   }
   function storyCard(s) {
     return bindStateClass(h('button', { class: 'card', onclick: () => go('story', { id: s.id }) },
@@ -779,6 +862,7 @@
     // 预取每句插图，通听时换图不空等（图片走 SW 媒体缓存）
     try { (s.lines || []).forEach(function (l, idx) { if (l.image) { var im = new Image(); im.src = l.image; } }); } catch (_) {}
     $app.appendChild(h('button', { class: 'btn-back', onclick: () => go('stories') }, '← 返回故事'));
+    $app.appendChild(mkNavRow('stories', id));
 
     $app.appendChild(bindStateClass(h('div', { class: 'detail-hero' },
       h('div', { class: 'visual' }, s.emoji || '📖'),
@@ -1126,7 +1210,7 @@
       const list = favs.letters.map((id) => larr.find((x) => x.id === id)).filter(Boolean);
       $app.appendChild(h('h3', null, '字母'));
       const g = h('div', { class: 'lt-grid' });
-      list.forEach((L) => g.appendChild(h('button', { class: 'lt-tile', onclick: () => go('letter', { id: L.id }) },
+      list.forEach((L) => g.appendChild(h('button', { class: 'lt-tile', 'data-s-kind': 'letters', 'data-s-id': L.id, onclick: () => go('letter', { id: L.id }) },
         h('div', { class: 'lt-tile-letter' }, L.letter, h('span', { class: 'lt-tile-lower' }, L.lower)),
         h('div', { class: 'lt-tile-word' }, L.word || '—'))));
       $app.appendChild(g);
@@ -1227,30 +1311,30 @@
   /* ---------- 事件绑定 ---------- */
   function bindNav() {
     document.querySelectorAll('[data-nav]').forEach((b) => {
-      b.addEventListener('click', () => go(b.dataset.nav));
+      // 顶部 tab＝切模块，一律归位（resetScroll），不与「返回列表恢复位置」互相打架
+      b.addEventListener('click', () => go(b.dataset.nav, {}, { resetScroll: true }));
     });
-    // 滑动切词：左右滑（简单阈值）
+    // 滑动切条：左右滑（简单阈值）。取序与按钮共用 neighbour()＝当前实际渲染序，不再用全量序
     let x0 = null;
     $app.addEventListener('touchstart', (e) => { if (e.touches.length === 1) x0 = e.touches[0].clientX; }, { passive: true });
     $app.addEventListener('touchend', (e) => {
       if (x0 == null) return;
       const dx = (e.changedTouches[0].clientX - x0);
-      if (Math.abs(dx) > 60 && route.name === 'word') {
-        // 切上/下一个词
-        const all = Array.from(Data.State.words.byId.values());
-        if (!all.length) return;
-        const i = all.findIndex((w) => w.id === route.params.id);
-        if (i < 0) return;
-        const ni = Math.max(0, Math.min(all.length - 1, i + (dx < 0 ? 1 : -1)));
-        go('word', { id: all[ni].id });
-      }
       x0 = null;
+      if (Math.abs(dx) <= 60) return;
+      const kind = KIND_OF_ROUTE[route.name];
+      if (!kind || !route.params.id) return;
+      const r = neighbour(kind, route.params.id, dx < 0 ? 1 : -1);
+      if (r.id) go(ROUTE_OF_KIND[kind], { id: r.id });        // 首/尾或拿不到序→不动，不绕回
     }, { passive: true });
   }
 
   /* ---------- 启动 ---------- */
-  // 供 letters.js 复用同一套跟读按钮与刷态函数（同一事实源，不各画各的）；模块内部辅助，非公开 API
-  window.JLE = { mkRepeatBtn: mkRepeatBtn, paintAllRepBtns: paintAllRepBtns, playBtn: playBtn };
+  // 供 letters.js 复用同一套跟读按钮 / 前后切换行 / 现场抓取（同一事实源，不各画各的）；模块内部辅助，非公开 API
+  window.JLE = {
+    mkRepeatBtn: mkRepeatBtn, paintAllRepBtns: paintAllRepBtns, playBtn: playBtn,
+    mkNavRow: mkNavRow, captureListContext: captureListContext,
+  };
 
   function boot() {
     bindNav(); bindDock();

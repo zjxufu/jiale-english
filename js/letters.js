@@ -93,7 +93,7 @@
     arr.forEach(function (L, idx) {
       var done = Data.isDone('letters', L.id);
       var seen = !!(Data.State.progress.seen.letters || {})[L.id];
-      var tile = UI.h('button', { class: 'lt-tile' + (done ? ' is-done' : seen ? ' is-seen' : ''), onclick: function () { go('letter', { id: L.id }); } },
+      var tile = UI.h('button', { class: 'lt-tile' + (done ? ' is-done' : seen ? ' is-seen' : ''), 'data-s-kind': 'letters', 'data-s-id': L.id, onclick: function () { go('letter', { id: L.id }); } },
         UI.h('div', { class: 'lt-tile-letter' }, L.letter, UI.h('span', { class: 'lt-tile-lower' }, L.lower)),
         UI.h('div', { class: 'lt-tile-word' }, L.word ? (L.word) : (L.pendingImage ? '🔜' : '—')),
         done ? UI.h('div', { class: 'lt-tile-flag' }, '✓') : null
@@ -114,14 +114,13 @@
 
     app.appendChild(UI.h('button', { class: 'btn-back', onclick: function () { go('letters'); } }, '← 返回字母表'));
 
-    // 上下字母导航
-    var idx = arr.indexOf(L);
-    var navRow = UI.h('div', { class: 'lt-nav' },
-      idx > 0 ? UI.h('button', { class: 'btn secondary lt-step', onclick: function () { go('letter', { id: arr[idx - 1].id }); } }, '← ' + arr[idx - 1].letter) : UI.h('span', { class: 'lt-step-sp' }),
-      UI.h('span', { class: 'lt-pos' }, (idx + 1) + ' / ' + arr.length),
-      idx < arr.length - 1 ? UI.h('button', { class: 'btn secondary lt-step', onclick: function () { go('letter', { id: arr[idx + 1].id }); } }, arr[idx + 1].letter + ' →') : UI.h('span', { class: 'lt-step-sp' })
-    );
-    app.appendChild(navRow);
+    // 上/下字母导航：与单词·句子·故事共用同一套前后切换组件——
+    // 取序源＝离开字母表那一刻 DOM 里真实渲染出来的顺序（不再是数据数组序），首/尾禁用不绕回
+    var byId = {}; arr.forEach(function (x) { byId[x.id] = x; });
+    app.appendChild(global.JLE.mkNavRow('letters', id, {
+      cls: 'lt-nav',
+      labelOf: function (nid) { return (byId[nid] && byId[nid].letter) || nid; },
+    }));
 
     var vb = meta();
     // 大字大小写对照（静态显示，非动画）

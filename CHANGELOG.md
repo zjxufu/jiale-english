@@ -3,6 +3,20 @@
 > sw.js 的 `VERSION` 每次发布必须取「严格递增且从未用过」的新值，否则平板命中旧缓存看不到改动。
 > 下面记录每个版本号到底改了什么，避免"版本号跳得快却被当成小修"。
 
+## v1.1.8（详情页加「上一个 / 下一个」+ 返回列表恢复滚动位置）
+- **用户诉求**：详情页只有左上角返回，没有前后切换；返回后列表又跳回最顶部，得重新翻找。以单词为例，句子/故事/字母同样办
+- **pre-fix 真跑复现**（`verify-nav.mjs` 八项断言）：四类详情页 `[data-role=nav-prev/nav-next]` 全部不存在（prev/next=None）；单词列表滚到 `scrollTop=3200` 点进详情再点返回 → **回到 0**（差 -3200）；筛选剩 5 条时「下一条」无从谈起；切 tab 前=0 后=0（基线）
+- **取序只认真实渲染序**：`captureListContext()` 在离开列表那一刻从 DOM 抓 `[data-s-id]`（v1.1.5 的 bindStateClass 已经给每张卡打了 `data-s-kind/data-s-id`），按 kind 分桶存 `listOrders`。**不退回 `Data` 全量序**——旧滑切就是拿 `Data.State.words.byId.values()` 全量序，筛选/搜索态下会前后跳错条目。拿不到序或当前条不在序里（例如从形近词 ↗ 跳进来）→ 按钮 `disabled` + `aria-disabled` + title 写明原因 + 行内可见提示，不静默瞎跳
+- **前后切换与点卡片同一条路径**：按钮 onclick 就是 `go(ROUTE_OF_KIND[kind], {id})`，所以收藏/已学会态类、跟读停播闸、底色都自动跟着对（实测切条后 `isRepeat=false`、上一条播放余播 0、新条目 hero 无 `is-learned` 底色）
+- **首/尾禁用不绕回**：`neighbour()` 越界返回 `{edge}` → 按钮禁用，title「已经是第一个/最后一个」，点击不动（实测首条点 prev 标题不变）
+- **四类都接上**：单词/语句/故事新增 nav row；字母详情页原本就有 `← B / 3 / 26 / C →`（`letters.js:119-127`，取数据数组序），本轮**换成同一组件**（保留邻字母标签外观 `cls:'lt-nav'` + `labelOf`），取序源改为真实渲染序；字母 tile 与收藏页字母 tile 补 `data-s-kind/data-s-id`
+- **滚动位置两条规则分开、不打架**：`go()` 里离开列表时按路由名存 `$app.scrollTop`；「返回列表」才恢复（`pendingScroll`），「切模块 tab」仍一律归位——`bindNav` 的 tab 点击显式传 `{resetScroll:true}`，没删 `scrollTop()` 本身。恢复落位时机：分帧列表（单词/语句）在 chunk 建完的 `onDone` 里落，同步列表（故事/字母）在 `go()` 里落，早落会被没长够的 `scrollHeight` 夹住
+- **滑切保留并扩到四类**：`bindNav` 的 touchstart/touchend 改走同一个 `neighbour()`，`route.name` 支持 word/sentence/story/letter 四类，首尾不绕回
+- **切条后再返回也恢复（实测，非只覆盖"直接返回"）**：列表滚到 3200 → 进详情 `day` → 连点两次「下一个」到 `afraid`、`do`（详情每次从顶部开始）→ 点「返回单词」→ `scrollTop` 仍是 3200。原因：`listScroll` 按列表路由名存，详情间互切不触碰它
+- **post-fix 实测**：T1 进入前 3200 → 返回后 3200（差 0）；T2 按钮存在且计数「51 / 1000」；T3 搜索 'ous' 筛剩 5 条，「下一条」得到的是**筛选后可见序**的下一条（matchesFiltered=true）；T5 首条 prev 禁用/末条 next 禁用且不绕回；T6 语句/故事/字母都能前后切（字母 Aa→Bb）；T4 reload 复位筛选后 切tab前 2500（1000 卡/高 66802）→ 切tab后 0；T7 切条后 isRepeat=false 余播 0；T8 切条后底色即时回干净
+- **工装踩坑记录（不算应用缺陷但值得留）**：T4 头三次读到「切tab前=0」是工装自己的问题——T3 遗留的搜索筛选让列表只剩 5 条根本滚不动，而 `fill('')` 在值本来为空时不触发 oninput，等于没清；改为 `page.reload()` 复位内存筛选态后才拿到真数。教训：断言失败先量现场（卡片数/scrollHeight/overflowY），别连着猜三轮
+- 版本 v1.1.7→**v1.1.8**（app.js 与 sw.js 同步；v1.1.7 已被 P0 热修占用并发布，按「严格递增且从未用过」另取新值）
+
 ## v1.1.7（P0 热修：字母卡大小写标签整屏显示成 `[object HTMLSpanElement]`）
 - **用户可见形态**（04:18 平板实拍）：字母页 26 张卡整屏是 `G[object ...` 这种巨型乱码，小写字母根本不显示、字压字把卡片撑爆；例词 gift/hat/ink 仍可见
 - **根因**：`L.letter + UI.h('span', …)` —— 字符串加 DOM 元素触发强制转字符串，得到 `"G[object HTMLSpanElement]"`，那个小写 span 也永远进不了 DOM。两处同写法：`js/letters.js:97`（字母列表页）、`js/app.js:1130`（收藏页的字母宫格）。修法＝两个子节点分开传，不相加
