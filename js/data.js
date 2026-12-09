@@ -29,17 +29,31 @@
   }
 
   async function fetchJson(path) {
-    const res = await fetch(path, { cache: 'no-store' });
-    if (!res.ok) throw new Error('fetch failed: ' + path + ' ' + res.status);
+    var res;
+    try {
+      res = await fetch(path, { cache: 'no-store' });
+    } catch (err) {
+      // fetch 本身抛错（file:// 下被 CORS 拦＝TypeError: Failed to fetch）必须留痕，
+      // 否则调用方 catch(_) 之后只会显示「数据尚未生成」，把加载失败说成没数据——本轮 APK 实拍就是这么被藏的
+      rememberError(path + '：fetch 抛错 ' + String(err && err.name || '') + ' ' + String(err && err.message || '').slice(0, 60));
+      throw err;
+    }
+    if (!res.ok) { rememberError(path + '：HTTP ' + res.status); throw new Error('fetch failed: ' + path + ' ' + res.status); }
     return res.json();
   }
+
+  // 最近一次数据加载失败的原因（供页面可见显示，绝不静默吞错）
+  var lastError = null;
+  function rememberError(msg) { lastError = msg; try { global.__jleLastError = msg; } catch (_) {} }
+  function getLastError() { return lastError; }
 
   async function ensureIndex() {
     if (State.index) return State.index;
     try {
       State.index = await fetchJson('data/index.json');
     } catch (err) {
-      State.index = { error: String(err), words: [], sentences: [], stories: {} };
+      if (!lastError) rememberError('data/index.json：' + String(err && err.message || err));
+      State.index = { error: String(err), words: [], sentences: [], stories: [] };
       throw err;
     }
     return State.index;
@@ -128,6 +142,6 @@
     State, ensureIndex, loadShard, loadAll, getWord,
     loadLetters, getLetter,
     toggleFav, isFav, markSeen, markDone, toggleDone, isDone, seenCount, doneCount,
-    saveLocal,
+    saveLocal, getLastError,
   };
 })(window);

@@ -3,6 +3,18 @@
 > sw.js 的 `VERSION` 每次发布必须取「严格递增且从未用过」的新值，否则平板命中旧缓存看不到改动。
 > 下面记录每个版本号到底改了什么，避免"版本号跳得快却被当成小修"。
 
+## v1.1.12（APK 壳改虚拟 https 源；数据加载失败不再谎报为「尚未生成」）
+- **触发**：用户 06:46 平板实拍——页脚「构建 jiale-v1.1.0」、顶部 file:// 黄条、语句页整块「语句数据尚未生成」。判定用的是 APK 不是 Pages，所以当晚 v1.1.5–v1.1.11 七刀一条都不在手机上
+- **先排除打包问题（实测，不猜）**：`unzip -l` 数旧包 `assets/www/data/**` 共 **33 个文件**，其中 `sentences/shard-001..010`、`words/…010`、`stories/…010` 各 10 个全在（sentences 每片 25–29KB）；包内 `data/index.json` 声明的 10 个 sentences 路径与 assets 实际路径逐一对得上，`counts.sentences=1000`。**不是漏打，也不是路径/大小写错**
+- **file:// 真跑（playwright chromium 直接开 file://，两组对照）**：不开旗标→四模块 `words 0 / sentences 0 / stories 0 / letters 0`，控制台原文 `Access to fetch at 'file:///…/data/index.json' from origin 'null' has been blocked by CORS policy` + `net::ERR_FAILED`，字母页显示「字母数据未加载：Failed to fetch」；开 `--allow-file-access-from-files`（等价 `MainActivity` 那两个旗标）→ `words 1000 / sentences 1000 / stories 1000 / letters 26`，控制台零报错。⇒ 应用与数据都没问题，**成败全押在设备 WebView 是否认那两个旗标**；用户设备上明显没认（这两个 API 在新版 Android System WebView 已被弱化），所以《简报-安卓APK》第四节「file:// 两坑（已防）」的结论不成立
+- **改法：去掉对旗标的依赖**。`MainActivity` 不再用 `file:///android_asset/www/index.html` 起页，改开虚拟同源 https：`https://jiale.appassets.local/index.html?apk=1`，由 `shouldInterceptRequest` 把该源请求映射到 `assets/www/<path>`（目录穿越防护、按扩展名给 MIME、`Cache-Control: no-cache`）。fetch 从此是普通同源请求，不需要任何旗标；旧两个旗标保留作兜底
+- **web 侧配套**：boot 里按 `?apk=1` 跳过 SW 注册（自定义源＋请求拦截下 SW 缓存语义不可靠，宁可不吃缓存）；`js/data.js` 的 `fetchJson` 记录最近一次失败原因并导出 `getLastError()`；四类空态改用 `emptyDataState()`——**区分「加载失败」与「真没数据」**，失败时显示 ⚠️＋原因＋环境行，不再一律写「数据尚未生成」；进度页新增「数据自检 ▶ 跑一遍」，一键报出四模块条数与失败原因，用户截一张图就能定位；顺带修 `ensureIndex` 失败兜底里 `stories` 被置成对象导致自检报 `shards.map is not a function` 的次生误导
+- **代价（如实）**：① 页面源由 `file://` 变 `https://jiale.appassets.local`，localStorage 按源隔离——**旧版 App 里的收藏/进度不会自动带过来**（一次性）；② 壳内不启用 SW，离线靠随包 assets 与「下载离线音频」；③ 包体积 28.5MB → **39.76MB**（`img/` 自 12-08 起从 36M 长到 47M，非本轮新增依赖）；④ `versionCode` 由 1 提到 **10112**，签名复用同一把钥匙（新旧包证书 SHA-256 均为 `bd3f98f146e5…bc3892`，实测一致）⇒ 可升级安装、不必卸载
+- **实测**：模拟壳内运行（同源 http + `?apk=1`）页脚 `构建 jiale-v1.1.12`、file:// 黄条不出现、**SW 注册调用 0 次**、四模块 `1000/1000/1000/26`、控制台零报错；file:// 直开仍复现四模块全空并如实显示「⚠️语句加载失败（不是没有数据）原因：data/index.json：fetch 抛错 TypeError Failed to fetch」
+- **构建方式**：不跑原 `build_apk.sh`（其内含对用户目录的递归删除）。改在工作区建 `apk-build-1210/` 副本、产物写新目录 `*-run`，`assets-run/www` 由当前 HEAD 组装（30 分片齐、包内 app.js/sw.js 均为 v1.1.12），keystore 以 600 权限复用、口令不进命令行/日志
+- **待设备上验证（本机无安卓设备，如实说）**：`shouldInterceptRequest` 在桌面 chromium 上以等价语义验过，真实 Android System WebView 的拦截行为仍需平板确认；「数据自检」按钮已做进进度页，点一下截图即可判定
+- 版本 v1.1.11→**v1.1.12**（`APP_VERSION` 与 `sw.js` 同步）；APK 下载入口两处（首页链接、进度页按钮）改指 `releases/tag/v1.1.12-apk`，文案 27MB→38MB
+
 ## v1.1.11（滚动口径改判：切模块 tab 由「全局归零」改为「分模块记忆位置」）
 - **用户 12-10 改口径**：四个列表页（单词/语句/故事/字母）各自记住自己的滚动位置——点 tab 进某模块恢复到该模块上次离开时的位置，本次会话没进过（无记录）才回顶部；详情返回列表仍恢复；首页/收藏/进度这些非列表页不参与记忆，仍每次归顶。「归位」不再是全局动作，而是「没有记录才归位」——他当初要归位烦的就是停在别处的滚动位、看到半截内容，分模块记忆正好解决，不与旧诉求矛盾
 - **实现**：`LIST_ROUTES` 拆成 `SCROLL_ROUTES`（只含四个列表路由，收藏页移出）；`bindNav` 的 tab 点击不再传 `{resetScroll:true}`；`go()` 里离开列表按路由名存 `$app.scrollTop`、进列表若有记录就恢复。`o.resetScroll` 作为显式归顶入口保留（现无调用方）

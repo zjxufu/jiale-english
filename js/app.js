@@ -7,7 +7,7 @@
   var Audio = window.AppAudio;
   var NativeAudio = window.Audio;
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v1.1.11';
+  var APP_VERSION = 'jiale-v1.1.12';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
@@ -159,6 +159,20 @@
     if (prev.err || next.err) row.appendChild(h('span', { class: 'nav-note' },
       (prev.err === 'no-order' || next.err === 'no-order') ? '（没拿到列表显示顺序，前后暂不可用）' : '（这条不是从列表点进来的，前后暂不可用）'));
     return row;
+  }
+
+  /* 空态文案必须区分「加载失败」与「真没数据」。
+   * file:// 下 fetch 被 CORS 拦时旧文案写「数据尚未生成」，把故障说成没数据，
+   * 害得排查从打包查起（12-10 APK 实拍实证：包里 30 个分片齐全、index 路径也对）。 */
+  function emptyDataState(label) {
+    var err = (window.Data && Data.getLastError) ? Data.getLastError() : null;
+    var kids = [h('div', { class: 'em' }, err ? '⚠️' : '📭'),
+      h('div', null, err ? (label + '加载失败（不是没有数据）') : (label + '数据尚未生成，请先运行 tools/build.py'))];
+    if (err) kids.push(h('div', { class: 'diag-detail' }, '原因：' + err));
+    kids.push(h('div', { class: 'diag-detail' },
+      '环境：' + location.protocol + '//' + (location.host || '本地文件') +
+      ' · 分片靠 fetch 读取；file:// 需 WebView 允许本地文件互访，APK 请用「进度页 → 数据自检」核对四模块条数'));
+    return h('div', { class: 'empty-state' }, kids);
   }
 
   /* 播放按钮状态反馈（缺陷：按下态曾被 stop 自抹 + start 无分支导致状态真空） */
@@ -372,7 +386,7 @@
 
     // 首页可见的安卓 App 下载入口（指向 GitHub Release）
     $app.appendChild(h('div', { class: 'home-apk' },
-      h('a', { href: 'https://github.com/zjxufu/jiale-english/releases/tag/v1.1.0-apk', target: '_blank', rel: 'noopener', class: 'link' }, '📱 想离线用？下载安卓 App（约 27MB）→')
+      h('a', { href: 'https://github.com/zjxufu/jiale-english/releases/tag/v1.1.12-apk', target: '_blank', rel: 'noopener', class: 'link' }, '📱 想离线用？下载安卓 App（约 38MB）→')
     ));
   }
 
@@ -425,10 +439,7 @@
     let words = [];
     try { words = await Data.loadAll('words'); }
     catch (e) {
-      $app.appendChild(h('div', { class: 'empty-state' },
-        h('div', { class: 'em' }, '📭'),
-        h('div', null, '数据尚未生成，请先运行 tools/build.py')
-      ));
+      $app.appendChild(emptyDataState('单词'));
       return;
     }
     if (!words.length) {
@@ -701,7 +712,7 @@
     $app.appendChild(h('h2', null, '💬 小学 1000 句'));
     let arr = [];
     try { arr = await Data.loadAll('sentences'); } catch (_) {}
-    if (!arr.length) { $app.appendChild(h('div', { class: 'empty-state' }, h('div', { class: 'em' }, '📭'), h('div', null, '语句数据尚未生成'))); return; }
+    if (!arr.length) { $app.appendChild(emptyDataState('语句')); return; }
     const scenes = ['all', ...Array.from(new Set(arr.map((s) => s.scene).filter(Boolean)))];
     const bar = h('div', { class: 'filters' },
       mkSelect('场景', scenes, sentFilter.scene, (v) => { sentFilter.scene = v; drawList(); }),
@@ -802,7 +813,7 @@
     $app.appendChild(h('h2', null, '📖 分级故事'));
     let arr = [];
     try { arr = await Data.loadAll('stories'); } catch (_) {}
-    if (!arr.length) { $app.appendChild(h('div', { class: 'empty-state' }, h('div', { class: 'em' }, '📭'), h('div', null, '故事数据尚未生成'))); return; }
+    if (!arr.length) { $app.appendChild(emptyDataState('故事')); return; }
     const levels = ['all', ...Array.from(new Set(arr.map((s) => s.level).filter(Boolean)))];
     const box = h('div', { class: 'filters' }, mkSelect('难度', levels, 'all', (v) => { draw(v); }));
     $app.appendChild(box);
@@ -1268,12 +1279,41 @@
     if (window.OfflineAudio && OfflineAudio.renderSection) {
       try { $app.appendChild(OfflineAudio.renderSection($app)); } catch (_) {}
     }
-    // 安卓 App 下载入口（GitHub Release，27MB）
+    $app.appendChild(renderDataSelfCheck());
+    // 安卓 App 下载入口（GitHub Release）
     $app.appendChild(h('div', { class: 'apk-block' },
-      h('a', { class: 'btn secondary', href: 'https://github.com/zjxufu/jiale-english/releases/tag/v1.1.0-apk', target: '_blank', rel: 'noopener' }, '📱 下载安卓 App（约 27MB）'),
-      h('div', { class: 'diag-detail', style: 'margin-top:6px;' }, '安装前在系统设置允许「未知来源」；离线音频请在 App 内点「下载离线音频」。')
+      h('a', { class: 'btn secondary', href: 'https://github.com/zjxufu/jiale-english/releases/tag/v1.1.12-apk', target: '_blank', rel: 'noopener' }, '📱 下载安卓 App（约 38MB）'),
+      h('div', { class: 'diag-detail', style: 'margin-top:6px;' }, '安装前在系统设置允许「未知来源」；离线音频请在 App 内点「下载离线音频」。装好后先看页脚构建号是否与本页面一致。')
     ));
     $app.appendChild(h('div', { style: 'margin-top:20px;color:var(--ink-2);font-size:14px;' }, '数据保存在设备本地，卸载浏览器会清空。'));
+  }
+
+  /* 数据自检（12-10 APK 实拍后新增）：一眼回答「是加载失败还是真没数据」。
+   * 报出协议/源、四类各自条数、最近一次失败原因——用户截一张图就能定位，不用回头猜打包。 */
+  function renderDataSelfCheck() {
+    var box = h('div', { class: 'settings-block' }, h('div', { class: 'set-title' }, '数据自检'));
+    var out = h('div', { class: 'diag-detail' }, '');
+    var btn = h('button', { class: 'btn secondary' }, '▶ 跑一遍');
+    btn.onclick = async function () {
+      btn.disabled = true; out.textContent = '自检中…';
+      var rows = [];
+      var kinds = [['words', '单词'], ['sentences', '语句'], ['stories', '故事']];
+      for (var i = 0; i < kinds.length; i++) {
+        var n = 0, err = '';
+        try { n = (await Data.loadAll(kinds[i][0])).length; } catch (e) { err = String(e && e.message || e).slice(0, 46); }
+        rows.push(kinds[i][1] + ' ' + n + (err ? '（失败：' + err + '）' : ''));
+      }
+      var ln = 0, lerr = '';
+      try { ln = (await Data.loadLetters()).length; } catch (e) { lerr = String(e && e.message || e).slice(0, 46); }
+      rows.push('字母 ' + ln + (lerr ? '（失败：' + lerr + '）' : ''));
+      out.textContent = '环境 ' + location.protocol + '//' + (location.host || '本地文件') +
+        ' ｜ ' + rows.join(' ｜ ') + ' ｜ 最近错误：' + ((Data.getLastError && Data.getLastError()) || '无');
+      btn.disabled = false;
+    };
+    box.appendChild(h('div', { class: 'probe-row' }, btn,
+      h('span', { class: 'diag-detail' }, 'APK 或离线打开后点一下，四模块条数与失败原因显示在这里')));
+    box.appendChild(out);
+    return box;
   }
 
   /* ---------- Dock 绑定 ---------- */
@@ -1353,8 +1393,10 @@
   function boot() {
     bindNav(); bindDock();
     var v = document.getElementById('appver'); if (v) v.textContent = '构建 ' + APP_VERSION + ' · 预置 mp3 播放';
-    // 注册 SW（仅 HTTP 环境）
-    if (!Data.State.isFile && 'serviceWorker' in navigator) {
+    // APK 壳（虚拟 https 源带 ?apk=1）不注册 SW：assets 由 shouldInterceptRequest 直供，
+    // 自定义源＋请求拦截下 SW 的缓存语义不可靠，宁可不吃缓存也不要出错
+    var inApkShell = /[?&]apk=1/.test(location.search);
+    if (!Data.State.isFile && !inApkShell && 'serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }
     go('home');
