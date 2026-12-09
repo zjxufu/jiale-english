@@ -220,8 +220,20 @@
       wordBtn = UI.h('button', { class: 'btn secondary lt-play', 'aria-pressed': 'false',
         onclick: function (e) { UI.toast('例词音频待生成', 3200); e.currentTarget.classList.add('is-fail'); } }, '🗣️ 例词（待生成）');
     }
-    var repeatBtn = UI.h('button', { class: 'btn secondary lt-play', 'aria-pressed': 'false',
-      onclick: function (e) { if (!L.wordAudio || L.pendingAudioWord) { UI.toast('例词音频待生成', 3000); e.currentTarget.classList.add('is-fail'); return; } Audio.setRepeat(true); lplay(e.currentTarget, { kind: 'letter-word', id: L.id, text: L.word, path: L.wordAudio, label: (L.word || '') + ' 跟读' }); UI.toast('已开启跟读（点 dock 🔁 关闭）'); } }, '🔁 跟读');
+    // 跟读：与单词/句子共用同一套 toggle（再点一次＝关），状态单一事实源＝AppAudio.isRepeat()
+    // 旧写法只有 Audio.setRepeat(true)、关闭入口只剩 dock 的 🔁，实测「点了关不掉」即此
+    var repeatBtn = global.JLE.mkRepeatBtn({
+      cls: 'lt-play',
+      playFn: lplay,
+      playOpts: { lang: 'en-US' },
+      canPlay: function (b) {
+        if (L.wordAudio && !L.pendingAudioWord) return true;
+        UI.toast('例词音频待生成', 3000);
+        if (b) b.classList.add('is-fail');
+        return false;
+      },
+      makeItem: function () { return { kind: 'letter-word', id: L.id, text: L.word, path: L.wordAudio, label: (L.word || '') + ' 跟读' }; },
+    });
 
     var favBtn = UI.h('button', { class: 'btn btn-fav', 'aria-pressed': Data.isFav('letters', id) ? 'true' : 'false' }, Data.isFav('letters', id) ? '⭐ 已收藏' : '☆ 收藏');
     favBtn.onclick = function (e) { var v = Data.toggleFav('letters', id); e.currentTarget.setAttribute('aria-pressed', v ? 'true' : 'false'); e.currentTarget.textContent = v ? '⭐ 已收藏' : '☆ 收藏'; UI.toast(v ? '已收藏' : '已取消收藏'); };

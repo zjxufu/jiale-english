@@ -174,7 +174,12 @@
       try { a.pause(); } catch (_) {}
       notify('error', { info: info, reason: 'timeout', msg: '8 秒超时未出声（可能一直在 loading）', diag: diag });
     }, 8000);
-    a.onended = function () { settle(); if (repeat && current === info) play(item, opts); else notify('end', info); };
+    a.onended = function () {
+      settle();
+      // 循环守卫加严：这条已不是最新展示条目（被切走/已停）→ 静默停掉，绝不把上一条的循环带到新页
+      if (current !== info) { try { a.pause(); } catch (_) {} return; }
+      if (repeat) play(item, opts); else notify('end', info);
+    };
     a.onerror = function () { settle(); onAudioFail(info, 'audio-error', '无法播放（网络 404 或解码失败）'); };
     var p;
     try { p = a.play(); }                // ← 与 click 同一同步调用栈发出，保住安卓用户手势

@@ -608,6 +608,9 @@ main {
 .btn-done { background: var(--panel-2); color: var(--brand); border: 1.5px solid var(--line); }
 .btn-done[aria-pressed="true"] { background: var(--good); color: #fff; border-color: var(--good); outline: none; }
 .btn-done:active { transform: scale(.96); }
+/* 跟读开关态：开＝实心主色＋文案「跟读中（点一下停）」，关＝次要描边。
+ * 与 .btn-done/.btn-fav 同一套语言；用 --brand 不用 --accent，避免跟收藏态撞色。 */
+.btn[data-role="repeat-btn"][aria-pressed="true"] { background: var(--brand); color: #fff; }
 
 /* ===== 离线音频下载 + APK 入口（进度页） ===== */
 .offline-block { background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px; margin-top: 16px; }

@@ -7,7 +7,7 @@
   var Audio = window.AppAudio;
   var NativeAudio = window.Audio;
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v1.1.5';
+  var APP_VERSION = 'jiale-v1.1.6';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
@@ -37,6 +37,55 @@
   };
 
   let route = { name: 'home' };
+
+  /* ---------- 跟读（repeat）按钮：单一事实源＝Audio.isRepeat() ----------
+   * 旧缺陷：卡上「🔁 跟读」onclick 只有 Audio.setRepeat(true)，全仓唯一关闭入口在播放坞
+   * #dock-repeat，用户够不着 → 体验就是「点了关不掉」；且 repeat 是 audio.js 模块级全局，
+   * 不随路由复位 → 切页/切下一个词后上一条仍在无限重播。
+   * 现在：再点一次＝关（setRepeat(false) + Audio.stop()，关闭不再重新起播）；
+   *       开启时才走同步起播（playFn→Audio.play 在点击栈里 new+play，iOS/鸿蒙手势授权不丢）；
+   *       dock 的 🔁 与卡上按钮共用 paintAllRepBtns() 刷同一状态，不各画各的。
+   */
+  function paintRepBtn(b, on) {
+    if (!b) return;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.textContent = on ? '🔁 跟读中（点一下停）' : '🔁 跟读';
+    b.title = on ? '跟读：开（再点一下停）' : '跟读：关';
+    b.classList.toggle('is-repeat', !!on);
+  }
+  function paintAllRepBtns() {
+    var on = !!(window.AppAudio && AppAudio.isRepeat());
+    var list = document.querySelectorAll('[data-role="repeat-btn"]');
+    for (var i = 0; i < list.length; i++) paintRepBtn(list[i], on);
+  }
+  function mkRepeatBtn(o) {
+    var b = h('button', {
+      class: 'btn secondary play-btn' + (o.cls ? ' ' + o.cls : ''),
+      'data-role': 'repeat-btn', 'aria-pressed': Audio.isRepeat() ? 'true' : 'false',
+    }, '🔁 跟读');
+    paintRepBtn(b, Audio.isRepeat());
+    b.onclick = function (e) {
+      var btn = e.currentTarget;
+      if (o.canPlay && !o.canPlay(btn)) return;        // 缺音频等前置：由调用方给可见提示，不改 repeat 态
+      var on = !Audio.isRepeat();
+      Audio.setRepeat(on);                            // notify('repeat') → dock 与本组按钮一起刷
+      if (on) (o.playFn || playBtn)(btn, o.makeItem(), o.playOpts || { lang: 'en-US' });
+      else { Audio.stop(); btn.classList.remove('is-tap', 'is-play', 'is-press'); }
+      paintAllRepBtns();
+      toast(on ? '跟读：开（再点一下停）' : '跟读：已停');
+    };
+    return b;
+  }
+
+  /* ---------- 换内容即停：切模块 / 进出详情 / 切下一个词句故事 / 滑切词 全走这里 ----------
+   * repeat 是 audio.js 的模块级全局，不随路由复位就会跨页循环；故事「通听全文」另用
+   * _storyEl 独立通道，必须一起停，否则离开故事页还在逐句念。
+   */
+  function resetPlaybackForNewContent() {
+    try { if (Audio.isRepeat()) Audio.setRepeat(false); } catch (_) {}
+    try { if (typeof stopStoryPlaylist === 'function') stopStoryPlaylist(); } catch (_) {}
+    try { Audio.stop(); } catch (_) {}
+  }
 
   /* 播放按钮状态反馈（缺陷：按下态曾被 stop 自抹 + start 无分支导致状态真空） */
   let _activeBtn = null;
@@ -157,6 +206,7 @@
   async function render() {
     clear($app);
     _stateHooks = [];                    // 换屏即丢弃旧卡片的状态钩子
+    resetPlaybackForNewContent();        // 换内容即停：跟读循环与上一条播放绝不跨页存活
     scrollTop();
     if (window.Letters && Letters.clearTimers) { try { Letters.clearTimers(); } catch (_) {} }
     // file:// 兜底横幅
@@ -426,8 +476,8 @@
         h('div', { class: 'actions' },
           h('button', { class: 'btn play-btn', onclick: (e) => playBtn(e.currentTarget, { kind: 'word', id, text: w.word, path: w.audioWord, label: w.word }, { lang: 'en-US' }) }, '🔊 读音'),
           w.exampleSentence && h('button', { class: 'btn secondary play-btn', onclick: (e) => playBtn(e.currentTarget, { kind: 'example', id, text: w.exampleSentence.en, path: w.audioExample, label: w.word + ' 例句' }, { lang: 'en-US' }) }, '🗣️ 例句'),
-          // 单词跟读：开循环重读本词；慢速：0.7 倍速。首次出声仍在点击同步栈（playBtn→Audio.play 同步 new+play）
-          h('button', { class: 'btn secondary play-btn', onclick: (e) => { Audio.setRepeat(true); playBtn(e.currentTarget, { kind: 'word', id, text: w.word, path: w.audioWord, label: w.word }, { lang: 'en-US' }); toast('已开启跟读（再点🔁关闭）'); } }, '🔁 跟读'),
+          // 单词跟读：真 toggle（再点即停）；慢速：0.7 倍速。开启时首次出声仍在点击同步栈（playBtn→Audio.play 同步 new+play）
+          mkRepeatBtn({ makeItem: function () { return { kind: 'word', id: id, text: w.word, path: w.audioWord, label: w.word }; }, playOpts: { lang: 'en-US' } }),
           h('button', { class: 'btn secondary play-btn', onclick: (e) => playBtn(e.currentTarget, { kind: 'word', id, text: w.word, path: w.audioWord, label: w.word + ' 慢速' }, { lang: 'en-US', rate: 0.7 }) }, '🐢 慢速'),
           mkFavBtn('words', id),
           mkDoneBtn('words', id, '✓ 已学会', '○ 标记学会', '学会'),
@@ -635,7 +685,7 @@
         h('div', { class: 'zh', style: 'margin-top:8px;' }, s.zh),
         h('div', { class: 'actions' },
           h('button', { class: 'btn play-btn', onclick: (e) => playBtn(e.currentTarget, { kind: 'sentence', id, text: s.en, path: s.audio, label: s.en }) }, '🔊 朗读'),
-          h('button', { class: 'btn secondary', onclick: (e) => { Audio.setRepeat(true); playBtn(e.currentTarget, { kind: 'sentence', id, text: s.en, path: s.audio, label: s.en }); toast('已开启重复'); } }, '🔁 跟读'),
+          mkRepeatBtn({ makeItem: function () { return { kind: 'sentence', id: id, text: s.en, path: s.audio, label: s.en }; }, playOpts: { lang: 'en-US' } }),
           mkFavBtn('sentences', id),
           mkDoneBtn('sentences', id, '✓ 已会', '○ 标记已会', '会'),
         )
@@ -1142,8 +1192,10 @@
       rb.title = on ? '跟读：开（再点关闭）' : '跟读：关';
     }
     paintRepeat();
-    rb.onclick = () => { const v = !Audio.isRepeat(); Audio.setRepeat(v); paintRepeat(); toast(v ? '跟读：开' : '跟读：关'); };
+    rb.onclick = () => { const v = !Audio.isRepeat(); Audio.setRepeat(v); paintRepeat(); paintAllRepBtns(); toast(v ? '跟读：开' : '跟读：已停'); };
     Audio.on((ev, info) => {
+      // repeat 状态只有一个事实源：卡上按钮、dock 图标都跟着 notify('repeat') 刷，不各画各的
+      if (ev === 'repeat') { paintRepeat(); paintAllRepBtns(); return; }
       if (ev === 'start') {
         dock.hidden = false;
         title.textContent = (info && (info.label || info.text)) || '';
@@ -1197,6 +1249,9 @@
   }
 
   /* ---------- 启动 ---------- */
+  // 供 letters.js 复用同一套跟读按钮与刷态函数（同一事实源，不各画各的）；模块内部辅助，非公开 API
+  window.JLE = { mkRepeatBtn: mkRepeatBtn, paintAllRepBtns: paintAllRepBtns, playBtn: playBtn };
+
   function boot() {
     bindNav(); bindDock();
     var v = document.getElementById('appver'); if (v) v.textContent = '构建 ' + APP_VERSION + ' · 预置 mp3 播放';

@@ -3,6 +3,21 @@
 > sw.js 的 `VERSION` 每次发布必须取「严格递增且从未用过」的新值，否则平板命中旧缓存看不到改动。
 > 下面记录每个版本号到底改了什么，避免"版本号跳得快却被当成小修"。
 
+## v1.1.6（跟读按钮改真 toggle + 换内容即停，循环不再跨页存活）
+- **根因（用户实测定位，本轮复核一致）**：`js/app.js` 单词/句子两处跟读 onclick 只有 `Audio.setRepeat(true)`——只有开没有关；全仓唯一关闭入口是播放坞 `#dock-repeat`，用户够不着。`js/audio.js` 的 `repeat` 是模块级全局且不随路由复位，切页/切下一个词后仍为 true → 上一条无限重播。字母 `js/letters.js:224` 走**同一条 AppAudio repeat 通道**（实测 `getCurrent().kind='letter-word'`），同病，不是"没事"。
+- **pre-fix 真跑复现**（本机 chromium 141 可解码 mp3，w0001 dur=1.488s，循环次数=真实 `HTMLMediaElement.play` 调用计数，非合成事件）：
+  - 单词：再点一次后 `isRepeat` 仍 true，其后 4.2s 窗口内**又播 2 次**；按钮 `aria-pressed` 恒为 `null`、文案恒「🔁 跟读」（无开关态）。滑动切到下一个词后 `isRepeat` 仍 true 且 `getCurrent().id` 还是**上一页的 w0001**，4.2s 内**又播 4 次**。
+  - 句子：再点后仍 true（又播 1 次）；切下一条后**又播 3 次**，cur 仍是 s0301。
+  - 字母：`aria-pressed` 恒 'false'（属性在但从不更新），再点后仍 true（又播 2 次）。
+  - 故事：点「通听全文」后切到语句页，`_storyEl` 独立通道**继续逐句又播 2 句**（`render()` 从不叫 `stopStoryPlaylist()`，旧代码只在进故事页时调）。
+- **改法**：① 新增共用工厂 `mkRepeatBtn()` + `paintRepBtn()/paintAllRepBtns()`，单一事实源 `Audio.isRepeat()`——再点即 `setRepeat(false)` + `Audio.stop()`（关闭不重新起播），开启才起播；文案「🔁 跟读 ↔ 🔁 跟读中（点一下停）」+ `aria-pressed` + `.is-repeat` 实心 `--brand`（不复用 `--accent`，避开与收藏态撞色的旧规矩）。② dock 的 `paintRepeat()` 与卡上按钮都挂到 `notify('repeat')` 上同步刷，不各画各的（实测卡上开→dock 显示「🔁开」，dock 关→卡上文案回落）。③ `render()` 复位钩子里加 `resetPlaybackForNewContent()`：`setRepeat(false)` + `stopStoryPlaylist()` + `Audio.stop()`，切模块/进出详情/切下一条/滑动切词/切集全覆盖。④ `audio.js` `onended` 守卫加严：`current !== info` 即静默 `pause()` 返回，不把上一条的循环带进新页。⑤ 字母接同一工厂（`canPlay` 保留"例词音频待生成"的可见提示，缺音频时不改 repeat 态）。
+- **post-fix 同一脚本**：三入口再点后 `isRepeat=false`、`loopAfterOff=0`；滑动切词后 `plays` 增量为 0 且 `cur=null`；故事切集后 `storyPlaysAfterSwitch=0`；字母 `aria-pressed` true↔false 正常翻转。
+- **没破坏的两条硬约束**（实测）：首次出声仍在点击同步栈（点「读音」同一 tick `play()` 由 0→1）；慢速仍生效（`playbackRate=0.7`）。v1.1.5 的三态底色与角标数值回归不变。
+- **本轮实测发现两处旧缺陷，未修、待拍板**（都不在本次需求范围，归属旧提交）：
+  1. `renderSentence` 把 `s.keywords` 的对象项（`{word,id}`）直接当 Node 塞给 `UI.h` → `appendChild` TypeError。**897/1000 条语句**命中（`git log -L` 归属 `eb17140`）；用户可见形态＝详情页只渲染出 hero，「关键词/场景/年级/讲解」四个折叠区**静默消失**（连报错面板都没有，容易被当成新改动搞坏）。一行可修：`h('button', {...}, k.word || k)` 并把 `speakReport(k.word)` 传对。
+  2. `render()` 里 `case 'sentence': return renderX()` 缺 `await`，异步 reject 逃出它的 try/catch → 上面那条才没有走到「😵 加载失败」兜底。改 `return await` 即可让所有数据加载失败重新可见。
+- sw/APP v1.1.5→**v1.1.6**；qc 见下条（本轮未动数据/音频，闸门不变）
+
 ## v1.1.5（卡片按「已学会 / 已收藏」持久态整块换底色，一眼可辨）
 - **缺口**：此前只有按钮上色（`.btn-done[aria-pressed=true]` / `.btn-fav[aria-pressed=true]`），卡片容器没有任何学过/未学的底色区分；字母的 `.lt-tile.is-done` 只改 border-color。pre-fix 真跑复现：三模块「已学会+收藏 / 只收藏 / 没标」三张卡 `getComputedStyle().backgroundColor` 全为 `rgb(255,255,255)`，态间亮度对比 1.0（=无区分）
 - **状态类**（`js/app.js`）：新增 `bindStateClass/syncStateClass/refreshStateClasses`，在卡片根元素挂 `is-learned` / `is-fav`，取值走 `Data.isDone` / `Data.isFav`（localStorage 持久化），**不是** playBtn 那一闪 1.2s 即摘的 `.is-done`；绑定表随 `render()` 重置防泄漏。接入 6 个点：`wordCard`/`sentCard`/新抽出的 `storyCard`（列表页）+ 单词/语句/故事三处 `.detail-hero`（详情页）。`mkDoneBtn`/`mkFavBtn` 点击后调 `refreshStateClasses()`，取消学会即时回退（实测 `is-learned is-fav`→`is-fav`→无态类，底色 绿→橙→白）
