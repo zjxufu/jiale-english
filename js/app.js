@@ -7,7 +7,7 @@
   var Audio = window.AppAudio;
   var NativeAudio = window.Audio;
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v1.1.10';
+  var APP_VERSION = 'jiale-v1.1.11';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
@@ -95,7 +95,10 @@
    */
   var listOrders = {};
   var listScroll = {};
-  var LIST_ROUTES = { words: 1, sentences: 1, stories: 1, letters: 1, favorites: 1 };
+  /* 用户 12-10 改口径：由「切模块 tab 全局归位」升级为「分模块各自记位置」。
+   * 只有四个列表路由参与记忆；首页/收藏/进度等非列表页仍按原逻辑每次归顶。
+   * 取序（listOrders）不受此限制——它按 DOM 里的卡片归类，收藏页里的单词卡照样能拿到序。 */
+  var SCROLL_ROUTES = { words: 1, sentences: 1, stories: 1, letters: 1 };
   var KIND_OF_ROUTE = { word: 'words', sentence: 'sentences', story: 'stories', letter: 'letters' };
   var ROUTE_OF_KIND = { words: 'word', sentences: 'sentence', stories: 'story', letters: 'letter' };
   var pendingScroll = null;
@@ -269,13 +272,13 @@
   async function go(name, params, o) {
     o = o || {};
     var from = route.name;
-    if (LIST_ROUTES[from]) listScroll[from] = $app.scrollTop;   // 离开列表：先记下看到哪儿了
-    if (from !== name) captureListContext();                    // 趁旧列表还在 DOM 里抓真实渲染序
+    if (SCROLL_ROUTES[from]) listScroll[from] = $app.scrollTop;   // 离开列表：记下该模块看到哪儿了
+    if (from !== name) captureListContext();                       // 趁旧列表还在 DOM 里抓真实渲染序
     route = { name, params: params || {} };
     setNavActive(name === 'word' ? 'words' : name === 'sentence' ? 'sentences' : name === 'story' ? 'stories' : name === 'letter' ? 'letters' : name);
     pendingScroll = null;
-    // 两条规则分开：切模块 tab 一律归位（用户明确要过）；只有「返回列表」才恢复上次位置
-    if (!o.resetScroll && LIST_ROUTES[name] && typeof listScroll[name] === 'number') pendingScroll = listScroll[name];
+    // 12-10 改口径：tab 与返回都恢复到「该模块上次离开时」的位置；该模块本次会话没进过（无记录）才归顶
+    if (!o.resetScroll && SCROLL_ROUTES[name] && typeof listScroll[name] === 'number') pendingScroll = listScroll[name];
     scrollTop();                       // 先归位，内容再流式填充
     await render();                    // 等分片/数据加载、DOM 建完
     if (pendingScroll != null) applyPendingScroll();   // 同步列表在这里落位；分帧列表由 onDone 再落一次
@@ -1322,8 +1325,8 @@
   /* ---------- 事件绑定 ---------- */
   function bindNav() {
     document.querySelectorAll('[data-nav]').forEach((b) => {
-      // 顶部 tab＝切模块，一律归位（resetScroll），不与「返回列表恢复位置」互相打架
-      b.addEventListener('click', () => go(b.dataset.nav, {}, { resetScroll: true }));
+      // 顶部 tab＝切模块：12-10 改口径后不再强制归零，而是恢复该模块自己的记忆位（无记录才归顶）
+      b.addEventListener('click', () => go(b.dataset.nav));
     });
     // 滑动切条：左右滑（简单阈值）。取序与按钮共用 neighbour()＝当前实际渲染序，不再用全量序
     let x0 = null;
