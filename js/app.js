@@ -7,7 +7,7 @@
   var Audio = window.AppAudio;
   var NativeAudio = window.Audio;
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v1.1.9';
+  var APP_VERSION = 'jiale-v1.1.10';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
@@ -297,20 +297,22 @@
       ));
     }
     try {
+      // 必须 await：旧写法 `return renderX()` 把 promise 直接交出去，异步 reject 逃过本 try/catch，
+      // 页面只剩「渲染到一半」的静默残缺（语句详情四个折叠区消失就是这么被吞掉的）
       switch (route.name) {
-        case 'home': return renderHome();
-        case 'words': return renderWords();
-        case 'word': return renderWord(route.params.id);
-        case 'sentences': return renderSentences();
-        case 'sentence': return renderSentence(route.params.id);
-        case 'stories': return renderStories();
-        case 'story': return renderStory(route.params.id);
-        case 'letters': return Letters.renderList($app, go);
-        case 'letter': return Letters.renderDetail($app, route.params.id, go);
-        case 'favorites': return renderFavorites();
-        case 'progress': return renderProgress();
-        case 'sound': return renderSoundDiag();
-        default: return renderHome();
+        case 'home': return await renderHome();
+        case 'words': return await renderWords();
+        case 'word': return await renderWord(route.params.id);
+        case 'sentences': return await renderSentences();
+        case 'sentence': return await renderSentence(route.params.id);
+        case 'stories': return await renderStories();
+        case 'story': return await renderStory(route.params.id);
+        case 'letters': return await Letters.renderList($app, go);
+        case 'letter': return await Letters.renderDetail($app, route.params.id, go);
+        case 'favorites': return await renderFavorites();
+        case 'progress': return await renderProgress();
+        case 'sound': return await renderSoundDiag();
+        default: return await renderHome();
       }
     } catch (err) {
       console.error(err);
@@ -775,7 +777,16 @@
     ), 'sentences', id));
     const box = h('div', { class: 'accordion' });
     if (s.keywords && s.keywords.length) {
-      box.appendChild(accItem('关键词', h('div', { class: 'chip-list' }, s.keywords.map((k) => h('button', { class: 'chip-word play-btn', onclick: () => Audio.speakReport(k) }, k))), true));
+      // 关键词元素形状归一：现网是 {word,id} 对象（897/1000 条命中），旧写法把对象直接当子节点
+      // 塞进 UI.h → appendChild(对象) 抛 TypeError，导致本页四个折叠区整块静默消失。
+      // 字符串直接用；对象取 .word 显示、按 .id 接上跳词（与故事生词表 chip 同一套 chip-goto 写法）。
+      box.appendChild(accItem('关键词', h('div', { class: 'chip-list' }, s.keywords.map((raw) => {
+        var kw = (typeof raw === 'string') ? { word: raw, id: null } : (raw || {});
+        var text = kw.word || kw.en || '';
+        if (!text) return null;
+        return h('button', { class: 'chip-word play-btn', onclick: () => playEntry(kw) }, text,
+          kw.id ? h('span', { class: 'chip-goto', title: '查看该词', onclick: (e) => { e.stopPropagation(); go('word', { id: kw.id }); } }, '↗') : null);
+      }).filter(Boolean)), true));
     }
     if (s.scene) box.appendChild(accItem('场景', h('div', null, s.scene + (s.sceneNote ? ' · ' + s.sceneNote : '')), true));
     if (s.grade) box.appendChild(accItem('年级', h('div', null, s.grade), true));

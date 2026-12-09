@@ -3,6 +3,19 @@
 > sw.js 的 `VERSION` 每次发布必须取「严格递增且从未用过」的新值，否则平板命中旧缓存看不到改动。
 > 下面记录每个版本号到底改了什么，避免"版本号跳得快却被当成小修"。
 
+## v1.1.10（热修收口：语句详情页四个折叠区整块静默消失 + 异常不再被无声吞掉）
+- **本刀含四件里的第 3、4 件**（第 1 件字母 `[object HTMLSpanElement]` 已在 v1.1.7、第 2 件 `accItem` 括号已在 v1.1.9 分别发布，历史已推远端不可回并，故分列）
+- **③-a keywords 元素形状归一**：现网 `s.keywords` 是 `{word,id}` 对象，旧写法把对象直接当子节点塞 `UI.h` → `appendChild(对象)` 抛 TypeError ⇒ **897/1000 条语句详情页只渲染出 hero，关键词/场景/年级区整块消失**。现改为字符串直接用、对象取 `.word` 显示、有 `.id` 就接上 `chip-goto` 跳词（照故事生词表那套），空项 filter 掉。附带把发音入口从 `Audio.speakReport(对象)` 换成 `playEntry(kw)`——真机无英文 TTS，旧写法即使不抛错也念不出；对象带 id 时现在能走 `audio/word/<id>.mp3` 真出声
+- **③-b `render()` 补 await**：旧写法 `case 'x': return renderX()` 把 promise 直接交出去，异步 reject 逃过本函数 try/catch ⇒ 页面只剩渲染到一半的残缺、连「😵 加载失败」都没有。现 12 个 case 全改 `return await renderX()`。**这条不是可选美化**：改前 24 条抽样 `pageerror=25` 且 `errorState=null`（无声）；改后 `pageerror=0`。中途我自己写错过一个括号（`.filter` 挂到了 `h('div')` 返回值上），正是这条 await 让页面显式吐出「😵加载失败：h(...).filter is not a function」而不是再次静默——反向证明了它的价值
+- **④ 同类拼接全仓复扫结果**：`grep -rnE "\+ *(UI\.)?h\(" js/*.js` 命中 **0**（v1.1.7 已清）；`appendChild(` / `replaceWith(` 其余调用点传的都是元素工厂返回值（mkStep / renderAudioProbe / wordCard / sentCard / storyCard / mkNavRow / h(...)），无第二处；数据侧对 words·sentences·stories 三套被直接当子节点渲染的字段做类型普查，唯一对象型字段就是 `sentences.keywords`（1759 项 dict / 897 条命中，另 103 条空列表，**0 条是字符串**）
+- **pre-fix 真跑（同口径 24 条抽样，跨 10 分片均匀取）**：`passCount=0 / failCount=24`，`accCount=0`（一个折叠区都没渲染出来）24/24 条，`pageerror=25`，`errorState=null`
+- **post-fix**：`passCount=24/24`，`accCount=3`（关键词/场景/年级），关键词 `open=true / display=block / height=56 / chips≥1`，`pageerror=0`
+- **判据按数据期望写，不为变绿放宽**：普查发现 `note` 字段 **1000 条全空** ⇒「讲解」区合法缺席，期望是 897 条三区 / 103 条两区；断言按 `expectedAcc = keyword ? 3 : 2` 计算，不是硬要四个
+- **字符串型 keywords 分支**（现网 0 条数据可跑）：隔离副本注入后真跑——全字符串型 chips `['good','morning']` 无 ↗；对象+字符串混合型 chips `['cat↗','dog']`、`goto=1`；两条分支 `pageerror=0`。在役 `data/` 未动
+- **故事生词表（第 2 件回归确认）**：`open=true / display=block / chips=2`
+- **常驻断言新增 `verify-sentacc.mjs`**：抽样语句详情断言折叠区数量＝数据期望、各区 `open`＋computed `display==='block'`＋chip>0＋**整轮 pageerror 必须为 0**，并入每轮回归
+- 版本 v1.1.9→**v1.1.10**（app.js 与 sw.js 同步；按要求本应「一个 commit 用 v1.1.6」，但 v1.1.6/7/8/9 已各自发布、历史不可回并，四件分列在 v1.1.7 / v1.1.9 / v1.1.10 三刀）
+
 ## v1.1.9（热修：故事「生词表」/语句「关键词」的默认展开从未生效——参数括号放错位置）
 - **用户诉求**：12-08 就提过「故事生词表默认展开」，04:25 平板实拍仍是收起（箭头 ▾ 未翻转、词条不露），至今没真正生效
 - **根因（不是 CSS、不是状态没写）**：`box.appendChild(accItem(…), true)` —— 按括号深度逐字符核过，`accItem(...)` 在深度回到 1 时已闭合，那个 `true` 落给了 DOM 的 `appendChild`（它忽略第二个参数），于是 `accItem(title, body, defaultOpen)` 收到的 `defaultOpen` 是 `undefined`，`.acc-item` 不带 `open` 类；线上 CSS 是 `.acc-body{display:none}` + `.acc-item.open .acc-body{display:block}`，必然收起。命中两处：故事「生词表」（app.js:912-917 跨行写法）、语句「关键词」（app.js:778）。其余四处（场景/年级/讲解/单词十维度）写法本来就对，未动
