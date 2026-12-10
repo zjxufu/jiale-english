@@ -3,7 +3,7 @@
  *       音频/图片按需缓存(StaleWhileRevalidate + 正确处理 Range)——绝不整包预缓存 9,579 个 mp3。
  *       但额外【预缓存最高频 200 词 mp3】(约 1.8MB)，保证无网时核心词能出声（预制 mp3 主线）。
  */
-const VERSION = 'jiale-v1.1.12';   // ← 升版（APK 壳改虚拟 https 源 + 数据加载失败不再谎报为「尚未生成」）
+const VERSION = 'jiale-v1.1.13';   // ← 升版（新增「我的」页：版本检查 / 赞助与私人订制占位）
 const SHELL_CACHE = VERSION + '-shell';
 const DATA_CACHE  = VERSION + '-data';
 const MEDIA_CACHE = VERSION + '-media';

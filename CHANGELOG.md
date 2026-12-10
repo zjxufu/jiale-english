@@ -3,6 +3,13 @@
 > sw.js 的 `VERSION` 每次发布必须取「严格递增且从未用过」的新值，否则平板命中旧缓存看不到改动。
 > 下面记录每个版本号到底改了什么，避免"版本号跳得快却被当成小修"。
 
+## v1.1.13（新增「我的」页：版本检查 / 赞助与私人订制占位）
+- **新页面**：顶栏新增「我的」tab（`index.html` + `js/app.js` `renderMine()` + `css/style.css` `.mine-card*`）。
+- **版本检查**：按钮真发 `fetch('version.json')`，与 `APP_VERSION` 常量比较；取不到时如实显示「无法检查更新（离线）」，绝不显示「已是最新」糊弄；发现新版本给出 release 页链接。数据源 `version.json`（本轮新增入库，含 `version`/`apk`/`releasePage`/`notes`/`minAppVersion`）。
+- **占位卡片**：付款赞助、私人订制两块只做占位并标注「待用户提供」（收款码/联系方式未录入前不放任何信息）。
+- `sw.js` `VERSION` → `jiale-v1.1.13`；本版随 v1.1.12 的壳（虚拟 https 源）使用。
+- 注：本版本代码完成于 12-10 晨、当时未提交；由 v1.1.14 会话补提交入库（内容原样，未改动）。
+
 ## v1.1.12（APK 壳改虚拟 https 源；数据加载失败不再谎报为「尚未生成」）
 - **触发**：用户 06:46 平板实拍——页脚「构建 jiale-v1.1.0」、顶部 file:// 黄条、语句页整块「语句数据尚未生成」。判定用的是 APK 不是 Pages，所以当晚 v1.1.5–v1.1.11 七刀一条都不在手机上
 - **先排除打包问题（实测，不猜）**：`unzip -l` 数旧包 `assets/www/data/**` 共 **33 个文件**，其中 `sentences/shard-001..010`、`words/…010`、`stories/…010` 各 10 个全在（sentences 每片 25–29KB）；包内 `data/index.json` 声明的 10 个 sentences 路径与 assets 实际路径逐一对得上，`counts.sentences=1000`。**不是漏打，也不是路径/大小写错**
@@ -203,3 +210,5 @@
 
 ## 更早
 - v0.3.0 音频手势同步起播首版 + sw Range 修复；v0.2.0 品牌改名（brightstart→jiale）；图形主显翻转 emoji 优先（历史提交 `ae7fada`）。
+
+> AI生成

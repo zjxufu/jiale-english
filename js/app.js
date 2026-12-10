@@ -7,7 +7,10 @@
   var Audio = window.AppAudio;
   var NativeAudio = window.Audio;
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v1.1.12';
+  var APP_VERSION = 'jiale-v1.1.13';
+  // 「我的」页升级检查的数据源：随包与线上各一份 version.json，取不到即如实报离线
+  var VERSION_MANIFEST_URL = 'version.json';
+  var RELEASE_PAGE_URL = 'https://github.com/zjxufu/jiale-english/releases';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
@@ -328,6 +331,7 @@
         case 'letter': return await Letters.renderDetail($app, route.params.id, go);
         case 'favorites': return await renderFavorites();
         case 'progress': return await renderProgress();
+        case 'mine': return await renderMine();
         case 'sound': return await renderSoundDiag();
         default: return await renderHome();
       }
@@ -1314,6 +1318,83 @@
       h('span', { class: 'diag-detail' }, 'APK 或离线打开后点一下，四模块条数与失败原因显示在这里')));
     box.appendChild(out);
     return box;
+  }
+
+  /* ---------- 我的（版本检查 / 赞助 / 私人订制）----------
+   * 内容真实性优先于功能完整度：
+   *  · 当前构建号一律读 APP_VERSION 常量（不另写字符串），与页脚同源——用户就是靠它判断命中哪版；
+   *  · 检查更新真发请求，取不到就明说「无法检查更新（离线）」，绝不允许显示「已是最新」糊弄；
+   *  · 赞助与私人订制只做占位卡片，收款码/账号/联系方式一律「待许福提供」，不编造任何可用信息。
+   */
+  function verParts(s) { var m = String(s || '').match(/v(\d+)\.(\d+)\.(\d+)/); return m ? [+m[1], +m[2], +m[3]] : null; }
+  function cmpVer(a, b) {
+    var x = verParts(a), y = verParts(b);
+    if (!x || !y) return null;                                  // 解析不了＝不知道，不猜
+    for (var i = 0; i < 3; i++) { if (x[i] !== y[i]) return x[i] - y[i]; }
+    return 0;
+  }
+  function renderMine() {
+    $app.appendChild(h('h2', null, '👤 我的'));
+
+    // ① 升级到最新版本
+    var box = h('div', { class: 'settings-block' }, h('div', { class: 'set-title' }, '升级到最新版本'));
+    var cur = h('div', { class: 'diag-detail' }, '当前构建：' + APP_VERSION + '（读自 app.js 的 APP_VERSION，与页脚同一个值）');
+    var stat = h('div', { class: 'probe-status' }, '尚未检查');
+    var btn = h('button', { class: 'btn secondary' }, '▶ 检查更新');
+    var upBtn = h('a', { class: 'btn', href: RELEASE_PAGE_URL, target: '_blank', rel: 'noopener', hidden: true }, '去下载新版本 →');
+    var notes = h('div', { class: 'diag-detail' }, '');
+    btn.onclick = async function () {
+      btn.disabled = true; stat.className = 'probe-status run'; stat.textContent = '检查中…';
+      var got = null, err = '';
+      try {
+        var res = await fetch(VERSION_MANIFEST_URL + '?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) err = 'HTTP ' + res.status; else got = await res.json();
+      } catch (e) { err = String(e && e.name || '') + ' ' + String(e && e.message || '').slice(0, 44); }
+      btn.disabled = false;
+      if (!got || !got.version) {
+        stat.className = 'probe-status warn';
+        stat.textContent = '无法检查更新（离线或取不到 version.json' + (err ? '：' + err : '') + '）';
+        notes.textContent = '联网后再点一次。取不到时本页面不会替你显示「已是最新」。';
+        upBtn.hidden = true;
+        return;
+      }
+      var d = cmpVer(got.version, APP_VERSION);
+      if (d === null) {
+        stat.className = 'probe-status warn';
+        stat.textContent = '无法判断（线上版本号格式不认识：' + String(got.version).slice(0, 24) + '）';
+        upBtn.hidden = true; return;
+      }
+      var newer = d > 0;
+      stat.className = 'probe-status ' + (newer ? 'warn' : 'ok');
+      stat.textContent = newer ? ('发现新版本 ' + got.version + '（当前 ' + APP_VERSION + '）') : ('已是最新（线上 ' + got.version + '）');
+      if (got.notes) notes.textContent = '本次更新：' + got.notes;
+      upBtn.hidden = !newer;
+      if (newer) upBtn.href = got.releasePage || got.apk || RELEASE_PAGE_URL;
+    };
+    box.appendChild(h('div', { class: 'probe-row' }, btn, stat));
+    box.appendChild(cur);
+    box.appendChild(h('div', { class: 'probe-row', style: 'margin-top:8px;' }, upBtn));
+    box.appendChild(notes);
+    box.appendChild(h('div', { class: 'diag-detail', style: 'margin-top:8px;' },
+      '检查源：' + VERSION_MANIFEST_URL + ' ｜ 运行环境：' + location.protocol + '//' + (location.host || '本地文件')));
+    $app.appendChild(box);
+
+    // ② 付款赞助（占位，内容待用户提供）
+    $app.appendChild(h('div', { class: 'mine-card' },
+      h('div', { class: 'mine-card-title' }, '💗 付款赞助'),
+      h('div', { class: 'mine-card-body' }, '内容待许福提供（收款方式/二维码尚未录入，本页不放任何收款信息）。'),
+      h('div', { class: 'mine-card-tag' }, '待用户提供')
+    ));
+
+    // ③ 私人订制（占位，内容待用户提供）
+    $app.appendChild(h('div', { class: 'mine-card' },
+      h('div', { class: 'mine-card-title' }, '✏️ 私人订制'),
+      h('div', { class: 'mine-card-body' }, '内容待许福提供（联系方式尚未录入，本页不放任何微信号/手机号/邮箱）。'),
+      h('div', { class: 'mine-card-tag' }, '待用户提供')
+    ));
+
+    $app.appendChild(h('div', { style: 'margin-top:16px;color:var(--ink-2);font-size:14px;' },
+      '收藏与学习进度保存在本机浏览器/App 的本地存储里，卸载或清除站点数据会清空。'));
   }
 
   /* ---------- Dock 绑定 ---------- */

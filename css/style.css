@@ -240,6 +240,12 @@ main {
 .nav-step[disabled] { background: var(--panel-2); color: var(--ink-2); opacity: .5; cursor: not-allowed; }
 .nav-step[disabled]:active { transform: none; }
 
+/* 「我的」页卡片（赞助 / 私人订制占位）——未录入内容时明确标注，不留假数据 */
+.mine-card { background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; margin-top: 14px; position: relative; }
+.mine-card-title { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
+.mine-card-body { color: var(--ink-2); font-size: 15px; }
+.mine-card-tag { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 800; color: var(--ink-2); background: var(--panel-2); border: 1.5px dashed var(--line); border-radius: 999px; padding: 5px 10px; }
+
 /* 折叠面板（十项维度） */
 .accordion { background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
 .acc-item + .acc-item { border-top: 1px solid var(--line); }

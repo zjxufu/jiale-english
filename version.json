@@ -1,0 +1,8 @@
+{
+  "version": "jiale-v1.1.13",
+  "apk": "https://github.com/zjxufu/jiale-english/releases/download/v1.1.13-apk/jiale-v1.1.13.apk",
+  "releasePage": "https://github.com/zjxufu/jiale-english/releases/tag/v1.1.13-apk",
+  "notes": "「我的」页上线：版本检查（联网才报最新，离线如实提示）、赞助与私人订制入口（内容待提供）。上一版：APK 改虚拟 https 源，修掉 file:// 下四模块数据全空。",
+  "minAppVersion": "jiale-v1.1.12",
+  "updatedAt": "2026-12-10"
+}
