@@ -3,6 +3,16 @@
 > sw.js 的 `VERSION` 每次发布必须取「严格递增且从未用过」的新值，否则平板命中旧缓存看不到改动。
 > 下面记录每个版本号到底改了什么，避免"版本号跳得快却被当成小修"。
 
+## v1.1.16（= v1.1.15 全部内容，撤下收款码；v1.1.15 号作废）
+- **版本说明**：v1.1.15 曾短暂占用 release 位，因「我的」页上架了微信收款码，按用户要求整体撤回删除、版本号作废跳过；本版内容与 v1.1.15 完全一致（仅无收款码，赞助/私人订制改为「私信获取」占位），versionCode 顺延 10116。
+- **故事通听接线修复**：v1.1.14 里故事「通听全文」用独立 HTMLAudio（`app.js` `_storyEl`）没接换源链（真机 code=4 实证）→ 重写为逐句过 `AppAudio.srcCandidates`（随包本地→CDN→Pages），token 防旧源晚到事件误推进、单源 12 秒看门狗防挂死，报错附「已试源」与元素真实 readyState/net（修 ready=undefined 显示 bug）。
+- **全部发音随包**：六类 mp3 11,454 件（含故事 6,219 件/95.4MB）全部打进 assets——APK 98MB→约 191MB，飞行模式全功能；`audio-bundled.json` 六类口径；换源链保留兜底。
+- **应用内「立即更新」**：发现新版本→按钮变「立即更新」。壳内 `window.JialeUpd` 桥：原生下载（0.8s 节流进度：百分比/MB/速率）→流式 sha256 对照线上 version.json `apkSha256`→PackageInstaller 会话提交→动态广播接收器处理 PENDING_USER_ACTION 拉系统安装弹窗；升级安装保留学习记录（JS 提示勿卸载重装），manifest 加 REQUEST_INSTALL_PACKAGES。网页版=注销 SW+清 Cache Storage+带参刷新（不动 localStorage）。检查源壳内 Pages→CDN 双源。
+- **字母笔顺纠错（用户真机逐条）**：根因=生成器 `quad()/line()` 拼接的多段弧每段带 `M`，浏览器虚线动画逐子路径重启相位→同一笔并行显形（BbCcDdefGghJjmnPpRrSsUu 半圆、kVvwYyz 斜笔、lt 勾勾全中）。`letter_strokes.py` 加 `merge_subpaths()` 生成前统一连成单 M 连续笔（不连续抛错），`pick_letter_words.py` 重出 letters.json（多 M 残留 0，笔画数口径不变）；小写 f 改标准上伸部（顶钩 y=18 起钩、长竖到基线，横杠在 x 高度）；大写 H 按用户口径改序「左竖→中横→右竖」；小写 h 左竖延长到上格顶。`字母笔顺核对表.md` 同批重出。
+- **字母页省行**：上/下一个字母与「Bb」大字同一行（mkNavRow 加 noCount，去 7/26 计数）；「点看笔顺跟着写（长按按钮可暂停）」空闲提示不再显示；笔顺说明小字与笔顺图并排（右侧栏含逐笔状态）。
+- **释义显示纠错**：ECDICT 释义含字面 `\n` 直接透传成乱码串（截图发现）→ `zhClean()` 统一洗成「；」（卡片/详情/中文行三处）。
+- **验证**：桌面 chromium 壳内等价环境 19/19（源解析/随包故事真播/通听接线/笔顺串行/H-h-f 字形/无多M/收款位检查更新/四模块/探针 A/网页口径/无异常）；`python3 tools/qc.py` exit 0；versionCode=10116 实测复核（--replace-version）。
+
 ## v1.1.14（APK 无声根因修复：五类 mp3 随包 + 壳内源解析回退链）
 - **触发**：用户平板跑 `audio-test.html` 探针（A–E 五路）回报：A/B `<audio>` 全 `code=4 MEDIA_ELEMENT_ERROR: Format error`；A–D 的 HEAD/fetch 全 `TypeError: Failed to fetch`；E `AppAudio.play()` 8 秒超时 `[r0 n2 t0 err- dNaN]`。网页版（Pages）一切正常。
 - **根因（探针逐格解读，链路闭合）**：v1.1.12 起 APK 壳用虚拟源 `https://jiale.appassets.local`，`shouldInterceptRequest` 只拦 assets/www 里**存在**的文件，不存在则 `return null` 交回 WebView 默认处理 → WebView 真发网络请求到 `jiale.appassets.local`——这个域名**不存在** → fetch 全 `TypeError`（探针 A–D 的 HEAD）、`<audio>` 全 `code 4` / 永远 loading（探针 A/B/E）。而 assets/www 里**根本没有 audio/**（183MB 音频按 12-08 方案走「离线包下载」，但壳内不注册 SW，Cache Storage 装了也读不回来，下载器在壳内是无效动作）。v1.1.12 只修了数据加载，音频仍在走这条死路。

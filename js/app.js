@@ -7,12 +7,10 @@
   var Audio = window.AppAudio;
   var NativeAudio = window.Audio;
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v1.1.14';
+  var APP_VERSION = 'jiale-v1.1.16';
   // 「我的」页升级检查的数据源：网页版用相对路径（即 Pages 本身）；壳内相对路径拿到的是
-  // 随包副本（永远等于当前构建、永远「已是最新」），必须改读线上 version.json，取不到即如实报离线
+  // 随包副本（永远等于当前构建、永远「已是最新」），必须读线上清单（Pages→CDN 双源，取不到即如实报离线）
   var IS_APK_SHELL = /[?&]apk=1/.test(location.search) || location.host === 'jiale.appassets.local';
-  var VERSION_MANIFEST_URL = IS_APK_SHELL ? 'https://zjxufu.github.io/jiale-english/version.json' : 'version.json';
-  var RELEASE_PAGE_URL = 'https://github.com/zjxufu/jiale-english/releases';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
   function withTimeout(p, ms) {
@@ -159,7 +157,7 @@
     var idx = ord.indexOf(id);
     var pos = (idx >= 0 && ord.length) ? ((idx + 1) + ' / ' + ord.length) : '— / —';
     row.appendChild(mkStep(-1, prev, '上一个'));
-    row.appendChild(h('span', { class: 'nav-pos', 'data-role': 'nav-pos' }, pos));
+    if (!o.noCount) row.appendChild(h('span', { class: 'nav-pos', 'data-role': 'nav-pos' }, pos));
     row.appendChild(mkStep(1, next, '下一个'));
     if (prev.err || next.err) row.appendChild(h('span', { class: 'nav-note' },
       (prev.err === 'no-order' || next.err === 'no-order') ? '（没拿到列表显示顺序，前后暂不可用）' : '（这条不是从列表点进来的，前后暂不可用）'));
@@ -550,11 +548,14 @@
       visual,
       h('div', { class: 'word' }, w.word),
       w.phonetic ? h('div', { class: 'phon' }, w.phonetic) : null,
-      h('div', { class: 'zh' }, truncate(w.translation || w.zh || '', 26)),
+      h('div', { class: 'zh' }, truncate(zhClean(w.translation || w.zh || ''), 26)),
       tags,
     ), 'words', w.id);
   }
   function truncate(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+  // ECDICT 释义里的分隔是字面 "\n"（反斜杠+n 两个字符），直接透传会显示成乱码串（12-10 截图发现）；
+  // 统一洗成中文分号再展示（真实换行也一并处理）
+  function zhClean(s) { return String(s || '').replace(/\\n/g, '；').replace(/\n/g, '；'); }
 
   /* ---------- 单词详情（十项维度） ---------- */
   async function renderWord(id) {
@@ -575,7 +576,7 @@
       h('div', { class: 'body' },
         h('div', { class: 'word' }, w.word),
         w.phonetic ? h('div', { class: 'phon' }, w.phonetic) : null,
-        h('div', { class: 'zh' }, w.translation || w.zh || ''),
+        h('div', { class: 'zh' }, zhClean(w.translation || w.zh || '')),
         h('div', { class: 'actions' },
           h('button', { class: 'btn play-btn', onclick: (e) => playBtn(e.currentTarget, { kind: 'word', id, text: w.word, path: w.audioWord, label: w.word }, { lang: 'en-US' }) }, '🔊 读音'),
           w.exampleSentence && h('button', { class: 'btn secondary play-btn', onclick: (e) => playBtn(e.currentTarget, { kind: 'example', id, text: w.exampleSentence.en, path: w.audioExample, label: w.word + ' 例句' }, { lang: 'en-US' }) }, '🗣️ 例句'),
@@ -657,7 +658,7 @@
   }
   function explainBlock(w) {
     const parts = [];
-    if (w.translation) parts.push(h('div', { class: 'row' }, h('b', null, '中文：'), w.translation));
+    if (w.translation) parts.push(h('div', { class: 'row' }, h('b', null, '中文：'), zhClean(w.translation)));
     if (w.definition) parts.push(h('div', { class: 'row' }, h('b', null, 'English：'), w.definition));
     if (!parts.length) parts.push(empty());
     return parts;
@@ -1032,26 +1033,49 @@
   }
 
   // ★ 通听全文（⑤）：全程【同一个 HTMLAudio 元素】顺序换 src，绝不新建元素。
-  //   首句在点击同步栈里 play() 解锁；后续句在 ended 里换 src 再 play（同一元素，多数内核允许续播）。
-  //   任一句失败 → 把 reason / error.code / readyState / networkState / currentTime 原样打在该句行上，不静默。
+  //   v1.1.15：换 src 前先过 AppAudio.srcCandidates 候选链（壳内：随包分类本地直供，缺文件 CDN→Pages；
+  //   网页版恒相对路径）。每句失败先换下一源重试，全源用尽才在该句行上如实标注
+  //   （附 error.code / readyState / networkState / 已试源——不再出现 ready=undefined）。
+  //   token 防旧源晚到的 error 事件把新源跳过或误判失败。
   function playStory(s) {
     const lines = s.lines || [];
     if (!lines.length) { toast('这篇故事没有可播放的行'); return; }
     stopStoryPlaylist();
-    _story = { s: s, lines: lines, i: 0 };
+    _story = { s: s, lines: lines, i: 0, cands: null, srcIdx: 0, srcToken: 0 };
     _storyEl = new NativeAudio();
     _storyEl.preload = 'auto';
     _storyEl.addEventListener('ended', onStoryEnded);
     _storyEl.addEventListener('error', onStoryErr);
+    _storyEl.addEventListener('playing', onStoryPlaying);
     storyPlayCurrent();
   }
   function storyPlayCurrent() {
     const p = _story; if (!p || !_storyEl) return;
     applyStageFx(p.i); highlightStoryLine(p.i);
     const ln = p.lines[p.i];
-    _storyEl.src = ln.audio; _storyEl.currentTime = 0;
-    var pr; try { pr = _storyEl.play(); } catch (e) { return showStoryLineErr(p.i, e, _storyEl.error); }
-    if (pr && pr.then) pr.catch(function (e) { showStoryLineErr(p.i, e, _storyEl.error); });
+    p.cands = (window.AppAudio && AppAudio.srcCandidates) ? AppAudio.srcCandidates(ln.audio) : [ln.audio];
+    p.srcIdx = 0;
+    storyPlaySrc();
+  }
+  function storyPlaySrc() {
+    const p = _story; if (!p || !_storyEl) return;
+    p.srcToken += 1;
+    const token = p.srcToken;
+    _storyEl.src = p.cands[p.srcIdx];
+    try { _storyEl.currentTime = 0; } catch (_) {}
+    // 单源看门狗：12s 内没等到 playing 就按失败走换源链（防 CDN/慢网把整条通听卡死）
+    if (p._wd) { clearTimeout(p._wd); p._wd = null; }
+    p._wd = setTimeout(() => { if (_story === p && p.srcToken === token) storyLineFail(p.i, token, null); }, 12000);
+    let pr; try { pr = _storyEl.play(); } catch (e) { storyLineFail(p.i, token, e); return; }
+    if (pr && pr.then) pr.catch((e) => storyLineFail(p.i, token, e));
+  }
+  function onStoryPlaying() { const p = _story; if (p && p._wd) { clearTimeout(p._wd); p._wd = null; } }
+  // 本句当前源失败：还有下一源就换源重试（同一元素），用尽才如实报错。AbortError=正常打断不计。
+  function storyLineFail(i, token, e) {
+    const p = _story; if (!p || p.i !== i || p.srcToken !== token) return;
+    if (e && e.name === 'AbortError') return;
+    if (p.srcIdx + 1 < p.cands.length) { p.srcIdx += 1; storyPlaySrc(); return; }
+    showStoryLineErr(i, e, _storyEl);
   }
   function onStoryEnded() {
     const p = _story; if (!p) return;
@@ -1059,28 +1083,33 @@
     if (p.i >= p.lines.length) { toast('通听完毕 🎉'); stopStoryPlaylist(); return; }
     storyPlayCurrent();
   }
-  function onStoryErr() { const p = _story; if (!p) return; showStoryLineErr(p.i, null, _storyEl.error); }
+  function onStoryErr() { const p = _story; if (!p) return; storyLineFail(p.i, p.srcToken, null); }
   function highlightStoryLine(i) {
     document.querySelectorAll('.story-line.playing').forEach((el) => el.classList.remove('playing'));
     const row = document.querySelector('.story-line[data-idx="' + i + '"]');
     if (row) { row.classList.add('playing'); try { row.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (_) {} }
   }
-  function showStoryLineErr(i, e, aerr) {
-    const reason = (e && e.name) || (aerr ? 'audio-error' : 'unknown');
+  function srcLabel(u) { return (u && u.indexOf('http') === 0) ? (u.indexOf('jsdelivr') > 0 ? 'CDN' : 'Pages') : '本地'; }
+  function showStoryLineErr(i, e, el) {
+    const p = _story;
+    const reason = (e && e.name) || (el && el.error ? 'audio-error' : 'unknown');
+    const tried = p && p.cands ? p.cands.map(srcLabel).join('→') : '';
     const row = document.querySelector('.story-line[data-idx="' + i + '"]');
     if (row) {
       row.classList.add('line-fail');
       let note = row.querySelector('.line-err');
       if (!note) { note = h('div', { class: 'line-err' }); row.appendChild(note); }
       note.textContent = '✗ 第' + (i + 1) + '句未出声 reason=' + reason +
-        (aerr ? ' code=' + aerr.code + ' ready=' + aerr.readyState + ' net=' + aerr.networkState : '') +
+        (el && el.error ? ' code=' + el.error.code : '') +
+        (el ? ' ready=' + el.readyState + ' net=' + el.networkState : '') +
         (e && e.message ? ' msg=' + e.message : '') +
-        (_storyEl ? ' t=' + (+_storyEl.currentTime).toFixed(2) : '');
+        (tried ? ' 已试源:' + tried : '');
     }
-    toast('第' + (i + 1) + '句播放失败：' + reason, 3600);
+    toast('第' + (i + 1) + '句播放失败：' + reason + (tried ? '（已试 ' + tried + '）' : ''), 3600);
     stopStoryPlaylist();
   }
   function stopStoryPlaylist() {
+    if (_story && _story._wd) { clearTimeout(_story._wd); _story._wd = null; }
     if (_storyEl) { try { _storyEl.pause(); _storyEl.removeAttribute('src'); } catch (_) {} }
     _story = null; _storyEl = null;
     document.querySelectorAll('.story-line.playing').forEach((el) => el.classList.remove('playing'));
@@ -1322,11 +1351,14 @@
     return box;
   }
 
-  /* ---------- 我的（版本检查 / 赞助 / 私人订制）----------
+  /* ---------- 我的（版本检查 / 应用内更新 / 赞助 / 私人订制）----------
    * 内容真实性优先于功能完整度：
    *  · 当前构建号一律读 APP_VERSION 常量（不另写字符串），与页脚同源——用户就是靠它判断命中哪版；
-   *  · 检查更新真发请求，取不到就明说「无法检查更新（离线）」，绝不允许显示「已是最新」糊弄；
-   *  · 赞助与私人订制只做占位卡片，收款码/账号/联系方式一律「待许福提供」，不编造任何可用信息。
+   *  · 检查更新真发请求（壳内 Pages→CDN 双源），取不到就明说「无法检查更新（离线）」，绝不显示「已是最新」糊弄；
+   *  · 发现新版本 → 按钮变「立即更新」：
+   *    壳内（window.JialeUpd 桥）＝原生下载（进度条+sha256 校验）→ 系统安装弹窗，学习记录/进度保留；
+   *    网页＝注销 SW + 清 Cache Storage + 带参刷新（不动 localStorage），专治旧版本缓存；
+   *  · 赞助与私人订制为占位卡片：12-10 用户要求撤下收款码（隐私），本页不放任何收款信息。
    */
   function verParts(s) { var m = String(s || '').match(/v(\d+)\.(\d+)\.(\d+)/); return m ? [+m[1], +m[2], +m[3]] : null; }
   function cmpVer(a, b) {
@@ -1335,68 +1367,147 @@
     for (var i = 0; i < 3; i++) { if (x[i] !== y[i]) return x[i] - y[i]; }
     return 0;
   }
+  var MANIFEST_URLS = IS_APK_SHELL
+    ? ['https://zjxufu.github.io/jiale-english/version.json',
+       'https://fastly.jsdelivr.net/gh/zjxufu/jiale-english@main/version.json']
+    : ['version.json'];
+  async function fetchVersionManifest() {
+    var lastErr = '';
+    for (var i = 0; i < MANIFEST_URLS.length; i++) {
+      try {
+        var res = await fetch(MANIFEST_URLS[i] + (MANIFEST_URLS[i].indexOf('http') === 0 ? (MANIFEST_URLS[i].indexOf('?') > 0 ? '&' : '?') + 't=' + Date.now() : '?t=' + Date.now()), { cache: 'no-store' });
+        if (!res.ok) { lastErr = MANIFEST_URLS[i] + ' HTTP ' + res.status; continue; }
+        var got = await res.json();
+        if (got && got.version) return { got: got, from: MANIFEST_URLS[i] };
+        lastErr = MANIFEST_URLS[i] + ' 无 version 字段';
+      } catch (e) { lastErr = MANIFEST_URLS[i] + ' ' + String(e && e.name || e); }
+    }
+    throw new Error(lastErr || '全部检查源不可达');
+  }
   function renderMine() {
     $app.appendChild(h('h2', null, '👤 我的'));
 
-    // ① 升级到最新版本
+    // ① 升级到最新版本（检查更新 → 立即更新）
     var box = h('div', { class: 'settings-block' }, h('div', { class: 'set-title' }, '升级到最新版本'));
     var cur = h('div', { class: 'diag-detail' }, '当前构建：' + APP_VERSION + '（读自 app.js 的 APP_VERSION，与页脚同一个值）');
     var stat = h('div', { class: 'probe-status' }, '尚未检查');
     var btn = h('button', { class: 'btn secondary' }, '▶ 检查更新');
-    var upBtn = h('a', { class: 'btn', href: RELEASE_PAGE_URL, target: '_blank', rel: 'noopener', hidden: true }, '去下载新版本 →');
+    var upBtn = h('button', { class: 'btn', hidden: true }, '⬇ 立即更新');
+    var fill = h('div', { class: 'off-bar-fill', id: 'jle-upd-fill' });
+    var bar = h('div', { class: 'off-bar', id: 'jle-upd-bar', hidden: true }, fill);
     var notes = h('div', { class: 'diag-detail' }, '');
+    var updGot = null;                                          // 本次检查拿到的线上清单
+    function setUpdHandlers(newer, got) {
+      upBtn.hidden = !newer;
+      updGot = newer ? got : null;
+      if (newer) {
+        upBtn.textContent = '⬇ 立即更新到 ' + got.version +
+          (window.JialeUpd && JialeUpd.startUpdate ? '' : '（网页：清缓存刷新）');
+      }
+    }
     btn.onclick = async function () {
       btn.disabled = true; stat.className = 'probe-status run'; stat.textContent = '检查中…';
-      var got = null, err = '';
-      try {
-        var res = await fetch(VERSION_MANIFEST_URL + '?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) err = 'HTTP ' + res.status; else got = await res.json();
-      } catch (e) { err = String(e && e.name || '') + ' ' + String(e && e.message || '').slice(0, 44); }
+      bar.hidden = true;
+      var pair = null;
+      try { pair = await fetchVersionManifest(); }
+      catch (e) { pair = null; notes.textContent = ''; }
       btn.disabled = false;
+      var got = pair && pair.got;
       if (!got || !got.version) {
         stat.className = 'probe-status warn';
-        stat.textContent = '无法检查更新（离线或取不到 version.json' + (err ? '：' + err : '') + '）';
+        stat.textContent = '无法检查更新（离线或全部检查源不可达）';
         notes.textContent = '联网后再点一次。取不到时本页面不会替你显示「已是最新」。';
-        upBtn.hidden = true;
+        setUpdHandlers(false, null);
         return;
       }
       var d = cmpVer(got.version, APP_VERSION);
       if (d === null) {
         stat.className = 'probe-status warn';
         stat.textContent = '无法判断（线上版本号格式不认识：' + String(got.version).slice(0, 24) + '）';
-        upBtn.hidden = true; return;
+        setUpdHandlers(false, null); return;
       }
       var newer = d > 0;
       stat.className = 'probe-status ' + (newer ? 'warn' : 'ok');
       stat.textContent = newer ? ('发现新版本 ' + got.version + '（当前 ' + APP_VERSION + '）') : ('已是最新（线上 ' + got.version + '）');
       if (got.notes) notes.textContent = '本次更新：' + got.notes;
-      upBtn.hidden = !newer;
-      if (newer) upBtn.href = got.releasePage || got.apk || RELEASE_PAGE_URL;
+      setUpdHandlers(newer, got);
+    };
+    // 立即更新：壳内=原生下载+安装；网页=清缓存刷新（都不动学习记录）
+    upBtn.onclick = async function () {
+      if (!updGot) return;
+      if (window.JialeUpd && JialeUpd.startUpdate) {
+        if (!updGot.apk) { stat.className = 'probe-status bad'; stat.textContent = '✗ 线上清单缺 apk 下载地址'; return; }
+        upBtn.disabled = true; btn.disabled = true; bar.hidden = false; fill.style.width = '0%';
+        stat.className = 'probe-status run'; stat.textContent = '准备下载…';
+        window.__jleUpdProgress = function (p) {                       // 原生桥回调（可能晚于页面重绘，按 id 自取）
+          var f = document.getElementById('jle-upd-fill'), b = document.getElementById('jle-upd-bar');
+          var el = f && b ? { f: f, b: b } : null;
+          if (p.phase === 'download') {
+            if (el) el.b.hidden = false;
+            var pct = p.pct == null ? 0 : p.pct;
+            if (el) el.f.style.width = Math.min(100, pct) + '%';
+            stat.className = 'probe-status run';
+            stat.textContent = '下载中 ' + pct + '% · ' + (p.gotMB || 0) + '/' + (p.totalMB || '?') + 'MB · ' + (p.rateKBs || 0) + 'KB/s';
+          } else if (p.phase === 'verify') {
+            stat.className = 'probe-status run'; stat.textContent = '下载完成，校验 sha256…';
+          } else if (p.phase === 'install') {
+            if (el) el.f.style.width = '100%';
+            stat.className = 'probe-status ok';
+            stat.textContent = '✓ ' + (p.msg || '已提交系统安装');
+            notes.textContent = '请在系统安装弹窗中点「安装/继续」。升级安装会保留全部学习记录与收藏；不要卸载旧版后再装。';
+            upBtn.disabled = false; btn.disabled = false;
+          } else if (p.phase === 'error') {
+            if (el) el.b.hidden = true;
+            stat.className = 'probe-status bad';
+            stat.textContent = '✗ 更新失败：' + (p.msg || '未知原因');
+            notes.textContent = '可到 GitHub releases 页手动下载，或稍后重试。学习记录未受影响。';
+            upBtn.disabled = false; btn.disabled = false;
+          }
+        };
+        try {
+          var r = JialeUpd.startUpdate(updGot.apk, updGot.apkSha256 || '');
+          if (r !== 'started') { stat.className = 'probe-status bad'; stat.textContent = '✗ 无法启动下载：' + r; upBtn.disabled = false; btn.disabled = false; bar.hidden = true; }
+        } catch (e) {
+          stat.className = 'probe-status bad'; stat.textContent = '✗ 启动下载异常：' + String(e && e.name || e);
+          upBtn.disabled = false; btn.disabled = false; bar.hidden = true;
+        }
+      } else {
+        // 网页：注销 SW + 清 Cache Storage + 带参刷新。localStorage（收藏/进度）不动。
+        upBtn.disabled = true; btn.disabled = true;
+        stat.className = 'probe-status run'; stat.textContent = '清理旧版本缓存中…';
+        var wiped = [];
+        try { if (navigator.serviceWorker) { var regs = await navigator.serviceWorker.getRegistrations(); for (var i = 0; i < regs.length; i++) await regs[i].unregister(); wiped.push('注销SW×' + regs.length); } } catch (e) { wiped.push('SW注销失败:' + String(e && e.name || e)); }
+        try { if (window.caches) { var ks = await caches.keys(); for (var j = 0; j < ks.length; j++) await caches.delete(ks[j]); wiped.push('清缓存×' + ks.length); } } catch (e) { wiped.push('清缓存失败:' + String(e && e.name || e)); }
+        stat.textContent = '已 ' + wiped.join('，') + '，正在刷新…（收藏与进度不受影响）';
+        setTimeout(function () { location.replace(location.pathname + '?upd=' + Date.now()); }, 700);
+      }
     };
     box.appendChild(h('div', { class: 'probe-row' }, btn, stat));
     box.appendChild(cur);
     box.appendChild(h('div', { class: 'probe-row', style: 'margin-top:8px;' }, upBtn));
+    box.appendChild(bar);
     box.appendChild(notes);
     box.appendChild(h('div', { class: 'diag-detail', style: 'margin-top:8px;' },
-      '检查源：' + VERSION_MANIFEST_URL + ' ｜ 运行环境：' + location.protocol + '//' + (location.host || '本地文件')));
+      (IS_APK_SHELL ? 'APK 内：更新=原生下载+系统安装，学习记录保留' : '网页：更新=清缓存刷新，收藏与进度保留') +
+      ' ｜ 检查源：' + MANIFEST_URLS.join(' → ') + ' ｜ 环境：' + location.protocol + '//' + (location.host || '本地文件')));
     $app.appendChild(box);
 
-    // ② 付款赞助（占位，内容待用户提供）
+    // ② 付款赞助（12-10 用户要求：收款码不上架，需要赞助方式请另行联系获取）
     $app.appendChild(h('div', { class: 'mine-card' },
       h('div', { class: 'mine-card-title' }, '💗 付款赞助'),
-      h('div', { class: 'mine-card-body' }, '内容待许福提供（收款方式/二维码尚未录入，本页不放任何收款信息）。'),
-      h('div', { class: 'mine-card-tag' }, '待用户提供')
+      h('div', { class: 'mine-card-body' }, '如愿意支持本项目（图库/音频/运营成本），请通过私信联系我们获取赞助方式。'),
+      h('div', { class: 'mine-card-tag' }, '收款方式不上架，私信获取')
     ));
 
-    // ③ 私人订制（占位，内容待用户提供）
+    // ③ 私人订制（12-10 用户要求：联系方式不上架）
     $app.appendChild(h('div', { class: 'mine-card' },
       h('div', { class: 'mine-card-title' }, '✏️ 私人订制'),
-      h('div', { class: 'mine-card-body' }, '内容待许福提供（联系方式尚未录入，本页不放任何微信号/手机号/邮箱）。'),
-      h('div', { class: 'mine-card-tag' }, '待用户提供')
+      h('div', { class: 'mine-card-body' }, '定制词库/语音/功能：请通过私信联系洽谈需求与报价。'),
+      h('div', { class: 'mine-card-tag' }, '联系方式不上架，私信获取')
     ));
 
     $app.appendChild(h('div', { style: 'margin-top:16px;color:var(--ink-2);font-size:14px;' },
-      '收藏与学习进度保存在本机浏览器/App 的本地存储里，卸载或清除站点数据会清空。'));
+      '收藏与学习进度保存在本机浏览器/App 的本地存储里，卸载或清除站点数据会清空（升级安装不受影响）。'));
   }
 
   /* ---------- Dock 绑定 ---------- */

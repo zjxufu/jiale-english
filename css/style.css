@@ -577,9 +577,11 @@ main {
 .lt-step-sp { width: 72px; }
 .lt-pos { color: var(--ink-2); font-size: 14px; }
 
-.lt-hero { display: flex; align-items: baseline; justify-content: center; gap: 18px; margin: 2px 0 14px; }
+.lt-hero-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 0 12px; }
+.lt-hero { display: flex; align-items: baseline; justify-content: center; gap: 18px; margin: 0; }
 .lt-hero-up { font-size: var(--fs-big); font-weight: 800; color: var(--brand); line-height: 1; }
 .lt-hero-lower { font-size: calc(var(--fs-big) * .7); font-weight: 800; color: var(--brand-2); line-height: 1; }
+.lt-hero-row .nav-step { min-width: 108px; }
 
 .lt-write { background: var(--panel); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); margin-bottom: 14px; }
 .lt-write-title { font-weight: 700; font-size: 18px; margin-bottom: 10px; }
@@ -589,9 +591,12 @@ main {
 .lt-svg { width: 150px; height: 195px; background: var(--panel-2); border-radius: 12px; }
 .lt-guide-path { fill: none; stroke: var(--line); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
 .lt-ink-path { fill: none; stroke: var(--brand); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
-.lt-status { min-height: 22px; color: var(--ink-2); font-size: 14px; margin: 10px 2px 4px; text-align: center; }
+.lt-status { min-height: 22px; color: var(--ink-2); font-size: 14px; margin: 0 2px; text-align: left; }
 .lt-controls { display: flex; gap: 10px; justify-content: center; margin-top: 6px; }
-.lt-note { color: var(--ink-2); font-size: 13px; margin-top: 10px; line-height: 1.5; }
+.lt-note { color: var(--ink-2); font-size: 13px; margin-top: 0; line-height: 1.5; text-align: left; }
+/* 12-10 布局：笔顺说明/状态与笔顺图并排（右侧栏），上/下字母并入标题行，省两行 */
+.lt-write-top { display: flex; gap: 16px; align-items: stretch; justify-content: center; flex-wrap: wrap; }
+.lt-side { flex: 1 1 200px; max-width: 380px; min-width: 180px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
 /* 状态可见：按下/播放/完成/失败 + aria-pressed（防「状态切了看不见」） */
 .lt-play.is-tap { transform: scale(.95); box-shadow: 0 0 0 3px var(--brand); background: var(--panel-2); }
 .lt-play.is-play { box-shadow: 0 0 0 3px var(--brand-2); }

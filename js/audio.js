@@ -235,7 +235,19 @@
       if (current !== info) { try { a.pause(); } catch (_) {} return; }
       if (repeat) play(item, opts); else notify('end', info);
     };
-    a.onerror = function () { settle(); nextSrc(item, info, opts, 'audio-error', '无法播放（网络 404 或解码失败）'); };
+    a.onerror = function () {
+      settle();
+      if (current !== info || info._srcIdx !== myIdx) return;
+      var diag = {
+        errcode: a.error ? a.error.code : null,
+        readyState: a.readyState, networkState: a.networkState,
+        currentTime: +(a.currentTime || 0).toFixed(2),
+        duration: (a.duration != null && isFinite(a.duration)) ? +a.duration.toFixed(2) : a.duration,
+        paused: a.paused, source: url
+      };
+      try { a.pause(); } catch (_) {}
+      nextSrc(item, info, opts, 'audio-error', '无法播放（网络 404 或解码失败）', diag);
+    };
     var p;
     try { p = a.play(); }                // ← 与 click 同一同步调用栈发出，保住安卓用户手势
     catch (e) { settle(); nextSrc(item, info, opts, 'play-throw', '无法播放：' + String(e && e.name || e)); return; }
@@ -513,6 +525,7 @@
     ctxState: function () { var c = ensureCtx(); return c ? c.state : (ctxError || 'none'); },
     setSinkId: setSinkId, TEST_PATH: TEST_PATH,
     isShell: function () { return IS_SHELL; },
+    srcCandidates: srcCandidates,   // 候选源链（app.js 故事通听复用；网页恒单路径）
     srcInfo: function (path) { return { shell: IS_SHELL, bundled: bundledCats, candidates: srcCandidates(path) }; },
     reloadBundled: function () { bundledPromise = null; bundledCats = null; return loadBundled(); }
   };

@@ -114,20 +114,28 @@
 
     app.appendChild(UI.h('button', { class: 'btn-back', onclick: function () { go('letters'); } }, '← 返回字母表'));
 
-    // 上/下字母导航：与单词·句子·故事共用同一套前后切换组件——
-    // 取序源＝离开字母表那一刻 DOM 里真实渲染出来的顺序（不再是数据数组序），首/尾禁用不绕回
+    // 上/下字母导航 + 本页字母同屏一行（12-10 用户口径：上/下一个字母跟本页字母同一行，
+    // 去掉 7/26 计数，省一行）。取序源仍＝离开字母表那一刻 DOM 里的真实顺序，首/尾禁用不绕回。
     var byId = {}; arr.forEach(function (x) { byId[x.id] = x; });
-    app.appendChild(global.JLE.mkNavRow('letters', id, {
+    var navRow = global.JLE.mkNavRow('letters', id, {
       cls: 'lt-nav',
       labelOf: function (nid) { return (byId[nid] && byId[nid].letter) || nid; },
-    }));
+      noCount: true,
+    });
+    var prevBtn = navRow.querySelector('[data-role="nav-prev"]');
+    var nextBtn = navRow.querySelector('[data-role="nav-next"]');
+    var navNote = navRow.querySelector('.nav-note');
+    app.appendChild(UI.h('div', { class: 'lt-hero-row' },
+      prevBtn,
+      UI.h('div', { class: 'lt-hero' },
+        UI.h('span', { class: 'lt-hero-up' }, L.letter),
+        UI.h('span', { class: 'lt-hero-lower' }, L.lower)),
+      nextBtn
+    ));
+    if (navNote) app.appendChild(navNote);
 
     var vb = meta();
-    // 大字大小写对照（静态显示，非动画）
-    app.appendChild(UI.h('div', { class: 'lt-hero' },
-      UI.h('span', { class: 'lt-hero-up' }, L.letter),
-      UI.h('span', { class: 'lt-hero-lower' }, L.lower)
-    ));
+    // （大字大小写对照已并入上方 hero-row，不再单独占一行）
 
     // ===== 笔顺动画区 =====
     var panelUp = strokeSvg(L.strokes.upper, vb.upper);
@@ -179,21 +187,26 @@
       if (state.i === 0 || state.i >= inks.length) { prime(inks, false); state.i = 0; }
       state.playing = true; state.paused = false; playBtn.textContent = '⏸ 暂停'; step();
     }
-    function reset() { clearTimers(); prime(inks, false); state.i = 0; state.paused = false; state.playing = false; playBtn.setAttribute('aria-pressed', 'false'); playBtn.textContent = '▶ 看笔顺'; status.textContent = '点「▶ 看笔顺」跟着写'; }
+    function reset() { clearTimers(); prime(inks, false); state.i = 0; state.paused = false; state.playing = false; playBtn.setAttribute('aria-pressed', 'false'); playBtn.textContent = '▶ 看笔顺'; status.textContent = ''; }
 
     playBtn.onclick = play;
     resetBtn.onclick = reset;
 
     app.appendChild(UI.h('div', { class: 'lt-write' },
       UI.h('div', { class: 'lt-write-title' }, '✍️ 怎么写 · 笔顺'),
-      stage,
-      status,
-      UI.h('div', { class: 'lt-controls' }, playBtn, resetBtn),
-      UI.h('div', { class: 'lt-note' }, '笔顺：' + (L.strokeOrderNote || ''))
+      // 12-10 用户口径：笔顺说明小字与笔顺图并排（右侧栏，含逐笔状态），省一行
+      UI.h('div', { class: 'lt-write-top' },
+        stage,
+        UI.h('div', { class: 'lt-side' },
+          status,
+          UI.h('div', { class: 'lt-note' }, '笔顺：' + (L.strokeOrderNote || ''))
+        )
+      ),
+      UI.h('div', { class: 'lt-controls' }, playBtn, resetBtn)
     ));
 
-    // 初始化：减弱动效→静态；否则隐藏待动画
-    if (RM) { showStatic(); } else { prime(inks, false); status.textContent = '点「▶ 看笔顺」跟着写（长按按钮可暂停）'; }
+    // 初始化：减弱动效→静态；否则隐藏待动画（12-10 用户口径：空闲提示不显示，省一行）
+    if (RM) { showStatic(); } else { prime(inks, false); status.textContent = ''; }
 
     // ===== 例词区：图 + 词 + 中文 + 发音 =====
     var wordImg;
