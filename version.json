@@ -1,10 +1,10 @@
 {
-  "version": "jiale-v1.1.16",
-  "apk": "https://github.com/zjxufu/jiale-english/releases/download/v1.1.16-apk/jiale-v1.1.16.apk",
-  "releasePage": "https://github.com/zjxufu/jiale-english/releases/tag/v1.1.16-apk",
-  "notes": "故事通听接换源链（修复 code=4）＋全部发音随包（含故事 95MB，完全离线）；「立即更新」：APK 内原生下载（进度条+sha256 校验）→系统安装弹窗，学习记录保留；网页=清缓存刷新；字母笔顺纠错（半圆/斜笔串联、f/H/h 字形）与布局省行。（v1.1.15 号作废撤回，未采用）",
-  "minAppVersion": "jiale-v1.1.16",
+  "version": "jiale-v1.1.17",
+  "apk": "https://github.com/zjxufu/jiale-english/releases/download/v1.1.17-apk/jiale-v1.1.17.apk",
+  "releasePage": "https://github.com/zjxufu/jiale-english/releases/tag/v1.1.17-apk",
+  "notes": "滑动切条误触修复：上下滚动不再切上/下一个（早期锁向＋横向主导 1.6 倍＋60px＋≤800ms 三重判定）；其余同 v1.1.16。",
+  "minAppVersion": "jiale-v1.1.17",
   "updatedAt": "2026-12-10",
-  "apkSha256": "9669be4cf46c2c1e62c653057b082b982b0de726e670fcf21b7762e4c5fe36d8",
+  "apkSha256": "088d0b97e0710cafc231c0684908a1da7971b318b0fe200546848a282c18658e",
   "apkBytes": 200121144
 }

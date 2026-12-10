@@ -7,7 +7,7 @@
   var Audio = window.AppAudio;
   var NativeAudio = window.Audio;
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v1.1.16';
+  var APP_VERSION = 'jiale-v1.1.17';
   // 「我的」页升级检查的数据源：网页版用相对路径（即 Pages 本身）；壳内相对路径拿到的是
   // 随包副本（永远等于当前构建、永远「已是最新」），必须读线上清单（Pages→CDN 双源，取不到即如实报离线）
   var IS_APK_SHELL = /[?&]apk=1/.test(location.search) || location.host === 'jiale.appassets.local';
@@ -1562,18 +1562,40 @@
       // 顶部 tab＝切模块：12-10 改口径后不再强制归零，而是恢复该模块自己的记忆位（无记录才归顶）
       b.addEventListener('click', () => go(b.dataset.nav));
     });
-    // 滑动切条：左右滑（简单阈值）。取序与按钮共用 neighbour()＝当前实际渲染序，不再用全量序
-    let x0 = null;
-    $app.addEventListener('touchstart', (e) => { if (e.touches.length === 1) x0 = e.touches[0].clientX; }, { passive: true });
+    // 滑动切条：左右滑切上/下一个（v1.1.17 重写判定）。
+    // 旧实现只看横向位移（|dx|>60 就切）：竖向长滑带着横向漂移会误切（用户实测「上下滑动很容易触发」）。
+    // 优秀实践（Android/iOS 手势判定同款思路）：
+    //  ① 双轴记录 + 【滑动早期锁向】：touchmove 里位移超过 12px 就按 |dx| 与 |dy| 的比例锁定 h/v，
+    //     竖向手势立刻出局——竖滑到收尾时的横向漂移不再被误判；
+    //  ② 触发需【同时】满足：横向主导（|dx| ≥ 1.6×|dy|）、最小位移（|dx| ≥ 60px）、
+    //     手势时长 ≤ 800ms（快速轻扫才切，慢拖阅读不切）；
+    //  ③ 多指/中途抬起第二根手指视为取消；touchstart 不做元素白名单（卡片上左滑仍是合法手势）。
+    let g = null;                                     // {x0,y0,t0,res:'h'|'v'|null}
+    $app.addEventListener('touchstart', (e) => {
+      g = (e.touches.length === 1)
+        ? { x0: e.touches[0].clientX, y0: e.touches[0].clientY, t0: Date.now(), res: null }
+        : null;
+    }, { passive: true });
+    $app.addEventListener('touchmove', (e) => {
+      if (!g || g.res || e.touches.length !== 1) return;
+      const dx = e.touches[0].clientX - g.x0, dy = e.touches[0].clientY - g.y0;
+      if (Math.abs(dx) < 12 && Math.abs(dy) < 12) return;
+      g.res = (Math.abs(dx) > Math.abs(dy) * 1.6) ? 'h' : 'v';   // 早期锁向：竖向即出局
+    }, { passive: true });
     $app.addEventListener('touchend', (e) => {
-      if (x0 == null) return;
-      const dx = (e.changedTouches[0].clientX - x0);
-      x0 = null;
-      if (Math.abs(dx) <= 60) return;
+      if (!g) return;
+      const gg = g; g = null;
+      if (e.touches.length > 0) return;                 // 还有手指按着＝多指手势，不判
+      if (gg.res === 'v') return;                       // 早期已判为竖向 → 无论收尾如何都不切
+      const dx = e.changedTouches[0].clientX - gg.x0;
+      const dy = e.changedTouches[0].clientY - gg.y0;
+      const dur = Date.now() - gg.t0;
+      const isH = Math.abs(dx) >= 60 && Math.abs(dx) >= Math.abs(dy) * 1.6 && dur <= 800;
+      if (!isH) return;
       const kind = KIND_OF_ROUTE[route.name];
       if (!kind || !route.params.id) return;
       const r = neighbour(kind, route.params.id, dx < 0 ? 1 : -1);
-      if (r.id) go(ROUTE_OF_KIND[kind], { id: r.id });        // 首/尾或拿不到序→不动，不绕回
+      if (r.id) go(ROUTE_OF_KIND[kind], { id: r.id });  // 首/尾或拿不到序→不动，不绕回
     }, { passive: true });
   }
 
