@@ -3,6 +3,20 @@
 > sw.js 的 `VERSION` 每次发布必须取「严格递增且从未用过」的新值，否则平板命中旧缓存看不到改动。
 > 下面记录每个版本号到底改了什么，避免"版本号跳得快却被当成小修"。
 
+## v1.1.14（APK 无声根因修复：五类 mp3 随包 + 壳内源解析回退链）
+- **触发**：用户平板跑 `audio-test.html` 探针（A–E 五路）回报：A/B `<audio>` 全 `code=4 MEDIA_ELEMENT_ERROR: Format error`；A–D 的 HEAD/fetch 全 `TypeError: Failed to fetch`；E `AppAudio.play()` 8 秒超时 `[r0 n2 t0 err- dNaN]`。网页版（Pages）一切正常。
+- **根因（探针逐格解读，链路闭合）**：v1.1.12 起 APK 壳用虚拟源 `https://jiale.appassets.local`，`shouldInterceptRequest` 只拦 assets/www 里**存在**的文件，不存在则 `return null` 交回 WebView 默认处理 → WebView 真发网络请求到 `jiale.appassets.local`——这个域名**不存在** → fetch 全 `TypeError`（探针 A–D 的 HEAD）、`<audio>` 全 `code 4` / 永远 loading（探针 A/B/E）。而 assets/www 里**根本没有 audio/**（183MB 音频按 12-08 方案走「离线包下载」，但壳内不注册 SW，Cache Storage 装了也读不回来，下载器在壳内是无效动作）。v1.1.12 只修了数据加载，音频仍在走这条死路。
+- **修复（双保险）**：
+  - **随包音频**：构建期把 `audio/{word,example,sentence,phrase,letter}` 五类 mp3（5,234 件、约 39MB）+ `audio/test-tone.mp3` 打进 `assets/www/audio/`，并生成 `www/audio-bundled.json` 声明随包分类。这五类覆盖单词卡/例句/语句页/词组/字母全部高频播放场景，**无网直接出声**。
+  - **源解析回退链**（`js/audio.js`）：壳内（`?apk=1` 或 `jiale.appassets.local`）按「随包分类→本地拦截直供，未随包（story）→CDN→Pages」生成候选源；`onerror`/`play()` 拒绝/8 秒看门狗任一触发即自动换下一源重试，全部用尽才报错，失败文案附「已试源：本地→CDN→Pages」。带 `audio-bundled.json` 声明，避免未随包分类白白等 8 秒本地超时。网页版候选源恒为单一路径，行为与 v1.1.13 完全一致。
+- **连带修复**：
+  - 「我的」页升级检查（v1.1.13 遗留缺陷）：壳内 `fetch('version.json')` 拿到的是随包副本，永远「已是最新」→ 改读线上 `https://zjxufu.github.io/jiale-english/version.json`，取不到如实报「无法检查更新（离线）」。
+  - 进度页「下载离线音频」在壳内降级为说明文案（依赖 SW，壳内无效，不再显示按钮误导下载 47MB）。
+  - `MainActivity` 无需改动：拦截器对 mp3 已按 `audio/mpeg` 供 MIME，随包文件自动生效。
+- **体积与升级**：APK 39.76MB → **约 79MB**（+39MB 音频）；versionCode 10112→**10114**（v1.1.13 未出过包，跳过 10113）；签名复用同一 keystore，可覆盖安装。
+- **待真机自证（本机无安卓设备）**：装 v1.1.14 后①飞行模式点单词/例句/语句/词组/字母🔊应出声；②开网进故事点🔊应出声（换源自动）；③`audio-test.html` 的 A/B 应显示 `HEAD → HTTP 200` 且 `currentTime` 推进；④「我的→检查更新」离线时应显示「无法检查更新」、联网时对比线上版本。
+- 版本 v1.1.13→**v1.1.14**（`APP_VERSION` 与 `sw.js` 同步）。
+
 ## v1.1.13（新增「我的」页：版本检查 / 赞助与私人订制占位）
 - **新页面**：顶栏新增「我的」tab（`index.html` + `js/app.js` `renderMine()` + `css/style.css` `.mine-card*`）。
 - **版本检查**：按钮真发 `fetch('version.json')`，与 `APP_VERSION` 常量比较；取不到时如实显示「无法检查更新（离线）」，绝不显示「已是最新」糊弄；发现新版本给出 release 页链接。数据源 `version.json`（本轮新增入库，含 `version`/`apk`/`releasePage`/`notes`/`minAppVersion`）。

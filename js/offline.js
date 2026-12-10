@@ -173,7 +173,21 @@
 
   function fmtETA(s) { if (s == null) return '—'; if (s < 60) return s + ' 秒'; return Math.floor(s / 60) + ' 分 ' + (s % 60) + ' 秒'; }
 
+  // APK 壳（虚拟源 ?apk=1）不注册 SW：Cache Storage 装了也没人供 → 下载器在壳内是无效动作，如实说明
+  var IN_SHELL = /[?&]apk=1/.test(location.search) || location.host === 'jiale.appassets.local';
+
   function renderSection(container) {
+    if (IN_SHELL) {
+      return UI.h('div', { class: 'offline-block' },
+        UI.h('div', { class: 'set-title' }, '离线音频（APK 版）'),
+        UI.h('div', { class: 'diag-detail' },
+          'APK 版自 v1.1.14 起：单词 / 例句 / 语句 / 词组 / 字母五类发音已随包内置，无网可直接播；' +
+          '故事语音体积大（约 66MB）未随包，联网播放时自动按 CDN→Pages 换源。'),
+        UI.h('div', { class: 'diag-detail' },
+          '本「下载离线音频」功能依赖 Service Worker，只适用于网页版（浏览器打开 Pages 地址）；' +
+          'APK 壳内不启用 SW，装了缓存也读不回来，故此处在 APK 内不提供下载按钮。'),
+        UI.h('div', { class: 'diag-detail' }, '当前环境：' + location.protocol + '//' + (location.host || '本地文件')));
+    }
     var fill = UI.h('div', { class: 'off-bar-fill' });
     var bar = UI.h('div', { class: 'off-bar' }, fill);
     var status = UI.h('div', { class: 'off-status', 'aria-live': 'polite' }, '未下载');

@@ -20,6 +20,48 @@
   // 表现为「点了没声音、按钮也没变化」。
   var NativeAudio = global.Audio;
 
+  /* ================= APK 壳内音频源解析（v1.1.14） =================
+   * 根因（12-10 探针 A–E 五路定位）：v1.1.12+ 壳用虚拟源 https://jiale.appassets.local，
+   * shouldInterceptRequest 只拦 assets 里存在的文件；audio/ 没打进包，返回 null 后
+   * WebView 去真发网络请求到 jiale.appassets.local（域名不存在）→
+   *   fetch = TypeError: Failed to fetch（探针 A–D 的 HEAD/GET 全中）
+   *   <audio> = code 4 MEDIA_ERR_SRC_NOT_SUPPORTED / 永远 loading（探针 E：8 秒超时 dNaN）
+   * 解法双保险：
+   *  ① 构建期把 word/example/sentence/phrase/letter 五类 mp3 打进 assets（build 脚本），
+   *     并生成 www/audio-bundled.json 声明随包分类；
+   *  ② 运行期壳内按「随包分类→本地拦截直供，其余→CDN→Pages」解析候选源，error 后逐级回退。
+   * 网页版（Pages/localhost）不受影响：候选源恒为相对路径，行为与 v1.1.13 完全一致。
+   */
+  var IS_SHELL = /[?&]apk=1/.test((global.location && global.location.search) || '') ||
+                 (global.location && global.location.host) === 'jiale.appassets.local';
+  var CDN_BASE = 'https://fastly.jsdelivr.net/gh/zjxufu/jiale-english@main/';
+  var PAGES_BASE = 'https://zjxufu.github.io/jiale-english/';
+  var bundledCats = null;       // null=清单未加载；数组=随包分类名
+  var bundledPromise = null;
+  function loadBundled() {
+    if (!IS_SHELL) return global.Promise.resolve([]);
+    if (bundledPromise) return bundledPromise;
+    bundledPromise = fetch('audio-bundled.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { bundledCats = (j && j.categories) || []; return bundledCats; })
+      .catch(function () { bundledCats = []; return bundledCats; });
+    return bundledPromise;
+  }
+  if (IS_SHELL) { loadBundled(); }   // 页面加载即预取清单，用户点播放时多半已就绪
+  // audio/word/w0001.mp3 → 'word'；audio/test-tone.mp3 → null
+  function catOf(path) { var m = /^audio\/([^/]+)\//.exec(path || ''); return m ? m[1] : null; }
+  // 候选源列表（首位优先）。网页版恒 [相对路径]；壳内：随包分类本地优先，其余 CDN→Pages
+  function srcCandidates(path) {
+    if (!IS_SHELL) return [path];
+    var cat = catOf(path);
+    var isBundled = (cat == null) || (bundledCats && bundledCats.indexOf(cat) >= 0);
+    var list = [];
+    if (isBundled) list.push(path);              // 本地：shouldInterceptRequest 直供（离线可播）
+    list.push(CDN_BASE + path);                   // CDN（小文件快；大文件曾 0 字节卡死）
+    list.push(PAGES_BASE + path);                 // Pages 兑底（实测慢但稳）
+    return list;
+  }
+
   var current = null;
   var repeat = false;
   var listeners = [];
@@ -62,7 +104,8 @@
   function prefetch(path) {
     if (!path || inflight.has(path)) return;
     inflight.add(path);
-    try { fetch(path, { cache: 'force-cache' }).then(function () {}).catch(function () {}).then(function () { inflight.delete(path); }); }
+    var url = srcCandidates(path)[0];   // 壳内预热首位候选源（随包分类=本地，网页=相对路径）
+    try { fetch(url, { cache: 'force-cache' }).then(function () {}).catch(function () {}).then(function () { inflight.delete(path); }); }
     catch (_) { inflight.delete(path); }
   }
   function prefetchMany(paths) { (paths || []).slice(0, 24).forEach(prefetch); }
@@ -143,9 +186,12 @@
       .catch(function (e) { return { supported: false, outputs: [], error: String(e && e.name || e) }; });
   }
 
-  /* ================= 播放：最原始 HTMLAudio 直连（用户终裁·预置 mp3） ================= */
-  // 首次 play() 前【无任何 await／异步依赖】：不 fetch、不 blob、不 createObjectURL、不 AudioContext、
-  // 不 decodeAudioData、不 getVoices/speechSynthesis。与已验证有声的 audio-test.html 完全同构。
+  /* ================= 播放：最原始 HTMLAudio 直连（用户终裁·预置 mp3） =================
+   * 壳内带候选源回退：首位失败（onerror / play() 拒绝 / 8 秒看门狗）自动换下一源重试；
+   * 网页版候选源只有 1 个（相对路径），回退链不会触发，行为与旧版完全一致。
+   * 首次 play() 前【无任何 await／异步依赖】：不 fetch、不 blob、不 createObjectURL、不 AudioContext、
+   * 不 decodeAudioData、不 getVoices/speechSynthesis。
+   */
   function play(item, opts) {
     stop();
     opts = opts || {};
@@ -155,24 +201,33 @@
 
     if (!info.path) { onAudioFail(info, 'no-path', '该条没有预置音频文件'); return; }
 
-    var a = new NativeAudio(info.path);  // ← 唯一出声：原生 HTMLAudio 指向预置 mp3 的 URL
+    info._candidates = srcCandidates(info.path);
+    info._srcIdx = 0;
+    startSrc(item, info, opts);
+  }
+
+  // 用第 info._srcIdx 个候选源起播（所有失败出口都先走 nextSrc 换源，没有下一源才最终失败可见）
+  function startSrc(item, info, opts) {
+    var myIdx = info._srcIdx;
+    var url = info._candidates[myIdx];
+    info.src = url === info.path ? 'mp3' : (url.indexOf(CDN_BASE) === 0 ? 'mp3-cdn' : 'mp3-pages');
+    var a = new NativeAudio(url);  // ← 唯一出声：原生 HTMLAudio 指向预置 mp3 的 URL
     current.el = a;
     if (opts.rate) { try { a.playbackRate = opts.rate; } catch (_) {} }  // 慢速跟读用；不影响同步起播
     notify('start', info);
     function settle() { if (info._wd) { clearTimeout(info._wd); info._wd = null; } }
-    // ★ 硬超时：8 秒内没等到 playing/ended/error → 主动判失败，并附原生元素【原始数值】定位卡在哪
+    // ★ 硬超时：8 秒内没等到 playing/ended/error → 主动判失败换源，并附原生元素【原始数值】定位卡在哪
     info._wd = setTimeout(function () {
-      if (current !== info || info._settled) return;
-      info._settled = true; info._wd = null;
+      if (current !== info || info._settled || info._srcIdx !== myIdx) return;
       var diag = {
         errcode: a.error ? a.error.code : null,
         readyState: a.readyState, networkState: a.networkState,
         currentTime: +(a.currentTime || 0).toFixed(2),
         duration: (a.duration != null && isFinite(a.duration)) ? +a.duration.toFixed(2) : a.duration,
-        paused: a.paused
+        paused: a.paused, source: url
       };
       try { a.pause(); } catch (_) {}
-      notify('error', { info: info, reason: 'timeout', msg: '8 秒超时未出声（可能一直在 loading）', diag: diag });
+      nextSrc(item, info, opts, 'timeout', '8 秒超时未出声（可能一直在 loading）', diag);
     }, 8000);
     a.onended = function () {
       settle();
@@ -180,32 +235,49 @@
       if (current !== info) { try { a.pause(); } catch (_) {} return; }
       if (repeat) play(item, opts); else notify('end', info);
     };
-    a.onerror = function () { settle(); onAudioFail(info, 'audio-error', '无法播放（网络 404 或解码失败）'); };
+    a.onerror = function () { settle(); nextSrc(item, info, opts, 'audio-error', '无法播放（网络 404 或解码失败）'); };
     var p;
     try { p = a.play(); }                // ← 与 click 同一同步调用栈发出，保住安卓用户手势
-    catch (e) { settle(); onAudioFail(info, 'play-throw', '无法播放：' + String(e && e.name || e)); return; }
+    catch (e) { settle(); nextSrc(item, info, opts, 'play-throw', '无法播放：' + String(e && e.name || e)); return; }
     if (p && p.then) {
       p.then(function () { settle(); if (current === info) notify('playing', info); })
        .catch(function (err) {
           settle();
-          if (current !== info) return;
+          if (current !== info || info._srcIdx !== myIdx) return;
           var name = (err && err.name) || String(err);
           if (name === 'AbortError') return;                     // 极快点两次的正常打断
           if (name === 'NotAllowedError') { notify('error', { info: info, reason: 'autoplay-blocked', msg: '浏览器拒绝自动播放：请先点一下页面，再点播放' }); return; }
-          onAudioFail(info, name, '无法播放：' + name);
+          nextSrc(item, info, opts, name, '无法播放：' + name);
        });
     } else { settle(); notify('playing', info); }
     prefetch(info.path);                 // 起播之后再后台预热 HTTP/缓存，绝不挡在首次 play() 前
   }
 
+  // 换下一个候选源重试；换不了才走 onAudioFail（最终失败可见）。防止旧元素晚到的 onerror 重复推进
+  function nextSrc(item, info, opts, reason, msg, diag) {
+    if (current !== info || info._settled) return;
+    if ((info._candidates || []).length > info._srcIdx + 1) {
+      info._srcIdx++;
+      if (info.el) { try { info.el.pause(); } catch (_) {} }
+      startSrc(item, info, opts);
+      return;
+    }
+    // 候选源用尽：把换源痕迹写进失败文案，用户能看到试过哪几源
+    var tried = (info._candidates || []).map(function (u) {
+      return u === info.path ? '本地' : (u.indexOf(CDN_BASE) === 0 ? 'CDN' : 'Pages');
+    }).join('→');
+    onAudioFail(info, reason, (msg || '无法播放') + '（已试源：' + (tried || info.path) + '）', diag);
+  }
+
   // mp3 失败：默认【只可见报错】；仅当实验性 TTS 开关打开才尝试 speechSynthesis
-  function onAudioFail(info, reason, msg) {
+  function onAudioFail(info, reason, msg, diag) {
     if (!info || info._settled) return;
     if (info._wd) { clearTimeout(info._wd); info._wd = null; }
     if (ttsEnabled()) { ttsFallback(info, reason); return; }
     info._settled = true;
     if (info.el) { try { info.el.pause(); } catch (_) {} }
-    notify('error', { info: info, reason: reason, msg: (msg || ('无法播放：' + reason)) + '（预置音频未播开；如需实验性本机语音，请在进度页开启）' });
+    notify('error', { info: info, reason: reason, diag: diag || null,
+      msg: (msg || ('无法播放：' + reason)) + '（预置音频未播开；如需实验性本机语音，请在进度页开启）' });
   }
 
   // 实验性 TTS：默认关闭。开启后仅用于 mp3 失败时兜底、以及无 mp3 的词组/同义词点读。
@@ -439,6 +511,9 @@
     kernelInfo: kernelInfo, getLastDiag: getLastDiag,
     ttsEnabled: ttsEnabled, setTtsEnabled: setTtsEnabled, speakReport: speakReport,
     ctxState: function () { var c = ensureCtx(); return c ? c.state : (ctxError || 'none'); },
-    setSinkId: setSinkId, TEST_PATH: TEST_PATH
+    setSinkId: setSinkId, TEST_PATH: TEST_PATH,
+    isShell: function () { return IS_SHELL; },
+    srcInfo: function (path) { return { shell: IS_SHELL, bundled: bundledCats, candidates: srcCandidates(path) }; },
+    reloadBundled: function () { bundledPromise = null; bundledCats = null; return loadBundled(); }
   };
 })(window);

@@ -7,9 +7,11 @@
   var Audio = window.AppAudio;
   var NativeAudio = window.Audio;
   // 与 sw.js 的 VERSION 保持一致；每次改 sw 版本同步改这里，页脚会显示，便于确认设备命中哪版
-  var APP_VERSION = 'jiale-v1.1.13';
-  // 「我的」页升级检查的数据源：随包与线上各一份 version.json，取不到即如实报离线
-  var VERSION_MANIFEST_URL = 'version.json';
+  var APP_VERSION = 'jiale-v1.1.14';
+  // 「我的」页升级检查的数据源：网页版用相对路径（即 Pages 本身）；壳内相对路径拿到的是
+  // 随包副本（永远等于当前构建、永远「已是最新」），必须改读线上 version.json，取不到即如实报离线
+  var IS_APK_SHELL = /[?&]apk=1/.test(location.search) || location.host === 'jiale.appassets.local';
+  var VERSION_MANIFEST_URL = IS_APK_SHELL ? 'https://zjxufu.github.io/jiale-english/version.json' : 'version.json';
   var RELEASE_PAGE_URL = 'https://github.com/zjxufu/jiale-english/releases';
 
   // 外层硬超时保险：Promise.race，避免任何异步链整体不 resolve 时面板卡死
