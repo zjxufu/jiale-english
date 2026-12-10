@@ -2,8 +2,8 @@
 
 > 本项目 2026-12-07 由旧品牌「启明英语 · BrightStart English」更名而来；GitHub 仓库由 `brightstart-english` 更名为 `jiale-english`，旧 Pages 地址 `https://<login>.github.io/brightstart-english/` 随之失效，统一使用新地址。
 
-面向 6–12 岁儿童的英语启蒙 Web App，覆盖 **小学 1000 词 / 1000 句 / 1000 故事** 三大部分。
-纯静态站点、无后端、可 PWA 离线，安卓平板 Chrome 打开即用。
+面向 6–12 岁儿童的英语启蒙应用，覆盖 **小学 1000 词 / 1000 句 / 1000 故事 / 26 字母** 四个模块。
+网页版纯静态、无后端、可 PWA 离线；另有安卓 APK（WebView 外壳，v1.1.14 起常用发音随包内置，无网可播）。
 
 > **环境路径占位**：文中 `GITBIN`＝本机 git 2.x 可执行文件、`GITEXEC`＝其 `GIT_EXEC_PATH`、`JLE_TMP`/`$JLE_TMP`＝本地临时盘（TMPDIR）。系统无自带 git/gh/node，具体路径由值守环境 `export JLE_GIT / JLE_GIT_EXEC / JLE_TMP` 提供，仓库不写死某台机器的绝对路径。
 
@@ -13,16 +13,19 @@
 
 ## 在线访问
 
-**https://zjxufu.github.io/jiale-english/** （GitHub Pages，main 分支根目录，2026-12-07 已验证可用）
+**https://zjxufu.github.io/jiale-english/** （GitHub Pages，main 分支根目录；2026-12-10 已验证线上 sw/版本清单均为 jiale-v1.1.14）
 
 ## 安卓安装包（APK）
 
-除网页版外，提供打包好的安卓 App（WebView 外壳 + 随包本地资源，无网也能看词/句/故事/字母文本与图）：
+除网页版外，提供打包好的安卓 App（WebView 外壳 + 随包本地资源）。**v1.1.14 起常用发音随包内置，无网也能出声**：
 
-- **下载**：https://github.com/zjxufu/jiale-english/releases/tag/v1.1.0-apk （资产 `jiale-v1.1.0.apk`，约 27MB，sha256 `a486c2254b12c625…`）
-- **安装步骤**：① 平板「设置 → 安全/隐私 → 允许未知来源安装」（HeyTap/ColorOS 一般在安装时弹窗允许）；② 打开 apk 安装；③ 首次打开即进首页。
-- **离线音频**：App 内「我的/进度」页点「⬇ 下载离线音频」，顺序拉 `offline-audio/` 的 7 个分类 zip（fastly jsDelivr 优先、Pages 兜底，逐包 sha256 校验、解压入本地缓存），完成后全部发音离线可播；进度与失败在页面可见。
-- **版本纪律**：每次 `sw.js`/`APP_VERSION` bump 后须重传对应 release 资产，避免线上包落后于 Pages。
+- **下载（当前 v1.1.14）**：https://github.com/zjxufu/jiale-english/releases/tag/v1.1.14-apk （资产 `jiale-v1.1.14.apk`，103,070,508 B ≈ 98MB，sha256 `2df250c5be7e05e2ca67b3fe…3649b`，versionCode 10114）
+  直链：https://github.com/zjxufu/jiale-english/releases/download/v1.1.14-apk/jiale-v1.1.14.apk
+- **音频策略（v1.1.14）**：单词/例句/语句/词组/字母**五类 mp3（5,235 件）随包内置，飞行模式可播**；故事语音（约 66MB）不随包，联网自动按 CDN→Pages 换源；播放失败自动换源重试，全失败才提示。
+- **安装步骤**：① 平板「设置 → 安全/隐私 → 允许未知来源安装」（HeyTap/ColorOS 一般在安装时弹窗允许）；② 打开 apk 安装（与旧版同签名证书，直接覆盖安装）；③ 首次打开即进首页。
+- **装后自证**：飞行模式点单词/例句/语句/词组/字母 🔊 应出声；开网进故事 🔊 应出声；`audio-test.html` 的 A 探针应显示 `HEAD → HTTP 200` 且 currentTime 推进。
+- **离线音频下载器**：仅网页版适用（依赖 Service Worker）；APK 壳内不启用 SW，「进度页」的下载区在 APK 内显示为说明文案，不提供按钮。
+- **版本纪律**：`sw.js`/`APP_VERSION` bump 后须重传对应 release 资产；`version.json` 是「我的→检查更新」的线上数据源，必须与最新 release 同步（当前线上即 v1.1.14）。
 
 ## 本地打开
 
@@ -37,8 +40,8 @@ python3 -m http.server 8080
 
 ## 三大部分与实际完成量
 
-见根目录 `qc-report.json` 或 `简报.md`。**数字以实测为准**：
-- 单词：JSON 分片条数 `jq '[.[] | .] | length' data/words/shard-*.json`
+四个模块（单词/语句/故事/字母），数字以实测为准（根目录 `qc-report.json`）：
+- 单词/语句/故事：`python3 -c "import json;print(json.load(open('data/index.json'))['counts'])"`
 - 音频：`ls audio/word/*.mp3 | wc -l` 等
 - 图片：`ls img/letter/*.svg | wc -l`（首字兜底色块；真图 `realImageUrl` 目前全空）
 
@@ -46,37 +49,34 @@ python3 -m http.server 8080
 
 ```
 jiale-english/
-├── index.html          # 应用外壳
+├── index.html          # 应用外壳（顶栏 tabs：单词/语句/故事/字母/收藏/进度/我的）
 ├── manifest.webmanifest # PWA manifest
-├── sw.js               # Service Worker，负责离线
+├── sw.js               # Service Worker，负责离线（网页版；APK 壳内不注册）
+├── version.json        # 「我的→检查更新」线上数据源（version/apk/releasePage/notes）
+├── audio-test.html     # 音频四路探针页（真机排障用；APK 随包）
+├── CHANGELOG.md        # 每版改了什么（版本号严格递增）
 ├── css/style.css       # 平板优先样式
 ├── js/
-│   ├── app.js          # 主逻辑：路由/渲染/交互
-│   ├── data.js         # 分片懒加载 + 收藏/进度持久化
-│   ├── audio.js        # mp3 优先，缺 mp3 降级浏览器 speechSynthesis
+│   ├── app.js          # 主逻辑：路由/渲染/交互/「我的」页
+│   ├── data.js         # 分片懒加载 + file:// 兜底 + 收藏/进度持久化
+│   ├── audio.js        # 播放器：预置 mp3 直连 + 壳内多源回退链 + 声音诊断五项
+│   ├── letters.js      # 字母模块（认字母/笔顺/大小写/例词）
+│   ├── offline.js      # 离线音频下载器（网页版；APK 壳内降级为说明）
 │   └── ui.js           # 通用小工具
 ├── data/
 │   ├── index.json      # 分片清单 + 计数
-│   ├── words/          # 单词分片，每片 100 条
-│   ├── sentences/      # 语句分片
-│   └── stories/        # 故事分片
+│   ├── words/ sentences/ stories/   # 各 10 片，每片 100 条
+│   └── letters.json    # 字母模块数据（26 字母）
 ├── audio/
-│   ├── word/           # 单词朗读 mp3
-│   ├── example/        # 例句朗读 mp3
-│   ├── sentence/       # 语句朗读 mp3
-│   └── story/          # 故事逐句 mp3
+│   ├── word/ example/ sentence/ phrase/ letter/   # 共 5,234 件（APK v1.1.14 全部随包）
+│   ├── story/          # 逐句 mp3（约 66MB，APK 不随包，联网 CDN→Pages）
+│   └── test-tone.mp3   # 诊断试音
+├── offline-audio/      # 7 个分类 zip + sha manifest（网页版离线下载器数据源）
 ├── img/
-│   ├── icon-192.svg    # PWA 图标
-│   ├── icon-512.svg
-│   └── letter/         # 首字主题色块 SVG 兜底（wNNNN.svg）
-└── tools/              # 数据/音频构建脚本（Python 3）
-    ├── build.py
-    ├── build_sentences.py
-    ├── build_stories.py
-    ├── gen_audio.py
-    ├── gen_icons.py
-    ├── qc.py
-    └── audio-manifest.json
+│   ├── icon-192.svg / icon-512.svg
+│   ├── letter/         # 首字主题色块 SVG 兜底
+│   └── topic/          # 47 张自绘主题插画
+└── tools/              # 数据/音频构建与质检脚本（Python 3；重跑一律走 重跑顺序.sh）
 ```
 
 ## 数据 Schema
@@ -155,32 +155,29 @@ jiale-english/
 
 ## 离线说明
 
-- `sw.js` 缓存三类：
+- **网页版**（PWA，`sw.js` 缓存三类）：
   - **Shell**（HTML/CSS/JS/manifest）—— cache-first
   - **JSON 分片** —— network-first + 断网读缓存
   - **音频/图片** —— stale-while-revalidate
-- 首次联网加载某分片/音频后，即可完全离线使用；「添加到主屏幕」后按独立 App 打开。
+  - 首次联网加载某分片/音频后即可离线使用；「添加到主屏幕」后按独立 App 打开。
+- **APK 版**：壳为虚拟同源 `https://jiale.appassets.local` + `shouldInterceptRequest` 直供 assets（不注册 SW）；v1.1.14 起五类发音随包内置，无网可播，故事语音联网自动换源（CDN→Pages）。
 - 收藏与进度存 `localStorage`，卸载浏览器/App 会清空。
 
 ## 数据/音频重建
 
 ```bash
-# 数据源在 JLETMP/sources/
-python3 tools/build.py            # 生成 1000 词分片
-python3 tools/build_sentences.py  # 生成语句分片
-python3 tools/build_stories.py    # 生成故事分片
-python3 tools/build.py            # 再跑一次以刷新 index.json
-python3 tools/gen_audio.py --concurrency 6 --chunk 20  # 断点续跑
-python3 tools/qc.py                # 质检
+# ⚠️ 禁止裸跑 tools/build.py：会把例句重置回通用模板、冲掉返工与音频。
+# 一律走固化排雷链：bash tools/重跑顺序.sh（DRY_RUN=1 可预演）
+python3 tools/qc.py                 # 质检（含 qc_audio strict 闸）
 ```
 
-## 已知限制与后续批次（2026-12-07 22:2x 三缺陷修复后刷新）
+## 已知限制与后续批次（2026-12-10 v1.1.14 后刷新）
 
-- **音频可播性（缺陷一）**：`js/audio.js` 已重写为「点击同步起播 + 失败可见 + blob 预取 + 试音自检」，`js/sw.js` 修 Range 并升版 `jiale-v0.3.0`；Pages mp3 实测 200/正确字节。真机是否出声请按根目录 `真机音频验证清单.md` 逐条自证。
-- **图片（缺陷二）**：emoji 返工 506 条（精确 758、🔤 抽象 228、📘 兜底 0）+ 自绘 47 张主题插画（`img/topic/`，1000/1000）。`realImageUrl` 仍全空（0 真图）——本机访问不到外网素材站，未硬撞；需真图见 `需要插画清单.md` 外网下载回填。诊断见 `图片诊断.md`。
-- **故事动画（缺陷三）**：1000/1000 篇加 `scene`+逐句 `fx`（平均 2.45 标记/句，共 15,215；`data/stories/` +15.5%），CSS 新增 10 个 `@keyframes`。帧率须真机目测（本机无浏览器不可测）。
-- **story 音频↔数据漂移**：已收口，`qc_audio` 四类 9,219/9,219 全一致、缺文件 0（早期"4,296 在修"作废）。
-- **对比辨析**：实覆盖 253/1000。**反义词** 54 条；短语 `phrases` 104/1000，属后续批次目标。
-- **1000 语句**：已达成 s0001–s1000 且全量配音；遗留保留段 4 组重复句、72 条 xxx2 历史伪码归并，见交接台账。
-- **重建纪律**：禁止裸跑 `tools/build.py`，一律走 `tools/重跑顺序.sh`（已含 `apply_visuals.py`、`gen_story_anim.py` 两步，防返工被冲掉）。
+- **APK 发音（v1.1.14 已修）**：五类发音随包 + 壳内源解析回退链（本地→CDN→Pages），桌面 chromium 壳内等价环境实测 10/10（候选序/真播 currentTime 推进/四模块 1000/探针 A HEAD 200）。**真机（安卓平板）安装自证仍待用户完成**。
+- **v1.1.12 versionCode 纠账**：其实物 manifest 实为 versionCode=1（`aapt2 link` 无 `--replace-version` 不覆盖 manifest 已写死的 1），与 CHANGELOG 当时声称的 10112 不符；v1.1.14 起已修（10114）。
+- **网页版**：Pages 每请求延迟明显（主控实测 `/` 3.66s）；故事语音联网播放时自动 CDN→Pages 换源，jsDelivr fastly 对大文件曾实测 0 字节卡死（小 mp3 正常）。
+- **图片**：emoji 主显 1000/1000（返工 506）+ 自绘 47 张主题插画；`realImageUrl` 仍全空（0 真图），需外网素材见 `需要插画清单.md`。
+- **语句遗留**：保留段 4 组重复句、72 条 xxx2 历史伪码待归并（JLE-009）；keywords 缺失 103/1000（JLE-014）；story 孤儿 mp3 清理（JLE-015）；短语 phrases 104/1000（JLE-007）。
+- **重建纪律**：禁止裸跑 `tools/build.py`，一律走 `tools/重跑顺序.sh`（已含 `apply_visuals.py`、`gen_story_anim.py` 等步骤，防返工被冲掉）。
 
+> AI生成
